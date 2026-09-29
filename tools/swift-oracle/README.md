@@ -27,6 +27,17 @@ und unter `state` Swifts ganzes importiertes Modell ohne die zufälligen UUIDs
 ihren abgeleiteten IDs). Daran misst `packages/fls/test/importProject.test.ts`
 den Umbau — auf den 13 Dateien, die Swift vollständig liest.
 
+## Dateisystem und Strings
+
+`--vfs` spielt die Fälle aus `packages/core/test/vfs.cases.json` im
+virtuellen Dateisystem ab (jedes Ergebnis, jeder Fehler samt Werten, der
+Endzustand mit SHA-256 der Binärdaten). `--strings` misst, was Swift aus
+Strings macht, wo JavaScript abweicht: Trimmen, Kleinschreibung, Gleichheit,
+Sortierung, Base64 — und die ganzen Mengen `whitespacesAndNewlines` und
+`controlCharacters` über alle Unicode-Skalare. Grenze: Das ist Foundation
+unter Linux; ihre Steuerzeichen-Tabelle hat in Ebene 14 einen Fehler, den
+der Port nicht übernimmt.
+
 ## Wie es gebaut wird
 
 `fetch-upstream.sh` holt `filius-ipad` am festen Stand `3b5ded0` und kopiert
