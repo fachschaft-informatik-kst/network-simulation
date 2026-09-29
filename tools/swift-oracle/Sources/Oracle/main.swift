@@ -366,6 +366,29 @@ func describeSystem(_ state: TopologyEditorState, _ node: TopologyNode) -> JSON 
         json["manualRoutes"] = routes.map { [$0.destinationNetwork, $0.subnetMask, $0.gateway, $0.interfaceIPAddress] }
     }
     if let rip = state.runtimeRIPEnabledByNodeID[node.id] { json["ripEnabled"] = rip }
+    if let client = state.runtimeDHCPClientConfigurationsByNodeID[node.id] { json["dhcpClient"] = client.isEnabled }
+    if let server = state.runtimeDHCPServerConfigurationsByNodeID[node.id] {
+        json["dhcpServer"] = [
+            "isActive": server.isActive,
+            "lowerBoundIPAddress": server.lowerBoundIPAddress,
+            "upperBoundIPAddress": server.upperBoundIPAddress,
+            "gatewayIPAddress": server.gatewayIPAddress,
+            "dnsServerIPAddress": server.dnsServerIPAddress,
+            "useOwnSettings": server.useOwnSettings,
+            // The assignments' ids are random.
+            "staticAssignments": server.staticAssignments.map { [$0.macAddress, $0.ipAddress] },
+        ] as JSON
+    }
+    if let rows = state.runtimePortForwardingRowsByNodeID[node.id] {
+        json["portForwarding"] = rows.map { [$0.protocolValue, $0.publicPortValue, $0.lanIPAddress, $0.lanPortValue] }
+    }
+    if let link = state.remoteLinkConfigurationsByNodeID[node.id] {
+        json["remoteLink"] = [
+            "pairIdentifier": link.pairIdentifier,
+            "latencyMilliseconds": Int(link.latencyMilliseconds),
+            "isEnabled": link.isEnabled,
+        ] as JSON
+    }
     if let firewall = state.runtimeFirewallConfigurationsByNodeID[node.id] {
         json["firewall"] = [
             "isActive": firewall.isActive,
