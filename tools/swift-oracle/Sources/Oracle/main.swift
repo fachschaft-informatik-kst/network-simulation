@@ -323,6 +323,7 @@ func describeImportedState(_ state: TopologyEditorState) -> JSON {
             },
             "device": device,
             "interfaces": interfaces,
+            "system": describeSystem(state, node),
         ]
     }
     let links: [[Int]] = state.graph.links.map { link in
@@ -345,6 +346,40 @@ func describeImportedState(_ state: TopologyEditorState) -> JSON {
         ]
     }
     return ["nodes": nodes, "links": links, "documentation": documentation]
+}
+
+/// The system software settings of a node in the imported state. A switch
+/// SSID Swift derives from the (random) node id is written as a marker.
+func describeSystem(_ state: TopologyEditorState, _ node: TopologyNode) -> JSON {
+    var json: JSON = [:]
+    if let configuration = state.switchConfigurationsByNodeID[node.id] {
+        let derived = TopologySwitchConfiguration.defaultConfiguration(nodeID: node.id).ssid
+        json["switch"] = [
+            "ssid": configuration.ssid == derived ? "<from node id>" : configuration.ssid,
+            "retentionTimeMilliseconds": Int(configuration.retentionTimeMilliseconds),
+        ] as JSON
+    }
+    if let wireless = state.hostWirelessConfigurationsByNodeID[node.id] {
+        json["hostWireless"] = ["isEnabled": wireless.isEnabled, "ssid": wireless.ssid] as JSON
+    }
+    if let routes = state.runtimeManualRoutesByNodeID[node.id] {
+        json["manualRoutes"] = routes.map { [$0.destinationNetwork, $0.subnetMask, $0.gateway, $0.interfaceIPAddress] }
+    }
+    if let rip = state.runtimeRIPEnabledByNodeID[node.id] { json["ripEnabled"] = rip }
+    if let firewall = state.runtimeFirewallConfigurationsByNodeID[node.id] {
+        json["firewall"] = [
+            "isActive": firewall.isActive,
+            "defaultPolicy": firewall.defaultPolicy.rawValue,
+            "dropICMP": firewall.dropICMP,
+            "filterSYNSegmentsOnly": firewall.filterSYNSegmentsOnly,
+            "filterUDP": firewall.filterUDP,
+            "rules": firewall.rules.map { rule -> [Any] in
+                [rule.sourceIPAddress, rule.sourceSubnetMask, rule.destinationIPAddress, rule.destinationSubnetMask,
+                 rule.port, rule.protocolType.rawValue, rule.action.rawValue]
+            },
+        ] as JSON
+    }
+    return json
 }
 
 // MARK: - Archive path folding

@@ -84,6 +84,12 @@ export function defaultSwitchConfiguration(nodeId: Id): SwitchConfiguration {
   return switchConfiguration(compact.slice(0, 6));
 }
 
+/** A PC or notebook joining a switch's wireless network (Java Betriebssystem.ssid). */
+export interface HostWirelessConfiguration {
+  readonly isEnabled: boolean;
+  readonly ssid: string;
+}
+
 // ── Firewall (Java filius.software.firewall.Firewall, FirewallRule) ─────────
 
 export const FIREWALL_PROTOCOL = { all: -1, icmp: 1, tcp: 6, udp: 17 } as const;
