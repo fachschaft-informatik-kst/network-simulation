@@ -6,5 +6,9 @@ set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(cd "$here/../.." && pwd)"
 [ -d "$here/Sources/FiliusCore" ] || "$here/fetch-upstream.sh"
-docker run --rm -v "$root:/work" -w /work/tools/swift-oracle swift:6.1-jammy \
-    sh -c 'swift build -q 2>&1 | grep -v "Sendable\|^ *|\|^ *\`" ; .build/debug/Oracle /work/packages/core/test/scenarios'
+# A failed build must stop here: a stale binary would write stale references.
+docker run --rm -v "$root:/work" -w /work/tools/swift-oracle swift:6.1-jammy sh -c '
+    set -e
+    swift build -q
+    .build/debug/Oracle /work/packages/core/test/scenarios
+    .build/debug/Oracle --corpus /work/corpus /work/corpus/corpus.swift.json'
