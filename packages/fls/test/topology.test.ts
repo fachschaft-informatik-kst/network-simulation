@@ -50,6 +50,26 @@ function asJavaView(topology: FlsTopology, javaBounds: (number[] | null)[]) {
         node.javaClass === 'Switch' || node.javaClass === 'Modem'
           ? Array.from({ length: node.portCount }, () => ({}))
           : node.interfaces.map((nic) => ({ ...nic, mac: nic.mac ?? null })),
+      system: {
+        ...node.system,
+        ...('ssid' in node.system ? { ssid: node.system.ssid ?? null } : {}),
+        ...(node.system.firewall === undefined
+          ? {}
+          : {
+              firewall: {
+                ...node.system.firewall,
+                rules: node.system.firewall.rules.map((rule) => [
+                  rule.srcIP,
+                  rule.srcMask,
+                  rule.destIP,
+                  rule.destMask,
+                  rule.port,
+                  rule.protocol,
+                  rule.action,
+                ]),
+              },
+            }),
+      },
     })),
     cables: topology.links.map((link) => ({
       ends: link.ends.map((end) => [end.node, end.port]),
@@ -175,6 +195,44 @@ describe('readTopology rules', () => {
     expect(topology.nodes).toHaveLength(1);
     expect(topology.documentation.map((item) => item.type)).toEqual([1]);
     expect(wrongFirst.nodes).toEqual([]);
+  });
+
+  it("reads a router's firewall wherever the file reaches it, with Java's defaults for what it leaves out", () => {
+    // Settings under the installed application and under the web server's
+    // plug-in belong to the one firewall the constructor made.
+    const { nodes } = topologyOf(`<object class="java.util.LinkedList">${nodeItem(`<object class="filius.hardware.knoten.Vermittlungsrechner">
+        <void property="systemSoftware"><void property="installierteAnwendungen">
+          <void method="get"><string>filius.software.firewall.Firewall</string>
+            <void property="allowRelatedPackets"><boolean>false</boolean></void>
+            <void property="ruleset">
+              <void method="add"><object class="filius.software.firewall.FirewallRule" id="FirewallRule0">
+                <void class="filius.software.firewall.FirewallRule" method="getField"><string>srcIP</string>
+                  <void method="set"><object idref="FirewallRule0"/><string>10.0.0.0</string></void></void>
+              </object></void>
+              <void method="add"><object class="filius.software.firewall.FirewallRule">
+                <string>1.1.1.1</string><string>255.255.255.255</string><string></string><string></string>
+                <int>53</int><short>17</short><short>1</short>
+              </object></void>
+            </void>
+          </void>
+          <void method="get"><string>filius.software.www.WebServer</string>
+            <void property="plugins"><void method="get"><string>konfig</string>
+              <void property="firewall"><void property="activated"><boolean>true</boolean></void></void>
+            </void></void>
+          </void>
+        </void></void></object>`)}</object>`);
+
+    expect(nodes[0]!.system.firewall).toEqual({
+      activated: true,
+      defaultPolicy: 0,
+      dropICMP: false,
+      filterSYNSegmentsOnly: false,
+      filterUdp: true,
+      rules: [
+        { srcIP: '10.0.0.0', srcMask: '', destIP: '', destMask: '', port: -1, protocol: 6, action: 0 },
+        { srcIP: '1.1.1.1', srcMask: '255.255.255.255', destIP: '', destMask: '', port: 53, protocol: 17, action: 1 },
+      ],
+    });
   });
 
   it("reads colors as Java's constructors do and keeps an invalid one unset", () => {

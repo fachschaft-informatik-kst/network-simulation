@@ -17,14 +17,17 @@ virtuellen Bildschirm statt „headless".
   `SzenarioVerwaltung.netzwerkLaden` (per Reflection) — Javas Weg, kein Nachbau.
 * Stand: `gitlab.com/filius1/filius` @ `6640354` (2.14.0), wird beim ersten
   Lauf nach `.upstream/` geholt und gebaut.
-* **MAC-Adressen**, die nicht in der Datei stehen, würfelt Filius beim Anlegen
-  der Netzwerkkarte. Sie erscheinen als `null`; zwei Läufe sind byte-gleich.
-* Ob eine MAC in der Datei steht, wird **ohne Rücksicht auf Groß-/Kleinschreibung**
-  geprüft: `getMac()` schreibt groß, acht Korpus-Dateien speichern klein (bis
-  29.09.2026 erschienen sie fälschlich als `null`).
+* **Gewürfeltes:** Was nicht in der Datei steht, würfelt Filius zum Teil
+  (MAC-Adressen, die SSID eines Switches). Jede Datei wird deshalb **zweimal**
+  geladen; jeder Wert, der sich zwischen beiden Läufen unterscheidet,
+  erscheint als `null`. Zwei Läufe des Werkzeugs sind byte-gleich. (Bis
+  29.09.2026 suchte es die MAC im Dateitext und hielt dabei acht
+  kleingeschriebene für gewürfelt.)
 * Bisher ausgelesen: Geräte (Klasse, Name, Beschriftung, Position,
-  Schnittstellen, bei Rechner/Notebook `useIPAsName`/`useMACAsName`), Kabel
-  (Enden als Gerät/Schnittstelle), Doku-Elemente.
+  Schnittstellen, bei Rechner/Notebook `useIPAsName`/`useMACAsName`), unter
+  `system` SSID, Lernzeit des Switches, RIP, manuelle Routen und die Firewall
+  von Router und Heimrouter; Kabel (Enden als Gerät/Schnittstelle),
+  Doku-Elemente.
   Systemsoftware, Dateisysteme und Anwendungen folgen schrittweise.
 
 ## Getter-Standardwerte

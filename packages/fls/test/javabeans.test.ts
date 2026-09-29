@@ -186,6 +186,33 @@ describe('XMLDecoder rules', () => {
     expect(listItems(list)).toHaveLength(3);
   });
 
+  it("keeps the entries a constructor made in a map, reached by get(key), and shares them", () => {
+    // A router's operating system installs its web server in the constructor;
+    // the file reaches it through the map and changes it.
+    const [system] = decodeJavaBeans(
+      doc(`<object class="filius.software.system.VermittlungsrechnerBetriebssystem">
+             <void id="HashMap0" property="installierteAnwendungen">
+               <void id="WebServer0" method="get"><string>filius.software.www.WebServer</string>
+                 <void property="aktiv"><boolean>true</boolean></void>
+               </void>
+               <void method="get"><string>filius.software.www.WebServer</string>
+                 <void property="port"><int>8080</int></void>
+               </void>
+               <void method="put"><string>extra</string><int>1</int></void>
+             </void>
+           </object>`),
+    );
+
+    const entries = mapEntries(object(system).properties.get('installierteAnwendungen'));
+    expect(entries.map(([key]) => key)).toEqual(['filius.software.www.WebServer', 'extra']);
+    const server = object(entries[0]![1]);
+    expect(server).toMatchObject({ className: 'WebServer', id: 'WebServer0', fromGetter: true });
+    expect([...server.properties]).toEqual([
+      ['aktiv', true],
+      ['port', 8080],
+    ]);
+  });
+
   it('replays add at an index and set by index in order', () => {
     const [list] = decodeJavaBeans(
       doc(`<object class="java.util.ArrayList">
