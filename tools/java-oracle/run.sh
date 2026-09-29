@@ -21,7 +21,7 @@ if [ ! -f "$upstream/target/filius.jar" ]; then
 fi
 classpath="$upstream/target/filius.jar:$upstream/target/lib/*"
 mkdir -p "$here/.build"
-javac -encoding UTF-8 -d "$here/.build" -cp "$classpath" "$here/src/FlsOracle.java" "$here/src/GetterDefaults.java"
+javac -encoding UTF-8 -d "$here/.build" -cp "$classpath" "$here/src/FlsOracle.java" "$here/src/GetterDefaults.java" "$here/src/IpCheckCases.java"
 # FILIUS writes its settings below $HOME; keep them out of the real one.
 mkdir -p "$here/.build/home"
 # Removed first: a crashed run must not leave the previous result standing.
@@ -30,7 +30,7 @@ HOME="$here/.build/home" xvfb-run -a java -cp "$classpath:$here/.build" FlsOracl
     "$root/corpus" "$root/corpus/corpus.java.json" 2>&1 | grep -v 'logback\|^$' || true
 test -s "$root/corpus/corpus.java.json"
 
-# Getter defaults for the XMLEncoder references (packages/fls/src/javaDefaults.json).
+# Getter defaults and static constants for the XMLEncoder references (packages/fls/src/javaDefaults.json).
 defaults="$root/packages/fls/src/javaDefaults.json"
 rm -f "$defaults"
 HOME="$here/.build/home" xvfb-run -a java -cp "$classpath:$here/.build" GetterDefaults "$defaults" \
@@ -49,5 +49,13 @@ HOME="$here/.build/home" xvfb-run -a java -cp "$classpath:$here/.build" GetterDe
     filius.software.dns.DNSServer#port \
     filius.software.rip.RIPServer#port \
     filius.software.www.WebServer#port \
+    javax.swing.SwingConstants::CENTER \
     2>&1 | grep -v 'logback\|^$' || true
 test -s "$defaults"
+
+# IP.ipCheck on hand-picked cases (packages/fls/src/javaIp.ts).
+cases="$root/packages/fls/test/ip-check.cases.txt"
+ipcheck="$root/packages/fls/test/ip-check.java.json"
+rm -f "$ipcheck"
+HOME="$here/.build/home" java -cp "$classpath:$here/.build" IpCheckCases "$cases" "$ipcheck" 2>&1 | grep -v 'logback\|^$' || true
+test -s "$ipcheck"

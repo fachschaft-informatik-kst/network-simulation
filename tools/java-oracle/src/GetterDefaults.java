@@ -4,7 +4,10 @@
 // later referenced by id — e.g. as a node's x coordinate. Decoding such a file
 // needs these defaults; they are measured here, not guessed.
 //
-// Usage: java -cp filius.jar:lib/*:classes GetterDefaults <output json> <fqcn#property>...
+// The same holds for static constants: the first Integer 0 in a file may be
+// written as `SwingConstants.CENTER`, and every later 0 refers to it.
+//
+// Usage: java -cp filius.jar:lib/*:classes GetterDefaults <output json> <fqcn#property | fqcn::FIELD>...
 
 import java.beans.Introspector;
 import java.beans.PropertyDescriptor;
@@ -20,6 +23,13 @@ public class GetterDefaults {
         Map<String, Object> result = new TreeMap<>();
         for (int index = 1; index < args.length; index++) {
             String key = args[index];
+            if (key.contains("::")) {
+                String className = key.substring(0, key.indexOf("::"));
+                String field = key.substring(key.indexOf("::") + 2);
+                String simpleName = className.substring(className.lastIndexOf('.') + 1);
+                result.put(simpleName + "." + field, Class.forName(className).getField(field).get(null));
+                continue;
+            }
             String className = key.substring(0, key.indexOf('#'));
             String property = key.substring(key.indexOf('#') + 1);
             String simpleName = className.substring(className.lastIndexOf('.') + 1);

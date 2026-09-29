@@ -13,3 +13,6 @@ vermittlungsrechner
 verbindung
 netzzugangsschicht
 vermittlungsschicht
+# The class name filius.hardware.knoten.Rechner, as the device classes of
+# the .fls format are keyed in packages/fls (topology.ts and its test).
+packages/fls/::rechner

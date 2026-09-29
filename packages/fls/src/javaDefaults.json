@@ -11,6 +11,7 @@
   "RIPServer#port": 520,
   "Rechner#maxLayerOfOperation": 4,
   "ServerBaustein#port": 55555,
+  "SwingConstants.CENTER": 0,
   "ThreadGroup#maxPriority": 10,
   "Vermittlungsrechner#maxLayerOfOperation": 2,
   "WebServer#port": 80

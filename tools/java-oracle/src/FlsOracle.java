@@ -10,6 +10,7 @@ import filius.gui.netzwerksicht.GUIKnotenItem;
 import filius.hardware.Kabel;
 import filius.hardware.NetzwerkInterface;
 import filius.hardware.Port;
+import filius.hardware.knoten.Host;
 import filius.hardware.knoten.InternetKnoten;
 import filius.hardware.knoten.Knoten;
 import filius.hardware.knoten.LokalerKnoten;
@@ -31,6 +32,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -114,6 +116,10 @@ public class FlsOracle {
             json.put("label", item.getImageLabel() == null ? null : item.getImageLabel().getTyp());
             Rectangle bounds = item.getImageLabel() == null ? null : item.getImageLabel().getBounds();
             json.put("bounds", bounds == null ? null : List.of(bounds.x, bounds.y, bounds.width, bounds.height));
+            if (node instanceof Host host) {
+                json.put("useIpAsName", host.isUseIPAsName());
+                json.put("useMacAsName", host.isUseMACAsName());
+            }
             List<Object> ports = new ArrayList<>();
             if (node instanceof InternetKnoten internet) {
                 List<NetzwerkInterface> nics = internet.getNetzwerkInterfaces();
@@ -125,7 +131,10 @@ public class FlsOracle {
                     // Without a MAC address in the file, FILIUS rolls a random one when it
                     // creates the interface; only a MAC that stands in the file is stable.
                     String mac = nic.getMac();
-                    port.put("mac", mac != null && xmlText.contains(">" + mac + "<") ? mac : null);
+                    // getMac() upper-cases; the file may not.
+                    boolean macInFile = mac != null && Pattern
+                            .compile(">" + Pattern.quote(mac) + "<", Pattern.CASE_INSENSITIVE).matcher(xmlText).find();
+                    port.put("mac", macInFile ? mac : null);
                     port.put("gateway", nic.getGateway());
                     port.put("dns", nic.getDns());
                     ports.add(port);
