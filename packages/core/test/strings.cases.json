@@ -126,5 +126,23 @@
   "\ufeff",
   "a\ud83d\ude00",
   "a\ue000"
+ ],
+ "pathExtension": [
+  "a.txt",
+  "a.tar.gz",
+  ".bashrc",
+  "a.",
+  "a",
+  "/x/a.png",
+  "a.PNG",
+  "a..b",
+  "a b.c d",
+  "x.y/z",
+  "/x.y/",
+  "webserver/index.html",
+  "..",
+  "a.b.",
+  ".a.b",
+  "\u00e9.PNG"
  ]
 }

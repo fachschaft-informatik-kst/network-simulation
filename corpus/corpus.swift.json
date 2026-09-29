@@ -62,6 +62,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -231,6 +232,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server (lokal)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "filius.de. MX 3600 smtp.filius.de.\ndns-root. A 3600 141.99.5.13\n. NS 3600 dns-root.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -259,6 +275,32 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Webserver",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www.conf"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2008 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -287,6 +329,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -315,6 +415,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server (.)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "dns.de. A 3600 141.99.5.14\nde. NS 3600 dns.de.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -338,6 +453,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -507,6 +623,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server (de.)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "dns.filius.de. A 3600 141.99.5.15\nfilius.de. NS 3600 dns.filius.de.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -535,6 +666,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server (filius.de.)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.filius.de. A 3600 141.99.5.10\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -864,6 +1010,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.12",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -890,6 +1042,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -939,6 +1092,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "mywebserver.de (160.10.20.10)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h2> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> https:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -967,6 +1142,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "8.8.8.8",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "mywebserver.de. A 3600 160.10.20.10\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -995,6 +1185,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -1021,6 +1217,7 @@
         {
           "device" : null,
           "displayName" : "Wifi Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -1243,6 +1440,7 @@
         {
           "device" : null,
           "displayName" : "Switch 1",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -1407,6 +1605,7 @@
         {
           "device" : null,
           "displayName" : "Switch 2",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -1576,6 +1775,46 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server 2.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.filius.de A 3600 141.99.2.10\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www.conf"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www.conf\/vhosts",
+              "text" : "*\nwebserver\nnull\nnull\nnull\nnull\nnull\nnull\nnull\nnull\n"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2010 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -1604,6 +1843,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -1632,6 +1929,37 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www.conf"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www.conf\/vhosts",
+              "text" : "null\nnull\nnull\nnull\nnull\nnull\nnull\nnull\nnull\nnull\n"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2008 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -1655,6 +1983,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -1738,6 +2067,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Server 10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -1766,6 +2153,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -1789,6 +2234,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -1958,6 +2404,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 2",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -2029,6 +2533,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -2067,6 +2629,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.101",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -2095,6 +2715,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.100",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -2118,6 +2796,7 @@
         {
           "device" : null,
           "displayName" : "Switch \/ WLAN",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -2287,6 +2966,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.100",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -2315,6 +3052,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -2407,6 +3202,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -2576,6 +3372,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server (lokal)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "filius.de. MX 3600 smtp.filius.de.\ndns-root. A 3600 141.99.5.13\n. NS 3600 dns-root.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -2604,6 +3415,32 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Webserver",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www.conf"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2008 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -2632,6 +3469,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -2660,6 +3555,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server (.)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "dns.de. A 3600 141.99.5.14\nde. NS 3600 dns.de.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -2683,6 +3593,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -2852,6 +3763,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server (de.)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "dns.filius.de. A 3600 141.99.5.15\nfilius.de. NS 3600 dns.filius.de.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -2880,6 +3806,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server (filius.de.)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.filius.de. A 3600 141.99.5.10\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -2999,6 +3940,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Rechner 1",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3027,6 +4026,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Rechner 2",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3055,6 +4112,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Rechner 3",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3083,6 +4198,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Rechner 4",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3111,6 +4284,58 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Server",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.mein-server.de A 3600 192.168.0.100\nxy A 3600 192.168.0.100\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www.conf"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www.conf\/vhosts",
+              "text" : "*\nwebserver\nnull\nnull\nnull\nnull\nnull\nnull\nnull\nnull\n"
+            },
+            {
+              "bytes" : 86696,
+              "kind" : "image",
+              "mediaType" : "image\/jpeg",
+              "path" : "\/www\/800px-Loewe_3.JPG",
+              "sha256" : "0b6e981346cd0c5fc8716ed02c6f19077b27d2ff8731dfcba2c4f8bcc6d59570"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p><a href=\"meine-seite.html\">Meine Seite!! <\/a><\/p>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2010 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/meine-seite.html",
+              "text" : "<html>\n<head>\n  <title>Meine persoenliche Seite <\/title>\n<\/head>\n<body>\n  <img src=\"800px-loewe_3.jpg\" \/>\n<\/body>\n<\/html>"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3144,6 +4369,7 @@
         {
           "device" : null,
           "displayName" : "Switch 3",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -3313,6 +4539,64 @@
             "subnetMask" : "0.0.0.0"
           },
           "displayName" : "Notebook 1",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3341,6 +4625,64 @@
             "subnetMask" : "0.0.0.0"
           },
           "displayName" : "Notebook 2",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3369,6 +4711,64 @@
             "subnetMask" : "0.0.0.0"
           },
           "displayName" : "Notebook 3",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3397,6 +4797,64 @@
             "subnetMask" : "0.0.0.0"
           },
           "displayName" : "Notebook 4",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3420,6 +4878,7 @@
         {
           "device" : null,
           "displayName" : "Switch 2",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -3584,6 +5043,7 @@
         {
           "device" : null,
           "displayName" : "Switch 1",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -3826,6 +5286,28 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Web-Server",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2008 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3854,6 +5336,26 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Rechner 3",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "141.99.50.233;141.99.50.233;110;25;rechner3;rechner3;3;Rechner;rechner3@senior.de\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"rechner3@senior.de\",\"inbox\":[],\"name\":\"Rechner 3\",\"nextMessageID\":1,\"password\":\"rechner3\",\"pop3Host\":\"141.99.50.233\",\"pop3Port\":110,\"sent\":[],\"smtpHost\":\"141.99.50.233\",\"smtpPort\":25,\"username\":\"rechner3\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3882,6 +5384,26 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Rechner 4",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "141.99.50.233;141.99.50.233;110;25;rechner4;rechner4;4;Rechner;rechner4@senior.de\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"rechner4@senior.de\",\"inbox\":[],\"name\":\"Rechner 4\",\"nextMessageID\":1,\"password\":\"rechner4\",\"pop3Host\":\"141.99.50.233\",\"pop3Port\":110,\"sent\":[],\"smtpHost\":\"141.99.50.233\",\"smtpPort\":25,\"username\":\"rechner4\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3910,6 +5432,26 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Rechner 1",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "141.99.50.232;141.99.50.232;110;25;rechner1;rechner1;1;Rechner;rechner1@filius.de\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"rechner1@filius.de\",\"inbox\":[],\"name\":\"Rechner 1\",\"nextMessageID\":1,\"password\":\"rechner1\",\"pop3Host\":\"141.99.50.232\",\"pop3Port\":110,\"sent\":[],\"smtpHost\":\"141.99.50.232\",\"smtpPort\":25,\"username\":\"rechner1\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3938,6 +5480,26 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Rechner 2",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "141.99.50.232;141.99.50.232;110;25;rechner2;rechner2;2;Rechner;rechner2@filius.de\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"rechner2@filius.de\",\"inbox\":[],\"name\":\"Rechner 2\",\"nextMessageID\":1,\"password\":\"rechner2\",\"pop3Host\":\"141.99.50.232\",\"pop3Port\":110,\"sent\":[],\"smtpHost\":\"141.99.50.232\",\"smtpPort\":25,\"username\":\"rechner2\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -3961,6 +5523,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -4130,6 +5693,21 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "DNS-Server",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.filius.de A 3600 141.99.50.231\nmail-filius.de A 3600 141.99.50.232\nmail-senior.de A 3600 141.99.50.233\nfilius.de MX 3600 mail-filius.de\nsenior.de MX 3600 mail-senior.de\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -4158,6 +5736,26 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Mail-Server (filius.de)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mailserver"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/.filiuspad-email-server.json",
+              "text" : "{\"accounts\":[{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"rechner1\",\"username\":\"rechner1\"},{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"rechner2\",\"username\":\"rechner2\"}],\"domain\":\"filius.de\",\"nextMessageID\":1,\"pop3Port\":110}"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/konten.txt",
+              "text" : "rechner1;filius.de;rechner1;Nachname;Vorname;\nrechner2;filius.de;rechner2;Nachname;Vorname;\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -4186,6 +5784,26 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Mail-Server (senior.de)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mailserver"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/.filiuspad-email-server.json",
+              "text" : "{\"accounts\":[{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"rechner3\",\"username\":\"rechner3\"},{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"rechner4\",\"username\":\"rechner4\"}],\"domain\":\"senior.de\",\"nextMessageID\":1,\"pop3Port\":110}"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/konten.txt",
+              "text" : "rechner3;senior.de;rechner3;Nachname;Vorname;\nrechner4;senior.de;rechner4;Nachname;Vorname;\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -4595,6 +6213,26 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "10.10.20.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "mail.gmx.com;mail.gmx.com;110;25;herbert;herbert1234;Schmidt;Herbert;herbert@gmx.com\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"herbert@gmx.com\",\"inbox\":[],\"name\":\"Herbert Schmidt\",\"nextMessageID\":1,\"password\":\"herbert1234\",\"pop3Host\":\"mail.gmx.com\",\"pop3Port\":110,\"sent\":[],\"smtpHost\":\"mail.gmx.com\",\"smtpPort\":25,\"username\":\"herbert\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -4618,6 +6256,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -4787,6 +6426,26 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "10.10.20.12",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "mail.webmail.com;mail.webmail.com;110;25;frimp;frimp1234;Mueller;Frimp;frimp@webmail.com\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"frimp@webmail.com\",\"inbox\":[],\"name\":\"Frimp Mueller\",\"nextMessageID\":1,\"password\":\"frimp1234\",\"pop3Host\":\"mail.webmail.com\",\"pop3Port\":110,\"sent\":[],\"smtpHost\":\"mail.webmail.com\",\"smtpPort\":25,\"username\":\"frimp\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -4810,6 +6469,7 @@
         {
           "device" : null,
           "displayName" : "Provider 1",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -4854,6 +6514,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -4907,6 +6568,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -4951,6 +6613,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -5013,6 +6676,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -5057,6 +6721,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -5097,6 +6762,26 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "DNS (8.8.8.8)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "webserver.com. A 3600 120.130.140.80\ngmx.com. MX 3600 mail.gmx.com.\nmail.gmx.com. A 3600 130.100.200.25\nmail.webmail.com. A 3600 140.100.200.25\nwebmail.com. MX 3600 mail.webmail.com.\nmyschool.org. A 3600 42.0.0.10\n"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/restored-1770036475063",
+              "text" : "myschool.org. A 3600 42.0.0.10\ngmx.com. MX 3600 mail.gmx.com.\nwebmail.com. MX 3600 mail.webmail.com.\nmail.gmx.com. A 3600 130.100.200.25\nmail.webmail.com. A 3600 140.100.200.25\nwebserver.com. A 3600 120.130.140.80\n\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -5125,6 +6810,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "webserver.com (120.130.140.80)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h3> FILIUS - Webserver <\/h2>\n\n    <h1>Externer WebServer!<\/h1>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> https:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -5153,6 +6860,26 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "mail.gmx.com (130.100.200.25)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mailserver"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/.filiuspad-email-server.json",
+              "text" : "{\"accounts\":[{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"herbert1234\",\"username\":\"herbert\"},{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"george1234\",\"username\":\"george\"}],\"domain\":\"gmx.com\",\"nextMessageID\":1,\"pop3Port\":110}"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/konten.txt",
+              "text" : "herbert;gmx.com;herbert1234;Nachname;Vorname;\ngeorge;gmx.com;george1234;Nachname;Vorname;\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -5181,6 +6908,26 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "mail.webmail.com (140.100.200.25)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mailserver"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/.filiuspad-email-server.json",
+              "text" : "{\"accounts\":[{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"frimp1234\",\"username\":\"frimp\"}],\"domain\":\"webmail.com\",\"nextMessageID\":1,\"pop3Port\":110}"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/konten.txt",
+              "text" : "frimp;webmail.com;frimp1234;Nachname;Vorname;\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -5209,6 +6956,37 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "myschool.org (10.0.0.1)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "meine-schule.de. A 3600 10.0.0.1\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h3> FILIUS - Webserver <\/h3>\n\n    <h1>Welcome to My School!<\/h1>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> https:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -5254,6 +7032,26 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.1.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "mail.gmx.com;mail.gmx.com;110;25;george;george1234;Brown;George;george@gmx.com\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"george@gmx.com\",\"inbox\":[],\"name\":\"George Brown\",\"nextMessageID\":1,\"password\":\"george1234\",\"pop3Host\":\"mail.gmx.com\",\"pop3Port\":110,\"sent\":[],\"smtpHost\":\"mail.gmx.com\",\"smtpPort\":25,\"username\":\"george\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -5282,6 +7080,64 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "iPad 3",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -5313,6 +7169,12 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "iPad 4",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -5339,6 +7201,7 @@
         {
           "device" : null,
           "displayName" : "Access Point",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -5503,6 +7366,7 @@
         {
           "device" : null,
           "displayName" : "Provider 2",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -5543,6 +7407,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Provider 2 DHCP- Server",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -5576,6 +7446,7 @@
         {
           "device" : null,
           "displayName" : "Provider 2 Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -6085,6 +7956,26 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "10.10.20.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "mail.gmx.de;mail.gmx.de;110;25;herbert;herbert1234;Schmidt;Herbert;herbert@gmx.de\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"herbert@gmx.de\",\"inbox\":[],\"name\":\"Herbert Schmidt\",\"nextMessageID\":4,\"password\":\"herbert1234\",\"pop3Host\":\"mail.gmx.de\",\"pop3Port\":110,\"sent\":[{\"bcc\":[],\"body\":\"Huhu! \\n\\nHi Frimp!\\n\\nDein \\nHerbert\",\"cc\":[],\"from\":{\"mailAddress\":\"herbert@gmx.de\",\"name\":\"Herbert Schmidt\"},\"id\":1,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"Hallo Frimp!\",\"to\":[{\"mailAddress\":\"frimp@webmail.de\"}]},{\"bcc\":[],\"body\":\"Hallo Frimp!\\n\\nFrimp Müller <frimp@webmail.de> schrieb:\\n> Huhu! \\n> \\n> Hi Herbert!\\n> \\n> Dein \\n> Frimp\\n> \",\"cc\":[],\"from\":{\"mailAddress\":\"herbert@gmx.de\",\"name\":\"Herbert Schmidt\"},\"id\":2,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"RE: Hallo Herbert!\",\"to\":[{\"mailAddress\":\"frimp@webmail.de\"}]},{\"bcc\":[],\"body\":\"jetzt?!\\n\\nFrimp Mueller <frimp@webmail.de> schrieb:\\n> Hi Herbert Again!\\n> \\n> Herbert Schmidt <herbert@gmx.de> schrieb:\\n> > Hallo Frimp!\\n> > \\n> > Frimp Müller <frimp@webmail.de> schrieb:\\n> > > Huhu! \\n> > > \\n> > > Hi Herbert!\\n> > > \\n> > > Dein \\n> > > Frimp\\n> > >\\n> >\\n> \",\"cc\":[],\"from\":{\"mailAddress\":\"herbert@gmx.de\",\"name\":\"Herbert Schmidt\"},\"id\":3,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"RE: RE: RE: Hallo Herbert!\",\"to\":[{\"mailAddress\":\"frimp@webmail.de\",\"name\":\"Frimp Mueller\"}]}],\"smtpHost\":\"mail.gmx.de\",\"smtpPort\":25,\"username\":\"herbert\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -6108,6 +7999,7 @@
         {
           "device" : null,
           "displayName" : "Switch 1",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -6272,6 +8164,7 @@
         {
           "device" : null,
           "displayName" : "Provider 1",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -6316,6 +8209,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -6369,6 +8263,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -6413,6 +8308,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -6475,6 +8371,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -6519,6 +8416,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -6559,6 +8457,21 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "DNS (8.8.8.8)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "webserver.de. A 3600 120.130.140.80\ngmx.de. MX 3600 mail.gmx.de.\nmail.gmx.de. A 3600 130.100.200.25\nmail.webmail.de. A 3600 140.100.200.25\nwebmail.de. MX 3600 mail.webmail.de.\nmeine-schule.de. A 3600 42.0.0.10\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -6587,6 +8500,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "webserver.de (120.130.140.80)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h3> FILIUS - Webserver <\/h2>\n\n    <h1>Externer WebServer!<\/h1>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> https:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -6615,6 +8550,26 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "mail.gmx.de (130.100.200.25)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mailserver"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/.filiuspad-email-server.json",
+              "text" : "{\"accounts\":[{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"herbert1234\",\"username\":\"herbert\"},{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"george1234\",\"username\":\"george\"}],\"domain\":\"gmx.de\",\"nextMessageID\":1,\"pop3Port\":110}"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/konten.txt",
+              "text" : "herbert;gmx.de;herbert1234;Nachname;Vorname;\ngeorge;gmx.de;george1234;Nachname;Vorname;\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -6643,6 +8598,26 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "mail.webmail.de (140.100.200.25)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mailserver"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/.filiuspad-email-server.json",
+              "text" : "{\"accounts\":[{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"frimp1234\",\"username\":\"frimp\"}],\"domain\":\"webmail.de\",\"nextMessageID\":1,\"pop3Port\":110}"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/konten.txt",
+              "text" : "frimp;webmail.de;frimp1234;Nachname;Vorname;\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -6671,6 +8646,37 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "meine-schule.de (10.0.0.1)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "meine-schule.de. A 3600 10.0.0.1\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h3> FILIUS - Webserver <\/h3>\n\n    <h1>Herzlich Willkommen bei Meine-Schule!<\/h1>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> https:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -6716,6 +8722,26 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.1.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "mail.gmx.de;mail.gmx.de;110;25;george;george1234;Brown;George;george@gmx.de\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"george@gmx.de\",\"inbox\":[],\"name\":\"George Brown\",\"nextMessageID\":1,\"password\":\"george1234\",\"pop3Host\":\"mail.gmx.de\",\"pop3Port\":110,\"sent\":[],\"smtpHost\":\"mail.gmx.de\",\"smtpPort\":25,\"username\":\"george\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -6744,6 +8770,64 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "iPad 3",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -6775,6 +8859,12 @@
             "subnetMask" : "255.0.0.0"
           },
           "displayName" : "iPad 4",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -6801,6 +8891,7 @@
         {
           "device" : null,
           "displayName" : "Access Point",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -6965,6 +9056,7 @@
         {
           "device" : null,
           "displayName" : "Provider 2",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -7005,6 +9097,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Provider 2 DCHP Server",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -7038,6 +9188,7 @@
         {
           "device" : null,
           "displayName" : "Provider 2 Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -7314,6 +9465,7 @@
         {
           "device" : null,
           "displayName" : "Switch 1",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -7478,6 +9630,7 @@
         {
           "device" : null,
           "displayName" : "Switch 2",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -7642,6 +9795,7 @@
         {
           "device" : null,
           "displayName" : "Router",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -7677,6 +9831,7 @@
         {
           "device" : null,
           "displayName" : "Router",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -7734,6 +9889,7 @@
         {
           "device" : null,
           "displayName" : "Router",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -7769,6 +9925,7 @@
         {
           "device" : null,
           "displayName" : "Switch 4",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -7938,6 +10095,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server 2.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.filius.de A 3600 141.99.5.10\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -7966,6 +10138,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2008 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -7994,6 +10188,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Rechner 3.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8022,6 +10274,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Webserver 5.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2008 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8050,6 +10324,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 4.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8073,6 +10405,7 @@
         {
           "device" : null,
           "displayName" : "Switch 5",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -8242,6 +10575,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 5.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8394,6 +10785,26 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Alice",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "141.99.50.233;141.99.50.233;110;25;alice;alice;3;Alice;alice@senior.de\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"alice@senior.de\",\"inbox\":[{\"bcc\":[],\"body\":\"test\",\"cc\":[],\"from\":{\"mailAddress\":\"rechner1@filius.de\",\"name\":\"Rechner 1\"},\"id\":1,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":false,\"subject\":\"test\",\"to\":[{\"mailAddress\":\"rechner3@senior.de\"}]},{\"bcc\":[],\"body\":\"\",\"cc\":[],\"from\":{\"mailAddress\":\"bob@filius.de\",\"name\":\"Bob 1\"},\"id\":2,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":false,\"subject\":\"test3\",\"to\":[{\"mailAddress\":\"alice@senior.de\"}]},{\"bcc\":[],\"body\":\"test bl\\n\",\"cc\":[],\"from\":{\"mailAddress\":\"bob@filius.de\",\"name\":\"Bob 1\"},\"id\":3,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":false,\"subject\":\"test bl\",\"to\":[{\"mailAddress\":\"alice@senior.de\"}]}],\"name\":\"Alice 3\",\"nextMessageID\":10,\"password\":\"alice\",\"pop3Host\":\"141.99.50.233\",\"pop3Port\":110,\"sent\":[{\"bcc\":[],\"body\":\"Hallo Bob,\\n\\nschön von dir zu hören.\\n\\nGruß\\nAlice\",\"cc\":[],\"from\":{\"mailAddress\":\"alice@senior.de\",\"name\":\"Alice 3\"},\"id\":4,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"Beste Grüße\",\"to\":[{\"mailAddress\":\"Bob@filius.de\"}]},{\"bcc\":[],\"body\":\"test\",\"cc\":[],\"from\":{\"mailAddress\":\"alice@senior.de\",\"name\":\"Alice 3\"},\"id\":5,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"test\",\"to\":[{\"mailAddress\":\"bob@filius.de\"}]},{\"bcc\":[],\"body\":\"\\n\\nBob 1 schrieb:\\n> \",\"cc\":[],\"from\":{\"mailAddress\":\"alice@senior.de\",\"name\":\"Alice 3\"},\"id\":6,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"RE: test3\",\"to\":[{\"mailAddress\":\"bob@filius.de\"}]},{\"bcc\":[],\"body\":\"\\n\\nBob 1 schrieb:\\n> \",\"cc\":[],\"from\":{\"mailAddress\":\"alice@senior.de\",\"name\":\"Alice 3\"},\"id\":7,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"RE: test3\",\"to\":[{\"mailAddress\":\"bob@filius.de\"}]},{\"bcc\":[],\"body\":\"huhu bob!\\n\\nBob 1 <bob@filius.de> schrieb:\\n> test bl\\n> \",\"cc\":[],\"from\":{\"mailAddress\":\"alice@senior.de\",\"name\":\"Alice 3\"},\"id\":8,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"RE: test bl\",\"to\":[{\"mailAddress\":\"bob@filius.de\",\"name\":\"Bob 1\"}]},{\"bcc\":[],\"body\":\"Hi BoB!\",\"cc\":[],\"from\":{\"mailAddress\":\"alice@senior.de\",\"name\":\"Alice 3\"},\"id\":9,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"Hi Bob!\",\"to\":[{\"mailAddress\":\"bob@filius.de\"}]}],\"smtpHost\":\"141.99.50.233\",\"smtpPort\":25,\"username\":\"alice\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8422,6 +10833,40 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Eve (Man-in-the-middle 141.99.50.184)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "mail-senior.de. A 3600 141.99.50.233\nmail-filius.de. A 3600 141.99.50.232\nfilius.de. MX 3600 mail-filius.de.\nsenior.de. MX 3600 mail-senior.de.\n"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "141.99.50.233;141.99.50.233;110;25;rechner4;rechner4;4;Rechner;rechner4@senior.de\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mailserver"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/.filiuspad-email-server.json",
+              "text" : "{\"accounts\":[],\"domain\":\"eve.de\",\"nextMessageID\":1,\"pop3Port\":110}"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/konten.txt",
+              "text" : ""
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8450,6 +10895,26 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Bob",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/konten.txt",
+              "text" : "141.99.50.232;141.99.50.232;110;25;bob;bob;1;Bob;bob@filius.de\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mail"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mail\/.filiuspad-email-client.json",
+              "text" : "{\"drafts\":[],\"email\":\"bob@filius.de\",\"inbox\":[{\"bcc\":[],\"body\":\"Bob 1 schrieb:\\n>\",\"cc\":[],\"from\":{\"mailAddress\":\"alice@senior.de\",\"name\":\"Alice 3\"},\"id\":1,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":false,\"subject\":\"RE: test3\",\"to\":[{\"mailAddress\":\"bob@filius.de\"}]}],\"name\":\"Bob 1\",\"nextMessageID\":5,\"password\":\"bob\",\"pop3Host\":\"141.99.50.232\",\"pop3Port\":110,\"sent\":[{\"bcc\":[],\"body\":\"test\",\"cc\":[],\"from\":{\"mailAddress\":\"rechner1@filius.de\",\"name\":\"Rechner 1\"},\"id\":2,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"test\",\"to\":[{\"mailAddress\":\"rechner3@senior.de\"}]},{\"bcc\":[],\"body\":\"\",\"cc\":[],\"from\":{\"mailAddress\":\"bob@filius.de\",\"name\":\"Bob 1\"},\"id\":3,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"test3\",\"to\":[{\"mailAddress\":\"alice@senior.de\"}]},{\"bcc\":[],\"body\":\"test bl\",\"cc\":[],\"from\":{\"mailAddress\":\"bob@filius.de\",\"name\":\"Bob 1\"},\"id\":4,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":true,\"subject\":\"test bl\",\"to\":[{\"mailAddress\":\"alice@senior.de\"}]}],\"smtpHost\":\"141.99.50.232\",\"smtpPort\":25,\"username\":\"bob\"}"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8473,6 +10938,7 @@
         {
           "device" : null,
           "displayName" : "Internet",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -8642,6 +11108,21 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Manipulierter DNS-Server",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.filius.de. A 3600 141.99.50.231\nfilius.de. MX 3600 mail-filius.de.\nsenior.de. MX 3600 mail-senior.de.\nmail-filius.de. A 3600 141.99.50.184\nmail-senior.de. A 3600 141.99.50.184\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8670,6 +11151,26 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Mail-Server (filius.de 141.99.50.232)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mailserver"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/.filiuspad-email-server.json",
+              "text" : "{\"accounts\":[{\"mailbox\":[{\"bcc\":[],\"body\":\"huhu bob!\\n\\nBob 1 <bob@filius.de> schrieb:\\n> test bl\\n>\\n\",\"cc\":[],\"from\":{\"mailAddress\":\"alice@senior.de\",\"name\":\"Alice 3\"},\"id\":1,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":false,\"receivedAtMilliseconds\":1,\"subject\":\"RE: test bl\",\"to\":[{\"mailAddress\":\"bob@filius.de\",\"name\":\"Bob 1\"}]},{\"bcc\":[],\"body\":\"Hi BoB!\\n\",\"cc\":[],\"from\":{\"mailAddress\":\"alice@senior.de\",\"name\":\"Alice 3\"},\"id\":2,\"isMarkedForDeletion\":false,\"isNew\":true,\"isSent\":false,\"receivedAtMilliseconds\":2,\"subject\":\"Hi Bob!\",\"to\":[{\"mailAddress\":\"bob@filius.de\"}]}],\"name\":\"Vorname Nachname\",\"password\":\"bob\",\"username\":\"bob\"}],\"domain\":\"filius.de\",\"nextMessageID\":3,\"pop3Port\":110}"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/konten.txt",
+              "text" : "bob;filius.de;bob;Nachname;Vorname;#Alice 3 <alice@senior.de>$Bob 1 <bob@filius.de>$$$1$RE: test bl$huhu bob!||Bob 1 <bob@filius.de> schrieb:|> test bl|>|#Alice 3 <alice@senior.de>$<bob@filius.de>$$$2$Hi Bob!$Hi BoB!|\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8698,6 +11199,26 @@
             "subnetMask" : "255.255.255.128"
           },
           "displayName" : "Mail-Server (senior.de 141.99.50.233)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/mailserver"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/.filiuspad-email-server.json",
+              "text" : "{\"accounts\":[{\"mailbox\":[],\"name\":\"Vorname Nachname\",\"password\":\"alice\",\"username\":\"alice\"}],\"domain\":\"senior.de\",\"nextMessageID\":1,\"pop3Port\":110}"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/mailserver\/konten.txt",
+              "text" : "alice;senior.de;alice;Nachname;Vorname;\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8763,6 +11284,32 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Rechner 0.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www.conf"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> http:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8791,6 +11338,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 0.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8814,6 +11367,7 @@
         {
           "device" : null,
           "displayName" : "Modem (Zugreifend)",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8841,6 +11395,7 @@
         {
           "device" : null,
           "displayName" : "Modem (Zugangspunkt)",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8917,6 +11472,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.1",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8945,6 +11558,26 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/peer2peer"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/peer2peer\/.filiuspad-gnutella.json",
+              "text" : "{\"maximumKnownPeers\":3}"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/test.txt",
+              "text" : "blaaa"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -8976,6 +11609,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.20",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -9002,6 +11693,7 @@
         {
           "device" : null,
           "displayName" : "Switch \/ WLAN",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -9440,6 +12132,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -9604,6 +12297,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -9768,6 +12462,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -9803,6 +12498,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -9860,6 +12556,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -9900,6 +12597,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.filius.de. A 3600 141.99.5.10\nwww.jupiter.de. A 3600 141.99.4.10\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -9928,6 +12640,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -9956,6 +12674,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.101",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2008 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -9984,6 +12724,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Webserver www.jupiter.de",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Jupiter<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h2> Jupiter - Webserver <\/h2>\n\n    <p>Welcome at Jupiter<\/p>\n\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -10012,6 +12774,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Webserver - 192.168.0.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -10035,6 +12819,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -10204,6 +12989,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 5.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -10227,6 +13018,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -10432,6 +13224,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.100",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h2> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> https:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -10460,6 +13274,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "10.0.0.100",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -10483,6 +13303,7 @@
         {
           "device" : null,
           "displayName" : "Internet",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -10838,6 +13659,7 @@
         {
           "device" : null,
           "displayName" : "Switch \/ WLAN",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -11007,6 +13829,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -11035,6 +13863,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2008 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -11058,6 +13908,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -11227,6 +14078,37 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "141.99.2.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.filius.de. A 3600 141.99.2.10\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h2> FILIUS - Webserver <\/h2>\n\n    <p>Welcome at FILIUS!<\/p>\n\n    <p> This page has been delivered as default page.\n    Feel free to add your own contents! <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> https:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -11539,6 +14421,7 @@
         {
           "device" : null,
           "displayName" : "WLAN Access Point",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -11708,6 +14591,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -11736,6 +14625,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/webserver"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/webserver\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2008 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/webserver\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -11759,6 +14670,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -11928,6 +14840,37 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Provider Server www.filius.de (42.0.0.2)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.filius.de. A 3600 42.0.0.2\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h3> FILIUS - Webserver <\/h3>\n\n    <h1>Welcome to your FILIUS Provider!<\/h1>\n\n    <p> This page has been delivered as default page.\n    Feel free to add your own contents! <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> https:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -11961,6 +14904,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -12010,6 +14954,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "webserver.de (120.130.140.10)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h3> External - Webserver <\/h3>\n\n    <h1>Herzlich Willkommen auf dem externen Server im Internetz!<\/h1>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> https:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -12038,6 +15004,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS (8.8.8.8)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "webserver.de. A 3600 120.130.140.10\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -12061,6 +15042,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -12413,6 +15395,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.12",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -12439,6 +15427,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -12488,6 +15477,28 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "mywebserver.de (160.10.20.10)",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h2> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> https:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -12516,6 +15527,21 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "8.8.8.8",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "mywebserver.de. A 3600 160.10.20.10\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -12544,6 +15570,12 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "192.168.0.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -12570,6 +15602,7 @@
         {
           "device" : null,
           "displayName" : "Wifi Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -12778,6 +15811,44 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Webserver",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www.conf"
+            },
+            {
+              "bytes" : 24480,
+              "kind" : "image",
+              "mediaType" : "image\/jpeg",
+              "path" : "\/www\/Ahornblatt.jpg",
+              "sha256" : "e2f222f0a1e140001ad8db7151516c83b7cdde7ff37acef394c4fa6158eade58"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/beispiel.html",
+              "text" : "<html>\n<head>\n<title>Eine Beispielseite<\/title>\n<\/head>\n<body>\n<p> Ein Beispielseite mit Ahornblatt <\/p>\n<img src=\"Ahornblatt.jpg\" \/>\n<\/body>\n<\/html>"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccddff\" style=\"font-family:Verdana; text-align:center;\">\n    <h2> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n<p> Hier geht es zur <a href=\"beispiel.html\">Beispielseite<\/a>! <\/p>\n\n   \n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> http:\/\/www.lernsoftware-filius.de <\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "ipAddress",
           "interfaces" : [
             null
@@ -12806,6 +15877,17 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/test",
+              "text" : "blaaa"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -12829,6 +15911,7 @@
         {
           "device" : null,
           "displayName" : "Switch",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -13049,6 +16132,7 @@
         {
           "device" : null,
           "displayName" : "Switch 1",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -13213,6 +16297,7 @@
         {
           "device" : null,
           "displayName" : "Switch 2",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -13382,6 +16467,46 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "DNS-Server 2.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.filius.de A 3600 141.99.2.10\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www.conf"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www.conf\/vhosts",
+              "text" : "*\nwebserver\nnull\nnull\nnull\nnull\nnull\nnull\nnull\nnull\n"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2010 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13410,6 +16535,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1.10",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13438,6 +16621,37 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Notebook 1.11",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www.conf"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www.conf\/vhosts",
+              "text" : "null\nnull\nnull\nnull\nnull\nnull\nnull\nnull\nnull\nnull\n"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p> Diese Seite wurde automatisch mit der installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2008 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13461,6 +16675,7 @@
         {
           "device" : null,
           "displayName" : "Vermittlungsrechner",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             {
@@ -13592,6 +16807,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Rechner 1",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13620,6 +16893,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Rechner 2",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13648,6 +16979,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Rechner 3",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13676,6 +17065,64 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Rechner 4",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13704,6 +17151,58 @@
             "subnetMask" : "255.255.255.0"
           },
           "displayName" : "Server",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/dns"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/dns\/hosts",
+              "text" : "www.mein-server.de A 3600 192.168.0.100\nxy A 3600 192.168.0.100\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/www.conf"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www.conf\/vhosts",
+              "text" : "*\nwebserver\nnull\nnull\nnull\nnull\nnull\nnull\nnull\nnull\n"
+            },
+            {
+              "bytes" : 86696,
+              "kind" : "image",
+              "mediaType" : "image\/jpeg",
+              "path" : "\/www\/800px-Loewe_3.JPG",
+              "sha256" : "0b6e981346cd0c5fc8716ed02c6f19077b27d2ff8731dfcba2c4f8bcc6d59570"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/index.html",
+              "text" : "<html>\n  <head>\n    <title>Standardseite<\/title>\n  <\/head>\n  <body bgcolor=\"#ccccff\">\n    <h2 align=\"center\"> FILIUS - Webserver <\/h2>\n\n    <p>Herzlich Willkommen auf dem Webserver der Anwendung FILIUS!<\/p>\n\n    <p><a href=\"meine-seite.html\">Meine Seite!! <\/a><\/p>\n\n    <p> Diese Seite wurde automatisch mit der Installation des \n      Webservers eingerichtet, es lassen sich jedoch auch \n      eigene Seiten hier unterbringen. <\/p>\n\n    <p align=\"center\"> <img src=\"splashscreen-mini.png\"> <\/p>\n\n    <p> Universit&auml;t Siegen 2010 \n      (http:\/\/www.die.informatik.uni-siegen.de\/pgfilius\/)<\/p>\n  <\/body>\n<\/html>\n"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/www\/meine-seite.html",
+              "text" : "<html>\n<head>\n  <title>Meine persoenliche Seite <\/title>\n<\/head>\n<body>\n  <img src=\"800px-loewe_3.jpg\" \/>\n<\/body>\n<\/html>"
+            },
+            {
+              "bytes" : 6216,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/www\/splashscreen-mini.png",
+              "sha256" : "4b1d04c700def6e3691f7d8538f2f198ae01d7c5f1327df06969eac0df73c097"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13737,6 +17236,7 @@
         {
           "device" : null,
           "displayName" : "Switch 3",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -13906,6 +17406,64 @@
             "subnetMask" : "0.0.0.0"
           },
           "displayName" : "Notebook 1",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13934,6 +17492,64 @@
             "subnetMask" : "0.0.0.0"
           },
           "displayName" : "Notebook 2",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13962,6 +17578,64 @@
             "subnetMask" : "0.0.0.0"
           },
           "displayName" : "Notebook 3",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -13990,6 +17664,64 @@
             "subnetMask" : "0.0.0.0"
           },
           "displayName" : "Notebook 4",
+          "fileSystem" : [
+            {
+              "kind" : "directory",
+              "path" : "\/"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/home"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/lab-notes.txt",
+              "text" : "Document deterministic runtime notes here."
+            },
+            {
+              "kind" : "text",
+              "path" : "\/home\/topology-exports.csv",
+              "text" : "timestamp,event,detail\n"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/images"
+            },
+            {
+              "bytes" : 2352,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/network-map.png",
+              "sha256" : "4105bdb0131a539791f3b0f00e43341de6a5e04ab21b0cda19ac49548cd0cdd1"
+            },
+            {
+              "bytes" : 1478,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/switch-backplane.png",
+              "sha256" : "8ae2492515a66cd69d729d70d449ece4e6c23ee151f98da44c6b7862058c463f"
+            },
+            {
+              "bytes" : 6195,
+              "kind" : "image",
+              "mediaType" : "image\/png",
+              "path" : "\/images\/traffic-heatmap.png",
+              "sha256" : "6b541170a55a139281170fcf1176ce0b962f1ab58b1f26b9d2cff7558711825b"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var"
+            },
+            {
+              "kind" : "directory",
+              "path" : "\/var\/log"
+            },
+            {
+              "kind" : "text",
+              "path" : "\/var\/log\/runtime-events.log",
+              "text" : "Virtual runtime initialized.\n"
+            }
+          ],
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null
@@ -14013,6 +17745,7 @@
         {
           "device" : null,
           "displayName" : "Switch 2",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,
@@ -14177,6 +17910,7 @@
         {
           "device" : null,
           "displayName" : "Switch 1",
+          "fileSystem" : null,
           "hostLabelPolicy" : "manual",
           "interfaces" : [
             null,

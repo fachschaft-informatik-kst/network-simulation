@@ -69,6 +69,19 @@ export function swiftHasPrefix(value: string, prefix: string): boolean {
   return value.startsWith(prefix) || value.normalize('NFC').startsWith(prefix.normalize('NFC'));
 }
 
+/**
+ * `(path as NSString).pathExtension` (measured): what follows the last dot
+ * of the last component, trailing slashes ignored — empty when the dot
+ * starts or ends the name (".bashrc", "a.").
+ */
+export function swiftPathExtension(path: string): string {
+  const trimmed = path.replace(/\/+$/, '');
+  const name = trimmed.slice(trimmed.lastIndexOf('/') + 1);
+  const dot = name.lastIndexOf('.');
+  if (dot <= 0) return '';
+  return name.slice(dot + 1);
+}
+
 const BASE64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
 /**

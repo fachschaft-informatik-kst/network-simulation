@@ -325,6 +325,7 @@ func describeImportedState(_ state: TopologyEditorState) -> JSON {
             "device": device,
             "interfaces": interfaces,
             "system": describeSystem(state, node),
+            "fileSystem": state.virtualFileSystemsByNodeID[node.id].map { describeFileEntries($0.allEntries()) } ?? NSNull(),
         ]
     }
     let links: [[Int]] = state.graph.links.map { link in
@@ -527,6 +528,7 @@ struct StringCases: Decodable {
     let sort: [[String]]
     let base64: [String]
     let controlCharacters: [String]
+    let pathExtension: [String]
 }
 
 /// What Swift makes of strings where JavaScript differs (packages/core/test/strings.cases.json).
@@ -542,6 +544,7 @@ func measureStrings(_ cases: StringCases) -> JSON {
         "controlCharacters": cases.controlCharacters.map { text in
             text.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) })
         },
+        "pathExtension": cases.pathExtension.map { ($0 as NSString).pathExtension },
         // The whole sets, scalar by scalar, as ranges [first, last].
         "whitespacesAndNewlinesSet": scalarRanges(in: .whitespacesAndNewlines),
         "controlCharactersSet": scalarRanges(in: .controlCharacters),

@@ -12,6 +12,7 @@ import {
   swiftCompare,
   swiftEqual,
   swiftLowercased,
+  swiftPathExtension,
   swiftTrim,
 } from '../src/index.js';
 
@@ -23,6 +24,7 @@ const cases = JSON.parse(readFileSync(join(here, 'strings.cases.json'), 'utf8'))
   sort: string[][];
   base64: string[];
   controlCharacters: string[];
+  pathExtension: string[];
 };
 const swift = JSON.parse(readFileSync(join(here, 'strings.swift.json'), 'utf8')) as {
   trim: string[];
@@ -31,6 +33,7 @@ const swift = JSON.parse(readFileSync(join(here, 'strings.swift.json'), 'utf8'))
   sort: string[][];
   base64: (number[] | null)[];
   controlCharacters: boolean[];
+  pathExtension: string[];
   whitespacesAndNewlinesSet: [number, number][];
   controlCharactersSet: [number, number][];
 };
@@ -74,6 +77,10 @@ describe('Swift string semantics', () => {
 
   it('finds control characters like CharacterSet.controlCharacters', () => {
     expect(cases.controlCharacters.map(containsSwiftControlCharacter)).toEqual(swift.controlCharacters);
+  });
+
+  it('finds the extension like NSString.pathExtension', () => {
+    expect(cases.pathExtension.map(swiftPathExtension)).toEqual(swift.pathExtension);
   });
 
   it('trims exactly the scalars Swift trims, all of Unicode', () => {
