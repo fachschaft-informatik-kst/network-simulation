@@ -1,5 +1,8 @@
 // Public surface of the simulation core.
 export * from './ids.js';
+export * from './model/documentation.js';
+export * from './model/graph.js';
+export * from './model/link.js';
 export * from './model/node.js';
 export * from './runtime/config.js';
 export * from './runtime/engine.js';

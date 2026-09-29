@@ -100,3 +100,48 @@ export function defaultPortLabels(kind: NodeKind): string[] {
       return [];
   }
 }
+
+export interface Position {
+  readonly x: number;
+  readonly y: number;
+}
+
+export interface TopologyNode {
+  readonly id: Id;
+  kind: NodeKind;
+  displayName: string;
+  hostLabelPolicy: HostLabelPolicy;
+  position: Position;
+  ports: PortMetadata[];
+}
+
+/**
+ * A node as Swift's `TopologyNode.init` builds it: only a PC or notebook
+ * shows its IP or MAC address as its label, and a new node gets the ports of
+ * its kind.
+ *
+ * Unlike Swift, a given name is kept as it is — also empty: Java FILIUS
+ * files leave routers deliberately unnamed (the Internet examples), and Java
+ * shows them without a label. Only a node without a name gets the default.
+ */
+export function topologyNode(fields: {
+  id: Id;
+  kind: NodeKind;
+  displayName?: string;
+  hostLabelPolicy?: HostLabelPolicy;
+  position: Position;
+  ports?: PortMetadata[];
+  /** Makes the ids of the default ports; the core has no randomness of its own. */
+  newId: () => Id;
+}): TopologyNode {
+  return {
+    id: fields.id,
+    kind: fields.kind,
+    displayName: fields.displayName ?? defaultDisplayName(fields.kind),
+    hostLabelPolicy: isPcClassEndpoint(fields.kind) ? (fields.hostLabelPolicy ?? 'manual') : 'manual',
+    position: fields.position,
+    ports:
+      fields.ports ??
+      defaultPortLabels(fields.kind).map((label) => ({ id: fields.newId(), label, isOccupied: false })),
+  };
+}

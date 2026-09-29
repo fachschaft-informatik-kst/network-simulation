@@ -18,6 +18,15 @@ npm test                # vergleicht mit den geschriebenen *.swift.json
 * Vergleich: `packages/core/test/oracle.test.ts`. Er meldet das **erste**
   abweichende Spurereignis mit Nummer.
 
+## Korpus
+
+`--corpus` importiert jede `.fls` unter `corpus/` und schreibt
+`corpus/corpus.swift.json`: je Datei die Zählwerte und Warnungen des Imports
+und unter `state` Swifts ganzes importiertes Modell ohne die zufälligen UUIDs
+(Geräte, Ports und Kabel als Indizes, IP-Konfiguration, Doku-Elemente mit
+ihren abgeleiteten IDs). Daran misst `packages/fls/test/importProject.test.ts`
+den Umbau — auf den 13 Dateien, die Swift vollständig liest.
+
 ## Wie es gebaut wird
 
 `fetch-upstream.sh` holt `filius-ipad` am festen Stand `3b5ded0` und kopiert
