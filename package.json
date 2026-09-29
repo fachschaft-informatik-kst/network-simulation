@@ -11,9 +11,10 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc -b",
+    "typecheck": "tsc -b && tsc -p packages/core/test",
     "check": "npm run typecheck && npm run test",
-    "hooks": "git config core.hooksPath scripts/hooks"
+    "hooks": "git config core.hooksPath scripts/hooks",
+    "oracle": "tools/swift-oracle/run.sh"
   },
   "devDependencies": {
     "@types/node": "^20.19.0",

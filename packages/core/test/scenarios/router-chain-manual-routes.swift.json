@@ -1,0 +1,8049 @@
+{
+  "arp" : {
+    "00000000-0000-0000-0000-000000000301" : {
+      "192.168.1.1" : "02:00:00:00:03:21"
+    },
+    "00000000-0000-0000-0000-000000000302" : {
+      "10.10.10.2" : "02:00:00:00:03:31",
+      "192.168.1.10" : "02:00:00:00:03:11"
+    },
+    "00000000-0000-0000-0000-000000000303" : {
+      "10.10.10.1" : "02:00:00:00:03:22",
+      "172.16.0.10" : "02:00:00:00:03:14"
+    },
+    "00000000-0000-0000-0000-000000000304" : {
+      "172.16.0.1" : "02:00:00:00:03:32"
+    }
+  },
+  "firewallDecisions" : [
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 1
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "packet" : 1
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "packet" : 2
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 2
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 3
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 5
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "packet" : 5
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 6
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 7
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "packet" : 7
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "packet" : 8
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 8
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 11
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "packet" : 11
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "packet" : 12
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 12
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 13
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "packet" : 13
+    },
+    {
+      "accepted" : true,
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "packet" : 14
+    }
+  ],
+  "icmpObservations" : {
+    "00000000-0000-0000-0000-000000000301" : [
+      {
+        "identifier" : 20,
+        "kind" : "echoReply",
+        "sender" : "172.16.0.10",
+        "sequence" : 1
+      },
+      {
+        "identifier" : 21,
+        "kind" : "timeExceeded",
+        "sender" : "192.168.1.1",
+        "sequence" : 1
+      },
+      {
+        "identifier" : 21,
+        "kind" : "timeExceeded",
+        "sender" : "10.10.10.2",
+        "sequence" : 2
+      },
+      {
+        "identifier" : 21,
+        "kind" : "echoReply",
+        "sender" : "172.16.0.10",
+        "sequence" : 3
+      },
+      {
+        "identifier" : 23,
+        "kind" : "echoReply",
+        "sender" : "172.16.0.10",
+        "sequence" : 1
+      },
+      {
+        "identifier" : 24,
+        "kind" : "echoReply",
+        "sender" : "10.10.10.2",
+        "sequence" : 1
+      }
+    ],
+    "00000000-0000-0000-0000-000000000305" : [
+      {
+        "identifier" : 22,
+        "kind" : "destinationNetworkUnreachable",
+        "sender" : "172.16.0.20",
+        "sequence" : 1
+      }
+    ]
+  },
+  "pendingEvents" : 0,
+  "results" : [
+    {
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "packet" : 1,
+      "type" : "delivered"
+    },
+    [
+      {
+        "identifier" : 21,
+        "kind" : "timeExceeded",
+        "sender" : "192.168.1.1",
+        "sequence" : 1
+      },
+      {
+        "identifier" : 21,
+        "kind" : "timeExceeded",
+        "sender" : "10.10.10.2",
+        "sequence" : 2
+      },
+      {
+        "identifier" : 21,
+        "kind" : "echoReply",
+        "sender" : "172.16.0.10",
+        "sequence" : 3
+      }
+    ],
+    {
+      "kind" : "destinationNetworkUnreachable",
+      "node" : "00000000-0000-0000-0000-000000000305",
+      "packet" : 9,
+      "type" : "icmpError"
+    },
+    100,
+    {
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "packet" : 11,
+      "type" : "delivered"
+    },
+    {
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "packet" : 13,
+      "type" : "delivered"
+    }
+  ],
+  "switchTables" : {
+
+  },
+  "time" : 6170,
+  "traces" : [
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo request",
+      "direction" : "outbound",
+      "id" : 1,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 1,
+      "time" : 0
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP request for 192.168.1.1",
+      "direction" : "outbound",
+      "frame" : 1,
+      "id" : 2,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "time" : 0
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 1,
+      "id" : 3,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "time" : 0
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 1,
+      "id" : 4,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "time" : 255
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 1,
+      "id" : 5,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "time" : 255
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "request"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "targetMAC",
+          "00:00:00:00:00:00"
+        ],
+        [
+          "targetIP",
+          "192.168.1.1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 1,
+      "id" : 6,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "time" : 255
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP reply for 192.168.1.1",
+      "direction" : "outbound",
+      "frame" : 2,
+      "id" : 7,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "time" : 255
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 2,
+      "id" : 8,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "time" : 255
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 2,
+      "id" : 9,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "time" : 510
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 2,
+      "id" : 10,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "time" : 510
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "reply"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "senderIP",
+          "192.168.1.1"
+        ],
+        [
+          "targetMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "targetIP",
+          "192.168.1.10"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 2,
+      "id" : 11,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "accepted",
+      "time" : 510
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 3,
+      "id" : 12,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 1,
+      "time" : 510
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 3,
+      "id" : 13,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 1,
+      "time" : 510
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 3,
+      "id" : 14,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 1,
+      "time" : 510
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 3,
+      "id" : 15,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 765
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 3,
+      "id" : 16,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 765
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 3,
+      "id" : 17,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 765
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 3,
+      "id" : 18,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 1,
+      "time" : 765
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 3,
+      "id" : 19,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 1,
+      "time" : 765
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP request for 10.10.10.2",
+      "direction" : "outbound",
+      "frame" : 4,
+      "id" : 20,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "time" : 765
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 4,
+      "id" : 21,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "time" : 765
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP request for 10.10.10.2",
+      "direction" : "outbound",
+      "frame" : 5,
+      "id" : 22,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "time" : 765
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 5,
+      "id" : 23,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "time" : 765
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "waiting for ARP resolution of 10.10.10.2",
+      "direction" : "outbound",
+      "id" : 24,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 1,
+      "time" : 765
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 4,
+      "id" : 25,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "time" : 1020
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 4,
+      "id" : 26,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "time" : 1020
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "request"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "senderIP",
+          "10.10.10.1"
+        ],
+        [
+          "targetMAC",
+          "00:00:00:00:00:00"
+        ],
+        [
+          "targetIP",
+          "10.10.10.2"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 4,
+      "id" : 27,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "time" : 1020
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP reply for 10.10.10.2",
+      "direction" : "outbound",
+      "frame" : 6,
+      "id" : 28,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "time" : 1020
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 6,
+      "id" : 29,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "time" : 1020
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 5,
+      "id" : 30,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "time" : 1020
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 5,
+      "id" : 31,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "time" : 1020
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "request"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "senderIP",
+          "10.10.10.1"
+        ],
+        [
+          "targetMAC",
+          "00:00:00:00:00:00"
+        ],
+        [
+          "targetIP",
+          "10.10.10.2"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 5,
+      "id" : 32,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "time" : 1020
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP reply for 10.10.10.2",
+      "direction" : "outbound",
+      "frame" : 7,
+      "id" : 33,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "time" : 1020
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 7,
+      "id" : 34,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "time" : 1020
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 6,
+      "id" : 35,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "time" : 1275
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 6,
+      "id" : 36,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "time" : 1275
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 8,
+      "id" : 37,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 1,
+      "time" : 1275
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 8,
+      "id" : 38,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 1,
+      "time" : 1275
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 8,
+      "id" : 39,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 1,
+      "time" : 1275
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "reply"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "targetMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "targetIP",
+          "10.10.10.1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 6,
+      "id" : 40,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "time" : 1275
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 7,
+      "id" : 41,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "time" : 1275
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 7,
+      "id" : 42,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "time" : 1275
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "reply"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "targetMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "targetIP",
+          "10.10.10.1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 7,
+      "id" : 43,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "time" : 1275
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 8,
+      "id" : 44,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 1530
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 8,
+      "id" : 45,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 1530
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 8,
+      "id" : 46,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 1530
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 8,
+      "id" : 47,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "packet" : 1,
+      "time" : 1530
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 8,
+      "id" : 48,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 1,
+      "time" : 1530
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP request for 172.16.0.10",
+      "direction" : "outbound",
+      "frame" : 9,
+      "id" : 49,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "time" : 1530
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 9,
+      "id" : 50,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "time" : 1530
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP request for 172.16.0.10",
+      "direction" : "outbound",
+      "frame" : 10,
+      "id" : 51,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "time" : 1530
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 10,
+      "id" : 52,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "time" : 1530
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "waiting for ARP resolution of 172.16.0.10",
+      "direction" : "outbound",
+      "id" : 53,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 1,
+      "time" : 1530
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 9,
+      "id" : 54,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "time" : 1785
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 9,
+      "id" : 55,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "time" : 1785
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "request"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "senderIP",
+          "172.16.0.1"
+        ],
+        [
+          "targetMAC",
+          "00:00:00:00:00:00"
+        ],
+        [
+          "targetIP",
+          "172.16.0.10"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 9,
+      "id" : 56,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "accepted",
+      "time" : 1785
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP reply for 172.16.0.10",
+      "direction" : "outbound",
+      "frame" : 11,
+      "id" : 57,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "created",
+      "time" : 1785
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 11,
+      "id" : 58,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "sent",
+      "time" : 1785
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 10,
+      "id" : 59,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "time" : 1785
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 10,
+      "id" : 60,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "time" : 1785
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "request"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "senderIP",
+          "172.16.0.1"
+        ],
+        [
+          "targetMAC",
+          "00:00:00:00:00:00"
+        ],
+        [
+          "targetIP",
+          "172.16.0.10"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 10,
+      "id" : 61,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "accepted",
+      "time" : 1785
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP reply for 172.16.0.10",
+      "direction" : "outbound",
+      "frame" : 12,
+      "id" : 62,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "created",
+      "time" : 1785
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 12,
+      "id" : 63,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "sent",
+      "time" : 1785
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 11,
+      "id" : 64,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "time" : 2040
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 11,
+      "id" : 65,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "time" : 2040
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 13,
+      "id" : 66,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 1,
+      "time" : 2040
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 13,
+      "id" : 67,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 1,
+      "time" : 2040
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 13,
+      "id" : 68,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "packet" : 1,
+      "time" : 2040
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "reply"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "targetMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "targetIP",
+          "172.16.0.1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 11,
+      "id" : 69,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "time" : 2040
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 12,
+      "id" : 70,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "time" : 2040
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 12,
+      "id" : 71,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "time" : 2040
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "reply"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "targetMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "targetIP",
+          "172.16.0.1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 12,
+      "id" : 72,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "time" : 2040
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 13,
+      "id" : 73,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 2295
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 13,
+      "id" : 74,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 2295
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 13,
+      "id" : 75,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 2295
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo reply",
+      "direction" : "outbound",
+      "id" : 76,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "created",
+      "packet" : 2,
+      "time" : 2295
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 14,
+      "id" : 77,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "sent",
+      "packet" : 2,
+      "time" : 2295
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 14,
+      "id" : 78,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "created",
+      "packet" : 2,
+      "time" : 2295
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 14,
+      "id" : 79,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "sent",
+      "packet" : 2,
+      "time" : 2295
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 14,
+      "id" : 80,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 2550
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 14,
+      "id" : 81,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 2550
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 14,
+      "id" : 82,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 2550
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 14,
+      "id" : 83,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "packet" : 2,
+      "time" : 2550
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 14,
+      "id" : 84,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 2,
+      "time" : 2550
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 15,
+      "id" : 85,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 2,
+      "time" : 2550
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 15,
+      "id" : 86,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 2,
+      "time" : 2550
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 15,
+      "id" : 87,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "packet" : 2,
+      "time" : 2550
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 15,
+      "id" : 88,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 2805
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 15,
+      "id" : 89,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 2805
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 15,
+      "id" : 90,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 2805
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 15,
+      "id" : 91,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 2,
+      "time" : 2805
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 15,
+      "id" : 92,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 2,
+      "time" : 2805
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 16,
+      "id" : 93,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 2,
+      "time" : 2805
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 16,
+      "id" : 94,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 2,
+      "time" : 2805
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 16,
+      "id" : 95,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 2,
+      "time" : 2805
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 16,
+      "id" : 96,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 3060
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 16,
+      "id" : 97,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 3060
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 16,
+      "id" : 98,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 3060
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "kind",
+          "echoReply"
+        ],
+        [
+          "identifier",
+          "20"
+        ],
+        [
+          "sequence",
+          "1"
+        ]
+      ],
+      "detail" : "ICMP observation queued",
+      "direction" : "local",
+      "id" : 99,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "transport",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "accepted",
+      "packet" : 2,
+      "time" : 3060
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo request",
+      "direction" : "outbound",
+      "id" : 100,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 3,
+      "time" : 3060
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 17,
+      "id" : 101,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 3,
+      "time" : 3060
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 17,
+      "id" : 102,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 3,
+      "time" : 3060
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 17,
+      "id" : 103,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 3,
+      "time" : 3060
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 17,
+      "id" : 104,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 3,
+      "time" : 3315
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 17,
+      "id" : 105,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 3,
+      "time" : 3315
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 17,
+      "id" : 106,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 3,
+      "time" : 3315
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 17,
+      "id" : 107,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 3,
+      "time" : 3315
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.1"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP timeExceeded",
+      "direction" : "outbound",
+      "id" : 108,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 4,
+      "time" : 3315
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.1"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 18,
+      "id" : 109,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 4,
+      "time" : 3315
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 18,
+      "id" : 110,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 4,
+      "time" : 3315
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 18,
+      "id" : 111,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 4,
+      "time" : 3315
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 18,
+      "id" : 112,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 4,
+      "time" : 3570
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 18,
+      "id" : 113,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 4,
+      "time" : 3570
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.1"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 18,
+      "id" : 114,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 4,
+      "time" : 3570
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "kind",
+          "timeExceeded"
+        ],
+        [
+          "identifier",
+          "21"
+        ],
+        [
+          "sequence",
+          "1"
+        ]
+      ],
+      "detail" : "ICMP observation queued",
+      "direction" : "local",
+      "id" : 115,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "transport",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "accepted",
+      "packet" : 4,
+      "time" : 3570
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "2"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo request",
+      "direction" : "outbound",
+      "id" : 116,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 5,
+      "time" : 3570
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "2"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 19,
+      "id" : 117,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 5,
+      "time" : 3570
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 19,
+      "id" : 118,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 5,
+      "time" : 3570
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 19,
+      "id" : 119,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 5,
+      "time" : 3570
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 19,
+      "id" : 120,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 5,
+      "time" : 3825
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 19,
+      "id" : 121,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 5,
+      "time" : 3825
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "2"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 19,
+      "id" : 122,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 5,
+      "time" : 3825
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "2"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 19,
+      "id" : 123,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 5,
+      "time" : 3825
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "2"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 19,
+      "id" : 124,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 5,
+      "time" : 3825
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 20,
+      "id" : 125,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 5,
+      "time" : 3825
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 20,
+      "id" : 126,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 5,
+      "time" : 3825
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 20,
+      "id" : 127,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 5,
+      "time" : 3825
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 20,
+      "id" : 128,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 5,
+      "time" : 4080
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 20,
+      "id" : 129,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 5,
+      "time" : 4080
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 20,
+      "id" : 130,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 5,
+      "time" : 4080
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 20,
+      "id" : 131,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "packet" : 5,
+      "time" : 4080
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP timeExceeded",
+      "direction" : "outbound",
+      "id" : 132,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 6,
+      "time" : 4080
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 21,
+      "id" : 133,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "packet" : 6,
+      "time" : 4080
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 21,
+      "id" : 134,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 6,
+      "time" : 4080
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 21,
+      "id" : 135,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "packet" : 6,
+      "time" : 4080
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 21,
+      "id" : 136,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 6,
+      "time" : 4335
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 21,
+      "id" : 137,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 6,
+      "time" : 4335
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 21,
+      "id" : 138,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 6,
+      "time" : 4335
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 21,
+      "id" : 139,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 6,
+      "time" : 4335
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 21,
+      "id" : 140,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 6,
+      "time" : 4335
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 22,
+      "id" : 141,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 6,
+      "time" : 4335
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 22,
+      "id" : 142,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 6,
+      "time" : 4335
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 22,
+      "id" : 143,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 6,
+      "time" : 4335
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 22,
+      "id" : 144,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 6,
+      "time" : 4590
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 22,
+      "id" : 145,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 6,
+      "time" : 4590
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 22,
+      "id" : 146,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 6,
+      "time" : 4590
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "kind",
+          "timeExceeded"
+        ],
+        [
+          "identifier",
+          "21"
+        ],
+        [
+          "sequence",
+          "2"
+        ]
+      ],
+      "detail" : "ICMP observation queued",
+      "direction" : "local",
+      "id" : 147,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "transport",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "accepted",
+      "packet" : 6,
+      "time" : 4590
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "3"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo request",
+      "direction" : "outbound",
+      "id" : 148,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 7,
+      "time" : 4590
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "3"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 23,
+      "id" : 149,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 7,
+      "time" : 4590
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 23,
+      "id" : 150,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 7,
+      "time" : 4590
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 23,
+      "id" : 151,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 7,
+      "time" : 4590
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 23,
+      "id" : 152,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 7,
+      "time" : 4845
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 23,
+      "id" : 153,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 7,
+      "time" : 4845
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "3"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 23,
+      "id" : 154,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 7,
+      "time" : 4845
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "3"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 23,
+      "id" : 155,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 7,
+      "time" : 4845
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "2"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "3"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 23,
+      "id" : 156,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 7,
+      "time" : 4845
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "2"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 24,
+      "id" : 157,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 7,
+      "time" : 4845
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 24,
+      "id" : 158,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 7,
+      "time" : 4845
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 24,
+      "id" : 159,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 7,
+      "time" : 4845
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 24,
+      "id" : 160,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 7,
+      "time" : 5100
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 24,
+      "id" : 161,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 7,
+      "time" : 5100
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "2"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 24,
+      "id" : 162,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 7,
+      "time" : 5100
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "2"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 24,
+      "id" : 163,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "packet" : 7,
+      "time" : 5100
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "2"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 24,
+      "id" : 164,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 7,
+      "time" : 5100
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 25,
+      "id" : 165,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 7,
+      "time" : 5100
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 25,
+      "id" : 166,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 7,
+      "time" : 5100
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 25,
+      "id" : 167,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "packet" : 7,
+      "time" : 5100
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 25,
+      "id" : 168,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "packet" : 7,
+      "time" : 5355
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 25,
+      "id" : 169,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "packet" : 7,
+      "time" : 5355
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "1"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 25,
+      "id" : 170,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "packet" : 7,
+      "time" : 5355
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo reply",
+      "direction" : "outbound",
+      "id" : 171,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "created",
+      "packet" : 8,
+      "time" : 5355
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 26,
+      "id" : 172,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "sent",
+      "packet" : 8,
+      "time" : 5355
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 26,
+      "id" : 173,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "created",
+      "packet" : 8,
+      "time" : 5355
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 26,
+      "id" : 174,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "sent",
+      "packet" : 8,
+      "time" : 5355
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 26,
+      "id" : 175,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 8,
+      "time" : 5610
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 26,
+      "id" : 176,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 8,
+      "time" : 5610
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 26,
+      "id" : 177,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 8,
+      "time" : 5610
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 26,
+      "id" : 178,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "packet" : 8,
+      "time" : 5610
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 26,
+      "id" : 179,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 8,
+      "time" : 5610
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 27,
+      "id" : 180,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 8,
+      "time" : 5610
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 27,
+      "id" : 181,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 8,
+      "time" : 5610
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 27,
+      "id" : 182,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "packet" : 8,
+      "time" : 5610
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 27,
+      "id" : 183,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 8,
+      "time" : 5865
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 27,
+      "id" : 184,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 8,
+      "time" : 5865
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 27,
+      "id" : 185,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 8,
+      "time" : 5865
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 27,
+      "id" : 186,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 8,
+      "time" : 5865
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 27,
+      "id" : 187,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 8,
+      "time" : 5865
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 28,
+      "id" : 188,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 8,
+      "time" : 5865
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 28,
+      "id" : 189,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 8,
+      "time" : 5865
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 28,
+      "id" : 190,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 8,
+      "time" : 5865
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 28,
+      "id" : 191,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 8,
+      "time" : 6120
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 28,
+      "id" : 192,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 8,
+      "time" : 6120
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 28,
+      "id" : 193,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 8,
+      "time" : 6120
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "kind",
+          "echoReply"
+        ],
+        [
+          "identifier",
+          "21"
+        ],
+        [
+          "sequence",
+          "3"
+        ]
+      ],
+      "detail" : "ICMP observation queued",
+      "direction" : "local",
+      "id" : 194,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "transport",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "accepted",
+      "packet" : 8,
+      "time" : 6120
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.20"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo request",
+      "direction" : "outbound",
+      "id" : 195,
+      "interface" : "00000000-0000-0000-0000-000000000315",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000305",
+      "operation" : "created",
+      "packet" : 9,
+      "time" : 6120
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.20"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.20"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP destinationNetworkUnreachable",
+      "direction" : "local",
+      "id" : 196,
+      "interface" : "00000000-0000-0000-0000-000000000315",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000305",
+      "operation" : "created",
+      "packet" : 10,
+      "time" : 6120
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo request",
+      "direction" : "outbound",
+      "id" : 197,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 11,
+      "time" : 6120
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 29,
+      "id" : 198,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 11,
+      "time" : 6120
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 29,
+      "id" : 199,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 11,
+      "time" : 6120
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 29,
+      "id" : 200,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 11,
+      "time" : 6120
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 29,
+      "id" : 201,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 11,
+      "time" : 6125
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 29,
+      "id" : 202,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 11,
+      "time" : 6125
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 29,
+      "id" : 203,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 11,
+      "time" : 6125
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 29,
+      "id" : 204,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 11,
+      "time" : 6125
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 29,
+      "id" : 205,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 11,
+      "time" : 6125
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 30,
+      "id" : 206,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 11,
+      "time" : 6125
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 30,
+      "id" : 207,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 11,
+      "time" : 6125
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 30,
+      "id" : 208,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 11,
+      "time" : 6125
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 30,
+      "id" : 209,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 11,
+      "time" : 6130
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 30,
+      "id" : 210,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 11,
+      "time" : 6130
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 30,
+      "id" : 211,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 11,
+      "time" : 6130
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 30,
+      "id" : 212,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "packet" : 11,
+      "time" : 6130
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 30,
+      "id" : 213,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 11,
+      "time" : 6130
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 31,
+      "id" : 214,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 11,
+      "time" : 6130
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 31,
+      "id" : 215,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 11,
+      "time" : 6130
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 31,
+      "id" : 216,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "packet" : 11,
+      "time" : 6130
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 31,
+      "id" : 217,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "packet" : 11,
+      "time" : 6135
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:32"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:14"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 31,
+      "id" : 218,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "packet" : 11,
+      "time" : 6135
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "172.16.0.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 31,
+      "id" : 219,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "received",
+      "packet" : 11,
+      "time" : 6135
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo reply",
+      "direction" : "outbound",
+      "id" : 220,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "created",
+      "packet" : 12,
+      "time" : 6135
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 32,
+      "id" : 221,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "sent",
+      "packet" : 12,
+      "time" : 6135
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 32,
+      "id" : 222,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "created",
+      "packet" : 12,
+      "time" : 6135
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 32,
+      "id" : 223,
+      "interface" : "00000000-0000-0000-0000-000000000314",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000304",
+      "operation" : "sent",
+      "packet" : 12,
+      "time" : 6135
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 32,
+      "id" : 224,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 12,
+      "time" : 6140
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:14"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:32"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 32,
+      "id" : 225,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 12,
+      "time" : 6140
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 32,
+      "id" : 226,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 12,
+      "time" : 6140
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 32,
+      "id" : 227,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "packet" : 12,
+      "time" : 6140
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 32,
+      "id" : 228,
+      "interface" : "00000000-0000-0000-0000-000000000332",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 12,
+      "time" : 6140
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 33,
+      "id" : 229,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "forwarded",
+      "packet" : 12,
+      "time" : 6140
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 33,
+      "id" : 230,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 12,
+      "time" : 6140
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 33,
+      "id" : 231,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "packet" : 12,
+      "time" : 6140
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 33,
+      "id" : 232,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 12,
+      "time" : 6145
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 33,
+      "id" : 233,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 12,
+      "time" : 6145
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 33,
+      "id" : 234,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 12,
+      "time" : 6145
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 33,
+      "id" : 235,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 12,
+      "time" : 6145
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 33,
+      "id" : 236,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 12,
+      "time" : 6145
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 34,
+      "id" : 237,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 12,
+      "time" : 6145
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 34,
+      "id" : 238,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 12,
+      "time" : 6145
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 34,
+      "id" : 239,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 12,
+      "time" : 6145
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 34,
+      "id" : 240,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 12,
+      "time" : 6150
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 34,
+      "id" : 241,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 12,
+      "time" : 6150
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "172.16.0.10"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "62"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 34,
+      "id" : 242,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 12,
+      "time" : 6150
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "kind",
+          "echoReply"
+        ],
+        [
+          "identifier",
+          "23"
+        ],
+        [
+          "sequence",
+          "1"
+        ]
+      ],
+      "detail" : "ICMP observation queued",
+      "direction" : "local",
+      "id" : 243,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "transport",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "accepted",
+      "packet" : 12,
+      "time" : 6150
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "10.10.10.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo request",
+      "direction" : "outbound",
+      "id" : 244,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 13,
+      "time" : 6150
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "10.10.10.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 35,
+      "id" : 245,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 13,
+      "time" : 6150
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 35,
+      "id" : 246,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "created",
+      "packet" : 13,
+      "time" : 6150
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 35,
+      "id" : 247,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "sent",
+      "packet" : 13,
+      "time" : 6150
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 35,
+      "id" : 248,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 13,
+      "time" : 6155
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:11"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:21"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 35,
+      "id" : 249,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 13,
+      "time" : 6155
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "10.10.10.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 35,
+      "id" : 250,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 13,
+      "time" : 6155
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "10.10.10.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 35,
+      "id" : 251,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 13,
+      "time" : 6155
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "10.10.10.2"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "10.10.10.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 35,
+      "id" : 252,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 13,
+      "time" : 6155
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "10.10.10.2"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 36,
+      "id" : 253,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 13,
+      "time" : 6155
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 36,
+      "id" : 254,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 13,
+      "time" : 6155
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 36,
+      "id" : 255,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 13,
+      "time" : 6155
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 36,
+      "id" : 256,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 13,
+      "time" : 6160
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:22"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:31"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 36,
+      "id" : 257,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 13,
+      "time" : 6160
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "10.10.10.2"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 36,
+      "id" : 258,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "received",
+      "packet" : 13,
+      "time" : 6160
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "192.168.1.10"
+        ],
+        [
+          "receiverIP",
+          "10.10.10.2"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 36,
+      "id" : 259,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "accepted",
+      "packet" : 13,
+      "time" : 6160
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo reply",
+      "direction" : "outbound",
+      "id" : 260,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 14,
+      "time" : 6160
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 37,
+      "id" : 261,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "packet" : 14,
+      "time" : 6160
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 37,
+      "id" : 262,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "created",
+      "packet" : 14,
+      "time" : 6160
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 37,
+      "id" : 263,
+      "interface" : "00000000-0000-0000-0000-000000000331",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000303",
+      "operation" : "sent",
+      "packet" : 14,
+      "time" : 6160
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 37,
+      "id" : 264,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 14,
+      "time" : 6165
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:31"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:22"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 37,
+      "id" : 265,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 14,
+      "time" : 6165
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 37,
+      "id" : 266,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "received",
+      "packet" : 14,
+      "time" : 6165
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "firewall inactive",
+      "direction" : "inbound",
+      "frame" : 37,
+      "id" : 267,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "accepted",
+      "packet" : 14,
+      "time" : 6165
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "detail" : "TTL decremented",
+      "direction" : "outbound",
+      "frame" : 37,
+      "id" : 268,
+      "interface" : "00000000-0000-0000-0000-000000000322",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 14,
+      "time" : 6165
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 38,
+      "id" : 269,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "forwarded",
+      "packet" : 14,
+      "time" : 6165
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 38,
+      "id" : 270,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "created",
+      "packet" : 14,
+      "time" : 6165
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 38,
+      "id" : 271,
+      "interface" : "00000000-0000-0000-0000-000000000321",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000302",
+      "operation" : "sent",
+      "packet" : 14,
+      "time" : 6165
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 38,
+      "id" : 272,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 14,
+      "time" : 6170
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:03:21"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:03:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 38,
+      "id" : 273,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 14,
+      "time" : 6170
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.10.10.2"
+        ],
+        [
+          "receiverIP",
+          "192.168.1.10"
+        ],
+        [
+          "ttl",
+          "63"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 38,
+      "id" : 274,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "received",
+      "packet" : 14,
+      "time" : 6170
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "kind",
+          "echoReply"
+        ],
+        [
+          "identifier",
+          "24"
+        ],
+        [
+          "sequence",
+          "1"
+        ]
+      ],
+      "detail" : "ICMP observation queued",
+      "direction" : "local",
+      "id" : 275,
+      "interface" : "00000000-0000-0000-0000-000000000311",
+      "layer" : "transport",
+      "node" : "00000000-0000-0000-0000-000000000301",
+      "operation" : "accepted",
+      "packet" : 14,
+      "time" : 6170
+    }
+  ]
+}

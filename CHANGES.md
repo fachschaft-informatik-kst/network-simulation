@@ -21,4 +21,11 @@ Swift-Pfade relativ zu `filius-ipad/ios/FiliusPad/TopologyEditor/` (Stand
 | `src/runtime/trace.ts` | Engine, Paketspur-Modell | übertragen |
 | `src/util/equal.ts` | — | neu (Ersatz für Swifts `Equatable`) |
 | `test/engine.test.ts` | `TopologyNetworkRuntimeEngineTests.swift` (21 von 72 Tests) | übertragen; `nextInt`-Referenzwerte an OpenJDK 21 gemessen |
+| `test/oracle.test.ts`, `test/scenarios/` | — | neu: 5 Szenarien, Ergebnis mit dem Swift-Kern abgeglichen (`tools/swift-oracle`) |
 | `test/routeTable.test.ts` | `TopologyJavaRouteTableTests.swift` (8 von 12 Tests) | übertragen; Geometrie- und Reducer-Tests folgen mit Editor und Dokument |
+
+## tools/swift-oracle
+
+Baut den unveränderten Swift-Kern (Stand `3b5ded0`) unter Linux, nur zwei
+Ausdrücke sind für den Linux-Compiler aufgeteilt (`patches/`). Die Quellen
+selbst werden beim Bau geholt und nicht eingecheckt.
