@@ -1,0 +1,166 @@
+[
+  {
+    "name" : "ascii case",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "fullwidth letter",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "fullwidth digit",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "halfwidth katakana",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "sharp s vs SS",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "sharp s vs ss",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "capital sharp s",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "kelvin sign",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "angstrom sign",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "ohm sign",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "fi ligature",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "composed vs decomposed",
+    "outcome" : "sameKey"
+  },
+  {
+    "name" : "dotted capital I",
+    "outcome" : "distinct"
+  },
+  {
+    "name" : "dotless i",
+    "outcome" : "distinct"
+  },
+  {
+    "name" : "final sigma",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "micro sign",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "circled letter",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "superscript two",
+    "outcome" : "distinct"
+  },
+  {
+    "name" : "ideographic space",
+    "outcome" : "distinct"
+  },
+  {
+    "name" : "umlaut case",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "fullwidth tilde",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "halfwidth hangul",
+    "outcome" : "distinct"
+  },
+  {
+    "name" : "fullwidth won sign",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "different names",
+    "outcome" : "distinct"
+  },
+  {
+    "name" : "halfwidth left arrow",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "halfwidth forms light vertical",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "halfwidth katakana middle dot",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "halfwidth hangul filler",
+    "outcome" : "distinct"
+  },
+  {
+    "name" : "halfwidth hangul last",
+    "outcome" : "distinct"
+  },
+  {
+    "name" : "fullwidth cent sign",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "long s",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "capital sharp s vs ss",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "ff ligature",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "dotless i vs i",
+    "outcome" : "distinct"
+  },
+  {
+    "name" : "dotted capital I vs i dot",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "greek iota with dialytika and tonos",
+    "outcome" : "sameKey"
+  },
+  {
+    "name" : "cherokee small letter",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "fullwidth lower vs ascii upper",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "halfwidth hangul vs its NFKC form",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "halfwidth hangul filler vs its NFKC form",
+    "outcome" : "collide"
+  },
+  {
+    "name" : "halfwidth hangul last vs its NFKC form",
+    "outcome" : "collide"
+  }
+]

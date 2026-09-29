@@ -11,4 +11,5 @@ docker run --rm -v "$root:/work" -w /work/tools/swift-oracle swift:6.1-jammy sh 
     set -e
     swift build -q
     .build/debug/Oracle /work/packages/core/test/scenarios
-    .build/debug/Oracle --corpus /work/corpus /work/corpus/corpus.swift.json'
+    .build/debug/Oracle --corpus /work/corpus /work/corpus/corpus.swift.json
+    .build/debug/Oracle --path-folding /work/packages/fls/test/path-folding.cases.json /work/packages/fls/test/path-folding.swift.json'
