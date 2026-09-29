@@ -11,7 +11,7 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc -b && tsc -p packages/core/test",
+    "typecheck": "tsc -b && tsc -p packages/core/test && tsc -p packages/fls/test",
     "check": "npm run typecheck && npm run test",
     "hooks": "git config core.hooksPath scripts/hooks",
     "oracle": "tools/swift-oracle/run.sh",
