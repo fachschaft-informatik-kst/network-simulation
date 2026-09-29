@@ -1,0 +1,17 @@
+{
+  "DHCPServer#port": 67,
+  "DNSServer#port": 53,
+  "Gateway#maxLayerOfOperation": 2,
+  "JSidebarButton#debugGraphicsOptions": 0,
+  "JSidebarButton#displayedMnemonicIndex": -1,
+  "JSidebarButton#enabled": true,
+  "JSidebarButton#iconTextGap": 4,
+  "JSidebarButton#verticalTextPosition": 3,
+  "Notebook#maxLayerOfOperation": 4,
+  "RIPServer#port": 520,
+  "Rechner#maxLayerOfOperation": 4,
+  "ServerBaustein#port": 55555,
+  "ThreadGroup#maxPriority": 10,
+  "Vermittlungsrechner#maxLayerOfOperation": 2,
+  "WebServer#port": 80
+}
