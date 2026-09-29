@@ -16,3 +16,13 @@ vermittlungsschicht
 # The class name filius.hardware.knoten.Rechner, as the device classes of
 # the .fls format are keyed in packages/fls (topology.ts and its test).
 packages/fls/::rechner
+# Property names of Java FILIUS's DHCPServer (aktiv, untergrenze, obergrenze,
+# gatewayip, dnsserverip) and ModemFirmware (ipAdresse): read from the .fls
+# file and written so by the Java oracle; our own types call them isActive,
+# lowerBound, upperBound, gateway, dnsServer and ipAddress.
+packages/fls/::aktiv
+packages/fls/::untergrenze
+packages/fls/::obergrenze
+packages/fls/::gatewayip
+packages/fls/::dnsserverip
+packages/fls/::adresse

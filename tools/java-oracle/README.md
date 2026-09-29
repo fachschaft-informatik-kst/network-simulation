@@ -25,8 +25,9 @@ virtuellen Bildschirm statt „headless".
   kleingeschriebene für gewürfelt.)
 * Bisher ausgelesen: Geräte (Klasse, Name, Beschriftung, Position,
   Schnittstellen, bei Rechner/Notebook `useIPAsName`/`useMACAsName`), unter
-  `system` SSID, Lernzeit des Switches, RIP, manuelle Routen und die Firewall
-  von Router und Heimrouter; Kabel (Enden als Gerät/Schnittstelle),
+  `system` SSID, Lernzeit des Switches, RIP, manuelle Routen, die Firewall
+  von Router und Heimrouter, DHCP-Client und -Server, die statische
+  NAT-Tabelle des Heimrouters und die Verbindung eines Modems; Kabel (Enden als Gerät/Schnittstelle),
   Doku-Elemente.
   Systemsoftware, Dateisysteme und Anwendungen folgen schrittweise.
 

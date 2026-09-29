@@ -25,7 +25,17 @@
         ],
         "system": {
           "ssid": "MyWiFi",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -56,6 +66,17 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "192.168.0.11",
+            "obergrenze": "192.168.0.254",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "8.8.8.8",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -102,6 +123,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -135,7 +166,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -161,7 +202,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -187,7 +238,17 @@
         ],
         "system": {
           "ssid": "MyWiFi",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -626,7 +687,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -652,7 +723,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -678,7 +759,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -704,7 +795,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -771,7 +872,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -797,7 +908,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       }
     ],
@@ -1004,7 +1125,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1030,7 +1161,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1056,7 +1197,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1088,6 +1239,16 @@
         "system": {
           "ripEnabled": false,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -1194,7 +1355,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1261,7 +1432,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1300,6 +1481,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -1353,6 +1544,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -1399,6 +1600,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -1459,6 +1670,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -1505,6 +1726,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -1544,6 +1775,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -1577,7 +1818,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1603,7 +1854,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1629,7 +1890,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1655,7 +1926,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1681,7 +1962,20 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "10.50.50.11",
+            "obergrenze": "10.50.50.254",
+            "gatewayip": "10.0.0.1",
+            "dnsserverip": "10.0.0.1",
+            "ownSettings": true,
+            "staticAssignedAddresses": [
+              "A8:BD:04:A6:63:AD 10.10.20.11",
+              "3D:67:2A:01:2D:91 10.10.20.12"
+            ]
+          }
         }
       },
       {
@@ -1712,6 +2006,17 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "192.168.1.11",
+            "obergrenze": "192.168.1.254",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "8.8.8.8",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -1745,7 +2050,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1771,7 +2086,17 @@
         ],
         "system": {
           "ssid": "MyWiFiNetwork",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1797,7 +2122,17 @@
         ],
         "system": {
           "ssid": "MyWiFiNetwork",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1823,7 +2158,17 @@
         ],
         "system": {
           "ssid": "MyWiFiNetwork",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1849,7 +2194,17 @@
         ],
         "system": {
           "ssid": "MyWiFiNetwork",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -1921,6 +2276,24 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [
+            [
+              "TCP",
+              "80",
+              "10.0.0.1",
+              "80"
+            ]
+          ],
           "firewall": {
             "activated": true,
             "defaultPolicy": 0,
@@ -2015,6 +2388,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -2048,7 +2431,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "43.0.0.11",
+            "obergrenze": "43.0.0.254",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -2736,7 +3129,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -2803,7 +3206,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -2842,6 +3255,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -2895,6 +3318,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -2941,6 +3374,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -3001,6 +3444,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -3047,6 +3500,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -3086,6 +3549,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -3119,7 +3592,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -3145,7 +3628,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -3171,7 +3664,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -3197,7 +3700,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -3223,7 +3736,20 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "10.50.50.11",
+            "obergrenze": "10.50.50.254",
+            "gatewayip": "10.0.0.1",
+            "dnsserverip": "10.0.0.1",
+            "ownSettings": true,
+            "staticAssignedAddresses": [
+              "A8:BD:04:A6:63:AD 10.10.20.11",
+              "3D:67:2A:01:2D:91 10.10.20.12"
+            ]
+          }
         }
       },
       {
@@ -3254,6 +3780,17 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "192.168.1.11",
+            "obergrenze": "192.168.1.254",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "8.8.8.8",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -3287,7 +3824,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -3313,7 +3860,17 @@
         ],
         "system": {
           "ssid": "MyWiFiNetwork",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -3339,7 +3896,17 @@
         ],
         "system": {
           "ssid": "MyWiFiNetwork",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -3365,7 +3932,17 @@
         ],
         "system": {
           "ssid": "MyWiFiNetwork",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -3391,7 +3968,17 @@
         ],
         "system": {
           "ssid": "MyWiFiNetwork",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -3463,6 +4050,24 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [
+            [
+              "TCP",
+              "80",
+              "10.0.0.1",
+              "80"
+            ]
+          ],
           "firewall": {
             "activated": true,
             "defaultPolicy": 0,
@@ -3557,6 +4162,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -3590,7 +4205,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "43.0.0.11",
+            "obergrenze": "43.0.0.254",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -4236,7 +4861,17 @@
         ],
         "system": {
           "ssid": "MyWiFi",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -4267,6 +4902,17 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "192.168.0.11",
+            "obergrenze": "192.168.0.254",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "8.8.8.8",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -4313,6 +4959,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -4346,7 +5002,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -4372,7 +5038,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -4398,7 +5074,17 @@
         ],
         "system": {
           "ssid": "MyWiFi",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -4796,7 +5482,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -4822,7 +5518,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -4889,7 +5595,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       }
     ],
@@ -4962,7 +5678,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "192.168.0.100",
+            "obergrenze": "192.168.0.150",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -4988,7 +5714,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5014,7 +5750,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5081,7 +5827,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5112,6 +5868,17 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "192.168.0.100",
+            "obergrenze": "192.168.0.200",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -5145,7 +5912,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       }
     ],
@@ -5285,7 +6062,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5311,7 +6098,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5337,7 +6134,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5363,7 +6170,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5430,7 +6247,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5456,7 +6283,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       }
     ],
@@ -5581,7 +6418,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5607,7 +6454,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5633,7 +6490,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5659,7 +6526,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5685,7 +6562,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "192.168.0.21",
+            "obergrenze": "192.168.0.29",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5752,7 +6639,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5778,7 +6675,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5804,7 +6711,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -5830,7 +6747,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6089,7 +7016,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6115,7 +7052,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6141,7 +7088,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6167,7 +7124,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6193,7 +7160,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6260,7 +7237,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6286,7 +7273,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6312,7 +7309,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       }
     ],
@@ -6538,6 +7545,16 @@
         "system": {
           "ripEnabled": false,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -6597,6 +7614,16 @@
               "141.99.4.1"
             ]
           ],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -6636,6 +7663,16 @@
         "system": {
           "ripEnabled": false,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -6710,7 +7747,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6736,7 +7783,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6762,7 +7819,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6788,7 +7855,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6814,7 +7891,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6840,7 +7927,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -6907,7 +8004,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       }
     ],
@@ -7110,7 +8217,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7136,7 +8253,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7162,7 +8289,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7229,7 +8366,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7255,7 +8402,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7281,7 +8438,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       }
     ],
@@ -7453,7 +8620,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7479,7 +8656,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7495,7 +8682,13 @@
         "ports": [
           {}
         ],
-        "system": {}
+        "system": {
+          "modem": {
+            "mode": 2,
+            "port": 12345,
+            "ipAdresse": "localhost"
+          }
+        }
       },
       {
         "class": "Modem",
@@ -7510,7 +8703,13 @@
         "ports": [
           {}
         ],
-        "system": {}
+        "system": {
+          "modem": {
+            "mode": 1,
+            "port": 12345,
+            "ipAdresse": "localhost"
+          }
+        }
       }
     ],
     "cables": [
@@ -7569,7 +8768,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7595,7 +8804,17 @@
         ],
         "system": {
           "ssid": "Filius Wi Fi",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7621,7 +8840,17 @@
         ],
         "system": {
           "ssid": "Filius Wi Fi",
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7740,6 +8969,17 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -7773,7 +9013,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -7799,7 +9049,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -8001,6 +9261,16 @@
         "system": {
           "ripEnabled": false,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -8060,6 +9330,16 @@
               "141.99.4.1"
             ]
           ],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -8099,6 +9379,16 @@
         "system": {
           "ripEnabled": false,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -8132,7 +9422,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -8158,7 +9458,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -8184,7 +9494,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -8210,7 +9530,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -8236,7 +9566,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -8303,7 +9643,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -8334,6 +9684,24 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [
+            [
+              "TCP",
+              "80",
+              "192.168.0.10",
+              "80"
+            ]
+          ],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -8372,6 +9740,17 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -8855,7 +10234,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -8881,7 +10270,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -8912,6 +10311,17 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "192.168.0.10",
+            "obergrenze": "192.168.0.100",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "141.99.2.10",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -8986,7 +10396,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "141.99.2.100",
+            "obergrenze": "141.99.2.250",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       }
     ],
@@ -9266,7 +10686,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -9292,7 +10722,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -9323,6 +10763,17 @@
         ],
         "system": {
           "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "192.168.0.11",
+            "obergrenze": "192.168.0.100",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "42.0.0.2",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -9397,7 +10848,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "42.0.0.11",
+            "obergrenze": "42.0.0.254",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -9436,6 +10897,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -9469,7 +10940,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -9495,7 +10976,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -9534,6 +11025,16 @@
         "system": {
           "ripEnabled": true,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -9887,7 +11388,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -9913,7 +11424,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10096,7 +11617,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10122,7 +11653,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10148,7 +11689,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10180,6 +11731,16 @@
         "system": {
           "ripEnabled": false,
           "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -10286,7 +11847,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10312,7 +11883,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10338,7 +11919,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10364,7 +11955,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10390,7 +11991,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": true,
+            "untergrenze": "192.168.0.21",
+            "obergrenze": "192.168.0.29",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10457,7 +12068,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10483,7 +12104,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10509,7 +12140,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
@@ -10535,7 +12176,17 @@
         ],
         "system": {
           "ssid": null,
-          "manualRoutes": []
+          "manualRoutes": [],
+          "dhcpClient": true,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          }
         }
       },
       {
