@@ -19,6 +19,7 @@ import filius.software.dhcp.DHCPServer;
 import filius.software.firewall.Firewall;
 import filius.software.firewall.FirewallRule;
 import filius.software.system.Betriebssystem;
+import filius.software.system.Datei;
 import filius.software.system.GatewayFirmware;
 import filius.software.system.InternetKnotenBetriebssystem;
 import filius.software.system.ModemFirmware;
@@ -237,6 +238,7 @@ public class FlsOracle {
                 }
             }
             json.put("manualRoutes", routes);
+            json.put("fileSystem", system.getDateisystem() == null ? null : fileTree(system.getDateisystem().getRoot()));
             json.put("dhcpClient", system.isDHCPKonfiguration());
             DHCPServer server = system.getDHCPServer();
             if (server != null) {
@@ -283,6 +285,44 @@ public class FlsOracle {
             json.put("firewall", settings);
         }
         return json;
+    }
+
+    /**
+     * A file system tree: a directory is a node whose user object is its name,
+     * a file one whose user object is a Datei. Contents as SHA-256 and length
+     * of their UTF-8 bytes, to keep the reference small.
+     */
+    static Map<String, Object> fileTree(javax.swing.tree.DefaultMutableTreeNode node) {
+        Map<String, Object> json = new LinkedHashMap<>();
+        Object user = node.getUserObject();
+        if (user instanceof Datei file) {
+            json.put("file", file.getName());
+            json.put("type", file.getDateiTyp());
+            String content = file.getDateiInhalt();
+            json.put("length", content == null ? null : content.length());
+            json.put("sha256", content == null ? null : sha256(content));
+        } else if (user == null || user instanceof String) {
+            json.put("directory", user);
+        } else {
+            json.put("userObject", user.getClass().getName());
+        }
+        List<Object> children = new ArrayList<>();
+        for (int index = 0; index < node.getChildCount(); index++) {
+            children.add(fileTree((javax.swing.tree.DefaultMutableTreeNode) node.getChildAt(index)));
+        }
+        json.put("children", children);
+        return json;
+    }
+
+    static String sha256(String text) {
+        try {
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8));
+            StringBuilder hex = new StringBuilder();
+            for (byte value : digest) hex.append(String.format("%02x", value));
+            return hex.toString();
+        } catch (java.security.NoSuchAlgorithmException error) {
+            throw new IllegalStateException(error);
+        }
     }
 
     /** Just enough JSON: maps, lists, strings, numbers, booleans, null. */

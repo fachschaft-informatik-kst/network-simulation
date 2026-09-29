@@ -27,7 +27,10 @@ virtuellen Bildschirm statt „headless".
   Schnittstellen, bei Rechner/Notebook `useIPAsName`/`useMACAsName`), unter
   `system` SSID, Lernzeit des Switches, RIP, manuelle Routen, die Firewall
   von Router und Heimrouter, DHCP-Client und -Server, die statische
-  NAT-Tabelle des Heimrouters und die Verbindung eines Modems; Kabel (Enden als Gerät/Schnittstelle),
+  NAT-Tabelle des Heimrouters, die Verbindung eines Modems und das
+  Dateisystem (Inhalte als Länge und SHA-256, damit die Referenz klein
+  bleibt; die Dateien von Router und Heimrouter erzeugt Javas Konstruktor aus
+  eigenen Vorlagen, sie stehen nicht in der Datei); Kabel (Enden als Gerät/Schnittstelle),
   Doku-Elemente.
   Systemsoftware, Dateisysteme und Anwendungen folgen schrittweise.
 
