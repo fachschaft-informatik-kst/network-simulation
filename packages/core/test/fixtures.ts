@@ -48,3 +48,17 @@ export function startedEngine(
 export function uuid(suffix: number): Id {
   return `00000000-0000-0000-0000-${suffix.toString(16).toUpperCase().padStart(12, '0')}`;
 }
+
+const FRAME_EVENTS = new Set(['ethernetLinkDeparture', 'ethernetLinkDelivery', 'remoteLinkDelivery', 'arpAnswered']);
+
+/**
+ * Advances until every frame in flight has arrived — what Swift's send did
+ * by itself; the engine's send returns at once, as Java's.
+ */
+export function letFramesArrive(engine: NetworkRuntimeEngine): void {
+  const inFlight = () =>
+    engine.state.pendingEvents.filter((event) => FRAME_EVENTS.has(event.kind.kind)).map((event) => event.deadlineMilliseconds);
+  for (let deadlines = inFlight(); deadlines.length > 0; deadlines = inFlight()) {
+    engine.handle({ type: 'advance', toMilliseconds: Math.min(...deadlines) });
+  }
+}

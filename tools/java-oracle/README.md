@@ -273,3 +273,9 @@ Gemessen (30.09.2026), was der Kern (nach Swift) anders macht:
   erst danach.
 * Ein Ping wartet eine RTT auf die Antwort; das „Host unreachable" des
   Routers (nach dessen 5,5 s) kommt zu spät.
+
+Der Kern spielt alle vier Abläufe wie Java (`packages/core/test/arpJava.test.ts`:
+Frames, Abstände und die Zeiten, zu denen die Aufrufe zurückkehren). Die UDP-Abläufe
+seit F2.4b-2: ein Senden kehrt sofort zurück wie in Java (Swifts Senden wartete, bis
+alle Frames angekommen waren), und je Knoten und Protokoll sendet ein Transport-Thread
+ein Segment nach dem anderen.
