@@ -140,7 +140,7 @@ function systemOf(project: ImportedProject, nodeId: Id) {
   const web = project.webServerConfigurations.get(nodeId);
   if (web !== undefined) {
     // Swift serves the same files from /www after moving them there.
-    result.webServer = { port: web.port, documentRoot: web.documentRoot === '/webserver' ? '/www' : web.documentRoot, virtualHosts: false };
+    result.webServer = { port: web.port, documentRoot: web.documentRoot === '/webserver' ? '/www' : web.documentRoot, virtualHosts: web.virtualHosts };
   }
   const gnutella = project.gnutellaConfigurations.get(nodeId);
   if (gnutella !== undefined) result.gnutella = gnutella;
@@ -330,7 +330,15 @@ const unnumberedMailbox = (numbered: string[]) => (node: SwiftNode) => {
     },
   };
 };
+/** Swift reads a web server's useVHost as off. */
+const servesVirtualHosts = (node: SwiftNode) => ({
+  ...node,
+  system: { ...node.system, webServer: { ...(node.system.webServer as object), virtualHosts: true } },
+});
 const SWIFT_ERRORS: Record<string, Record<number, (node: SwiftNode) => SwiftNode>> = {
+  'ipad-fixtures/Public_and_Private_Networks_2_EN.fls': { 2: servesVirtualHosts },
+  'java-examples/Public_and_Private_Networks_2_EN.fls': { 2: servesVirtualHosts },
+  'java-examples/private_und_public_networks_mit_provider_DE.fls': { 6: servesVirtualHosts },
   'java-examples/man-in-the-middle.fls': { 5: unnumberedMailbox(['1', '2']) },
   'java-examples/multicast_server.fls': {
     // useIPAsName is `<object idref="Boolean0"/>`, the shared result of a
@@ -894,7 +902,7 @@ describe('importProject rules', () => {
 
     expect([...project.installedPrograms.get(notebook!)!].sort()).toEqual(['commandPrompt', 'echoServer', 'firewall', 'simpleClient', 'webServer']);
     expect([...project.activePrograms.get(notebook!)!]).toEqual(['webServer']);
-    expect(project.webServerConfigurations.get(notebook!)).toEqual({ port: 8080, documentRoot: '/webserver' });
+    expect(project.webServerConfigurations.get(notebook!)).toEqual({ port: 8080, documentRoot: '/webserver', virtualHosts: false });
     expect(project.echoServerConfigurations.get(notebook!)).toEqual({ port: 7 });
     expect(project.simpleClientConfigurations.get(notebook!)).toEqual({ targetAddress: '10.0.0.9', targetPort: 7 });
     expect(project.firewallConfigurationsByNodeId.get(notebook!)).toMatchObject({ isActive: true, defaultPolicy: 'accept' });

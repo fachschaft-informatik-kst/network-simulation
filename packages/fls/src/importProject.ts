@@ -34,7 +34,8 @@
 //    prompt, text editor, file explorer, image viewer, echo server and
 //    generic client, and their settings (port, target) have a place here;
 //  - a web server's files stay in /webserver (its document root), where Swift
-//    moves them to /www; and no program state is written into a host's files
+//    moves them to /www, and it keeps Java's virtual hosts switch (Swift sets
+//    it off); and no program state is written into a host's files
 //    (Swift keeps Gnutella and e-mail state there as hidden JSON files).
 //  - e-mail: see importEmail.ts;
 //  - a DNS server's records are what Java's server answers from /dns/hosts
@@ -422,6 +423,7 @@ function registerPrograms(source: FlsNode, node: TopologyNode, system: SystemCon
         system.webServerConfigurations.set(node.id, {
           port: application.port ?? DEFAULT_WEB_SERVER_PORT,
           documentRoot: JAVA_WEB_ROOT,
+          virtualHosts: application.useVirtualHosts === true,
         });
         break;
       case 'gnutella':

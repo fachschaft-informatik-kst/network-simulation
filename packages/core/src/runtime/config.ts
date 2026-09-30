@@ -172,6 +172,8 @@ export interface WebServerConfiguration {
   readonly port: number;
   /** Where the served files are: Java keeps them in /webserver, Swift moves them to /www. */
   readonly documentRoot: string;
+  /** Serve by host name, from the hosts named in www.conf/vhosts (Java's useVHost). */
+  readonly virtualHosts: boolean;
 }
 
 export const DEFAULT_WEB_SERVER_PORT = 80;
