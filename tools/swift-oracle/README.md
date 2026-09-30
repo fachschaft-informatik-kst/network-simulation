@@ -38,6 +38,10 @@ Sortierung, Base64 — und die ganzen Mengen `whitespacesAndNewlines` und
 unter Linux; ihre Steuerzeichen-Tabelle hat in Ebene 14 einen Fehler, den
 der Port nicht übernimmt.
 
+`--email-files server|client` liest die Kontodateien
+(`packages/fls/test/email-*.cases.txt`) mit Swifts
+`TopologyRuntimeEmailStorage.decodeJavaServer`/`decodeJavaClient`.
+
 `--dns-hosts` liest dieselben `/dns/hosts`-Fälle wie das Java-Orakel
 (`packages/fls/test/dns-hosts.cases.txt`) mit Swifts
 `TopologyDNSHostsFileCodec`; unter `state` stehen die DNS-Einträge jedes
