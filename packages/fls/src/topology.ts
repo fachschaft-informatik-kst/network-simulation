@@ -60,6 +60,11 @@ export interface FlsPortReference {
 export interface FlsLink {
   ends: [FlsPortReference, FlsPortReference];
   wireless: boolean;
+  /**
+   * The nodes the editor draws the cable between (JCablePanel ziel1, ziel2),
+   * by index; null where the file names none.
+   */
+  panel: [number | null, number | null];
 }
 
 export type FlsColor = [red: number, green: number, blue: number, alpha: number];
@@ -146,7 +151,10 @@ export function readTopology(values: readonly JavaValue[]): FlsTopology {
   const nodes: FlsNode[] = [];
   for (const [index, item] of nodeItems.entries()) {
     const node = context.node(item, index, nodes.length);
-    if (node !== undefined) nodes.push(node);
+    if (node !== undefined) {
+      if (isJavaObject(item)) context.nodeItems.set(item, nodes.length);
+      nodes.push(node);
+    }
   }
   const links: FlsLink[] = [];
   for (const [index, item] of cableItems.entries()) {
@@ -168,6 +176,8 @@ function listOf(value: JavaValue | undefined, className: string): JavaValue[] {
 class Reader {
   /** Every port object a node owns, to resolve cable ends by identity as Java does. */
   private readonly portOwners = new Map<JavaObject, FlsPortReference>();
+  /** Every node item read, to resolve a cable panel's ends. */
+  readonly nodeItems = new Map<JavaObject, number>();
 
   constructor(private readonly warnings: string[]) {}
 
@@ -310,9 +320,15 @@ class Reader {
       this.warnings.push(`cable ${itemIndex + 1}: an end is not a port of a device, left out`);
       return undefined;
     }
+    const panel = (item as JavaObject).properties.get('kabelpanel');
+    const panelEnd = (property: string) => {
+      const target = isJavaObject(panel) ? panel.properties.get(property) : undefined;
+      return isJavaObject(target) ? (this.nodeItems.get(target) ?? null) : null;
+    };
     return {
       ends: [first, second],
       wireless: this.booleanProperty(cable, 'wireless', `cable ${itemIndex + 1}`),
+      panel: [panelEnd('ziel1'), panelEnd('ziel2')],
     };
   }
 

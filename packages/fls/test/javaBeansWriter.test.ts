@@ -16,6 +16,7 @@ import {
   int,
   long,
   object,
+  reference,
   type BeanObject,
   type BeanValue,
 } from '../src/javaBeansWriter.js';
@@ -42,7 +43,23 @@ const file = object('filius.software.system.Datei', [
   { set: 'dateiInhalt', value: 'a.de. A 3600 1.2.3.4\n' },
 ]);
 
+const port = reference('Port');
+
 const CASES: Record<string, { values: BeanValue[]; expected: unknown[] }> = {
+  references: {
+    values: [
+      object('java.util.LinkedList', [
+        { call: 'add', args: [object('filius.hardware.NetzwerkInterface', [{ set: 'ip', value: '10.0.0.1' }, { get: 'port', statements: [], as: port }])] },
+        { call: 'add', args: [port] },
+      ]),
+    ],
+    expected: [
+      items('java.util.LinkedList', [
+        bean('filius.hardware.NetzwerkInterface', { ip: text('10.0.0.1'), port: { id: 2, class: 'filius.hardware.Port' } }),
+        { ref: 2 },
+      ]),
+    ],
+  },
   strings: {
     values: [list('java.util.LinkedList', STRINGS)],
     expected: [items('java.util.LinkedList', STRINGS.map(text))],

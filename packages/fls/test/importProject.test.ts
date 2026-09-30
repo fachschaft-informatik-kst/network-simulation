@@ -1044,9 +1044,9 @@ describe('importProject rules', () => {
       topology({
         nodes: [flsNode('Switch', { portCount: 24 }), flsNode('Rechner', { interfaces: [nic('10.0.0.1')] })],
         links: [
-          { ends: [{ node: 0, port: 0 }, { node: 0, port: 1 }], wireless: false },
-          { ends: [{ node: 1, port: 0 }, { node: 0, port: 2 }], wireless: false },
-          { ends: [{ node: 0, port: 3 }, { node: 1, port: 0 }], wireless: false },
+          { ends: [{ node: 0, port: 0 }, { node: 0, port: 1 }], wireless: false, panel: [null, null] },
+          { ends: [{ node: 1, port: 0 }, { node: 0, port: 2 }], wireless: false, panel: [null, null] },
+          { ends: [{ node: 0, port: 3 }, { node: 1, port: 0 }], wireless: false, panel: [null, null] },
         ],
       }),
       counter(),

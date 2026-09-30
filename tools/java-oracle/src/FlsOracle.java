@@ -6,6 +6,7 @@
 
 import filius.gui.netzwerksicht.GUIDocuItem;
 import filius.gui.netzwerksicht.GUIKabelItem;
+import filius.gui.netzwerksicht.JCablePanel;
 import filius.gui.netzwerksicht.GUIKnotenItem;
 import filius.hardware.Kabel;
 import filius.hardware.NetzwerkInterface;
@@ -72,7 +73,9 @@ public class FlsOracle {
         for (Path file : files) {
             String name = root.relativize(file).toString();
             try {
-                result.put(name, read(file));
+                Map<String, Object> view = read(file);
+                if (args.length > 2 && args[2].equals("--sha256")) view.put("sha256", sha256(Files.readAllBytes(file)));
+                result.put(name, view);
             } catch (Throwable error) {
                 Throwable cause = error instanceof java.lang.reflect.InvocationTargetException && error.getCause() != null
                         ? error.getCause()
@@ -94,6 +97,19 @@ public class FlsOracle {
         System.out.println("corpus: " + result.size() + " files");
         // FILIUS leaves non-daemon threads behind; the JVM would never end.
         System.exit(0);
+    }
+
+    /** The position of an item in a list by identity, null when absent. */
+    static Integer indexOf(List<?> list, Object item) {
+        if (item == null) return null;
+        for (int index = 0; index < list.size(); index++) if (list.get(index) == item) return index;
+        return null;
+    }
+
+    static String sha256(byte[] bytes) throws Exception {
+        StringBuilder hex = new StringBuilder();
+        for (byte value : java.security.MessageDigest.getInstance("SHA-256").digest(bytes)) hex.append(String.format("%02x", value));
+        return hex.toString();
     }
 
     /**
@@ -208,6 +224,10 @@ public class FlsOracle {
             }
             json.put("ends", ends);
             json.put("wireless", cable != null && cable.getWireless());
+            // The nodes the editor draws the cable between (JCablePanel).
+            JCablePanel panel = item.getKabelpanel();
+            json.put("panel", panel == null ? null
+                    : Arrays.asList(indexOf(nodes, panel.getZiel1()), indexOf(nodes, panel.getZiel2())));
             cableList.add(json);
         }
 

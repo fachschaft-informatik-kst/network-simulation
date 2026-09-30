@@ -190,6 +190,7 @@ function asJavaView(topology: FlsTopology, javaBounds: (number[] | null)[]) {
     cables: topology.links.map((link) => ({
       ends: link.ends.map((end) => [end.node, end.port]),
       wireless: link.wireless,
+      panel: link.panel,
     })),
     documentation: topology.documentation.map((item) => ({
       type: item.type,
@@ -305,7 +306,7 @@ describe('readTopology rules', () => {
       </object>`);
 
     expect(nodes.map((node) => node.javaClass)).toEqual(['Switch']);
-    expect(links).toEqual([{ ends: [{ node: 0, port: 0 }, { node: 0, port: 1 }], wireless: false }]);
+    expect(links).toEqual([{ ends: [{ node: 0, port: 0 }, { node: 0, port: 1 }], wireless: false, panel: [null, null] }]);
     expect(warnings).toEqual([
       'node 1: unknown device class filius.hardware.knoten.Drucker, left out',
       'cable 2: an end is not a port of a device, left out',

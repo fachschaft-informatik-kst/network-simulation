@@ -85,6 +85,17 @@ wird leer, der Eintrag bleibt trotzdem; Typen außer A/MX/NS (auch `a`,
 `CNAME`, eine Kommentarzeile) gelten als gültig; eine TTL, die kein `int`
 ist, wird still 3600.
 
+## Was Java aus unseren Dateien lädt
+
+`run.sh` lädt auch die Dateien unter `packages/fls/test/written/`, die
+`topologyWriter.test.ts` mit `UPDATE_WRITTEN=1` schreibt (nicht
+eingecheckt), mit derselben Lademethode wie den Korpus, und schreibt
+`packages/fls/test/written.java.json` samt SHA-256 jeder Datei
+(`--sha256`), damit der Test merkt, wenn der Befund nicht mehr zur Ausgabe
+passt. Je Kabel steht auch `panel`: die Geräte, zwischen denen die
+Oberfläche es zeichnet (`JCablePanel.ziel1/ziel2`) — im Korpus bei allen 183
+Kabeln die Geräte, die es verbindet.
+
 ## Was Java aus unserem XML macht
 
 `BeansDump` liest jede `*.xml` unter `packages/fls/test/beans/` mit

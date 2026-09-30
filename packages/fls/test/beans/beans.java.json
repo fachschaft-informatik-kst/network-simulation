@@ -296,6 +296,47 @@
     ],
     "errors": []
   },
+  "references.xml": {
+    "values": [
+      {
+        "id": 0,
+        "class": "java.util.LinkedList",
+        "items": [
+          {
+            "id": 1,
+            "class": "filius.hardware.NetzwerkInterface",
+            "properties": {
+              "dns": {
+                "string": ""
+              },
+              "gateway": {
+                "string": ""
+              },
+              "ip": {
+                "string": "10.0.0.1"
+              },
+              "mac": {
+                "string": "8E:A8:7E:96:38:62"
+              },
+              "port": {
+                "id": 2,
+                "class": "filius.hardware.Port",
+                "properties": {}
+              },
+              "subnetzMaske": {
+                "string": "255.255.255.0"
+              },
+              "wireless": false
+            }
+          },
+          {
+            "ref": 2
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
   "shared.xml": {
     "values": [
       {
