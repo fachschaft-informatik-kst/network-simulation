@@ -169,7 +169,7 @@ const SYNTHETIC: TopologyToWrite = {
       y: 20,
       useIpAsName: false,
       useMacAsName: true,
-      interfaces: [{ ip: '10.0.0.1', mask: '255.0.0.0', mac: 'AA:BB:CC:DD:EE:01', gateway: null, dns: '10.0.0.53' }],
+      interfaces: [{ ip: '10.0.0.1', mask: '255.0.0.0', mac: 'AA:BB:CC:DD:EE:01', gateway: null, dns: '10.0.0.53', wireless: true }],
       portCount: 1,
       system: {
         ssid: 'Lab',
@@ -301,6 +301,7 @@ const SYNTHETIC: TopologyToWrite = {
         mac: `AA:BB:CC:DD:EE:1${octet}`,
         gateway: '',
         dns: '',
+        wireless: false,
       })),
       portCount: 3,
       system: {
@@ -346,6 +347,7 @@ const SYNTHETIC: TopologyToWrite = {
         mac: `AA:BB:CC:DD:EE:1${octet}`,
         gateway: '',
         dns: '',
+        wireless: false,
       })),
       portCount: 2,
       system: {
@@ -406,7 +408,7 @@ describe('a topology beyond the corpus, as Java loads it', () => {
     expect(java?.sha256, 'written.java.json is not about this output: UPDATE_WRITTEN=1, then npm run oracle:java').toBe(
       createHash('sha256').update(archive).digest('hex'),
     );
-    const plainInterface = (octet: string) => ({ ip: `10.0.${octet}.1`, mask: '255.255.255.0', mac: `AA:BB:CC:DD:EE:1${octet}`, gateway: '', dns: '' });
+    const plainInterface = (octet: string) => ({ ip: `10.0.${octet}.1`, mask: '255.255.255.0', mac: `AA:BB:CC:DD:EE:1${octet}`, gateway: '', dns: '', wireless: false });
     expect(topologyOf(java!)).toEqual({
       success: true,
       nodes: [
@@ -416,7 +418,7 @@ describe('a topology beyond the corpus, as Java loads it', () => {
           position: [10, 20],
           useIpAsName: false,
           useMacAsName: true,
-          ports: [{ ip: '10.0.0.1', mask: '255.0.0.0', mac: 'AA:BB:CC:DD:EE:01', gateway: null, dns: '10.0.0.53' }],
+          ports: [{ ip: '10.0.0.1', mask: '255.0.0.0', mac: 'AA:BB:CC:DD:EE:01', gateway: null, dns: '10.0.0.53', wireless: true }],
           system: {
             ssid: 'Lab',
             manualRoutes: [['10.1.0.0', '255.255.0.0', '10.0.0.254', '10.0.0.1']],

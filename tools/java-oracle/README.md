@@ -31,7 +31,7 @@ virtuellen Bildschirm statt „headless".
   29.09.2026 suchte es die MAC im Dateitext und hielt dabei acht
   kleingeschriebene für gewürfelt.)
 * Bisher ausgelesen: Geräte (Klasse, Name, Beschriftung, Position,
-  Schnittstellen, bei Rechner/Notebook `useIPAsName`/`useMACAsName`), unter
+  Schnittstellen samt Funk-Eigenschaft `wireless`, bei Rechner/Notebook `useIPAsName`/`useMACAsName`), unter
   `system` SSID, Lernzeit des Switches, RIP, manuelle Routen, die Firewall
   von Router und Heimrouter, DHCP-Client und -Server, die statische
   NAT-Tabelle des Heimrouters, die Verbindung eines Modems und das

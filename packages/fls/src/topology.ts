@@ -31,6 +31,8 @@ export interface FlsInterface {
   mac: string | undefined;
   gateway: string | null;
   dns: string | null;
+  /** A notebook's or PC's card joining a switch's wireless network (Betriebssystem.wireless). */
+  wireless: boolean;
 }
 
 export interface FlsNode {
@@ -270,6 +272,7 @@ class Reader {
       mac: undefined,
       gateway: '',
       dns: '',
+      wireless: false,
     };
     if (!isJavaObject(nic)) return result;
     // Only the constructor's own interface gets the WAN address; one the file
@@ -302,6 +305,9 @@ class Reader {
       if (typeof value === 'string' || value === null) result[field] = value;
       else this.unexpected(at, property, value);
     }
+    const wireless = nic.properties.get('wireless');
+    if (typeof wireless === 'boolean') result.wireless = wireless;
+    else if (wireless !== undefined) this.unexpected(at, 'wireless', wireless);
     return result;
   }
 

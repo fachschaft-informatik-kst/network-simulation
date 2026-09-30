@@ -469,6 +469,7 @@ function interfaceStatements(nic: FlsInterface): BeanStatement[] {
   if (nic.mask !== null) statements.push({ set: 'subnetzMaske', value: nic.mask });
   if (nic.mac !== undefined) statements.push({ set: 'mac', value: nic.mac });
   statements.push({ set: 'gateway', value: nic.gateway }, { set: 'dns', value: nic.dns });
+  if (nic.wireless) statements.push({ set: 'wireless', value: true });
   return statements;
 }
 

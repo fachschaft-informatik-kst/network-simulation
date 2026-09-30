@@ -526,7 +526,7 @@ function topology(fields: Partial<FlsTopology>): FlsTopology {
   return { versionLine: null, nodes: [], links: [], documentation: [], warnings: [], ...fields };
 }
 
-const nic = (ip: string | null, mask: string | null = '255.255.255.0') => ({ ip, mask, mac: undefined, gateway: '', dns: '' });
+const nic = (ip: string | null, mask: string | null = '255.255.255.0') => ({ ip, mask, mac: undefined, gateway: '', dns: '', wireless: false });
 
 describe('importProject rules', () => {
   it('labels a gateway wan0, lan0, gw2 and gives a rejected address the default', () => {
@@ -857,7 +857,7 @@ describe('importProject rules', () => {
     });
     const host = (dns: string, recursive: boolean) =>
       flsNode('Rechner', {
-        interfaces: [{ ip: '10.0.0.1', mask: '255.255.255.0', mac: undefined, gateway: '', dns }],
+        interfaces: [{ ip: '10.0.0.1', mask: '255.255.255.0', mac: undefined, gateway: '', dns, wireless: false }],
         system: { applications: [application('filius.software.dns.DNSServer', { isActive: true, port: 53, recursiveResolutionEnabled: recursive })] },
       });
     const project = importProject(

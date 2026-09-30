@@ -292,8 +292,8 @@ describe('readTopology rules', () => {
         </void></object>`)}</object>`);
 
     expect(nodes[0]!.interfaces).toEqual([
-      { ip: '10.0.0.1', mask: null, mac: undefined, gateway: '', dns: '' },
-      { ip: '192.168.0.10', mask: '255.255.255.0', mac: '0A:0B:0C:0D:0E:0F', gateway: '', dns: '' },
+      { ip: '10.0.0.1', mask: null, mac: undefined, gateway: '', dns: '', wireless: false },
+      { ip: '192.168.0.10', mask: '255.255.255.0', mac: '0A:0B:0C:0D:0E:0F', gateway: '', dns: '', wireless: false },
     ]);
   });
 

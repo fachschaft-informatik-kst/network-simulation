@@ -195,6 +195,7 @@ public class FlsOracle {
                     port.put("mac", nic.getMac());
                     port.put("gateway", nic.getGateway());
                     port.put("dns", nic.getDns());
+                    port.put("wireless", nic.isWireless());
                     ports.add(port);
                     if (nic.getPort() != null) portOwners.put(nic.getPort(), new int[] { nodeIndex, index });
                 }
