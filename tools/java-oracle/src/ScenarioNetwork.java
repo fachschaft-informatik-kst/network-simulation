@@ -237,7 +237,10 @@ public class ScenarioNetwork {
             out.key("arp").number(arp.getOperation()).key("senderIp").string(arp.getSenderIP()).key("targetIp")
                 .string(arp.getTargetIP());
         } else if (data instanceof IcmpPaket) {
-            out.key("icmp").number(((IcmpPaket) data).getIcmpType());
+            IcmpPaket icmp = (IcmpPaket) data;
+            out.key("icmp").number(icmp.getIcmpType()).key("icmpCode").number(icmp.getIcmpCode()).key("sourceIp")
+                .string(icmp.getSender()).key("destinationIp").string(icmp.getEmpfaenger()).key("sequence")
+                .number(icmp.getSeqNr());
         } else if (data instanceof IpPaket) {
             IpPaket ip = (IpPaket) data;
             Segment segment = ip.getSegment();

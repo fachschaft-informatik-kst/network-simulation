@@ -276,7 +276,12 @@ Adressen, die keine Karte hat, und schreibt nach `arp-java-<ablauf>.java.json`
 die Frames und die Aufrufe. Abläufe: `pingLan` (Ping an 10.0.0.9,
 `ICMP.sendProbe`), `pingRouted` (Ping an 20.0.0.9), `udpTwice` (zwei
 Datagramme an 10.0.0.9), `udpBehind` (eines an 10.0.0.9, dann eines an
-20.0.0.2).
+20.0.0.2), `routedUdpBehind` (eines an 20.0.0.9, dann eines an 20.0.0.2:
+der Router leitet beide weiter), `routedPingBesideUdp` (Ping an 20.0.0.2,
+damit der Router es kennt, ein Datagramm an 20.0.0.9, 100 ms später wieder
+ein Ping an 20.0.0.2) und `routedPingBehindPing` (ein Echo-Request an
+20.0.0.9 ohne Warten auf Antwort, dann ein Ping an 20.0.0.2). ICMP-Frames
+schreibt `ScenarioNetwork` mit Typ, Code, Adressen und Sequenznummer.
 
 Gemessen (30.09.2026), was der Kern (nach Swift) anders macht:
 
@@ -293,7 +298,28 @@ Gemessen (30.09.2026), was der Kern (nach Swift) anders macht:
 * Ein Ping wartet eine RTT auf die Antwort; das „Host unreachable" des
   Routers (nach dessen 5,5 s) kommt zu spät.
 
-Der Kern spielt alle vier Abläufe wie Java (`packages/core/test/arpJava.test.ts`:
+Gemessen (30.09.2026) an den Router-Abläufen:
+
+* Der Router leitet UDP und TCP in seinem IP-Thread weiter, ICMP in seinem
+  ICMP-Thread (`EthernetThread` sortiert nach Protokoll in zwei Puffer).
+  Beide halten ihren Puffer, solange ARP wartet: Ein Datagramm an 20.0.0.2
+  wartet 5,5 s hinter einem an 20.0.0.9, ein Echo-Request ebenso hinter
+  einem Echo-Request (der Ping kehrt nach einer RTT ohne Antwort zurück, die
+  Antwort kommt später). Ein Ping neben einem hängenden Datagramm geht sofort
+  durch. Auch das Echo-Reply eines Rechners schickt sein ICMP-Thread.
+* Javas ARP weckt mit `arpTabelle.notify()` nur **einen** Wartenden, nicht
+  den, dessen Antwort kam. Warten zwei Threads (im Rechner der UDP-Thread und
+  der Ping-Aufrufer, im Router IP- und ICMP-Thread), wartet der andere bis
+  zum Ende seiner RTT; einer, der fälschlich geweckt wurde, verbraucht einen
+  Versuch und fragt sofort wieder (gemessen: das zweite ARP nach 371 ms
+  statt 2750, der ICMP-Thread schickte den Echo-Request eine RTT zu spät).
+  Ein Java-Fehler, den der Kern nicht übernimmt: Er weckt alle, die auf die
+  Adresse warten. Die Abläufe meiden ihn (nur ein Wartender zur Zeit).
+* Ein Datagramm, das `senden` dem UDP-Thread übergibt, geht oft erst nach
+  einem Frame hinaus, den der Aufrufer gleich danach selbst schickt (der
+  Thread wacht später auf). `routedPingBesideUdp` wartet deshalb 100 ms.
+
+Der Kern spielt alle sieben Abläufe wie Java (`packages/core/test/arpJava.test.ts`:
 Frames, Abstände und die Zeiten, zu denen die Aufrufe zurückkehren). Die UDP-Abläufe
 seit F2.4b-2: ein Senden kehrt sofort zurück wie in Java (Swifts Senden wartete, bis
 alle Frames angekommen waren), und je Knoten und Protokoll sendet ein Transport-Thread

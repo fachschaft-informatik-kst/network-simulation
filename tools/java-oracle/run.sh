@@ -144,7 +144,7 @@ done
 
 # ARP as Java FILIUS runs it: sends to addresses no card has on arp-routed's
 # network (ArpRun); frames and the calls, for the core's ARP comparison.
-for story in pingLan pingRouted udpTwice udpBehind; do
+for story in pingLan pingRouted udpTwice udpBehind routedUdpBehind routedPingBesideUdp routedPingBehindPing; do
     output="$root/packages/core/test/scenarios/arp-java-$story.java.json"
     rm -f "$output"
     HOME="$here/.build/home" xvfb-run -a java -cp "$classpath:$here/.build" ArpRun \

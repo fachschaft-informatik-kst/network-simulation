@@ -2,7 +2,7 @@
   "frames": {
     "00000000-0000-0000-0000-000000000301": [
       {
-        "time": 720,
+        "time": 718,
         "source": "02:00:00:00:03:11",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -10,7 +10,7 @@
         "targetIp": "10.0.0.1"
       },
       {
-        "time": 955,
+        "time": 951,
         "source": "02:00:00:00:03:21",
         "destination": "02:00:00:00:03:11",
         "arp": 2,
@@ -18,21 +18,29 @@
         "targetIp": "10.0.0.2"
       },
       {
-        "time": 959,
+        "time": 955,
         "source": "02:00:00:00:03:11",
         "destination": "02:00:00:00:03:21",
-        "icmp": 8
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "20.0.0.9",
+        "sequence": 1
       },
       {
-        "time": 6685,
+        "time": 6681,
         "source": "02:00:00:00:03:21",
         "destination": "02:00:00:00:03:11",
-        "icmp": 3
+        "icmp": 3,
+        "icmpCode": 1,
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "sequence": 0
       }
     ],
     "00000000-0000-0000-0000-000000000302": [
       {
-        "time": 841,
+        "time": 838,
         "source": "02:00:00:00:03:11",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -40,7 +48,7 @@
         "targetIp": "10.0.0.1"
       },
       {
-        "time": 843,
+        "time": 840,
         "source": "02:00:00:00:03:21",
         "destination": "02:00:00:00:03:11",
         "arp": 2,
@@ -48,21 +56,29 @@
         "targetIp": "10.0.0.2"
       },
       {
-        "time": 1072,
+        "time": 1068,
         "source": "02:00:00:00:03:11",
         "destination": "02:00:00:00:03:21",
-        "icmp": 8
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "20.0.0.9",
+        "sequence": 1
       },
       {
-        "time": 6574,
+        "time": 6569,
         "source": "02:00:00:00:03:21",
         "destination": "02:00:00:00:03:11",
-        "icmp": 3
+        "icmp": 3,
+        "icmpCode": 1,
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "sequence": 0
       }
     ],
     "00000000-0000-0000-0000-000000000303": [
       {
-        "time": 1128,
+        "time": 1124,
         "source": "02:00:00:00:03:22",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -70,7 +86,7 @@
         "targetIp": "20.0.0.9"
       },
       {
-        "time": 3878,
+        "time": 3874,
         "source": "02:00:00:00:03:22",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -81,11 +97,11 @@
   },
   "events": [
     [
-      716,
+      713,
       "sendProbe 20.0.0.9 called"
     ],
     [
-      3709,
+      3705,
       "sendProbe 20.0.0.9 returned null"
     ]
   ]

@@ -10,8 +10,19 @@
 //   pingRouted  10.0.0.2 pings 20.0.0.9: the router's ARP fails
 //   udpTwice    10.0.0.2 sends two UDP datagrams to 10.0.0.9 at once
 //   udpBehind   10.0.0.2 sends a UDP datagram to 10.0.0.9, then one to 20.0.0.2
+//   routedUdpBehind      10.0.0.2 sends a UDP datagram to 20.0.0.9, then one
+//                        to 20.0.0.2: the router forwards both
+//   routedPingBesideUdp  a ping to 20.0.0.2 (the router learns it), a UDP
+//                        datagram to 20.0.0.9, 100 ms later (the UDP thread
+//                        sends first) a ping to 20.0.0.2 again: only
+//                        one thread waits for ARP at a time. Two would meet
+//                        ARP's notify, which wakes one waiter, not the one
+//                        whose answer came (a Java bug the core does not take)
+//   routedPingBehindPing an echo request to 20.0.0.9 (sent, not waited for),
+//                        then a ping to 20.0.0.2
 
 import filius.software.transportschicht.UDPSocket;
+import filius.software.vermittlungsschicht.ICMP;
 import filius.software.vermittlungsschicht.IcmpPaket;
 
 import java.util.ArrayList;
@@ -82,6 +93,32 @@ public class ArpRun {
                     send("20.0.0.2", "dahinter");
                     return "";
                 });
+                break;
+            case "routedUdpBehind":
+                call("senden verloren", () -> {
+                    send("20.0.0.9", "verloren");
+                    return "";
+                });
+                call("senden dahinter", () -> {
+                    send("20.0.0.2", "dahinter");
+                    return "";
+                });
+                break;
+            case "routedPingBesideUdp":
+                call("sendProbe 20.0.0.2", () -> icmp(network.system(HOST).holeICMP().sendProbe("20.0.0.2", 64, 1, 1)));
+                call("senden verloren", () -> {
+                    send("20.0.0.9", "verloren");
+                    return "";
+                });
+                Thread.sleep(100);
+                call("sendProbe 20.0.0.2", () -> icmp(network.system(HOST).holeICMP().sendProbe("20.0.0.2", 64, 1, 2)));
+                break;
+            case "routedPingBehindPing":
+                call("sendeICMP 20.0.0.9", () -> {
+                    network.system(HOST).holeICMP().sendeICMP(ICMP.TYPE_ECHO_REQUEST, ICMP.CODE_ECHO, 2, 2, null, "20.0.0.9");
+                    return "";
+                });
+                call("sendProbe 20.0.0.2", () -> icmp(network.system(HOST).holeICMP().sendProbe("20.0.0.2", 64, 1, 1)));
                 break;
             default:
                 throw new IllegalArgumentException("unknown story " + story);

@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import type { IPv4DeliveryResult, NetworkRuntimeEngine } from '../src/index.js';
+import { icmpMessage, type NetworkRuntimeEngine } from '../src/index.js';
 import { GAP_TOLERANCE_MILLISECONDS, gaps, javaFrames, watchedEngine, type JavaFrame } from './javaRun.js';
 import type { Scenario } from './scenario.js';
 
@@ -21,9 +21,13 @@ interface JavaRun {
   events: [number, string][];
 }
 
-/** A ping's result in Java's words: the ICMP answer's type and code, or null when none came. */
-function pingResult(result: IPv4DeliveryResult, answered: boolean): string {
+/** A ping from HOST in Java's words: the ICMP answer's type and code, or null when none came in time. */
+function ping(engine: NetworkRuntimeEngine, target: string, sequenceNumber = 1): string {
+  const result = engine.sendIcmpEcho(HOST, target, { sequenceNumber });
   if (result.type === 'icmpError' && result.kind === 'destinationHostUnreachable') return 'ICMP 3/1';
+  const answered = (engine.state.icmpObservationsByNodeId.get(HOST) ?? []).some(
+    (observation) => observation.message.kind === 'echoReply' && observation.message.sequenceNumber === sequenceNumber,
+  );
   return answered ? 'ICMP 0/0' : 'null';
 }
 
@@ -37,12 +41,8 @@ function udpSend(engine: NetworkRuntimeEngine, target: string, payload: string):
 }
 
 const STORIES: Record<string, (engine: NetworkRuntimeEngine, call: Call) => void> = {
-  pingLan: (engine, call) => call('sendProbe 10.0.0.9', () => pingResult(engine.sendIcmpEcho(HOST, '10.0.0.9'), false)),
-  pingRouted: (engine, call) =>
-    call('sendProbe 20.0.0.9', () => {
-      const result = engine.sendIcmpEcho(HOST, '20.0.0.9');
-      return pingResult(result, result.type === 'delivered' && result.nodeId !== HOST);
-    }),
+  pingLan: (engine, call) => call('sendProbe 10.0.0.9', () => ping(engine, '10.0.0.9')),
+  pingRouted: (engine, call) => call('sendProbe 20.0.0.9', () => ping(engine, '20.0.0.9')),
   udpTwice: (engine, call) => {
     call('senden eins', () => udpSend(engine, '10.0.0.9', 'eins'));
     call('senden zwei', () => udpSend(engine, '10.0.0.9', 'zwei'));
@@ -50,6 +50,32 @@ const STORIES: Record<string, (engine: NetworkRuntimeEngine, call: Call) => void
   udpBehind: (engine, call) => {
     call('senden verloren', () => udpSend(engine, '10.0.0.9', 'verloren'));
     call('senden dahinter', () => udpSend(engine, '20.0.0.2', 'dahinter'));
+  },
+  routedUdpBehind: (engine, call) => {
+    call('senden verloren', () => udpSend(engine, '20.0.0.9', 'verloren'));
+    call('senden dahinter', () => udpSend(engine, '20.0.0.2', 'dahinter'));
+  },
+  routedPingBesideUdp: (engine, call) => {
+    call('sendProbe 20.0.0.2', () => ping(engine, '20.0.0.2'));
+    call('senden verloren', () => udpSend(engine, '20.0.0.9', 'verloren'));
+    engine.handle({ type: 'advance', toMilliseconds: engine.state.currentTimeMilliseconds + 100 });
+    call('sendProbe 20.0.0.2', () => ping(engine, '20.0.0.2', 2));
+  },
+  routedPingBehindPing: (engine, call) => {
+    // Java's sendeICMP sends in the caller's thread, which waits for ARP.
+    call('sendeICMP 20.0.0.9', () => {
+      engine.resolveMacAddress(HOST, '10.0.0.1');
+      engine.sendIPv4Packet(HOST, {
+        identity: engine.allocatePacketIdentity(),
+        senderIPAddress: '10.0.0.2',
+        receiverIPAddress: '20.0.0.9',
+        timeToLive: 64,
+        protocol: 'icmp',
+        payload: { kind: 'icmp', message: icmpMessage('echoRequest', { identifier: 2, sequenceNumber: 2, data: new Uint8Array() }) },
+      });
+      return '';
+    });
+    call('sendProbe 20.0.0.2', () => ping(engine, '20.0.0.2'));
   },
 };
 
