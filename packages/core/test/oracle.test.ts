@@ -3,7 +3,7 @@
 // same file (<name>.swift.json, written by tools/swift-oracle/run.sh).
 // Every trace event must match: identity, time, node, headers, detail.
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -272,8 +272,9 @@ function run(scenario: Scenario): Record<string, unknown> {
   };
 }
 
+// Scenarios with a Swift result (the Java comparisons have scenarios of their own).
 const scenarioNames = readdirSync(scenarioDirectory)
-  .filter((name) => name.endsWith('.scenario.json'))
+  .filter((name) => name.endsWith('.scenario.json') && existsSync(join(scenarioDirectory, name.replace('.scenario.json', '.swift.json'))))
   .map((name) => name.replace('.scenario.json', ''))
   .sort();
 

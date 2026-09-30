@@ -18,6 +18,7 @@ import filius.hardware.knoten.Rechner;
 import filius.hardware.knoten.Switch;
 import filius.rahmenprogramm.nachrichten.Lauscher;
 import filius.software.dhcp.DHCPServer;
+import filius.software.dns.DNSServer;
 import filius.software.netzzugangsschicht.EthernetFrame;
 import filius.software.system.InternetKnotenBetriebssystem;
 import filius.software.transportschicht.Segment;
@@ -119,6 +120,21 @@ public class ScenarioNetwork {
                 server.addStaticAssignment((String) list(assignment).get(0), (String) list(assignment).get(1));
             }
             server.setAktiv(Boolean.TRUE.equals(config.get("active")));
+            servers.add(entry.getKey());
+        }
+        // A DNS server: installed, its records written to /dns/hosts (TTL 3600), switched on.
+        for (Map.Entry<String, Object> entry : map(scenario.getOrDefault("dnsServers", new HashMap<>())).entrySet()) {
+            Map<String, Object> config = map(entry.getValue());
+            InternetKnotenBetriebssystem os = system(nodes.get(entry.getKey()));
+            DNSServer dns = new DNSServer();
+            dns.setSystemSoftware(os);
+            os.getInstallierteAnwendungen().put("filius.software.dns.DNSServer", dns);
+            for (Object line : list(config.getOrDefault("records", new ArrayList<>()))) {
+                String[] parts = ((String) line).split(" ");
+                dns.hinzuRecord(parts[0], parts[1], parts[2]);
+            }
+            dns.setRecursiveResolutionEnabled(Boolean.TRUE.equals(config.get("recursive")));
+            dns.setAktiv(true);
             servers.add(entry.getKey());
         }
         for (Object each : list(scenario.getOrDefault("dhcpClients", new ArrayList<>()))) {

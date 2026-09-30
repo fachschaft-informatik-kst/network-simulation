@@ -1,0 +1,86 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000101": [
+      {
+        "time": 844,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      },
+      {
+        "time": 3585,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      {
+        "time": 844,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      },
+      {
+        "time": 3585,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      {
+        "time": 844,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      },
+      {
+        "time": 3585,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000104": [
+      {
+        "time": 723,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      },
+      {
+        "time": 3473,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      }
+    ]
+  },
+  "events": [
+    [
+      713,
+      "holeIPAdresse web.filius.de called"
+    ],
+    [
+      14470,
+      "holeIPAdresse web.filius.de failed TimeOutException"
+    ]
+  ]
+}
