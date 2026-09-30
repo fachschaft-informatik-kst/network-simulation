@@ -431,11 +431,15 @@ describe('UDP sockets', () => {
 
 describe('Java-compatible randomness', () => {
   it('draws the same RIP jitter as java.util.Random', () => {
+    // Measured on OpenJDK 21 (30.09.2026): (int) (1000 * 30 * (r.nextFloat() / 3 + 0.84)).
     const random = new JavaCompatibleRandom(42);
-
     expect(Array.from({ length: 5 }, () => random.nextRipJitterMilliseconds())).toEqual([
       32_475, 25_746, 32_032, 25_679, 28_287,
     ]);
+    // new Random(7), the 530th draw: 28145 with Java's float division, 28144 in double.
+    const seven = new JavaCompatibleRandom(7);
+    for (let draw = 0; draw < 529; draw += 1) seven.nextFloat();
+    expect(seven.nextRipJitterMilliseconds()).toBe(28_145);
   });
 
   it('matches java.util.Random.nextInt for bounded and power-of-two ranges', () => {

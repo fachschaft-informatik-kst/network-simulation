@@ -22,6 +22,7 @@ import filius.software.dhcp.DHCPServer;
 import filius.software.dns.DNSServer;
 import filius.software.netzzugangsschicht.EthernetFrame;
 import filius.software.system.InternetKnotenBetriebssystem;
+import filius.software.system.VermittlungsrechnerBetriebssystem;
 import filius.software.transportschicht.Segment;
 import filius.software.transportschicht.TcpSegment;
 import filius.software.vermittlungsschicht.ArpPaket;
@@ -56,6 +57,14 @@ public class ScenarioNetwork {
         ScenarioNetwork network = new ScenarioNetwork();
         network.build(scenario);
         return network;
+    }
+
+    /** The scenario's seed. */
+    @SuppressWarnings("unchecked")
+    static long seed(String path) throws Exception {
+        Map<String, Object> scenario = (Map<String, Object>) new JsonReader(
+            new String(Files.readAllBytes(Paths.get(path)), StandardCharsets.UTF_8)).value();
+        return ((Number) scenario.get("seed")).longValue();
     }
 
     private void build(Map<String, Object> scenario) {
@@ -155,6 +164,9 @@ public class ScenarioNetwork {
         }
         for (Object each : list(scenario.getOrDefault("dhcpClients", new ArrayList<>()))) {
             system(nodes.get((String) each)).setDHCPKonfiguration(true);
+        }
+        for (Object each : list(scenario.getOrDefault("rip", new ArrayList<>()))) {
+            ((VermittlungsrechnerBetriebssystem) system(nodes.get((String) each))).setRipEnabled(true);
         }
 
     }

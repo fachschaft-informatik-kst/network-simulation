@@ -55,9 +55,13 @@ export class JavaCompatibleRandom {
     return (this.next(26) * 2 ** 27 + this.next(27)) / 2 ** 53;
   }
 
-  /** Java RIP: 30 s · (f/3 + 0.84), truncated — somewhere between 25.2 s and 35.2 s. */
+  /**
+   * Java RIP: 30 s · (f/3 + 0.84), truncated — somewhere between 25.2 s and
+   * 35.2 s. f/3 divides a float by an int, in float (JLS 5.6.2): one draw in
+   * about 10,000 comes out a millisecond apart from dividing in double
+   * (measured on OpenJDK 21).
+   */
   nextRipJitterMilliseconds(): number {
-    const javaFloat = this.nextFloat();
-    return Math.trunc(30_000.0 * (javaFloat / 3.0 + 0.84));
+    return Math.trunc(30_000 * (Math.fround(this.nextFloat() / 3) + 0.84));
   }
 }

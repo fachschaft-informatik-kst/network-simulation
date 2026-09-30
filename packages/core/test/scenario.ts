@@ -51,6 +51,8 @@ export interface Scenario {
     { active?: boolean; lower?: string; upper?: string; gateway?: string; dns?: string; own?: boolean; staticAssignments?: [string, string][] }
   >;
   dhcpClients?: string[];
+  /** Routers with RIP switched on. */
+  rip?: string[];
   /** Records as `name TYPE target` (Java's hinzuRecord: TTL 3600). */
   dnsServers?: Record<string, { records: string[]; recursive?: boolean }>;
   steps: {
@@ -161,6 +163,7 @@ export function snapshotOf(scenario: Scenario): TopologySnapshot {
       ]),
     ),
     dhcpClientConfigurationsByNodeId: new Map((scenario.dhcpClients ?? []).map((node) => [node, { isEnabled: true }])),
+    ripEnabledByNodeId: new Map((scenario.rip ?? []).map((node) => [node, true])),
     switchConfigurationsByNodeId: new Map(
       Object.entries(scenario.switches ?? {}).map(([node, config]) => [
         node,
