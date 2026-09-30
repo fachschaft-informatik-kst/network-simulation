@@ -6,6 +6,7 @@ export * from './model/link.js';
 export * from './model/node.js';
 export * from './model/virtualFileSystem.js';
 export * from './runtime/config.js';
+export * from './runtime/dns.js';
 export * from './runtime/engine.js';
 export * from './runtime/ipv4.js';
 export * from './runtime/packets.js';

@@ -15,6 +15,7 @@ import {
   type ManualRoute,
   type NodeKind,
   type TopologySnapshot,
+  type DnsRecordType,
 } from '../src/index.js';
 
 export interface Scenario {
@@ -50,6 +51,8 @@ export interface Scenario {
     { active?: boolean; lower?: string; upper?: string; gateway?: string; dns?: string; own?: boolean; staticAssignments?: [string, string][] }
   >;
   dhcpClients?: string[];
+  /** Records as `name TYPE target` (Java's hinzuRecord: TTL 3600). */
+  dnsServers?: Record<string, { records: string[]; recursive?: boolean }>;
   steps: {
     op: string;
     from?: string;
@@ -162,6 +165,24 @@ export function snapshotOf(scenario: Scenario): TopologySnapshot {
       Object.entries(scenario.switches ?? {}).map(([node, config]) => [
         node,
         config.retention === undefined ? switchConfiguration(config.ssid) : switchConfiguration(config.ssid, config.retention),
+      ]),
+    ),
+    dnsServerConfigurationsByNodeId: new Map(
+      Object.entries(scenario.dnsServers ?? {}).map(([node, config]) => [
+        node,
+        {
+          recursiveResolutionEnabled: config.recursive ?? false,
+          records: config.records.map((line) => {
+            const [name = '', type = 'A', target = ''] = line.split(' ');
+            const nameServerOrMail = type === 'NS' || type === 'MX';
+            return {
+              name: name.replace(/\.$/, '').toLowerCase() || '.',
+              type: type as DnsRecordType,
+              ttlSeconds: 3600,
+              target: nameServerOrMail && !target.endsWith('.') ? `${target}.` : target,
+            };
+          }),
+        },
       ]),
     ),
     firewallConfigurationsByNodeId: firewalls,

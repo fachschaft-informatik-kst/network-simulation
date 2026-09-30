@@ -11,6 +11,7 @@ import type {
   DeviceConfiguration,
   DhcpClientConfiguration,
   DhcpServerConfiguration,
+  DnsServerConfiguration,
   FirewallConfiguration,
   InterfaceConfiguration,
   InterfaceKey,
@@ -55,6 +56,8 @@ export interface TopologySnapshot {
   readonly ripEnabledByNodeId: ReadonlyMap<Id, boolean>;
   readonly dhcpClientConfigurationsByNodeId: ReadonlyMap<Id, DhcpClientConfiguration>;
   readonly dhcpServerConfigurationsByNodeId: ReadonlyMap<Id, DhcpServerConfiguration>;
+  /** The DNS servers switched on (Java: aktiv), by node. */
+  readonly dnsServerConfigurationsByNodeId: ReadonlyMap<Id, DnsServerConfiguration>;
   readonly firewallConfigurationsByNodeId: ReadonlyMap<Id, FirewallConfiguration>;
   readonly switchConfigurationsByNodeId: ReadonlyMap<Id, SwitchConfiguration>;
 }
@@ -68,6 +71,7 @@ export interface TopologySnapshotInput {
   ripEnabledByNodeId?: ReadonlyMap<Id, boolean>;
   dhcpClientConfigurationsByNodeId?: ReadonlyMap<Id, DhcpClientConfiguration>;
   dhcpServerConfigurationsByNodeId?: ReadonlyMap<Id, DhcpServerConfiguration>;
+  dnsServerConfigurationsByNodeId?: ReadonlyMap<Id, DnsServerConfiguration>;
   firewallConfigurationsByNodeId?: ReadonlyMap<Id, FirewallConfiguration>;
   switchConfigurationsByNodeId?: ReadonlyMap<Id, SwitchConfiguration>;
 }
@@ -82,6 +86,7 @@ export function topologySnapshot(input: TopologySnapshotInput): TopologySnapshot
     ripEnabledByNodeId: input.ripEnabledByNodeId ?? new Map(),
     dhcpClientConfigurationsByNodeId: input.dhcpClientConfigurationsByNodeId ?? new Map(),
     dhcpServerConfigurationsByNodeId: input.dhcpServerConfigurationsByNodeId ?? new Map(),
+    dnsServerConfigurationsByNodeId: input.dnsServerConfigurationsByNodeId ?? new Map(),
     firewallConfigurationsByNodeId: input.firewallConfigurationsByNodeId ?? new Map(),
     switchConfigurationsByNodeId: input.switchConfigurationsByNodeId ?? new Map(),
   };
