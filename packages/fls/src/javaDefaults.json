@@ -11,7 +11,13 @@
   "JSidebarButton#iconTextGap": 4,
   "JSidebarButton#verticalTextPosition": 3,
   "Notebook#maxLayerOfOperation": 4,
-  "PeerToPeerAnwendung#maxTeilnehmerZahl": 5,
+  "PeerToPeerAnwendung#maxTeilnehmerZahl": {
+    "random": [
+      "3",
+      "4",
+      "5"
+    ]
+  },
   "RIPServer#port": 520,
   "Rechner#maxLayerOfOperation": 4,
   "ServerBaustein#aktiv": false,

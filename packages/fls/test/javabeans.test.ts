@@ -240,6 +240,17 @@ describe('XMLDecoder rules', () => {
     expect(isUnresolved(listItems(holder)[0])).toBe(true);
   });
 
+  it('does not take a value Java rolls in its constructor as a default', () => {
+    // Gnutella's peer limit is 3, 4 or 5 at random (measured by constructing it 64 times).
+    const [, holder] = decodeJavaBeans(
+      doc(`<object class="filius.software.dateiaustausch.PeerToPeerAnwendung"><void id="Integer0" property="maxTeilnehmerZahl"/></object>
+           <object class="java.util.ArrayList"><void method="add"><object idref="Integer0"/></void></object>`),
+    );
+
+    const [item] = listItems(holder);
+    expect(item).toEqual({ kind: 'unresolved', reason: 'PeerToPeerAnwendung#maxTeilnehmerZahl is random in Java' });
+  });
+
   it('reports an idref to an id that was never defined', () => {
     const [value] = decodeJavaBeans(doc('<object idref="Missing0"/>'));
 
