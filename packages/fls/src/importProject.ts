@@ -101,7 +101,7 @@ import { readFlsArchive } from './archive.js';
 import { dnsRecordsOf, javaHostsFileContent, readDnsHosts } from './dnsHosts.js';
 import { decodeJavaBeans } from './javabeans.js';
 import { emailClientConfiguration, emailServerConfiguration } from './importEmail.js';
-import type { FlsApplicationClass, FlsFileTree, FlsFirewall } from './systemSoftware.js';
+import type { FlsApplicationClass, FlsFileTree, FlsFirewall, FlsOwnApplication } from './systemSoftware.js';
 import { readTopology, type FlsDocumentationItem, type FlsInterface, type FlsNode, type FlsNodeClass, type FlsTopology } from './topology.js';
 
 export interface ImportedProject {
@@ -140,6 +140,12 @@ export interface ImportedProject {
    * they cannot run here, but must not be lost.
    */
   archiveEntries: ReadonlyMap<string, Uint8Array>;
+  /**
+   * A project's own applications on a PC or notebook, as their beans
+   * (beanCapture.ts): they cannot run here, but are written again as the
+   * file had them. Their classes are among the archive's entries.
+   */
+  ownApplicationsByNodeId: Map<Id, FlsOwnApplication[]>;
   /** The topology's warnings, then this step's. */
   warnings: string[];
 }
@@ -188,6 +194,7 @@ export function importProject(
     echoServerConfigurations: new Map(),
     simpleClientConfigurations: new Map(),
   };
+  const ownApplicationsByNodeId = new Map<Id, FlsOwnApplication[]>();
   const nodes = topology.nodes.map((source) => {
     const node = importNode(source, newId, warnings);
     registerConfigurations(source, node, deviceConfigurations, interfaceConfigurations);
@@ -196,6 +203,8 @@ export function importProject(
     if (node.kind === 'pc' || node.kind === 'notebook') {
       system.virtualFileSystems.set(node.id, importFileSystem(source.system.fileSystem, node.displayName, warnings));
       registerPrograms(source, node, system, warnings);
+      const own = source.system.ownApplications ?? [];
+      if (own.length > 0) ownApplicationsByNodeId.set(node.id, own);
     }
     return node;
   });
@@ -249,6 +258,7 @@ export function importProject(
     ...system,
     documentationItems: inDeterministicRenderOrder(documentationItems),
     archiveEntries,
+    ownApplicationsByNodeId,
     warnings,
   };
 }

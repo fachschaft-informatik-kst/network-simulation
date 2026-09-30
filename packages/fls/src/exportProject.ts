@@ -30,7 +30,8 @@
 // model keeps it), the echo server's port, the generic client's target, the
 // peer count, the personal firewall. A DNS server's records are in
 // /dns/hosts, one of the files, and it forwards to the host's DNS server as
-// Java's does.
+// Java's does. A project's own applications are written as their beans,
+// as the file had them; their classes go with the archive's other entries.
 //
 // E-mail: the server's domain and accounts with their mailboxes, the client's
 // folders and address book, as Java's beans. The account files are written
@@ -114,7 +115,7 @@ import {
 import { writeFlsArchive } from './archive.js';
 import { EMAIL_CLIENT_FILE, EMAIL_SERVER_FILE, type JavaAddressEntry, type JavaContact, type JavaEmail } from './javaEmail.js';
 import { PROGRAM_OF_CLASS } from './importProject.js';
-import type { FlsApplicationClass, FlsDhcpServer, FlsFileTree, FlsFirewall } from './systemSoftware.js';
+import type { FlsApplicationClass, FlsDhcpServer, FlsFileTree, FlsFirewall, FlsOwnApplication } from './systemSoftware.js';
 import type { FlsDocumentationItem, FlsInterface, FlsLink, FlsNodeClass } from './topology.js';
 import { writeTopologyXml, type ApplicationToWrite, type NodeToWrite, type SystemToWrite, type TopologyToWrite } from './topologyWriter.js';
 
@@ -145,6 +146,8 @@ export interface ProjectToExport {
   readonly documentationItems: readonly DocumentationItem[];
   /** The archive's other entries (the project's own applications), written unchanged. */
   readonly archiveEntries?: ReadonlyMap<string, Uint8Array>;
+  /** A project's own applications on a PC or notebook, written as their beans. */
+  readonly ownApplicationsByNodeId?: ReadonlyMap<Id, readonly FlsOwnApplication[]>;
 }
 
 export interface ExportedTopology {
@@ -286,7 +289,13 @@ function exportSystem(node: TopologyNode, project: ProjectToExport, servingModem
       const server = project.installedPrograms.get(id)?.has('emailServer') === true ? project.emailServerConfigurations.get(id) : undefined;
       if (client?.account != null) putFile(root, EMAIL_CLIENT_FILE, 'text/txt', clientAccountFile(client, warn));
       if (server !== undefined) putFile(root, EMAIL_SERVER_FILE, 'txt', serverAccountsFile(server, warn));
-      return { ...system, ssid: ssid === '' ? null : ssid, fileSystem: root, applications: exportPrograms(id, project) };
+      return {
+        ...system,
+        ssid: ssid === '' ? null : ssid,
+        fileSystem: root,
+        applications: exportPrograms(id, project),
+        ownApplications: [...(project.ownApplicationsByNodeId?.get(id) ?? [])],
+      };
     }
     case 'router':
       return {

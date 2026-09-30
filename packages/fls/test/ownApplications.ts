@@ -11,7 +11,7 @@ export const OWN_APPLICATION_FILES = ['java-examples/anwendung_komplett.fls', 'j
 type View = { nodes?: { system: Record<string, unknown> }[] };
 
 /** Java's view without the applications FILIUS does not ship. */
-export function withoutOwnApplications<T>(view: T): T {
+function withoutOwnApplications<T>(view: T): T {
   const { nodes } = view as View;
   if (nodes === undefined) return view;
   return {

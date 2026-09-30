@@ -8100,7 +8100,15 @@
             "directory": "root",
             "children": []
           },
-          "applications": [],
+          "applications": [
+            {
+              "key": "filius.software.clientserver.Accumulator",
+              "class": "filius.software.clientserver.Accumulator",
+              "onItsSystem": true,
+              "aktiv": true,
+              "port": 55555
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -8309,7 +8317,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "955edc9322d1de6bae59ce05221b94ab18983c46193db034cf37fd18f0146a48"
+    "sha256": "acca8f9fe5b317e12472b5e975d0463d367b90896e14a07df46e24fc71feef38"
   },
   "java-examples/dhcp_test_scenario.fls": {
     "success": true,
@@ -13347,6 +13355,13 @@
           },
           "applications": [
             {
+              "key": "filius.software.clientserver.Broadcast",
+              "class": "filius.software.clientserver.Broadcast",
+              "onItsSystem": true,
+              "aktiv": true,
+              "port": 55555
+            },
+            {
               "key": "filius.software.clientserver.ServerBaustein",
               "class": "filius.software.clientserver.ServerBaustein",
               "onItsSystem": true,
@@ -13585,7 +13600,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "b860d1bdf773a92b90f63ff6c7c76e9d0ee2c9b342e6042c3e39f61acf6697e3"
+    "sha256": "4f1a87256f67f1d09a25db7eb2f964663b4728b43592731952a0a30e562cf702"
   },
   "java-examples/nat.fls": {
     "success": true,
