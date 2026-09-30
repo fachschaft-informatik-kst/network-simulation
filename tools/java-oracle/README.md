@@ -267,6 +267,26 @@ Nameservers im Antwortteil. Der Resolver folgt dem Verweis selbst
 (iterativ) und wartet je Anfrage 5 RTT (13750 ms bei 90 %); ohne Server
 fragt ARP zweimal im Abstand einer RTT, dann scheitert der Aufruf.
 
+Auf dem Netz von `dns-recursive` (sonst wie `dns-lan`) löst 192.168.0.10
+rekursiv auf, sein eigener DNS-Server ist .11, und er führt die Zone
+`filius.de` mit sich selbst als Nameserver. Abläufe
+(`dns-recursive-java-<ablauf>.java.json`): `address` (eigener Eintrag),
+`referral` (`www.schule.de` über den NS von `schule.de`), `unknown`
+(`x.unbekannt.org`), `unknownInZone` (`nix.schule.de`, das .11 nicht kennt),
+`unknownInOwnZone` (`nix.filius.de`).
+
+Gemessen (30.09.2026): Findet der Server nichts in seinen Einträgen, fragt
+er selbst, mit seinem eigenen Resolver (iterativ, 5 RTT je Anfrage): zuerst
+den Nameserver der längsten passenden Zone aus seinen Einträgen, bringt das
+nichts, seinen eigenen DNS-Server (nur wenn das nicht er selbst ist). Die
+Antwort an den Client enthält, was er gelernt hat, sonst den Verweis (NS und
+A). Bei `unknownInZone` fragt er .11 also zweimal. Bei `unknownInOwnZone`
+fragt er als Nameserver der Zone sich selbst, ohne Ende: Jede Ebene erzeugt
+die nächste (ohne Frames, die Anfragen bleiben im Rechner), der Client gibt
+nach 5 RTT auf, dann laufen die inneren Ebenen nacheinander ab und fragen
+ersatzweise .11, eine Anfrage alle 55 ms. Ein Java-Fehler; der Kern fragt
+sich weder als Nameserver noch als DNS-Server selbst.
+
 ## ARP zur Laufzeit
 
 `ArpRun` sendet auf dem Netz von `arp-routed` (10.0.0.2 über einen Switch am

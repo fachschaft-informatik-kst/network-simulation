@@ -1,0 +1,173 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000101": [
+      {
+        "time": 735,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 969,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 972,
+        "source": "02:00:00:00:01:11",
+        "destination": "02:00:00:00:01:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 51431,
+        "destinationPort": 53,
+        "payload": "ID=22768 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nnix.filius.de. A IN\n"
+      },
+      {
+        "time": 15066,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.11"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      {
+        "time": 857,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 858,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 1085,
+        "source": "02:00:00:00:01:11",
+        "destination": "02:00:00:00:01:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 51431,
+        "destinationPort": 53,
+        "payload": "ID=22768 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nnix.filius.de. A IN\n"
+      },
+      {
+        "time": 14910,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.11"
+      },
+      {
+        "time": 15276,
+        "source": "02:00:00:00:01:13",
+        "destination": "02:00:00:00:01:12",
+        "arp": 2,
+        "senderIp": "192.168.0.11",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 15278,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:13",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.11",
+        "protocol": 17,
+        "sourcePort": 52690,
+        "destinationPort": 53,
+        "payload": "ID=54566 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nnix.filius.de. A IN\n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      {
+        "time": 856,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 15066,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.11"
+      },
+      {
+        "time": 15073,
+        "source": "02:00:00:00:01:13",
+        "destination": "02:00:00:00:01:12",
+        "arp": 2,
+        "senderIp": "192.168.0.11",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 15423,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:13",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.11",
+        "protocol": 17,
+        "sourcePort": 52690,
+        "destinationPort": 53,
+        "payload": "ID=54566 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nnix.filius.de. A IN\n"
+      },
+      {
+        "time": 15434,
+        "source": "02:00:00:00:01:13",
+        "destination": "02:00:00:00:01:12",
+        "sourceIp": "192.168.0.11",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 52690,
+        "payload": "ID=54566 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000104": [
+      {
+        "time": 856,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 15059,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.11"
+      }
+    ]
+  },
+  "events": [
+    [
+      724,
+      "holeIPAdresse nix.filius.de called"
+    ],
+    [
+      14485,
+      "holeIPAdresse nix.filius.de failed TimeOutException"
+    ]
+  ]
+}

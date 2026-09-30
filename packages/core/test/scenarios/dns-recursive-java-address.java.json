@@ -1,0 +1,114 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000101": [
+      {
+        "time": 727,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 963,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 965,
+        "source": "02:00:00:00:01:11",
+        "destination": "02:00:00:00:01:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 60119,
+        "destinationPort": 53,
+        "payload": "ID=56151 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nweb.filius.de. A IN\n"
+      },
+      {
+        "time": 1196,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 60119,
+        "payload": "ID=56151 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nweb.filius.de. A 3600 192.168.0.30\n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      {
+        "time": 850,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 851,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 1079,
+        "source": "02:00:00:00:01:11",
+        "destination": "02:00:00:00:01:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 60119,
+        "destinationPort": 53,
+        "payload": "ID=56151 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nweb.filius.de. A IN\n"
+      },
+      {
+        "time": 1084,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 60119,
+        "payload": "ID=56151 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nweb.filius.de. A 3600 192.168.0.30\n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      {
+        "time": 850,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000104": [
+      {
+        "time": 850,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ]
+  },
+  "events": [
+    [
+      717,
+      "holeIPAdresse web.filius.de called"
+    ],
+    [
+      1197,
+      "holeIPAdresse web.filius.de returned 192.168.0.30"
+    ]
+  ]
+}

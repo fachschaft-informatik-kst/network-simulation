@@ -141,6 +141,16 @@ for run in address:5000 mail:5000 referral:5000 unknown:5000 noServer:22000; do
         "$root/packages/core/test/scenarios/dns-lan.scenario.json" "$story" "${run##*:}" "$output" 2>&1 | grep -v 'logback\|^$' || true
     test -s "$output"
 done
+# The same with a recursive server (dns-recursive). unknownInOwnZone asks
+# itself without end: a short run, and a bounded heap.
+for run in address:5000 referral:5000 unknown:5000 unknownInZone:5000 unknownInOwnZone:15500; do
+    story="${run%%:*}"
+    output="$root/packages/core/test/scenarios/dns-recursive-java-$story.java.json"
+    rm -f "$output"
+    HOME="$here/.build/home" xvfb-run -a java -Xmx1g -cp "$classpath:$here/.build" DnsRun \
+        "$root/packages/core/test/scenarios/dns-recursive.scenario.json" "$story" "${run##*:}" "$output" 2>&1 | grep -v 'logback\|^$' || true
+    test -s "$output"
+done
 
 # ARP as Java FILIUS runs it: sends to addresses no card has on arp-routed's
 # network (ArpRun); frames and the calls, for the core's ARP comparison.

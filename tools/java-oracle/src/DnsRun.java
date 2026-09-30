@@ -12,6 +12,11 @@
 //   referral   192.168.0.20 asks for www.schule.de (A), referred to .11
 //   unknown    192.168.0.20 asks for x.unbekannt.org, which no one knows
 //   noServer   192.168.0.21 asks its DNS server 192.168.0.99, which is not there
+//
+// On dns-recursive's network .10 resolves recursively, its own DNS server is
+// .11, and it holds filius.de's NS record, which names itself. There also:
+//   unknownInZone     192.168.0.20 asks for nix.schule.de, which .11 does not know
+//   unknownInOwnZone  192.168.0.20 asks for nix.filius.de, in .10's own zone
 
 import filius.software.dns.Resolver;
 
@@ -61,6 +66,12 @@ public class DnsRun {
                 break;
             case "unknown":
                 call("holeIPAdresse x.unbekannt.org", () -> client.holeIPAdresse("x.unbekannt.org"));
+                break;
+            case "unknownInZone":
+                call("holeIPAdresse nix.schule.de", () -> client.holeIPAdresse("nix.schule.de"));
+                break;
+            case "unknownInOwnZone":
+                call("holeIPAdresse nix.filius.de", () -> client.holeIPAdresse("nix.filius.de"));
                 break;
             case "noServer":
                 Resolver lost = network.system(LOST_CLIENT).holeDNSClient();
