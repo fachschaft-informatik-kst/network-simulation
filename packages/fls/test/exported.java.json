@@ -1902,7 +1902,7 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
+                "type": "text/txt",
                 "length": 84,
                 "sha256": "011c91d5e632db92ddd42ddf351d2741a99be3410f76b6528fbeca029ce90ab5",
                 "children": []
@@ -2022,7 +2022,7 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
+                "type": "text/txt",
                 "length": 88,
                 "sha256": "f4692cfecba61e6a4f0c6db1009cf76756d0a0239b1d2ca4ab5bd95693c3d63f",
                 "children": []
@@ -2788,8 +2788,33 @@
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
               "aktiv": true,
-              "mailDomain": "filius.de",
-              "beanAccounts": [],
+              "mailDomain": "gmx.com",
+              "beanAccounts": [
+                {
+                  "benutzername": "herbert",
+                  "passwort": "herbert1234",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                },
+                {
+                  "benutzername": "george",
+                  "passwort": "george1234",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                }
+              ],
               "fileAccounts": [
                 {
                   "benutzername": "herbert",
@@ -2877,8 +2902,21 @@
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
               "aktiv": true,
-              "mailDomain": "filius.de",
-              "beanAccounts": [],
+              "mailDomain": "webmail.com",
+              "beanAccounts": [
+                {
+                  "benutzername": "frimp",
+                  "passwort": "frimp1234",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                }
+              ],
               "fileAccounts": [
                 {
                   "benutzername": "frimp",
@@ -3112,7 +3150,7 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
+                "type": "text/txt",
                 "length": 78,
                 "sha256": "37acca898f0c5587824be7fe2ea7ca4771976a2a16b90dc262531126d4970437",
                 "children": []
@@ -3191,7 +3229,7 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
+                "type": "text/txt",
                 "length": 81,
                 "sha256": "cd35dc5dacfe0681c4ca63b0930d64586328f35313bfd207fe90c9647361de63",
                 "children": []
@@ -4457,7 +4495,7 @@
         ]
       }
     ],
-    "sha256": "41420e4f5d4b223fd5324ef7554a73d641b9e2e91164d34bff5f7f4de4b6bf42"
+    "sha256": "0b995659835ec1e09b7445fa902db0b80adc6d8b939ce69b14d2069a044b3605"
   },
   "java-examples/Internet_Komplett_mit_eMail_Webserver_Intranet_Portforwarding_Firewall_DHCP_DE.fls": {
     "success": true,
@@ -4492,7 +4530,7 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
+                "type": "text/txt",
                 "length": 81,
                 "sha256": "cd35dc5dacfe0681c4ca63b0930d64586328f35313bfd207fe90c9647361de63",
                 "children": []
@@ -4504,7 +4542,68 @@
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
               "received": [],
-              "sent": [],
+              "sent": [
+                {
+                  "absender": [
+                    "Herbert Schmidt",
+                    "herbert@gmx.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "frimp@webmail.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "Hallo Frimp!",
+                  "text": "Huhu! \n\nHi Frimp!\n\nDein \nHerbert",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Herbert Schmidt",
+                    "herbert@gmx.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "frimp@webmail.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "RE: Hallo Herbert!",
+                  "text": "Hallo Frimp!\n\nFrimp Müller <frimp@webmail.de> schrieb:\n> Huhu! \n> \n> Hi Herbert!\n> \n> Dein \n> Frimp\n> ",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Herbert Schmidt",
+                    "herbert@gmx.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      "Frimp Mueller",
+                      "frimp@webmail.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "RE: RE: RE: Hallo Herbert!",
+                  "text": "jetzt?!\n\nFrimp Mueller <frimp@webmail.de> schrieb:\n> Hi Herbert Again!\n> \n> Herbert Schmidt <herbert@gmx.de> schrieb:\n> > Hallo Frimp!\n> > \n> > Frimp Müller <frimp@webmail.de> schrieb:\n> > > Huhu! \n> > > \n> > > Hi Herbert!\n> > > \n> > > Dein \n> > > Frimp\n> > >\n> >\n> ",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                }
+              ],
               "drafts": [],
               "addressBook": [],
               "fileAccount": {
@@ -4612,7 +4711,7 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
+                "type": "text/txt",
                 "length": 85,
                 "sha256": "584f97b2108104e758f2896f914a8c02f91bedc28dc4d762714596c116c853c5",
                 "children": []
@@ -4624,7 +4723,68 @@
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
               "received": [],
-              "sent": [],
+              "sent": [
+                {
+                  "absender": [
+                    "Frimp Müller",
+                    "frimp@webmail.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "herbert@gmx.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "Hallo Herbert!",
+                  "text": "Huhu! \n\nHi Herbert!\n\nDein \nFrimp",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Frimp Müller",
+                    "frimp@webmail.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      "Herbert Schmidt",
+                      "herbert@gmx.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "RE: RE: Hallo Herbert!",
+                  "text": "funktioniert es jetzt?!\n\nHerbert Schmidt <herbert@gmx.de> schrieb:\n> Hallo Frimp!\n> \n> Frimp Müller <frimp@webmail.de> schrieb:\n> > Huhu! \n> > \n> > Hi Herbert!\n> > \n> > Dein \n> > Frimp\n> >\n> ",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Frimp Mueller",
+                    "frimp@webmail.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      "Herbert Schmidt",
+                      "herbert@gmx.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "RE: RE: Hallo Herbert!",
+                  "text": "Hi Herbert Again!\n\nHerbert Schmidt <herbert@gmx.de> schrieb:\n> Hallo Frimp!\n> \n> Frimp Müller <frimp@webmail.de> schrieb:\n> > Huhu! \n> > \n> > Hi Herbert!\n> > \n> > Dein \n> > Frimp\n> >\n> ",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                }
+              ],
               "drafts": [],
               "addressBook": [],
               "fileAccount": {
@@ -5371,8 +5531,33 @@
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
               "aktiv": true,
-              "mailDomain": "filius.de",
-              "beanAccounts": [],
+              "mailDomain": "gmx.de",
+              "beanAccounts": [
+                {
+                  "benutzername": "herbert",
+                  "passwort": "herbert1234",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                },
+                {
+                  "benutzername": "george",
+                  "passwort": "george1234",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                }
+              ],
               "fileAccounts": [
                 {
                   "benutzername": "herbert",
@@ -5460,8 +5645,21 @@
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
               "aktiv": true,
-              "mailDomain": "filius.de",
-              "beanAccounts": [],
+              "mailDomain": "webmail.de",
+              "beanAccounts": [
+                {
+                  "benutzername": "frimp",
+                  "passwort": "frimp1234",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                }
+              ],
               "fileAccounts": [
                 {
                   "benutzername": "frimp",
@@ -5695,7 +5893,7 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
+                "type": "text/txt",
                 "length": 75,
                 "sha256": "6d8585e1f74b612e758505a156694dfb412b842bdc28e8ed3841199a3970682c",
                 "children": []
@@ -5774,7 +5972,7 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
+                "type": "text/txt",
                 "length": 81,
                 "sha256": "cd35dc5dacfe0681c4ca63b0930d64586328f35313bfd207fe90c9647361de63",
                 "children": []
@@ -6993,7 +7191,7 @@
         ]
       }
     ],
-    "sha256": "54b7225f48009a478cf93af69d9bf06c92b5716186b98f22b883cb648cf7c383"
+    "sha256": "bf21be767bd9a00224cb4f94ee981b6bed9557ee8d2070f495c7677037e7586a"
   },
   "java-examples/Public_and_Private_Networks_2_EN.fls": {
     "success": true,
@@ -9931,9 +10129,9 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
-                "length": 82,
-                "sha256": "db07ea20f140dc28e0c08d4379c3745c527012935d14b006c481c4e66db101b9",
+                "type": "text/txt",
+                "length": 81,
+                "sha256": "c35e825b09215b69be92fd8708da96a0964475e36c5b770842053437b58ef1a9",
                 "children": []
               }
             ]
@@ -10006,9 +10204,9 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
-                "length": 82,
-                "sha256": "46fda62f5183c745e1ea1fc627511761a3532c6240a70230b8d2b7c022fad134",
+                "type": "text/txt",
+                "length": 81,
+                "sha256": "435cac8489e08d2228da08a179e10eee57cc2efaa13ca9f75b8361ea8a70c227",
                 "children": []
               }
             ]
@@ -10081,9 +10279,9 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
-                "length": 82,
-                "sha256": "a1d89620fc770742f30003283d9db30a2993b0f22eb53eed5bfb9fd38bb5514b",
+                "type": "text/txt",
+                "length": 81,
+                "sha256": "81ce45fef4efba0db46dd938b77751e0f3cfb15c455e4b99241988158247a51a",
                 "children": []
               }
             ]
@@ -10156,9 +10354,9 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
-                "length": 82,
-                "sha256": "0884e1ff30882ed87c758e949b05df36a3c38f8af9a2461d449517f143eeb92b",
+                "type": "text/txt",
+                "length": 81,
+                "sha256": "dcc3c77c3220403e6ec59b1d1d72202432718517dd8bd962aa464c658262536a",
                 "children": []
               }
             ]
@@ -10353,7 +10551,32 @@
               "class": "filius.software.email.EmailServer",
               "aktiv": true,
               "mailDomain": "filius.de",
-              "beanAccounts": [],
+              "beanAccounts": [
+                {
+                  "benutzername": "rechner1",
+                  "passwort": "rechner1",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                },
+                {
+                  "benutzername": "rechner2",
+                  "passwort": "rechner2",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                }
+              ],
               "fileAccounts": [
                 {
                   "benutzername": "rechner1",
@@ -10441,8 +10664,33 @@
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
               "aktiv": true,
-              "mailDomain": "filius.de",
-              "beanAccounts": [],
+              "mailDomain": "senior.de",
+              "beanAccounts": [
+                {
+                  "benutzername": "rechner3",
+                  "passwort": "rechner3",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                },
+                {
+                  "benutzername": "rechner4",
+                  "passwort": "rechner4",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                }
+              ],
               "fileAccounts": [
                 {
                   "benutzername": "rechner3",
@@ -10623,7 +10871,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "5c4c395500505ef2dd7c7791ef8766d8f13a7984e404f236998f634d34456cf2"
+    "sha256": "1832a91bd2fbd20aa98889f761cf947247e83e02a3726739370d34aae484eb9a"
   },
   "java-examples/internetwork_komplett.fls": {
     "success": true,
@@ -11686,9 +11934,9 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
-                "length": 71,
-                "sha256": "2bc178b534af284e8e997b2306c83630e4eca07bf5ffcd110e6de9725c103a4f",
+                "type": "text/txt",
+                "length": 70,
+                "sha256": "0006f8be0c62da0e23b16576e20931d7c326983c47e38b0d3c518baa72c28010",
                 "children": []
               }
             ]
@@ -11697,8 +11945,190 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
-              "received": [],
-              "sent": [],
+              "received": [
+                {
+                  "absender": [
+                    "Rechner 1",
+                    "rechner1@filius.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "rechner3@senior.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "test",
+                  "text": "test",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": false
+                },
+                {
+                  "absender": [
+                    "Bob 1",
+                    "bob@filius.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "alice@senior.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "test3",
+                  "text": "",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": false
+                },
+                {
+                  "absender": [
+                    "Bob 1",
+                    "bob@filius.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "alice@senior.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "test bl",
+                  "text": "test bl\n",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": false
+                }
+              ],
+              "sent": [
+                {
+                  "absender": [
+                    "Alice 3",
+                    "alice@senior.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "Bob@filius.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "Beste Grüße",
+                  "text": "Hallo Bob,\n\nschön von dir zu hören.\n\nGruß\nAlice",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Alice 3",
+                    "alice@senior.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "bob@filius.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "test",
+                  "text": "test",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Alice 3",
+                    "alice@senior.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "bob@filius.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "RE: test3",
+                  "text": "\n\nBob 1 schrieb:\n> ",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Alice 3",
+                    "alice@senior.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "bob@filius.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "RE: test3",
+                  "text": "\n\nBob 1 schrieb:\n> ",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Alice 3",
+                    "alice@senior.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      "Bob 1",
+                      "bob@filius.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "RE: test bl",
+                  "text": "huhu bob!\n\nBob 1 <bob@filius.de> schrieb:\n> test bl\n> ",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Alice 3",
+                    "alice@senior.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "bob@filius.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "Hi Bob!",
+                  "text": "Hi BoB!",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                }
+              ],
               "drafts": [],
               "addressBook": [],
               "fileAccount": {
@@ -11808,7 +12238,7 @@
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
               "aktiv": true,
-              "mailDomain": "filius.de",
+              "mailDomain": "eve.de",
               "beanAccounts": [],
               "fileAccounts": []
             },
@@ -11859,9 +12289,9 @@
             "children": [
               {
                 "file": "konten.txt",
-                "type": "txt",
-                "length": 63,
-                "sha256": "e8c73d7f647fad92ef790fe273b4685b376c3ebfab403e66e2982b077eabe1bc",
+                "type": "text/txt",
+                "length": 62,
+                "sha256": "7a50237faa033c70e36719093b533794368f78a83424e7df630b1684432dc724",
                 "children": []
               }
             ]
@@ -11870,8 +12300,90 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
-              "received": [],
-              "sent": [],
+              "received": [
+                {
+                  "absender": [
+                    "Alice 3",
+                    "alice@senior.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "bob@filius.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "RE: test3",
+                  "text": "Bob 1 schrieb:\n>",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": false
+                }
+              ],
+              "sent": [
+                {
+                  "absender": [
+                    "Rechner 1",
+                    "rechner1@filius.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "rechner3@senior.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "test",
+                  "text": "test",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Bob 1",
+                    "bob@filius.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "alice@senior.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "test3",
+                  "text": "",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                },
+                {
+                  "absender": [
+                    "Bob 1",
+                    "bob@filius.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "alice@senior.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [],
+                  "betreff": "test bl",
+                  "text": "test bl",
+                  "dateReceived": "",
+                  "neu": true,
+                  "delete": false,
+                  "versendet": true
+                }
+              ],
               "drafts": [],
               "addressBook": [],
               "fileAccount": {
@@ -12060,7 +12572,61 @@
               "class": "filius.software.email.EmailServer",
               "aktiv": true,
               "mailDomain": "filius.de",
-              "beanAccounts": [],
+              "beanAccounts": [
+                {
+                  "benutzername": "bob",
+                  "passwort": "bob",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": [
+                    {
+                      "absender": [
+                        "Alice 3",
+                        "alice@senior.de"
+                      ],
+                      "empfaenger": [
+                        [
+                          "Bob 1",
+                          "bob@filius.de"
+                        ]
+                      ],
+                      "cc": [],
+                      "bcc": [],
+                      "betreff": "RE: test bl",
+                      "text": "huhu bob!\n\nBob 1 <bob@filius.de> schrieb:\n> test bl\n>\n",
+                      "dateReceived": "",
+                      "neu": true,
+                      "delete": false,
+                      "versendet": false
+                    },
+                    {
+                      "absender": [
+                        "Alice 3",
+                        "alice@senior.de"
+                      ],
+                      "empfaenger": [
+                        [
+                          null,
+                          "bob@filius.de"
+                        ]
+                      ],
+                      "cc": [],
+                      "bcc": [],
+                      "betreff": "Hi Bob!",
+                      "text": "Hi BoB!\n",
+                      "dateReceived": "",
+                      "neu": true,
+                      "delete": false,
+                      "versendet": false
+                    }
+                  ]
+                }
+              ],
               "fileAccounts": [
                 {
                   "benutzername": "bob",
@@ -12177,8 +12743,21 @@
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
               "aktiv": true,
-              "mailDomain": "filius.de",
-              "beanAccounts": [],
+              "mailDomain": "senior.de",
+              "beanAccounts": [
+                {
+                  "benutzername": "alice",
+                  "passwort": "alice",
+                  "nachname": "Nachname",
+                  "vorname": "Vorname",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": []
+                }
+              ],
               "fileAccounts": [
                 {
                   "benutzername": "alice",
@@ -12377,7 +12956,7 @@
         ]
       }
     ],
-    "sha256": "ef093757b2d0f1cbbfb2b08d1060d0192142eeb4e8dd58cc334b847bc1d12412"
+    "sha256": "5f474b24ec3cd2a206ac86bccd0adb63e3b3c24bc22060643fa434e8edbd0c0c"
   },
   "java-examples/modem_beispiel.fls": {
     "success": true,
@@ -17901,6 +18480,25 @@
                 "length": 4,
                 "sha256": "09006ade084f4668397a1e9e1d7763c683af7957e3a62e04e039425aaaeff7aa",
                 "children": []
+              },
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 63,
+                "sha256": "aacd68f7d7f3ae2430591658322c02528ad57d0c472591058c1487fa7fa94f4b",
+                "children": []
+              },
+              {
+                "directory": "mailserver",
+                "children": [
+                  {
+                    "file": "konten.txt",
+                    "type": "txt",
+                    "length": 195,
+                    "sha256": "bd5ac3dcd6cdd868c69532a8d8ffa575232a61b1b575a6e3740ecf325c86c6ab",
+                    "children": []
+                  }
+                ]
               }
             ]
           },
@@ -17928,6 +18526,212 @@
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": true
+            },
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung",
+              "received": [
+                {
+                  "absender": [
+                    "Anna",
+                    "anna@schule.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "ben@schule.de"
+                    ],
+                    [
+                      "Carla",
+                      "carla@schule.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [
+                    [
+                      null,
+                      "eva@schule.de"
+                    ]
+                  ],
+                  "betreff": "Hallo; Welt",
+                  "text": "a$b;c|d#e\nzweite Zeile",
+                  "dateReceived": "1727690000000",
+                  "neu": false,
+                  "delete": true,
+                  "versendet": false
+                }
+              ],
+              "sent": [
+                {
+                  "absender": [
+                    "Anna",
+                    "anna@schule.de"
+                  ],
+                  "empfaenger": [
+                    [
+                      null,
+                      "ben@schule.de"
+                    ],
+                    [
+                      "Carla",
+                      "carla@schule.de"
+                    ]
+                  ],
+                  "cc": [],
+                  "bcc": [
+                    [
+                      null,
+                      "eva@schule.de"
+                    ]
+                  ],
+                  "betreff": "Hallo; Welt",
+                  "text": "a$b;c|d#e\nzweite Zeile",
+                  "dateReceived": "1727690000000",
+                  "neu": false,
+                  "delete": true,
+                  "versendet": true
+                }
+              ],
+              "drafts": [
+                {
+                  "absender": [
+                    "Anna",
+                    "anna@schule.de"
+                  ],
+                  "empfaenger": [],
+                  "cc": [],
+                  "bcc": [
+                    [
+                      null,
+                      "eva@schule.de"
+                    ]
+                  ],
+                  "betreff": "",
+                  "text": "",
+                  "dateReceived": "1727690000000",
+                  "neu": false,
+                  "delete": true,
+                  "versendet": false
+                }
+              ],
+              "addressBook": [
+                [
+                  "Muster",
+                  "Anna",
+                  "Weg 1",
+                  12,
+                  20095,
+                  "Hamburg",
+                  "anna@schule.de",
+                  "040"
+                ]
+              ],
+              "fileAccount": {
+                "benutzername": "anna",
+                "passwort": "geheim",
+                "nachname": "Muster",
+                "vorname": "Anna",
+                "emailAdresse": "anna@schule.de",
+                "pop3server": "10.0.0.1",
+                "pop3port": "110",
+                "smtpserver": "10.0.0.1",
+                "smtpport": "25",
+                "nachrichten": []
+              }
+            },
+            {
+              "key": "filius.software.email.EmailServer",
+              "class": "filius.software.email.EmailServer",
+              "aktiv": true,
+              "mailDomain": "schule.de",
+              "beanAccounts": [
+                {
+                  "benutzername": "anna",
+                  "passwort": "geheim",
+                  "nachname": "Muster",
+                  "vorname": "Anna",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": [
+                    {
+                      "absender": [
+                        "Anna",
+                        "anna@schule.de"
+                      ],
+                      "empfaenger": [
+                        [
+                          null,
+                          "ben@schule.de"
+                        ],
+                        [
+                          "Carla",
+                          "carla@schule.de"
+                        ]
+                      ],
+                      "cc": [],
+                      "bcc": [
+                        [
+                          null,
+                          "eva@schule.de"
+                        ]
+                      ],
+                      "betreff": "Hallo; Welt",
+                      "text": "a$b;c|d#e\nzweite Zeile",
+                      "dateReceived": "1727690000000",
+                      "neu": false,
+                      "delete": true,
+                      "versendet": false
+                    }
+                  ]
+                }
+              ],
+              "fileAccounts": [
+                {
+                  "benutzername": "anna",
+                  "passwort": "geheim",
+                  "nachname": "Muster",
+                  "vorname": "Anna",
+                  "emailAdresse": null,
+                  "pop3server": null,
+                  "pop3port": null,
+                  "smtpserver": null,
+                  "smtpport": null,
+                  "nachrichten": [
+                    {
+                      "absender": [
+                        "Anna",
+                        "anna@schule.de"
+                      ],
+                      "empfaenger": [
+                        [
+                          null,
+                          "ben@schule.de"
+                        ],
+                        [
+                          "Carla",
+                          "carla@schule.de"
+                        ]
+                      ],
+                      "cc": [],
+                      "bcc": [
+                        [
+                          null,
+                          "eva@schule.de"
+                        ]
+                      ],
+                      "betreff": "Hallo  Welt",
+                      "text": "a$b;c|d#e\nzweite Zeile",
+                      "dateReceived": "1727690000000",
+                      "neu": true,
+                      "delete": false,
+                      "versendet": false
+                    }
+                  ]
+                }
+              ]
             },
             {
               "key": "filius.software.firewall.Firewall",
@@ -18452,6 +19256,6 @@
         ]
       }
     ],
-    "sha256": "02ee4aa05c01e48299493c0a716c1b53482c5ad88598bac548b8e8939710ea3d"
+    "sha256": "6bafaa31195ec14d35eb39bc7c785e029763bcfcf0eb097d5ed07bfe4154ce43"
   }
 }
