@@ -44,7 +44,7 @@ import {
   type RuntimeOutput,
   type ScheduledEventKind,
 } from '../src/index.js';
-import { device, letFramesArrive, link, pc, startedEngine, uuid } from './fixtures.js';
+import { device, letFramesArrive, link, loseFirst, pc, startedEngine, uuid } from './fixtures.js';
 
 const marker = (label: string): ScheduledEventKind => ({ kind: 'parityMarker', label });
 
@@ -993,6 +993,58 @@ describe('TCP sockets', () => {
     expect(engine.state.socketsById.get(socketId)?.tcpState).toBe('CLOSED');
     expect(engine.isTcpPortReserved(clientId, localPort)).toBe(false);
     expect(engine.state.packetTraces.filter((trace) => trace.detail?.includes('TCP SYN retransmission') === true)).toHaveLength(2);
+  });
+
+  it('answers a repeated SYN with its SYN+ACK once more: a lost SYN+ACK costs one attempt (Java would close)', () => {
+    const { engine, clientId, serverId } = pair(0x17f1, 0x17f2, '10.26.0');
+    loseFirst(engine, serverId, (segment) => segment.flags === (TCP_FLAG.synchronize | TCP_FLAG.acknowledgement));
+    const listenerId = engine.openTcpServerSocket(serverId, 80)!;
+    const clientSocketId = engine.openTcpClientSocket(clientId, '10.26.0.2', 80)!;
+
+    expect(engine.connectTcpWithResult(clientSocketId)).toBe('connected');
+    // The second SYN leaves a timeout after the first was handed down, its SYN+ACK comes a cable later each way.
+    expect(engine.state.currentTimeMilliseconds).toBe(3 * 2_750 + 2 * 55);
+    letFramesArrive(engine);
+    const acceptedSocketId = engine.state.tcpAcceptedSocketIdsByListenerId.get(listenerId)![0]!;
+    expect(engine.state.socketsById.get(acceptedSocketId)?.tcpState).toBe('ESTABLISHED');
+    expect(engine.state.packetTraces.filter((trace) => trace.detail?.startsWith('TCP SYN+ACK') === true).map((trace) => trace.detail)).toEqual([
+      'TCP SYN+ACK',
+      'TCP SYN+ACK retransmission attempt 2',
+    ]);
+  });
+
+  it("gives a handshake up after one timeout and closes with a FIN, sent once, then five waits", () => {
+    const { engine, clientId, serverId } = pair(0x17f5, 0x17f6, '10.27.0');
+    const listenerId = engine.openTcpServerSocket(serverId, 80)!;
+    // A SYN from the client's address, but no socket there: the SYN+ACK finds no one.
+    engine.sendIPv4Packet(clientId, {
+      identity: engine.allocatePacketIdentity(),
+      senderIPAddress: '10.27.0.1',
+      receiverIPAddress: '10.27.0.2',
+      timeToLive: 64,
+      protocol: 'tcp',
+      payload: {
+        kind: 'tcp',
+        segment: { sourcePort: 5000, destinationPort: 80, sequenceNumber: 1, acknowledgementNumber: 0, flags: TCP_FLAG.synchronize, payload: new Uint8Array() },
+      },
+    });
+    engine.handle({ type: 'advance', toMilliseconds: 60_000 });
+
+    const acceptedSocketId = engine.state.tcpAcceptedSocketIdsByListenerId.get(listenerId)![0]!;
+    const states = engine.state.packetTraces
+      .filter((trace) => trace.nodeId === serverId && trace.detail?.includes(' -> ') === true && !trace.detail.includes('LISTEN -> CLOSED') && !trace.detail.includes('CLOSED -> LISTEN'))
+      .map((trace) => [trace.timeMilliseconds, trace.detail]);
+    // The SYN arrives after ARP there and back: 165 ms.
+    expect(states).toEqual([
+      [165, 'TCP LISTEN -> SYN_RCVD'],
+      [165 + 3 * 2_750, 'TCP SYN_RCVD -> FIN_WAIT_1'],
+      [165 + 3 * 2_750 + 5 * 3 * 2_750, 'TCP FIN_WAIT_1 -> CLOSED'],
+    ]);
+    expect(engine.state.socketsById.get(acceptedSocketId)?.tcpState).toBe('CLOSED');
+    expect(engine.state.packetTraces.filter((trace) => trace.nodeId === serverId && trace.layer === 'transport' && trace.detail?.startsWith('TCP ') === true && trace.operation !== 'accepted' && trace.operation !== 'dropped').map((trace) => trace.detail)).toEqual([
+      'TCP SYN+ACK',
+      'TCP FIN',
+    ]);
   });
 
   it('drops a SYN+ACK at a listening port with no connection of its own', () => {

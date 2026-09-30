@@ -203,6 +203,17 @@ und Mitschnitt teilen `DhcpRun` und `TcpRun` in `ScenarioNetwork`.
 * `lostData`: verbunden, dann gehen alle Frames verloren
   (`Verbindung.setDrop`, wie der Paketverlust des Kerns), während der Client
   sendet; der Verlust endet, wenn `senden` scheitert.
+* `lostSynAck`: das erste SYN+ACK des Servers geht verloren.
+* `lostFin`: verbunden, der Client schließt; sein FIN geht verloren.
+* `lostLastFin`: verbunden, der Client schließt; das FIN des Servers geht
+  verloren.
+
+Einen einzelnen Frame verliert `loseFirst`: Per Reflection ersetzt es den
+Ausgangspuffer der Karte (`Port.ausgangsPuffer`) durch einen, der den ersten
+passenden Frame verwirft, statt ihn einzureihen. Das Kabel wartet am alten
+Puffer und wird dort einmal geweckt. Der Lauscher des Absenders sieht den
+Frame wie bei `setDrop` (er schreibt nach dem Einreihen); anders als dort
+belegt der Frame das Kabel nicht.
 
 Gemessen (30.09.2026, 90 %, RTT 2750 ms), was Swift anders macht:
 
@@ -220,6 +231,14 @@ Gemessen (30.09.2026, 90 %, RTT 2750 ms), was Swift anders macht:
   `connectClientMode` `closeSocket`, und die Schleife über drei Versuche
   endet (`verbinden` scheitert nach 3 RTT). Der Server-Socket wiederholt sein
   SYN+ACK nie.
+* Nach einem verlorenen SYN+ACK gibt der Server nach 3 RTT auf und schickt aus
+  `SYN_RCVD` ein FIN (`close`). In zwei von drei Läufen wartete er 6 RTT: Der
+  Vergleich `vergangen > defaultTimeout()` liegt genau auf der Grenze.
+* Ein FIN geht einmal hinaus, nie wieder. Danach wartet `close` höchstens
+  fünfmal 3 RTT; jedes ankommende Segment beendet eine Wartezeit. Dann ist
+  der Socket weg, sein Zustand bleibt aber stehen (`FIN_WAIT_1`,
+  `FIN_WAIT_2`, `LAST_ACK`). Die Gegenseite eines verlorenen FIN bleibt
+  `ESTABLISHED`.
 * Startnummern aus einem Zähler über alle TCP-Sockets (1000000, 2000000, …),
   wie im Kern; der freie Port ist zufällig.
 

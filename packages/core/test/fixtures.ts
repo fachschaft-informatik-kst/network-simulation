@@ -3,6 +3,8 @@
 
 import {
   deviceConfiguration,
+  type EthernetFrame,
+  type TcpSegment,
   NetworkRuntimeEngine,
   portSnapshot,
   topologySnapshot,
@@ -61,4 +63,24 @@ export function letFramesArrive(engine: NetworkRuntimeEngine): void {
   for (let deadlines = inFlight(); deadlines.length > 0; deadlines = inFlight()) {
     engine.handle({ type: 'advance', toMilliseconds: Math.min(...deadlines) });
   }
+}
+
+/**
+ * The first frame the node sends whose TCP segment matches is lost, as with
+ * TcpRun's loseFirst: it leaves (the sender's card shows it) and never arrives.
+ */
+export function loseFirst(engine: NetworkRuntimeEngine, nodeId: Id, which: (segment: TcpSegment) => boolean): void {
+  type Depart = (fromNodeId: Id, portId: Id, endpoint: unknown, frame: EthernetFrame) => void;
+  const target = engine as unknown as { departEthernetFrame: Depart };
+  const depart = target.departEthernetFrame.bind(engine);
+  let lost = false;
+  target.departEthernetFrame = (fromNodeId, portId, endpoint, frame) => {
+    depart(fromNodeId, portId, endpoint, frame);
+    const payload = frame.payload.kind === 'ipv4' ? frame.payload.packet.payload : undefined;
+    if (lost || fromNodeId !== nodeId || payload?.kind !== 'tcp' || !which(payload.segment)) return;
+    lost = true;
+    engine.state.pendingEvents = engine.state.pendingEvents.filter(
+      (event) => !(event.kind.kind === 'ethernetLinkDelivery' && event.kind.frame.identity === frame.identity),
+    );
+  };
 }

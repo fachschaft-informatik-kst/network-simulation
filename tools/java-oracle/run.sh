@@ -122,7 +122,7 @@ done
 
 # TCP as Java FILIUS runs it: stories of socket calls on tcp-lan's network
 # (TcpRun); frames, calls and socket states, for the core's TCP comparison.
-for run in exchange:30000 closedPort:30000 lostData:45000; do
+for run in exchange:30000 closedPort:30000 lostData:45000 lostSynAck:70000 lostFin:60000 lostLastFin:60000; do
     story="${run%%:*}"
     output="$root/packages/core/test/scenarios/tcp-java-$story.java.json"
     rm -f "$output"
