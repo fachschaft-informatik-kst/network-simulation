@@ -7,6 +7,8 @@ export const MINIMUM_SPEED_PERCENT = 1;
 export const MAXIMUM_SPEED_PERCENT = 100;
 export const DEFAULT_SPEED_PERCENT = 90;
 export const JAVA_MINIMUM_LINK_DELAY_MILLISECONDS = 5;
+/** Java's Verbindung.MAX_HOPS: the round trip time is this many cables. */
+export const JAVA_MAXIMUM_HOPS = 50;
 
 export class RuntimeSpeed {
   readonly percent: number;
@@ -23,6 +25,14 @@ export class RuntimeSpeed {
   /** How long a frame travels over one cable. */
   get linkTransmissionDelayMilliseconds(): number {
     return JAVA_MINIMUM_LINK_DELAY_MILLISECONDS * this.javaDelayFactor;
+  }
+
+  /**
+   * Java's Verbindung.holeRTT: how long an answer may take, 50 cables (2750 ms
+   * at the default 90 %). Java's RTT factor (a start option, 1 to 5) is 1.
+   */
+  get roundTripTimeMilliseconds(): number {
+    return JAVA_MAXIMUM_HOPS * this.linkTransmissionDelayMilliseconds;
   }
 
   /** A base delay scaled like a cable, or undefined past the safe integer range. */

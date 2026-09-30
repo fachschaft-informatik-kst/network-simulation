@@ -50,6 +50,11 @@ export class JavaCompatibleRandom {
     return Math.fround(this.next(24) / (1 << 24));
   }
 
+  /** Java's nextDouble (what Math.random draws): 53 random bits over 2^53. */
+  nextDouble(): number {
+    return (this.next(26) * 2 ** 27 + this.next(27)) / 2 ** 53;
+  }
+
   /** Java RIP: 30 s · (f/3 + 0.84), truncated — somewhere between 25.2 s and 35.2 s. */
   nextRipJitterMilliseconds(): number {
     const javaFloat = this.nextFloat();

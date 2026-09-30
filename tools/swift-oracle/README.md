@@ -28,7 +28,11 @@ npm test                # vergleicht mit den geschriebenen *.swift.json
   DHCP: `runDhcp` (Ergebnis der Client-Status). Szenarien können
   `dhcpServers` (Bereich, eigene Einstellungen, feste Zuordnungen) und
   `dhcpClients` angeben; das Ergebnis enthält die Gerätekonfiguration und
-  den DHCP-Zustand (Clients, Leases, Angebote, Sperrliste, Server).
+  den DHCP-Zustand (Clients, Leases, Angebote, Sperrliste, Server). Seit
+  F2.3b folgt der DHCP-Client des Kerns Java statt Swift; die vier
+  DHCP-Szenarien vergleicht `dhcpJava.test.ts` mit Java-Läufen
+  (`tools/java-oracle`, `DhcpRun`), am Swift-Ergebnis prüft der Test nur
+  noch, dass sie abweichen.
   Das Ergebnis enthält die Sockets mit der Länge ihrer Warteschlange, dem
   TCP-Zustand, dem annehmenden Socket und den Sitzungswerten.
 

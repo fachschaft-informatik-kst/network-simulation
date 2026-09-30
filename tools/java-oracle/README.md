@@ -172,3 +172,16 @@ DHCPDECLINE ab. Javas Server übergeht das DECLINE und hält die Adresse
 weiter als Angebot fest (4 RTT). Nach dem fünften Fehlversuch (Zeitablauf)
 nimmt der Client eine Link-Local-Adresse `169.254.1.x/16`: ARP-Probe, eine
 RTT warten, dann ein ARP-Reply an alle.
+
+Die RTT ist in Java nicht fest: `Verbindung.holeRTT` = 50 Kabel ×
+Verzögerung je Kabel × RTT-Faktor (Startoption, 1). Beim Anlegen des
+Fensters setzt das Hauptmenü den Regler auf 90 %, also 55 ms je Kabel und
+2750 ms RTT — so laufen die `DhcpRun`-Referenzen; gemessen sind die
+Wartezeiten 2745 bis 2751 ms. Außerdem befördert ein Java-Kabel einen Frame
+nach dem anderen (`SimplexVerbindung` schläft die Verzögerung mit gesperrtem
+Puffer): Sendet eine Karte zwei Frames direkt nacheinander, kommt der zweite
+eine Kabellänge später.
+
+Filius' Mitschnitt selbst ist dabei nicht ganz zuverlässig: Starten zwei
+Clients zugleich, fehlt auf der Karte des zweiten dessen eigenes DISCOVER
+(vier von vier Läufen von `dhcp-lan`; der Server empfängt es).
