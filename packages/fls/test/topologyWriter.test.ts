@@ -1,8 +1,8 @@
 // Every corpus file, read and written again: Java FILIUS loads the written
 // file (tools/java-oracle, written.java.json) to the same topology as the
 // original (corpus.java.json) — devices, names, positions, interfaces,
-// system software and files (without applications), cables and
-// documentation. Java against Java: no mapping of this package stands
+// system software, files and applications (without e-mail accounts,
+// messages and address books), cables and documentation. Java against Java: no mapping of this package stands
 // between the two.
 //
 // UPDATE_WRITTEN=1 writes the files to test/written/ (not checked in); the
@@ -43,10 +43,14 @@ type JavaFile = { success: boolean; nodes: JavaNode[]; cables: unknown[]; docume
 const original = JSON.parse(readFileSync(join(corpusRoot, 'corpus.java.json'), 'utf8')) as Record<string, JavaFile>;
 const written = JSON.parse(readFileSync(join(here, 'written.java.json'), 'utf8')) as Record<string, JavaFile>;
 
-/** The system software without its applications, which are a later layer. */
+/**
+ * The system software without what a later layer writes: the e-mail
+ * programs' domain, accounts, messages and address book.
+ */
 function systemOf(system: Record<string, unknown>) {
-  const { applications: _applications, ...settings } = system;
-  return settings;
+  if (system.applications === undefined) return system;
+  const applications = (system.applications as Record<string, unknown>[]).map(({ mailDomain: _domain, beanAccounts: _accounts, received: _received, sent: _sent, drafts: _drafts, addressBook: _book, ...rest }) => rest);
+  return { ...system, applications };
 }
 
 /**
@@ -136,8 +140,45 @@ const SYNTHETIC: TopologyToWrite = {
               ],
             },
             { kind: 'file', name: 'untyped', type: null, content: null, children: [] },
+            { kind: 'directory', name: 'webserver', children: [{ kind: 'file', name: 'index.html', type: 'html', content: '<p>own</p>', children: [] }] },
+            { kind: 'directory', name: 'dns', children: [{ kind: 'file', name: 'hosts', type: null, content: 'a.de. A 3600 10.0.0.1\n', children: [] }] },
           ],
         },
+        applications: [
+          {
+            key: 'filius.software.firewall.Firewall',
+            javaClass: 'filius.software.firewall.Firewall',
+            firewall: {
+              activated: false,
+              defaultPolicy: 1,
+              dropICMP: true,
+              filterSYNSegmentsOnly: false,
+              filterUdp: false,
+              rules: [{ srcIP: '10.0.0.0', srcMask: '255.0.0.0', destIP: '', destMask: '', port: 22, protocol: 6, action: 1 }],
+            },
+          },
+          { key: 'filius.software.www.WebServer', javaClass: 'filius.software.www.WebServer', isActive: true, port: 8080, useVirtualHosts: true },
+          {
+            key: 'filius.software.dns.DNSServer',
+            javaClass: 'filius.software.dns.DNSServer',
+            isActive: true,
+            port: 5353,
+            recursiveResolutionEnabled: true,
+          },
+          { key: 'filius.software.clientserver.ServerBaustein', javaClass: 'filius.software.clientserver.ServerBaustein', isActive: true, port: 7777 },
+          {
+            key: 'filius.software.clientserver.ClientBaustein',
+            javaClass: 'filius.software.clientserver.ClientBaustein',
+            targetAddress: '10.0.0.9',
+            targetPort: 7777,
+          },
+          { key: 'filius.software.dateiaustausch.PeerToPeerAnwendung', javaClass: 'filius.software.dateiaustausch.PeerToPeerAnwendung', maxPeers: 7 },
+          { key: 'filius.software.lokal.Terminal', javaClass: 'filius.software.lokal.Terminal' },
+          { key: 'filius.software.lokal.TextEditor', javaClass: 'filius.software.lokal.TextEditor' },
+          { key: 'filius.software.lokal.FileExplorer', javaClass: 'filius.software.lokal.FileExplorer' },
+          { key: 'filius.software.lokal.ImageViewer', javaClass: 'filius.software.lokal.ImageViewer' },
+          { key: 'filius.software.www.WebBrowser', javaClass: 'filius.software.www.WebBrowser' },
+        ],
       },
     },
     {
@@ -298,8 +339,35 @@ describe('a topology beyond the corpus, as Java loads it', () => {
               children: [
                 { directory: 'docs', children: [javaFile('a.txt', 'text', FILE_CONTENT), { directory: null, children: [] }] },
                 javaFile('untyped', null, null),
+                { directory: 'webserver', children: [javaFile('index.html', 'html', '<p>own</p>')] },
+                { directory: 'dns', children: [javaFile('hosts', null, 'a.de. A 3600 10.0.0.1\n')] },
+                // Made by the peer-to-peer application, whose directory the files lack.
+                { directory: 'peer2peer', children: [] },
               ],
             },
+            // In the order of Java's key.
+            applications: [
+              { key: 'filius.software.clientserver.ClientBaustein', class: 'filius.software.clientserver.ClientBaustein', zielIPAdresse: '10.0.0.9', zielPort: 7777 },
+              { key: 'filius.software.clientserver.ServerBaustein', class: 'filius.software.clientserver.ServerBaustein', aktiv: true, port: 7777 },
+              { key: 'filius.software.dateiaustausch.PeerToPeerAnwendung', class: 'filius.software.dateiaustausch.PeerToPeerAnwendung', maxTeilnehmerZahl: 7 },
+              { key: 'filius.software.dns.DNSServer', class: 'filius.software.dns.DNSServer', aktiv: true, port: 5353, recursiveResolutionEnabled: true },
+              {
+                key: 'filius.software.firewall.Firewall',
+                class: 'filius.software.firewall.Firewall',
+                activated: false,
+                defaultPolicy: 1,
+                dropICMP: true,
+                filterSYNSegmentsOnly: false,
+                filterUdp: false,
+                rules: [['10.0.0.0', '255.0.0.0', '', '', 22, 6, 1]],
+              },
+              { key: 'filius.software.lokal.FileExplorer', class: 'filius.software.lokal.FileExplorer' },
+              { key: 'filius.software.lokal.ImageViewer', class: 'filius.software.lokal.ImageViewer' },
+              { key: 'filius.software.lokal.Terminal', class: 'filius.software.lokal.Terminal' },
+              { key: 'filius.software.lokal.TextEditor', class: 'filius.software.lokal.TextEditor' },
+              { key: 'filius.software.www.WebBrowser', class: 'filius.software.www.WebBrowser' },
+              { key: 'filius.software.www.WebServer', class: 'filius.software.www.WebServer', aktiv: true, port: 8080, useVHost: true },
+            ],
           },
         },
         {

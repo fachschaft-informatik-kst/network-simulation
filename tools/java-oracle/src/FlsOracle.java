@@ -309,15 +309,20 @@ public class FlsOracle {
             settings.put("dropICMP", firewall.getDropICMP());
             settings.put("filterSYNSegmentsOnly", firewall.getFilterSYNSegmentsOnly());
             settings.put("filterUdp", firewall.getFilterUdp());
-            List<Object> rules = new ArrayList<>();
-            for (FirewallRule rule : firewall.getRuleset()) {
-                rules.add(Arrays.asList(rule.srcIP, rule.srcMask, rule.destIP, rule.destMask, rule.port,
-                        (int) rule.protocol, (int) rule.action));
-            }
-            settings.put("rules", rules);
+            settings.put("rules", firewallRules(firewall));
             json.put("firewall", settings);
         }
         return json;
+    }
+
+    /** A firewall's rules, each as source, masks, destination, port, protocol and action. */
+    static List<Object> firewallRules(Firewall firewall) {
+        List<Object> rules = new ArrayList<>();
+        for (FirewallRule rule : firewall.getRuleset()) {
+            rules.add(Arrays.asList(rule.srcIP, rule.srcMask, rule.destIP, rule.destMask, rule.port,
+                    (int) rule.protocol, (int) rule.action));
+        }
+        return rules;
     }
 
     /**
@@ -388,7 +393,7 @@ public class FlsOracle {
                 json.put("dropICMP", firewall.getDropICMP());
                 json.put("filterSYNSegmentsOnly", firewall.getFilterSYNSegmentsOnly());
                 json.put("filterUdp", firewall.getFilterUdp());
-                json.put("rules", firewall.getRuleset().size());
+                json.put("rules", firewallRules(firewall));
             }
             result.add(json);
         }

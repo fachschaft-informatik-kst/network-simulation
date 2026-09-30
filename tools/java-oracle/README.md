@@ -36,13 +36,13 @@ virtuellen Bildschirm statt „headless".
   von Router und Heimrouter, DHCP-Client und -Server, die statische
   NAT-Tabelle des Heimrouters, die Verbindung eines Modems und das
   Dateisystem (Inhalte als Länge und SHA-256, damit die Referenz klein
-  bleibt; die Dateien von Router und Heimrouter erzeugt Javas Konstruktor aus
-  eigenen Vorlagen, sie stehen nicht in der Datei) und die installierten
-  Programme eines Rechners mit ihren Einstellungen (Klassen, die Filius
+  bleibt; bei Router und Heimrouter stehen vorn die Dateien, die Javas
+  Konstruktor aus eigenen Vorlagen erzeugt, dahinter die aus der Datei) und
+  die installierten Programme eines Rechners mit ihren Einstellungen (die
+  persönliche Firewall samt Regeln) (Klassen, die Filius
   nicht mitbringt — eigene Anwendungen im Archiv unter `projekt/anwendungen`
   — fehlen, weil das Werkzeug nur `konfiguration.xml` lädt); E-Mail: Konten des Servers aus der Bean-Liste und aus `/mailserver/konten.txt` (`kontenLaden`), Ordner und Adressbuch des Clients und sein Konto aus `/konten.txt` (`laden`); Kabel (Enden als Gerät/Schnittstelle),
   Doku-Elemente.
-  Systemsoftware, Dateisysteme und Anwendungen folgen schrittweise.
 
 ## Getter-Standardwerte
 

@@ -91,7 +91,15 @@ function javaApplications(applications: FlsApplication[]): unknown[] {
             dropICMP: application.firewall.dropICMP,
             filterSYNSegmentsOnly: application.firewall.filterSYNSegmentsOnly,
             filterUdp: application.firewall.filterUdp,
-            rules: application.firewall.rules.length,
+            rules: application.firewall.rules.map((rule) => [
+              rule.srcIP,
+              rule.srcMask,
+              rule.destIP,
+              rule.destMask,
+              rule.port,
+              rule.protocol,
+              rule.action,
+            ]),
           }),
       ...(application.mailDomain === undefined
         ? {}
