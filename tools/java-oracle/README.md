@@ -98,6 +98,15 @@ passt. Je Kabel steht auch `panel`: die Geräte, zwischen denen die
 Oberfläche es zeichnet (`JCablePanel.ziel1/ziel2`) — im Korpus bei allen 183
 Kabeln die Geräte, die es verbindet.
 
+## Wie Java Base64 schreibt
+
+`Base64Cases` ruft Filius' eigenes `Base64.encodeBytes` (iHarder 2.x) auf
+Byte-Folgen von 19 Längen rund um die Zeilenlänge auf
+(`packages/fls/test/base64.java.json`). Befund: nach je 76 Zeichen ein
+`\n`, auch nach der letzten vollen Zeile, dann der aufgefüllte Rest ohne
+Umbruch. So stehen Bilder in den Dateien, auch die, die Javas Konstruktoren
+selbst anlegen.
+
 ## Was Java aus unserem XML macht
 
 `BeansDump` liest jede `*.xml` unter `packages/fls/test/beans/` mit

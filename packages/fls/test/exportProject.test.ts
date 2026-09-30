@@ -20,12 +20,14 @@ import {
   stableGeneratedMacAddress,
   type Id,
   type TopologyNode,
+  VirtualFileSystem,
 } from '@mdg-filius/core';
 import { describe, expect, it } from 'vitest';
 import {
   decodeJavaBeans,
   exportProject,
   importProject,
+  javaBase64,
   readFlsArchive,
   readTopology,
   writeFlsArchive,
@@ -66,10 +68,12 @@ const original = JSON.parse(readFileSync(join(corpusRoot, 'corpus.java.json'), '
 const exportedPath = join(here, 'exported.java.json');
 const exported = JSON.parse(readFileSync(exportedPath, 'utf8')) as Record<string, JavaFile>;
 
-/** The system software without its files and applications, later steps. */
+/** The system software without its applications, a later step; files in any order. */
 function systemOf(system: Record<string, unknown>) {
-  const { fileSystem: _files, applications: _applications, ...settings } = system;
-  return settings;
+  const { applications: _applications, ...settings } = system;
+  return settings.fileSystem === undefined || settings.fileSystem === null
+    ? settings
+    : { ...settings, fileSystem: sortedTree(settings.fileSystem as JavaTree) };
 }
 
 /** The topology of Java's view: the label's position, not its size. */
@@ -102,7 +106,15 @@ function topologyOf(view: JavaFile) {
  *    the model derives from the node's id;
  *  - modemRoles: the model keeps a pair of modems, not which one serves: the
  *    first of a pair in node order serves, the others connect. Both ways
- *    work within one project, where the client connects to localhost.
+ *    work within one project, where the client connects to localhost;
+ *  - routerFiles: the model holds no files for a router or home router; what
+ *    the file adds to the ones its constructor makes (a web server's
+ *    www.conf) is not written;
+ *  - fileTypes: a file's type follows from its kind in the model (fileType
+ *    below), not the one the file named — Java names them unevenly itself
+ *    (txt, text/txt, html, none);
+ *  - fileOrder: directories first, then by name (compared regardless of
+ *    order here).
  */
 const DEPARTURES = {
   generatedMac(view: JavaFile, macs: (string | undefined)[][]): JavaFile {
@@ -130,6 +142,25 @@ const DEPARTURES = {
       return { ...node.system, modem: { ...(node.system.modem as object), mode: serves ? 1 : 2 } };
     });
   },
+  routerFiles(view: JavaFile, added: number[]): JavaFile {
+    return mapSystems(view, (node, index) => {
+      if ((node.class !== 'Vermittlungsrechner' && node.class !== 'Gateway') || added[index] === 0) return node.system;
+      const tree = node.system.fileSystem as JavaTree;
+      return { ...node.system, fileSystem: { ...tree, children: tree.children.slice(0, tree.children.length - added[index]!) } };
+    });
+  },
+  fileTypes(view: JavaFile): JavaFile {
+    const retype = (tree: JavaTree): JavaTree => ({
+      ...tree,
+      ...('file' in tree ? { type: fileType(tree.file as string, tree.type as string | null) } : {}),
+      children: tree.children.map(retype),
+    });
+    return mapSystems(view, (node) =>
+      node.system.fileSystem === undefined || node.system.fileSystem === null
+        ? node.system
+        : { ...node.system, fileSystem: retype(node.system.fileSystem as JavaTree) },
+    );
+  },
   documentation(view: JavaFile): JavaFile {
     const items = (view.documentation as Record<string, unknown>[]).map((item) => {
       const [x, y, width, height] = item.bounds as number[];
@@ -143,6 +174,45 @@ const DEPARTURES = {
     return { ...view, documentation: sortedDocumentation(items) };
   },
 };
+
+type JavaTree = { file?: string; type?: string | null; children: JavaTree[] } & Record<string, unknown>;
+
+const IMAGE_TYPES = new Set(['png', 'jpg', 'jpeg', 'gif', 'bmp', 'image']);
+const TEXT_TYPES = new Set(['', 'text', 'txt', 'text/txt', 'html', 'htm', 'css', 'xml', 'csv', 'conf', 'log']);
+const TEXT_EXTENSIONS = new Set(['txt', 'html', 'htm', 'css', 'xml', 'csv', 'conf', 'log']);
+
+/**
+ * The type of a file in the model's kind: an image (by its type or
+ * extension) by its media type, "jpg" for JPEG; text by a known extension,
+ * else "text"; other data by its type.
+ */
+function fileType(name: string, type: string | null): string {
+  const declared = (type ?? '').trim().toLowerCase();
+  const dot = name.lastIndexOf('.');
+  const extension = dot < 0 ? '' : name.slice(dot + 1).toLowerCase();
+  if (IMAGE_TYPES.has(declared) || IMAGE_TYPES.has(extension)) {
+    const subtype = declared === 'image' || declared === '' ? (extension === '' ? 'png' : extension) : declared;
+    return subtype === 'jpeg' ? 'jpg' : subtype;
+  }
+  if (TEXT_TYPES.has(declared)) return TEXT_EXTENSIONS.has(extension) ? extension : 'text';
+  return declared;
+}
+
+/** A file tree with every directory's children in an order that does not depend on the list's. */
+function sortedTree(tree: JavaTree): JavaTree {
+  const children = tree.children.map(sortedTree);
+  return { ...tree, children: children.map((child) => JSON.stringify(child)).sort().map((text) => JSON.parse(text) as JavaTree) };
+}
+
+/** Every node's file tree as text, sorted or as it is. */
+function fileTrees(view: JavaFile, sorted: boolean): string {
+  return JSON.stringify(
+    view.nodes.map((node) => {
+      const tree = node.system.fileSystem as JavaTree | null | undefined;
+      return tree === undefined || tree === null ? null : sorted ? sortedTree(tree) : tree;
+    }),
+  );
+}
 
 function mapSystems(view: JavaFile, system: (node: JavaNode, index: number) => Record<string, unknown>): JavaFile {
   return { ...view, nodes: view.nodes.map((node, index) => ({ ...node, system: system(node, index) })) };
@@ -163,6 +233,9 @@ const departed = {
   documentation: new Set<string>(),
   switchSsid: new Set<string>(),
   modemRoles: new Set<string>(),
+  routerFiles: new Set<string>(),
+  fileTypes: new Set<string>(),
+  fileOrder: new Set<string>(),
 };
 
 describe('the editor model exported, as Java loads it', () => {
@@ -192,10 +265,14 @@ describe('the editor model exported, as Java loads it', () => {
       const source = original[name]!;
       const nodeIds = project.graph.nodes.map((node) => node.id);
       const pairs = nodeIds.map((id) => project.remoteLinkConfigurations.get(id)?.pairIdentifier);
+      // What each router's file adds to its constructor's files.
+      const added = topology.nodes.map((node) => (node.system.templateFiles === true ? (node.system.fileSystem?.children.length ?? 0) : 0));
       const steps: [keyof typeof departed, (view: JavaFile) => JavaFile][] = [
         ['generatedMac', (view) => DEPARTURES.generatedMac(view, macs)],
         ['switchSsid', (view) => DEPARTURES.switchSsid(view, nodeIds)],
         ['modemRoles', (view) => DEPARTURES.modemRoles(view, pairs)],
+        ['routerFiles', (view) => DEPARTURES.routerFiles(view, added)],
+        ['fileTypes', (view) => DEPARTURES.fileTypes(view)],
         ['documentation', (view) => DEPARTURES.documentation(view)],
       ];
       let expected = source;
@@ -207,6 +284,9 @@ describe('the editor model exported, as Java loads it', () => {
           departed[departure].add(name);
         }
         expected = next;
+      }
+      if (fileTrees(expected, true) === fileTrees(java!, true) && fileTrees(expected, false) !== fileTrees(java!, false)) {
+        departed.fileOrder.add(name);
       }
       expect(topologyOf({ ...java!, documentation: sortedDocumentation(java!.documentation) })).toEqual(topologyOf(expected));
     });
@@ -234,11 +314,48 @@ function emptyProject(): ProjectToExport {
     dhcpServerConfigurations: new Map(),
     portForwardingRowsByNodeId: new Map(),
     remoteLinkConfigurations: new Map(),
+    virtualFileSystems: new Map(),
     documentationItems: [],
   };
 }
 
 const port = (id: string) => ({ id, label: id, isOccupied: false });
+
+/** Bytes of a length: (index * 37 + 11) mod 256. */
+function bytesOf(length: number): Uint8Array {
+  return Uint8Array.from({ length }, (_, index) => (index * 37 + 11) % 256);
+}
+
+/**
+ * Nested directories, text with a known extension and without one, a PNG and
+ * a JPEG, binary data with and without a media type, 57 bytes — one line of
+ * Base64 exactly.
+ */
+function syntheticFiles(): VirtualFileSystem {
+  const files = new VirtualFileSystem();
+  files.createDirectory('/docs/deep', true);
+  files.writeTextFile('/docs/readme.txt', 'Zeile 1\r\nZeile 2');
+  files.writeTextFile('/docs/deep/notes', 'no extension');
+  files.writeTextFile('/index.HTML', '<p>upper case extension</p>');
+  files.writeImageFile('/bild.png', bytesOf(57), 'image/png');
+  files.writeImageFile('/foto.jpg', bytesOf(100), 'image/jpeg');
+  files.writeBinaryFile('/daten.bin', bytesOf(58), 'application/zip');
+  files.writeBinaryFile('/roh', bytesOf(3));
+  return files;
+}
+
+/** The files a router's or home router's constructor makes, as Java loaded them from the corpus. */
+function templateOf(javaClass: string): unknown[] {
+  const node = Object.values(original)
+    .flatMap((file) => file.nodes)
+    .find((each) => each.class === javaClass);
+  return (node!.system.fileSystem as JavaTree).children.slice(0, 1);
+}
+
+/** A file as the oracle describes it: its content's UTF-16 length and the SHA-256 of its UTF-8 bytes. */
+function javaFile(name: string, type: string | null, content: string) {
+  return { file: name, type, length: content.length, sha256: createHash('sha256').update(content, 'utf8').digest('hex'), children: [] };
+}
 
 /**
  * What the corpus lacks: a label with IP and MAC, a position between
@@ -319,6 +436,7 @@ const SYNTHETIC: ProjectToExport = {
     ],
   ]),
   portForwardingRowsByNodeId: new Map([['gw', [{ protocolValue: 'TCP', publicPortValue: '8080', lanIPAddress: '192.168.1.10', lanPortValue: '80' }]]]),
+  virtualFileSystems: new Map([['pc', syntheticFiles()]]),
   remoteLinkConfigurations: new Map([
     ['m1', { pairIdentifier: 'java-modem-port-4242', latencyMilliseconds: 20, isEnabled: true }],
     ['m2', { pairIdentifier: 'java-modem-port-4242', latencyMilliseconds: 20, isEnabled: true }],
@@ -390,6 +508,20 @@ describe('a model beyond the corpus, as Java loads it', () => {
             manualRoutes: [['10.5.0.0', '255.255.0.0', '10.0.0.254', '10.0.0.1']],
             dhcpClient: true,
             dhcpServer: JAVA_DHCP_DEFAULTS,
+            fileSystem: sortedTree({
+              directory: 'root',
+              children: [
+                {
+                  directory: 'docs',
+                  children: [{ directory: 'deep', children: [javaFile('notes', 'text', 'no extension')] }, javaFile('readme.txt', 'txt', 'Zeile 1\r\nZeile 2')],
+                },
+                javaFile('bild.png', 'png', javaBase64(bytesOf(57))),
+                javaFile('daten.bin', 'zip', javaBase64(bytesOf(58))),
+                javaFile('foto.jpg', 'jpg', javaBase64(bytesOf(100))),
+                javaFile('index.HTML', 'html', '<p>upper case extension</p>'),
+                javaFile('roh', '', javaBase64(bytesOf(3))),
+              ],
+            }),
           },
         },
         {
@@ -408,7 +540,7 @@ describe('a model beyond the corpus, as Java loads it', () => {
           useIpAsName: false,
           useMacAsName: true,
           ports: [card('10.0.0.2', '255.255.255.0', stableGeneratedMacAddress('n0'), '', '', true)],
-          system: { ssid: 'net', manualRoutes: [], dhcpClient: false, dhcpServer: JAVA_DHCP_DEFAULTS },
+          system: { ssid: 'net', manualRoutes: [], dhcpClient: false, dhcpServer: JAVA_DHCP_DEFAULTS, fileSystem: { directory: 'root', children: [] } },
         },
         {
           class: 'Vermittlungsrechner',
@@ -423,6 +555,7 @@ describe('a model beyond the corpus, as Java loads it', () => {
           ],
           system: {
             ripEnabled: true,
+            fileSystem: sortedTree({ directory: 'root', children: templateOf('Vermittlungsrechner') as JavaTree[] }),
             manualRoutes: [['10.6.0.0', '255.255.0.0', '10.1.0.2', '10.1.0.1']],
             dhcpClient: false,
             dhcpServer: JAVA_DHCP_DEFAULTS,
@@ -452,6 +585,7 @@ describe('a model beyond the corpus, as Java loads it', () => {
             card('192.168.1.1', '255.255.255.0', stableGeneratedMacAddress('g1'), '', ''),
           ],
           system: {
+            fileSystem: sortedTree({ directory: 'root', children: templateOf('Gateway') as JavaTree[] }),
             manualRoutes: [],
             dhcpClient: true,
             dhcpServer: {
@@ -497,6 +631,15 @@ const JAVA_DHCP_DEFAULTS = {
 };
 
 // ── Rules the corpus does not exercise ─────────────────────────────────────
+
+describe('javaBase64', () => {
+  // FILIUS's Base64.encodeBytes around its line length (tools/java-oracle Base64Cases).
+  const cases = JSON.parse(readFileSync(join(here, 'base64.java.json'), 'utf8')) as [number, string][];
+  it.each(cases)('encodes %i bytes as Java does', (length, java) => {
+    const bytes = Uint8Array.from({ length }, (_, index) => (index * 37 + 11) % 256);
+    expect(javaBase64(bytes)).toBe(java);
+  });
+});
 
 describe('exportProject rules', () => {
   const node = (id: string, kind: TopologyNode['kind'], ports: string[], extra: Partial<TopologyNode> = {}): TopologyNode => ({
