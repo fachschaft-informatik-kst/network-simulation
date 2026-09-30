@@ -97,10 +97,12 @@ import {
   type TopologyNode,
   type VirtualFileContent,
 } from '@mdg-filius/core';
+import { readFlsArchive } from './archive.js';
 import { dnsRecordsOf, javaHostsFileContent, readDnsHosts } from './dnsHosts.js';
+import { decodeJavaBeans } from './javabeans.js';
 import { emailClientConfiguration, emailServerConfiguration } from './importEmail.js';
 import type { FlsApplicationClass, FlsFileTree, FlsFirewall } from './systemSoftware.js';
-import type { FlsDocumentationItem, FlsInterface, FlsNode, FlsNodeClass, FlsTopology } from './topology.js';
+import { readTopology, type FlsDocumentationItem, type FlsInterface, type FlsNode, type FlsNodeClass, type FlsTopology } from './topology.js';
 
 export interface ImportedProject {
   versionLine: string | null;
@@ -132,6 +134,12 @@ export interface ImportedProject {
   simpleClientConfigurations: Map<Id, SimpleClientConfiguration>;
   /** In render order: rectangles below text, then by order. */
   documentationItems: DocumentationItem[];
+  /**
+   * The archive's entries besides the configuration — the project's own Java
+   * applications (projekt/anwendungen) — carried unchanged to the next save:
+   * they cannot run here, but must not be lost.
+   */
+  archiveEntries: ReadonlyMap<string, Uint8Array>;
   /** The topology's warnings, then this step's. */
   warnings: string[];
 }
@@ -150,7 +158,11 @@ export const NODE_KIND_OF_CLASS: Readonly<Record<FlsNodeClass, NodeKind>> = {
  * (Swift uses random UUIDs; tests pass a counter). Documentation ids are
  * derived from the item, as in Swift.
  */
-export function importProject(topology: FlsTopology, newId: () => Id): ImportedProject {
+export function importProject(
+  topology: FlsTopology,
+  newId: () => Id,
+  archiveEntries: ReadonlyMap<string, Uint8Array> = new Map(),
+): ImportedProject {
   const warnings = [...topology.warnings];
   const deviceConfigurations = new Map<Id, DeviceConfiguration>();
   const interfaceConfigurations = new Map<InterfaceKey, InterfaceConfiguration>();
@@ -236,8 +248,15 @@ export function importProject(topology: FlsTopology, newId: () => Id): ImportedP
     interfaceConfigurations,
     ...system,
     documentationItems: inDeterministicRenderOrder(documentationItems),
+    archiveEntries,
     warnings,
   };
+}
+
+/** A whole .fls: its archive, Java's view of its configuration, the editor model with the archive's other entries. */
+export function openProjectArchive(archive: Uint8Array, newId: () => Id): ImportedProject {
+  const contents = readFlsArchive(archive);
+  return importProject(readTopology(decodeJavaBeans(contents.configurationXml)), newId, contents.supplementalEntries);
 }
 
 function hostLabelPolicy(node: FlsNode): HostLabelPolicy {

@@ -30,7 +30,9 @@ import {
   exportProject,
   importProject,
   javaBase64,
+  openProjectArchive,
   readFlsArchive,
+  saveProjectArchive,
   readTopology,
   writeFlsArchive,
   type FlsFileTree,
@@ -324,10 +326,13 @@ describe('the editor model exported, as Java loads it', () => {
   for (const file of flsFiles(corpusRoot)) {
     const name = relative(corpusRoot, file);
     it(name, () => {
-      const topology = readTopology(decodeJavaBeans(readFlsArchive(new Uint8Array(readFileSync(file))).configurationXml));
-      const project = importProject(topology, counter());
+      const bytes = new Uint8Array(readFileSync(file));
+      const topology = readTopology(decodeJavaBeans(readFlsArchive(bytes).configurationXml));
+      const project = openProjectArchive(bytes, counter());
       const { topology: toWrite } = exportProject(project);
-      const archive = writeFlsArchive(new TextEncoder().encode(writeTopologyXml(toWrite)));
+      const { archive } = saveProjectArchive(project);
+      // The project's own applications, and every other entry, byte for byte.
+      expect(readFlsArchive(archive).supplementalEntries).toEqual(readFlsArchive(bytes).supplementalEntries);
       if (process.env.UPDATE_EXPORTED === '1') {
         mkdirSync(dirname(join(exportedRoot, name)), { recursive: true });
         writeFileSync(join(exportedRoot, name), archive);

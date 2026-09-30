@@ -111,11 +111,12 @@ import {
   type TopologyNode,
   type VirtualFileSystem,
 } from '@mdg-filius/core';
+import { writeFlsArchive } from './archive.js';
 import { EMAIL_CLIENT_FILE, EMAIL_SERVER_FILE, type JavaAddressEntry, type JavaContact, type JavaEmail } from './javaEmail.js';
 import { PROGRAM_OF_CLASS } from './importProject.js';
 import type { FlsApplicationClass, FlsDhcpServer, FlsFileTree, FlsFirewall } from './systemSoftware.js';
 import type { FlsDocumentationItem, FlsInterface, FlsLink, FlsNodeClass } from './topology.js';
-import type { ApplicationToWrite, NodeToWrite, SystemToWrite, TopologyToWrite } from './topologyWriter.js';
+import { writeTopologyXml, type ApplicationToWrite, type NodeToWrite, type SystemToWrite, type TopologyToWrite } from './topologyWriter.js';
 
 /** The parts of the editor model the topology is made of. */
 export interface ProjectToExport {
@@ -142,6 +143,8 @@ export interface ProjectToExport {
   readonly emailClientConfigurations: ReadonlyMap<Id, EmailClientConfiguration>;
   readonly emailServerConfigurations: ReadonlyMap<Id, EmailServerConfiguration>;
   readonly documentationItems: readonly DocumentationItem[];
+  /** The archive's other entries (the project's own applications), written unchanged. */
+  readonly archiveEntries?: ReadonlyMap<string, Uint8Array>;
 }
 
 export interface ExportedTopology {
@@ -193,6 +196,13 @@ export function exportProject(project: ProjectToExport): ExportedTopology {
     topology: { nodes, links, documentation: project.documentationItems.map(exportDocumentationItem) },
     warnings,
   };
+}
+
+/** A whole .fls: the model's configuration, as Java's view written, and the archive's other entries unchanged. */
+export function saveProjectArchive(project: ProjectToExport): { readonly archive: Uint8Array; readonly warnings: string[] } {
+  const { topology, warnings } = exportProject(project);
+  const configuration = new TextEncoder().encode(writeTopologyXml(topology));
+  return { archive: writeFlsArchive(configuration, project.archiveEntries ?? new Map()), warnings };
 }
 
 function exportNode(node: TopologyNode, project: ProjectToExport, servingModems: ReadonlySet<Id>, warnings: string[]): NodeToWrite {
