@@ -1,5 +1,12 @@
 # Java-Orakel
 
+Das Orakel misst Javas **echtes** Verhalten, Fehler eingeschlossen. Der
+TypeScript-Leser folgt Java, übernimmt aber keine Java-Fehler (Datenverlust,
+Absturz, eigene Ausgabe nicht wieder lesbar, Tippfehler, Verstoß gegen den
+Standard); jede solche Abweichung steht in den Tests namentlich mit Grund
+(`JAVA_BUGS`). Was Java selbst schreibt — der Korpus — wird exakt wie in
+Java gelesen.
+
 Java-Filius selbst liest den Korpus (`corpus/`) und schreibt, was es gefunden
 hat, nach `corpus/corpus.java.json`. **Java ist der Schiedsrichter für das
 Dateiformat** — der Swift-Leser verliert in 10 von 23 Dateien Geräte (Plan

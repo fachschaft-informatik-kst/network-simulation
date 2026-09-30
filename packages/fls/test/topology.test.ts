@@ -19,7 +19,6 @@ import {
   type FlsNodeClass,
   type FlsTopology,
   type JavaEmailAccount,
-  type JavaFailure,
 } from '../src/index.js';
 import { EXPECTED_WARNINGS } from './expectedWarnings.js';
 import { javaEmail, javaEmailAccount } from './javaEmailNames.js';
@@ -122,9 +121,8 @@ function javaApplications(applications: FlsApplication[]): unknown[] {
     }));
 }
 
-function javaFileAccounts(accounts: JavaEmailAccount[] | JavaFailure | null): unknown {
-  if (accounts === null) return null;
-  return Array.isArray(accounts) ? accounts.map(javaEmailAccount) : `!${accounts.exception}`;
+function javaFileAccounts(accounts: JavaEmailAccount[] | null): unknown {
+  return accounts === null ? null : accounts.map(javaEmailAccount);
 }
 
 /** Java's property names, as FlsOracle.java writes them. */
@@ -370,9 +368,9 @@ describe('readTopology rules', () => {
     });
   });
 
-  it('splits static DHCP assignments at Java whitespace and stops where Java throws', () => {
-    // U+3000 separates, U+00A0 does not; the third entry has no IP, so Java
-    // throws there and the fourth is never read.
+  it('splits static DHCP assignments at Java whitespace and leaves out only a broken one', () => {
+    // U+3000 separates, U+00A0 does not; the third entry has no IP. Java
+    // throws there and never reads the fourth — an error not copied.
     const { nodes, warnings } = topologyOf(`<object class="java.util.LinkedList">${nodeItem(`<object class="filius.hardware.knoten.Rechner">
         <void property="systemSoftware"><void property="DHCPServer">
           <void property="staticAssignedAddresses"><object class="java.util.ArrayList">
@@ -393,10 +391,11 @@ describe('readTopology rules', () => {
       staticAssignedAddresses: [
         { mac: '0A:00:00:00:00:01', ip: '10.0.0.1' },
         { mac: '0A:00:00:00:00:02', ip: '10.0.0.2\u00A0x' },
+        { mac: '0A:00:00:00:00:04', ip: '10.0.0.4' },
       ],
     });
     expect(warnings).toEqual([
-      'node 1: DHCPServer: static assignment "0A:00:00:00:00:03" has no MAC and IP; Java stops reading here',
+      'node 1: DHCPServer: static assignment "0A:00:00:00:00:03" has no MAC and IP, left out',
     ]);
   });
 
@@ -462,7 +461,7 @@ describe('readTopology rules', () => {
     const { nodes } = topologyOf(`<object class="java.util.LinkedList">${nodeItem(`<object class="filius.hardware.knoten.Rechner">
         <void property="systemSoftware"><void property="installierteAnwendungen">
           ${put('filius.software.email.EmailServer', `
-            <void property="mailDomain"><string>1und1.de</string></void>
+            <void property="mailDomain"><string>a_b.de</string></void>
             <void property="listeBenutzerkonten"><void method="add"><object class="filius.software.email.EmailKonto">
               <void property="benutzername"><string>bob</string></void>
               <void property="nachname"><null/></void>
@@ -473,7 +472,7 @@ describe('readTopology rules', () => {
         </void></void></object>`)}</object>`);
     const server = nodes[0]!.system.applications![0]!;
 
-    // setMailDomain keeps "filius.de" for a domain Java's pattern rejects.
+    // setMailDomain keeps "filius.de" for a domain that is not a domain name.
     expect(server).toMatchObject({ isActive: false, mailDomain: 'filius.de' });
     expect(server.beanAccounts![0]).toMatchObject({ username: 'bob', lastName: '', firstName: '' });
     expect(server.beanAccounts![0]!.messages[0]!.sender).toEqual({ name: 'Alice', mailAddress: 'alice@senior.de' });

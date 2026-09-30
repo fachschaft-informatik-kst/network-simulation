@@ -1,5 +1,5 @@
-// java.lang.String and java.util.StringTokenizer as FILIUS's text formats
-// use them — each differs from its JavaScript namesake.
+// java.lang.String as FILIUS's text formats use it - each differs from its
+// JavaScript namesake.
 
 /** `String.trim()`: every UTF-16 unit up to U+0020 off both ends. */
 export function javaTrim(text: string): string {
@@ -16,9 +16,4 @@ export function javaSplit(text: string, separator: string): string[] {
   const parts = text.split(separator);
   while (parts.length > 0 && parts[parts.length - 1] === '') parts.pop();
   return parts;
-}
-
-/** `new StringTokenizer(text, separator)`: the non-empty runs between separators. */
-export function javaTokens(text: string, separator: string): string[] {
-  return text.split(separator).filter((token) => token !== '');
 }
