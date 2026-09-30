@@ -59,14 +59,15 @@ export type BeanStatement =
   | { readonly set: string; readonly value: BeanValue }
   /** target.getP(), then the statements on its result; `as` names the result */
   | { readonly get: string; readonly statements: readonly BeanStatement[]; readonly as?: BeanReference }
-  /** target.m(args) */
-  | { readonly call: string; readonly args: readonly BeanValue[] }
+  /** target.m(args), then the statements on its result */
+  | { readonly call: string; readonly args: readonly BeanValue[]; readonly statements?: readonly BeanStatement[] }
   /** target.set(index, value) on a list */
   | { readonly setIndex: number; readonly value: BeanValue }
   /** target.get(index), then the statements on its result; `as` names the result */
   | { readonly getIndex: number; readonly statements: readonly BeanStatement[]; readonly as?: BeanReference };
 
 export const int = (value: number): BeanPrimitive => ({ kind: 'int', value });
+export const short = (value: number): BeanPrimitive => ({ kind: 'short', value });
 export const long = (value: number | bigint): BeanPrimitive => ({ kind: 'long', value });
 export const double = (value: number): BeanPrimitive => ({ kind: 'double', value });
 export const float = (value: number): BeanPrimitive => ({ kind: 'float', value });
@@ -194,12 +195,14 @@ class Writer {
     } else if ('get' in statement) {
       this.getter(`property="${escapeAttribute(statement.get)}"`, statement.statements, statement.as, depth, lines);
     } else if ('call' in statement) {
-      if (statement.args.length === 0) {
+      const inner = statement.statements ?? [];
+      if (statement.args.length === 0 && inner.length === 0) {
         lines.push(`${indent}<void method="${escapeAttribute(statement.call)}"/>`);
         return;
       }
       nested(`<void method="${escapeAttribute(statement.call)}"`, () => {
         for (const arg of statement.args) this.value(arg, depth + 1, lines);
+        for (const each of inner) this.statement(each, depth + 1, lines);
       });
     } else if ('setIndex' in statement) {
       nested(`<void index="${statement.setIndex}"`, () => this.value(statement.value, depth + 1, lines));
@@ -252,7 +255,10 @@ function sharedObjects(roots: readonly BeanValue[]): Set<BeanObject | BeanArray>
   const shared = new Set<BeanObject | BeanArray>();
   const visitStatement = (statement: BeanStatement): void => {
     if ('set' in statement || 'setIndex' in statement) visit(statement.value);
-    else if ('call' in statement) statement.args.forEach(visit);
+    else if ('call' in statement) {
+      statement.args.forEach(visit);
+      (statement.statements ?? []).forEach(visitStatement);
+    }
     else statement.statements.forEach(visitStatement);
   };
   const visit = (value: BeanValue): void => {

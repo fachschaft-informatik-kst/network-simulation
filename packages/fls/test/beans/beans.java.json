@@ -316,7 +316,7 @@
                 "string": "10.0.0.1"
               },
               "mac": {
-                "string": "8E:A8:7E:96:38:62"
+                "string": "EE:8A:4E:46:17:34"
               },
               "port": {
                 "id": 2,
@@ -332,6 +332,34 @@
           {
             "ref": 2
           }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "results.xml": {
+    "values": [
+      {
+        "id": 0,
+        "class": "java.util.HashMap",
+        "entries": [
+          [
+            {
+              "string": "key"
+            },
+            {
+              "id": 1,
+              "class": "java.util.ArrayList",
+              "items": [
+                {
+                  "string": "first"
+                },
+                {
+                  "string": "second"
+                }
+              ]
+            }
+          ]
         ]
       }
     ],

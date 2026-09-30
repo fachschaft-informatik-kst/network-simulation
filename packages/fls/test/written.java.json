@@ -24,14 +24,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFi",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -97,11 +97,11 @@
           },
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "192.168.0.11",
+            "obergrenze": "192.168.0.254",
             "gatewayip": "0.0.0.0",
-            "dnsserverip": "0.0.0.0",
+            "dnsserverip": "8.8.8.8",
             "ownSettings": false,
             "staticAssignedAddresses": []
           },
@@ -150,7 +150,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -300,14 +300,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFi",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -356,7 +356,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFi",
           "retentionTime": 300000
         }
       }
@@ -711,7 +711,7 @@
         ]
       }
     ],
-    "sha256": "b0325ccfaa0d6fbb7012be1332a66985bb408b53fabff1354e2667c3b1efebb2"
+    "sha256": "718275f0dc630c0bda82a6d5edca29686680f8723ecce85509ce3bb33d9a2d3e"
   },
   "ipad-fixtures/dns_server.fls": {
     "success": true,
@@ -1167,7 +1167,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "fa9080e5707de6f7b511f82e63496bfb1928b5d85bf3bf50b44d88aa509eeea7"
+    "sha256": "ca9505af52e19316161a7232e76572fc8a81ea9ae3aa37c20e067e96f2d20ca8"
   },
   "ipad-fixtures/zwei_rechnernetze_komplett.fls": {
     "success": true,
@@ -1539,7 +1539,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "fbbcf5fd996a17f9d443865f83232870de866ace6823aa1614ba6173bb5e39db"
+    "sha256": "fe0e282c850160c3187dbe920984ce63fa7580d4ae965ffbd5b15a43e443245e"
   },
   "java-examples/Internet_Complete_with_e-Mail_Webserver_Intranet_Portforwarding_Firewall_DHCP_EN.fls": {
     "success": true,
@@ -1573,7 +1573,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1622,7 +1622,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "[ausgeschaltet]",
           "retentionTime": 300000
         }
       },
@@ -1655,7 +1655,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1701,7 +1701,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -1788,7 +1788,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -1868,7 +1868,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -1962,7 +1962,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -2042,7 +2042,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -2115,7 +2115,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -2356,13 +2356,16 @@
           "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
-            "gatewayip": "0.0.0.0",
-            "dnsserverip": "0.0.0.0",
-            "ownSettings": false,
-            "staticAssignedAddresses": []
+            "aktiv": true,
+            "untergrenze": "10.50.50.11",
+            "obergrenze": "10.50.50.254",
+            "gatewayip": "10.0.0.1",
+            "dnsserverip": "10.0.0.1",
+            "ownSettings": true,
+            "staticAssignedAddresses": [
+              "A8:BD:04:A6:63:AD 10.10.20.11",
+              "3D:67:2A:01:2D:91 10.10.20.12"
+            ]
           }
         }
       },
@@ -2418,13 +2421,13 @@
               }
             ]
           },
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "192.168.1.11",
+            "obergrenze": "192.168.1.254",
             "gatewayip": "0.0.0.0",
-            "dnsserverip": "0.0.0.0",
+            "dnsserverip": "8.8.8.8",
             "ownSettings": false,
             "staticAssignedAddresses": []
           },
@@ -2468,7 +2471,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2502,14 +2505,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFiNetwork",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2543,14 +2546,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFiNetwork",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2584,14 +2587,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFiNetwork",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2625,14 +2628,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFiNetwork",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2681,7 +2684,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFiNetwork",
           "retentionTime": 300000
         }
       },
@@ -2747,14 +2750,76 @@
             "ownSettings": false,
             "staticAssignedAddresses": []
           },
-          "staticNAT": [],
+          "staticNAT": [
+            [
+              "TCP",
+              "80",
+              "10.0.0.1",
+              "80"
+            ]
+          ],
           "firewall": {
-            "activated": false,
+            "activated": true,
             "defaultPolicy": 0,
             "dropICMP": false,
             "filterSYNSegmentsOnly": true,
             "filterUdp": true,
-            "rules": []
+            "rules": [
+              [
+                "10.10.20.0",
+                "255.255.255.0",
+                "",
+                "",
+                -1,
+                -1,
+                1
+              ],
+              [
+                "10.50.50.0",
+                "255.255.255.0",
+                "",
+                "",
+                -1,
+                -1,
+                0
+              ],
+              [
+                "10.0.0.1",
+                "255.255.255.255",
+                "",
+                "",
+                -1,
+                -1,
+                1
+              ],
+              [
+                "",
+                "",
+                "10.0.0.1",
+                "255.255.255.255",
+                -1,
+                -1,
+                1
+              ],
+              [
+                "8.8.8.8",
+                "255.255.255.255",
+                "",
+                "",
+                -1,
+                -1,
+                1
+              ],
+              [
+                "",
+                "",
+                "42.0.0.10",
+                "255.255.255.255",
+                -1,
+                -1,
+                1
+              ]
+            ]
           }
         }
       },
@@ -2785,7 +2850,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -2862,9 +2927,9 @@
           "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "43.0.0.11",
+            "obergrenze": "43.0.0.254",
             "gatewayip": "0.0.0.0",
             "dnsserverip": "0.0.0.0",
             "ownSettings": false,
@@ -2909,7 +2974,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "[ausgeschaltet]",
           "retentionTime": 300000
         }
       }
@@ -3634,7 +3699,7 @@
         ]
       }
     ],
-    "sha256": "dad4c6f22bda84f99405a7098e63c5c7d1cc6af20dcfbb1abee30da240c715b6"
+    "sha256": "777856a436b4345deeaa73e3a1131a24d14e1d196df1a0afafaf4f71b97cccb0"
   },
   "java-examples/Internet_Komplett_mit_eMail_Webserver_Intranet_Portforwarding_Firewall_DHCP_DE.fls": {
     "success": true,
@@ -3668,7 +3733,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -3717,7 +3782,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "[ausgeschaltet]",
           "retentionTime": 300000
         }
       },
@@ -3750,7 +3815,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -3796,7 +3861,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -3883,7 +3948,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -3963,7 +4028,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -4057,7 +4122,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -4137,7 +4202,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -4210,7 +4275,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -4451,13 +4516,16 @@
           "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
-            "gatewayip": "0.0.0.0",
-            "dnsserverip": "0.0.0.0",
-            "ownSettings": false,
-            "staticAssignedAddresses": []
+            "aktiv": true,
+            "untergrenze": "10.50.50.11",
+            "obergrenze": "10.50.50.254",
+            "gatewayip": "10.0.0.1",
+            "dnsserverip": "10.0.0.1",
+            "ownSettings": true,
+            "staticAssignedAddresses": [
+              "A8:BD:04:A6:63:AD 10.10.20.11",
+              "3D:67:2A:01:2D:91 10.10.20.12"
+            ]
           }
         }
       },
@@ -4513,13 +4581,13 @@
               }
             ]
           },
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "192.168.1.11",
+            "obergrenze": "192.168.1.254",
             "gatewayip": "0.0.0.0",
-            "dnsserverip": "0.0.0.0",
+            "dnsserverip": "8.8.8.8",
             "ownSettings": false,
             "staticAssignedAddresses": []
           },
@@ -4563,7 +4631,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -4597,14 +4665,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFiNetwork",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -4638,14 +4706,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFiNetwork",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -4679,14 +4747,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFiNetwork",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -4720,14 +4788,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFiNetwork",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -4776,7 +4844,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFiNetwork",
           "retentionTime": 300000
         }
       },
@@ -4842,14 +4910,76 @@
             "ownSettings": false,
             "staticAssignedAddresses": []
           },
-          "staticNAT": [],
+          "staticNAT": [
+            [
+              "TCP",
+              "80",
+              "10.0.0.1",
+              "80"
+            ]
+          ],
           "firewall": {
-            "activated": false,
+            "activated": true,
             "defaultPolicy": 0,
             "dropICMP": false,
             "filterSYNSegmentsOnly": true,
             "filterUdp": true,
-            "rules": []
+            "rules": [
+              [
+                "10.10.20.0",
+                "255.255.255.0",
+                "",
+                "",
+                -1,
+                -1,
+                1
+              ],
+              [
+                "10.50.50.0",
+                "255.255.255.0",
+                "",
+                "",
+                -1,
+                -1,
+                0
+              ],
+              [
+                "10.0.0.1",
+                "255.255.255.255",
+                "",
+                "",
+                -1,
+                -1,
+                1
+              ],
+              [
+                "",
+                "",
+                "10.0.0.1",
+                "255.255.255.255",
+                -1,
+                -1,
+                1
+              ],
+              [
+                "8.8.8.8",
+                "255.255.255.255",
+                "",
+                "",
+                -1,
+                -1,
+                1
+              ],
+              [
+                "",
+                "",
+                "42.0.0.10",
+                "255.255.255.255",
+                -1,
+                -1,
+                1
+              ]
+            ]
           }
         }
       },
@@ -4880,7 +5010,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -4957,9 +5087,9 @@
           "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "43.0.0.11",
+            "obergrenze": "43.0.0.254",
             "gatewayip": "0.0.0.0",
             "dnsserverip": "0.0.0.0",
             "ownSettings": false,
@@ -5004,7 +5134,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "[ausgeschaltet]",
           "retentionTime": 300000
         }
       }
@@ -5687,7 +5817,7 @@
         ]
       }
     ],
-    "sha256": "710029e574fe346b4eb66ca9cde548ca372cd6ab64dd9d5d80de953bf28aa25f"
+    "sha256": "53aa09d69118faa598e136fdee9291bd7b1bc66058dd8afad22ca5af065f0679"
   },
   "java-examples/Public_and_Private_Networks_2_EN.fls": {
     "success": true,
@@ -5714,14 +5844,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFi",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5787,11 +5917,11 @@
           },
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "192.168.0.11",
+            "obergrenze": "192.168.0.254",
             "gatewayip": "0.0.0.0",
-            "dnsserverip": "0.0.0.0",
+            "dnsserverip": "8.8.8.8",
             "ownSettings": false,
             "staticAssignedAddresses": []
           },
@@ -5840,7 +5970,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -5990,14 +6120,14 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFi",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -6046,7 +6176,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "MyWiFi",
           "retentionTime": 300000
         }
       }
@@ -6401,7 +6531,7 @@
         ]
       }
     ],
-    "sha256": "b0325ccfaa0d6fbb7012be1332a66985bb408b53fabff1354e2667c3b1efebb2"
+    "sha256": "718275f0dc630c0bda82a6d5edca29686680f8723ecce85509ce3bb33d9a2d3e"
   },
   "java-examples/anwendung_komplett.fls": {
     "success": true,
@@ -6625,7 +6755,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "6ddd17df1bb154d87d63d247b490d17015bea82ab16ff8f334df97d5702c276c"
+    "sha256": "8071c9219fafecb45d1fc4484c9cd4bf58307505b2526e251c64028eb46e813f"
   },
   "java-examples/dhcp_test_scenario.fls": {
     "success": true,
@@ -6661,9 +6791,9 @@
           "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "192.168.0.100",
+            "obergrenze": "192.168.0.150",
             "gatewayip": "0.0.0.0",
             "dnsserverip": "0.0.0.0",
             "ownSettings": false,
@@ -6700,7 +6830,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -6790,7 +6920,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "71253f",
           "retentionTime": 300000
         }
       },
@@ -6823,7 +6953,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -6889,9 +7019,9 @@
           },
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "192.168.0.100",
+            "obergrenze": "192.168.0.200",
             "gatewayip": "0.0.0.0",
             "dnsserverip": "0.0.0.0",
             "ownSettings": false,
@@ -6937,7 +7067,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -7038,7 +7168,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "2dcf79c82767ed9dfba3d4be054d7c604247a02757941fbd053fb725d01f0c3b"
+    "sha256": "863f5d67e356ba363db33d31ec818fa3de17a022812644551bf0c9838d90247d"
   },
   "java-examples/dns_server.fls": {
     "success": true,
@@ -7494,7 +7624,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "fa9080e5707de6f7b511f82e63496bfb1928b5d85bf3bf50b44d88aa509eeea7"
+    "sha256": "ca9505af52e19316161a7232e76572fc8a81ea9ae3aa37c20e067e96f2d20ca8"
   },
   "java-examples/einfaches_rechnernetz_komplett.fls": {
     "success": true,
@@ -7694,9 +7824,9 @@
           "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "192.168.0.21",
+            "obergrenze": "192.168.0.29",
             "gatewayip": "0.0.0.0",
             "dnsserverip": "0.0.0.0",
             "ownSettings": false,
@@ -7774,7 +7904,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -7815,7 +7945,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -7856,7 +7986,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -7897,7 +8027,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8182,7 +8312,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "3e5ab47c056b9581d8422ddff06719c84111ff6894701bf74b166c4c010dfc29"
+    "sha256": "f8b624c4948cb85b860c3fe85ba94ec00eaacaf5d5f3f1035cfdf246d6bf410a"
   },
   "java-examples/email_komplett.fls": {
     "success": true,
@@ -8696,7 +8826,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "db96655e9ce9a17bdae05f1a2c7fef4001a70a096f6c70ced46eaed34dbe65e8"
+    "sha256": "fcc772f583aacee7b33f545e7b6b6b30eb204b2384cd6591808fe22945d539f7"
   },
   "java-examples/internetwork_komplett.fls": {
     "success": true,
@@ -8891,7 +9021,20 @@
         ],
         "system": {
           "ripEnabled": false,
-          "manualRoutes": [],
+          "manualRoutes": [
+            [
+              "141.99.1.0",
+              "255.255.255.0",
+              "141.99.2.1",
+              "141.99.2.2"
+            ],
+            [
+              "141.99.5.0",
+              "255.255.255.0",
+              "141.99.4.2",
+              "141.99.4.1"
+            ]
+          ],
           "fileSystem": {
             "directory": "root",
             "children": [
@@ -9603,7 +9746,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "1925c7dbe9f9e399fe94d8ae234e870e219a42d861c431aca9559a6f12dba06e"
+    "sha256": "b6939517e32ece3b7b93404a8489c5a0526c88fad4565e9e005f8a5090c16c12"
   },
   "java-examples/man-in-the-middle.fls": {
     "success": true,
@@ -9768,7 +9911,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "6e23d8",
           "retentionTime": 300000
         }
       },
@@ -10061,7 +10204,7 @@
         "font": null
       }
     ],
-    "sha256": "600656780750c1ba46528fb3c1188a179bc2eb478a3cdb89bd6e44f39313a9e5"
+    "sha256": "96c0d85613d78df73d34f2e3f51814672feb59d38c0e6061972ffa58126ea8ce"
   },
   "java-examples/modem_beispiel.fls": {
     "success": true,
@@ -10184,7 +10327,7 @@
         ],
         "system": {
           "modem": {
-            "mode": 2,
+            "mode": 1,
             "port": 12345,
             "ipAdresse": "localhost"
           }
@@ -10228,7 +10371,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "708dfdc16eeb2f7889a8b2cd25022ff54170ded635c5a0be10f86fe631900307"
+    "sha256": "7eff44c23697abe0e710a03074dc5412cff8e4ef0ca391292a463ae5edc66d9a"
   },
   "java-examples/multicast_server.fls": {
     "success": true,
@@ -10296,7 +10439,7 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "Filius Wi Fi",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -10337,7 +10480,7 @@
           }
         ],
         "system": {
-          "ssid": null,
+          "ssid": "Filius Wi Fi",
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -10393,8 +10536,8 @@
           {}
         ],
         "system": {
-          "ssid": null,
-          "retentionTime": 300000
+          "ssid": "Filius Wi Fi",
+          "retentionTime": 2000
         }
       }
     ],
@@ -10452,7 +10595,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "527f7e5562c63337152005a4d7b58938fb3545b455b8bd7ff8dde1bff2e6f741"
+    "sha256": "f5947a48daf5f974b2a89a7aef8b6ece8427e391bc159464c97e8528ed1d3973"
   },
   "java-examples/nat.fls": {
     "success": true,
@@ -10649,7 +10792,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "082368",
           "retentionTime": 300000
         }
       }
@@ -10708,7 +10851,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "0b1cac470c2d99365f4971c5e4016e360a091f1fbaea30efefbe49e4f9331230"
+    "sha256": "4ead19012d1bb245f5649fca807561ba8974544e720e6cb486c4b1fd9c6c82ea"
   },
   "java-examples/nat_with_mapped_port.fls": {
     "success": true,
@@ -10750,7 +10893,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "9b063a",
           "retentionTime": 300000
         }
       },
@@ -10791,7 +10934,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "a4e955",
           "retentionTime": 300000
         }
       },
@@ -10903,7 +11046,20 @@
         ],
         "system": {
           "ripEnabled": false,
-          "manualRoutes": [],
+          "manualRoutes": [
+            [
+              "141.99.1.0",
+              "255.255.255.0",
+              "141.99.2.1",
+              "141.99.2.2"
+            ],
+            [
+              "141.99.5.0",
+              "255.255.255.0",
+              "141.99.4.2",
+              "141.99.4.1"
+            ]
+          ],
           "fileSystem": {
             "directory": "root",
             "children": [
@@ -11263,7 +11419,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "8b0798",
           "retentionTime": 300000
         }
       },
@@ -11370,7 +11526,14 @@
             "ownSettings": false,
             "staticAssignedAddresses": []
           },
-          "staticNAT": [],
+          "staticNAT": [
+            [
+              "TCP",
+              "80",
+              "192.168.0.10",
+              "80"
+            ]
+          ],
           "firewall": {
             "activated": false,
             "defaultPolicy": 0,
@@ -11491,7 +11654,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "f1dc45",
           "retentionTime": 300000
         }
       }
@@ -11915,7 +12078,7 @@
         ]
       }
     ],
-    "sha256": "97a490b6cd57dd3837a7c3aee0ab616f809010885d7a4648b3614b969f993c79"
+    "sha256": "ab7d156c76685822aa799cd4a9f18c771d8f5bc236d8bbd53561d19b52b935ab"
   },
   "java-examples/private_and_public_network.fls": {
     "success": true,
@@ -11957,7 +12120,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "52fd3f",
           "retentionTime": 300000
         }
       },
@@ -11990,7 +12153,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -12031,7 +12194,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -12095,13 +12258,13 @@
               }
             ]
           },
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "192.168.0.10",
+            "obergrenze": "192.168.0.100",
             "gatewayip": "0.0.0.0",
-            "dnsserverip": "0.0.0.0",
+            "dnsserverip": "141.99.2.10",
             "ownSettings": false,
             "staticAssignedAddresses": []
           },
@@ -12153,7 +12316,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "5e7d40",
           "retentionTime": 300000
         }
       },
@@ -12188,9 +12351,9 @@
           "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "141.99.2.100",
+            "obergrenze": "141.99.2.250",
             "gatewayip": "0.0.0.0",
             "dnsserverip": "0.0.0.0",
             "ownSettings": false,
@@ -12427,7 +12590,7 @@
         ]
       }
     ],
-    "sha256": "cfb83cb1e978bef9264b3578dded0380ff0c173a06b2acb2f604a59dd46e961b"
+    "sha256": "6b97e493fb3f7bda150ae695d5adf01f3e4d90e53988ab0adb50fd9e41cb8f84"
   },
   "java-examples/private_und_public_networks_mit_provider_DE.fls": {
     "success": true,
@@ -12469,7 +12632,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "bfc600",
           "retentionTime": 300000
         }
       },
@@ -12502,7 +12665,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -12543,7 +12706,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -12607,13 +12770,13 @@
               }
             ]
           },
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "192.168.0.11",
+            "obergrenze": "192.168.0.100",
             "gatewayip": "0.0.0.0",
-            "dnsserverip": "0.0.0.0",
+            "dnsserverip": "42.0.0.2",
             "ownSettings": false,
             "staticAssignedAddresses": []
           },
@@ -12665,7 +12828,7 @@
           {}
         ],
         "system": {
-          "ssid": null,
+          "ssid": "[ausgeschaltet]",
           "retentionTime": 300000
         }
       },
@@ -12700,9 +12863,9 @@
           "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "42.0.0.11",
+            "obergrenze": "42.0.0.254",
             "gatewayip": "0.0.0.0",
             "dnsserverip": "0.0.0.0",
             "ownSettings": false,
@@ -12744,7 +12907,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -12906,7 +13069,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -13304,7 +13467,7 @@
         ]
       }
     ],
-    "sha256": "a11b38423b8c828e1164af8e04c07e4854177e890ae31ee55a5d29bb4c540aeb"
+    "sha256": "4d0a1a0da17fdc0c94f50cb941c41506f112d93645a7093533498c268a5717f0"
   },
   "java-examples/webserver.fls": {
     "success": true,
@@ -13470,7 +13633,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "9e85d436731d44c7dab1dbca44cbb7eefcd4049c6dc4c97e6b811133da6cc280"
+    "sha256": "d53de15a3b9f75a62dcd977a171b581249f4b2c0aa071b9201c9f10439ce76eb"
   },
   "java-examples/zwei_rechnernetze_komplett.fls": {
     "success": true,
@@ -13842,7 +14005,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "fbbcf5fd996a17f9d443865f83232870de866ace6823aa1614ba6173bb5e39db"
+    "sha256": "fe0e282c850160c3187dbe920984ce63fa7580d4ae965ffbd5b15a43e443245e"
   },
   "java-tests/einfaches_rechnernetz_komplett.fls": {
     "success": true,
@@ -14042,9 +14205,9 @@
           "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
+            "aktiv": true,
+            "untergrenze": "192.168.0.21",
+            "obergrenze": "192.168.0.29",
             "gatewayip": "0.0.0.0",
             "dnsserverip": "0.0.0.0",
             "ownSettings": false,
@@ -14122,7 +14285,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14163,7 +14326,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14204,7 +14367,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14245,7 +14408,7 @@
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14530,7 +14693,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "3e5ab47c056b9581d8422ddff06719c84111ff6894701bf74b166c4c010dfc29"
+    "sha256": "f8b624c4948cb85b860c3fe85ba94ec00eaacaf5d5f3f1035cfdf246d6bf410a"
   },
   "java-tests/empty.fls": {
     "success": true,
@@ -14564,22 +14727,31 @@
           }
         ],
         "system": {
-          "ssid": null,
-          "manualRoutes": [],
+          "ssid": "Lab",
+          "manualRoutes": [
+            [
+              "10.1.0.0",
+              "255.255.0.0",
+              "10.0.0.254",
+              "10.0.0.1"
+            ]
+          ],
           "fileSystem": {
             "directory": "root",
             "children": []
           },
           "applications": [],
-          "dhcpClient": false,
+          "dhcpClient": true,
           "dhcpServer": {
-            "aktiv": false,
-            "untergrenze": "0.0.0.0",
-            "obergrenze": "0.0.0.0",
-            "gatewayip": "0.0.0.0",
-            "dnsserverip": "0.0.0.0",
-            "ownSettings": false,
-            "staticAssignedAddresses": []
+            "aktiv": true,
+            "untergrenze": "10.0.0.100",
+            "obergrenze": "10.0.0.199",
+            "gatewayip": "10.0.0.254",
+            "dnsserverip": "10.0.0.53",
+            "ownSettings": true,
+            "staticAssignedAddresses": [
+              "AA:BB:CC:DD:EE:77 10.0.0.77"
+            ]
           }
         }
       },
@@ -14599,8 +14771,8 @@
           {}
         ],
         "system": {
-          "ssid": null,
-          "retentionTime": 300000
+          "ssid": "S-net",
+          "retentionTime": 1234
         }
       },
       {
@@ -14637,7 +14809,7 @@
           }
         ],
         "system": {
-          "ripEnabled": false,
+          "ripEnabled": true,
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
@@ -14674,12 +14846,49 @@
             "staticAssignedAddresses": []
           },
           "firewall": {
-            "activated": false,
-            "defaultPolicy": 0,
-            "dropICMP": false,
-            "filterSYNSegmentsOnly": true,
-            "filterUdp": true,
-            "rules": []
+            "activated": true,
+            "defaultPolicy": 1,
+            "dropICMP": true,
+            "filterSYNSegmentsOnly": false,
+            "filterUdp": false,
+            "rules": [
+              [
+                "10.0.1.0",
+                "255.255.255.0",
+                "",
+                "",
+                -1,
+                -1,
+                1
+              ],
+              [
+                "",
+                "",
+                "10.0.2.5",
+                "255.255.255.255",
+                80,
+                6,
+                0
+              ],
+              [
+                null,
+                "",
+                "",
+                "",
+                53,
+                17,
+                1
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                -1,
+                1,
+                0
+              ]
+            ]
           }
         }
       },
@@ -14698,9 +14907,9 @@
         ],
         "system": {
           "modem": {
-            "mode": 2,
-            "port": 12345,
-            "ipAdresse": "localhost"
+            "mode": 1,
+            "port": 4242,
+            "ipAdresse": "192.168.1.5"
           }
         }
       }
@@ -14755,6 +14964,6 @@
         "font": null
       }
     ],
-    "sha256": "4c35616f26ce28d77f0474aa0dab34ca71508c4c1b5636f7b38fe19f082d8e1d"
+    "sha256": "85bc2cdcc2a4f424c2f407bd6a6ba0e0ebc4495cb27b7147dae76bd720e4ad44"
   }
 }

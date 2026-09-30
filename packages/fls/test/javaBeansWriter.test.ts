@@ -82,6 +82,18 @@ const CASES: Record<string, { values: BeanValue[]; expected: unknown[] }> = {
       { class: 'java.util.HashMap', entries: [[text('key'), { int: 8 }]] },
     ],
   },
+  // A method's result changed by the statements inside its call: a map's
+  // value reached through get(key), as XMLEncoder reaches what a
+  // constructor put into a map.
+  results: {
+    values: [
+      object('java.util.HashMap', [
+        { call: 'put', args: ['key', list('java.util.ArrayList', ['first'])] },
+        { call: 'get', args: ['key'], statements: [{ call: 'add', args: ['second'] }] },
+      ]),
+    ],
+    expected: [{ class: 'java.util.HashMap', entries: [[text('key'), items('java.util.ArrayList', [text('first'), text('second')])]] }],
+  },
   shared: {
     values: [list('java.util.LinkedList', [inner, other, inner, other]), file, file],
     expected: [
