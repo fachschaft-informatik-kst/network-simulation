@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { javaIpCheck, javaParseInt } from '../src/javaIp.js';
+import { javaIpCheck, javaParseInt } from '@mdg-filius/core';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const measured = JSON.parse(readFileSync(join(here, 'ip-check.java.json'), 'utf8')) as [string, string | null][];

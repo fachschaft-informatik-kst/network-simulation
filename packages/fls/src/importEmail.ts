@@ -24,7 +24,7 @@ import {
   type EmailServerConfiguration,
 } from '@mdg-filius/core';
 import { addressEntry, type JavaEmail, type JavaEmailAccount, type JavaRecipient } from './javaEmail.js';
-import { javaParseInt } from './javaIp.js';
+import { javaParseInt } from '@mdg-filius/core';
 import type { FlsApplication } from './systemSoftware.js';
 
 type Warn = (message: string) => void;

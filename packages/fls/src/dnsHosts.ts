@@ -14,9 +14,8 @@
 // both wrong; see isDomainName), the type A, MX or NS is read in any case
 // (RFC 4343), and a negative TTL is invalid (RFC 2181).
 
-import type { DnsResourceRecord } from '@mdg-filius/core';
+import { javaIpCheck, javaParseInt, type DnsResourceRecord } from '@mdg-filius/core';
 import { javaFileContent } from './javaFileSystem.js';
-import { javaIpCheck, javaParseInt } from './javaIp.js';
 import { javaTrim } from './javaString.js';
 import type { FlsFileTree } from './systemSoftware.js';
 

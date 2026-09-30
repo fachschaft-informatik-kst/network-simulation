@@ -4,8 +4,9 @@
 //     "Deterministic runtime engine"                   (lines ~984–1284)
 //     "Ethernet, ARP, IPv4, and ICMP packet runtime"   (lines ~1284–3585,
 //       without remote link, wireless and gateway NAT; with the firewall)
-//     "UDP sockets and Router RIP"                    (lines ~4472–5187, the
-//       UDP sockets; RIP not yet)
+//     "UDP sockets and Router RIP"                    (lines ~4472–5187; RIP
+//       after Java's filius.software.rip: expiry checked at the beacon, a
+//       random of its own per router, any source port)
 //     "Java-compatible TCP sockets"                   (lines ~5187–5913; the
 //       timing and closing after Java's TCPSocket, measured with Java
 //       FILIUS: 3 round trips per attempt and for TIME_WAIT, the other end
@@ -42,7 +43,7 @@
 // advance the virtual clock inside the call, exactly as the Swift port does.
 //
 // Not ported yet — each place throws NotPortedError instead of guessing:
-// gateway NAT, RIP routing, remote links.
+// gateway NAT, remote links.
 
 import { compareIds, type Id } from '../ids.js';
 import { isPcClassEndpoint, stableGeneratedMacAddress } from '../model/node.js';
@@ -64,7 +65,8 @@ import {
   firewallConfiguration,
   interfaceKey,
 } from './config.js';
-import { maskAddress, parseIPv4, sameSubnet } from './ipv4.js';
+import { formatIPv4, maskAddress, parseIPv4, sameSubnet } from './ipv4.js';
+import { javaIpCheck, javaParseInt } from '../util/javaIp.js';
 import {
   forwardingClone,
   icmpMessage,
@@ -449,6 +451,83 @@ export const UDP_EPHEMERAL_PORT_LOWER_BOUND = 49_152;
 export const UDP_EPHEMERAL_PORT_UPPER_BOUND_EXCLUSIVE = 65_535;
 export const RIP_DESTINATION_PORT = 520;
 export const RIP_SOURCE_PORT = 521;
+/** RIPTable: 16 hops is unreachable, a beacon every 30 s (drawn 25.2–35.2 s), a learned route lasts 75 s. */
+export const RIP_INFINITY = 16;
+export const RIP_TIMEOUT_MILLISECONDS = 75_000;
+export const RIP_FIRST_BEACON_DELAY_MILLISECONDS = 1_000;
+
+/** RIPMessage: the sender's interface address, its first address, infinity, the timeout, its routes. */
+interface RipMessage {
+  readonly ipAddress: string;
+  readonly publicIPAddress: string;
+  readonly infinity: number;
+  readonly timeoutMilliseconds: number;
+  readonly routes: RipMessageRoute[];
+}
+
+interface RipMessageRoute {
+  readonly network: string;
+  readonly mask: string;
+  readonly hops: number;
+}
+
+/**
+ * RIPMessage.addRoute: a network goes in once. Java keeps the fewer hops of
+ * the two; only a router's own networks can be in its table twice (two
+ * interfaces in one network), both with hop count 0.
+ */
+function addRipMessageRoute(message: RipMessage, route: RipMessageRoute): void {
+  if (!message.routes.some((each) => each.network === route.network && each.mask === route.mask)) message.routes.push(route);
+}
+
+/** RIPMessage.toString: four lines, then a line `network mask hops` per route. */
+function encodeRipMessage(message: RipMessage): string {
+  return [
+    message.ipAddress,
+    message.publicIPAddress,
+    String(message.infinity),
+    String(message.timeoutMilliseconds),
+    ...message.routes.map((route) => `${route.network} ${route.mask} ${route.hops}`),
+  ].join('\n');
+}
+
+/**
+ * RIPMessage(String): undefined where Java throws. Java's split drops the
+ * empty lines at the end; a route line's first three fields count, split at
+ * each space.
+ */
+function decodeRipMessage(text: string): RipMessage | undefined {
+  const lines = text.split('\n');
+  while (lines.length > 0 && lines[lines.length - 1] === '') lines.pop();
+  if (lines.length < 4) return undefined;
+  const ipAddress = javaIpCheck(lines[0]!);
+  const publicIPAddress = javaIpCheck(lines[1]!);
+  const infinity = javaParseInt(lines[2]!);
+  const timeoutMilliseconds = javaParseInt(lines[3]!);
+  if (ipAddress === null || publicIPAddress === null || infinity === undefined || timeoutMilliseconds === undefined) return undefined;
+  if (timeoutMilliseconds <= 0 || infinity <= 0) return undefined;
+  const routes: RipMessageRoute[] = [];
+  for (const line of lines.slice(4)) {
+    const fields = line.split(' ');
+    while (fields.length > 0 && fields[fields.length - 1] === '') fields.pop();
+    if (fields.length < 3) return undefined;
+    const network = javaIpCheck(fields[0]!);
+    const mask = javaIpCheck(fields[1]!);
+    const hops = javaParseInt(fields[2]!);
+    if (network === null || mask === null || hops === undefined || hops < 0) return undefined;
+    routes.push({ network, mask, hops });
+  }
+  return { ipAddress, publicIPAddress, infinity, timeoutMilliseconds, routes };
+}
+
+/** The seed of a router's RIP random: the scenario's, mixed with the router's id (FNV-1a). */
+export function ripSeed(seed: bigint | number, nodeId: Id): bigint {
+  let hash = 0x811c_9dc5;
+  for (let index = 0; index < nodeId.length; index += 1) {
+    hash = Math.imul(hash ^ nodeId.charCodeAt(index), 0x0100_0193) >>> 0;
+  }
+  return BigInt(seed) ^ 0x5249_5000n ^ BigInt(hash);
+}
 
 /** Swift's deterministicSocketID: the sequence number as the UUID's last twelve hex digits. */
 export function deterministicSocketId(sequence: number): Id {
@@ -483,6 +562,8 @@ export interface RuntimeState {
   dhcpServerSocketIdsByNodeId: Map<Id, Id>;
   /** Each DNS server's socket on port 53. */
   dnsServerSocketIdsByNodeId: Map<Id, Id>;
+  /** Each RIP router's table (RIPTable.routes): its networks, then what it learned. */
+  ripTablesByNodeId: Map<Id, RouteRow[]>;
   dhcpClientStatusesByNodeId: Map<Id, DhcpClientStatus>;
   dhcpClientContextsByNodeId: Map<Id, DhcpClientContext>;
   nextSocketSequenceNumber: number;
@@ -521,6 +602,7 @@ function initialState(seed: bigint): RuntimeState {
     dhcpLastOfferedAddressByServerNodeId: new Map(),
     dhcpServerSocketIdsByNodeId: new Map(),
     dnsServerSocketIdsByNodeId: new Map(),
+    ripTablesByNodeId: new Map(),
     dhcpClientStatusesByNodeId: new Map(),
     dhcpClientContextsByNodeId: new Map(),
     nextSocketSequenceNumber: 1,
@@ -629,6 +711,8 @@ export class NetworkRuntimeEngine {
   /** ARP lookups waiting for their answer (Java: a thread in holeARPTabellenEintrag). */
   private arpLookups: ArpLookup[] = [];
   private nextArpLookupId = 1;
+  /** Per RIP router: its random for the beacon's pauses and its sockets (RIPBeacon, RIPServer). */
+  private ripRoutersByNodeId = new Map<Id, { readonly random: JavaCompatibleRandom; readonly beaconSocketId: Id; readonly serverSocketId: Id }>();
   /** DNS queries waiting for their answer, by the socket they were sent from. */
   private dnsQueriesBySocketId = new Map<Id, (response: DnsMessage | undefined) => void>();
   /** Per node and kind (`nodeId/udp`, `nodeId/icmp`, …). */
@@ -704,7 +788,7 @@ export class NetworkRuntimeEngine {
         this.dnsIdRandom = new JavaCompatibleRandom(seed ^ 0x444e_5349n);
         this.isProcessingScheduledEvents = false;
         this.cableBusyUntilByPort.clear();
-        this.initializeRipState();
+        this.initializeRipState(seed);
         this.initializeDhcpState();
         this.initializeDnsState();
         this.initializeNatState();
@@ -733,6 +817,8 @@ export class NetworkRuntimeEngine {
         state.tcpAcceptedSocketIdsByListenerId.clear();
         this.clearDhcpState();
         state.dnsServerSocketIdsByNodeId.clear();
+        state.ripTablesByNodeId.clear();
+        this.ripRoutersByNodeId.clear();
         state.firewallDecisions = [];
         return [this.output({ type: 'stopped' })];
       }
@@ -756,10 +842,6 @@ export class NetworkRuntimeEngine {
         this.recordCompatibilityTrace(input.operation);
         return [this.output({ type: 'compatibilityOperationRecorded', operation: input.operation })];
     }
-  }
-
-  nextRipJitterMilliseconds(): number {
-    return this.random.nextRipJitterMilliseconds();
   }
 
   allocateFrameIdentity(): number {
@@ -836,14 +918,12 @@ export class NetworkRuntimeEngine {
         const [event] = this.stateValue.pendingEvents.splice(nextEventIndex, 1) as [ScheduledEvent];
         this.stateValue.currentTimeMilliseconds = event.deadlineMilliseconds;
         this.ageAllSwitchSatEntries();
-        this.expireRipRoutes();
         this.processScheduledRuntimeEvent(event.kind);
         outputs.push(this.output({ type: 'fired', event }));
       }
 
       this.stateValue.currentTimeMilliseconds = targetTimeMilliseconds;
       this.ageAllSwitchSatEntries();
-      this.expireRipRoutes();
       outputs.push(
         this.output({ type: 'advanced', fromMilliseconds: startTime, toMilliseconds: targetTimeMilliseconds }),
       );
@@ -905,7 +985,8 @@ export class NetworkRuntimeEngine {
       case 'parityMarker':
         return;
       case 'ripBeacon':
-        throw new NotPortedError('RIP beacons');
+        this.sendRipBeacon(kind.nodeId);
+        return;
       case 'dhcpClientStart':
         this.runDhcpClient(kind.nodeId);
         return;
@@ -1213,13 +1294,6 @@ export class NetworkRuntimeEngine {
 
   /** Into the queue of every UDP socket on the destination port, which then answers to the sender. */
   private deliverUdp(packet: IPv4Packet, datagram: UdpDatagram, nodeId: Id, networkInterface: NetworkInterface): void {
-    if (
-      datagram.destinationPort === RIP_DESTINATION_PORT &&
-      datagram.sourcePort === RIP_SOURCE_PORT &&
-      this.isRipEnabledRouter(nodeId)
-    ) {
-      throw new NotPortedError('RIP advertisements');
-    }
     this.processDhcpDatagram(packet, datagram, nodeId, networkInterface);
     const state = this.stateValue;
     const matching = [...state.socketsById.values()]
@@ -1246,6 +1320,7 @@ export class NetworkRuntimeEngine {
     });
     if (datagram.destinationPort === DHCP_CLIENT_PORT && this.readDhcpResponse(nodeId)) this.advanceDhcpClient(nodeId);
     if (datagram.destinationPort === DNS_PORT) this.serveDnsQueries(nodeId);
+    if (datagram.destinationPort === RIP_DESTINATION_PORT) this.serveRipMessages(nodeId);
     for (const socket of matching) {
       if (!this.dnsQueriesBySocketId.has(socket.id)) continue;
       const received = this.receiveUdp(socket.id);
@@ -2212,11 +2287,200 @@ export class NetworkRuntimeEngine {
 
   // ── Later slices hook in here ────────────────────────────────────────────
 
-  private initializeRipState(): void {
-    // RIP (F2): builds the per-router tables and schedules the first beacons.
-    for (const node of this.stateValue.topologySnapshot.nodes) {
-      if (this.isRipEnabledRouter(node.id)) throw new NotPortedError('RIP');
+  /**
+   * Java's router with RIP switched on (VermittlungsrechnerBetriebssystem
+   * .starten): a route of hop count 0 to each of its networks that never
+   * expires, the server on port 520, the beacon on 521, its first a second
+   * after the start. Java draws the beacon's pauses from a new Random per
+   * router; the core seeds it from the scenario and the router.
+   */
+  private initializeRipState(seed: bigint): void {
+    const state = this.stateValue;
+    state.ripTablesByNodeId.clear();
+    this.ripRoutersByNodeId.clear();
+    for (const node of state.topologySnapshot.nodes) {
+      if (!this.isRipEnabledRouter(node.id)) continue;
+      state.ripTablesByNodeId.set(
+        node.id,
+        this.networkInterfaces(node.id).flatMap((networkInterface) => {
+          const address = parseIPv4(networkInterface.ipAddress);
+          const mask = parseIPv4(networkInterface.subnetMask);
+          if (address === undefined || mask === undefined) return [];
+          return [
+            {
+              destinationNetwork: formatIPv4(maskAddress(address, mask)),
+              subnetMask: networkInterface.subnetMask,
+              nextHop: networkInterface.ipAddress,
+              interfaceIPAddress: networkInterface.ipAddress,
+              origin: 'connected' as const,
+              isEditable: false,
+              metric: 0,
+            },
+          ];
+        }),
+      );
+      const serverSocketId = this.bindUdpSocket(node.id, { localPort: RIP_DESTINATION_PORT });
+      const beaconSocketId = this.bindUdpSocket(node.id, {
+        localPort: RIP_SOURCE_PORT,
+        remoteIPAddress: LIMITED_BROADCAST_IP_ADDRESS,
+        remotePort: RIP_DESTINATION_PORT,
+      });
+      if (serverSocketId === undefined || beaconSocketId === undefined) continue;
+      this.ripRoutersByNodeId.set(node.id, { random: new JavaCompatibleRandom(ripSeed(seed, node.id)), beaconSocketId, serverSocketId });
+      this.schedule(state.currentTimeMilliseconds + RIP_FIRST_BEACON_DELAY_MILLISECONDS, { kind: 'ripBeacon', nodeId: node.id });
     }
+  }
+
+  /**
+   * RIPBeacon.announce, one round: learned routes past their time get hop
+   * count 16 (RIPTable.check — only here, not when they expire), the table
+   * goes out on every interface, the next round comes 25.2 to 35.2 s later.
+   */
+  private sendRipBeacon(nodeId: Id): void {
+    const router = this.ripRoutersByNodeId.get(nodeId);
+    const table = this.stateValue.ripTablesByNodeId.get(nodeId);
+    if (router === undefined || table === undefined) return;
+    const now = this.stateValue.currentTimeMilliseconds;
+    this.stateValue.ripTablesByNodeId.set(
+      nodeId,
+      table.map((route) =>
+        route.expiresAtMilliseconds !== undefined && route.expiresAtMilliseconds < now ? { ...route, metric: RIP_INFINITY } : route,
+      ),
+    );
+    this.advertiseRipRoutes(nodeId, router.beaconSocketId);
+    this.scheduleRipBeacon(nodeId, now + router.random.nextRipJitterMilliseconds());
+  }
+
+  /** One pending beacon per router, the earlier one wins (Java: setNextBeacon, then notify). */
+  private scheduleRipBeacon(nodeId: Id, deadlineMilliseconds: number): void {
+    const state = this.stateValue;
+    const pending = state.pendingEvents.filter((event) => event.kind.kind === 'ripBeacon' && event.kind.nodeId === nodeId);
+    if (pending.some((event) => event.deadlineMilliseconds <= deadlineMilliseconds)) return;
+    state.pendingEvents = state.pendingEvents.filter((event) => !(event.kind.kind === 'ripBeacon' && event.kind.nodeId === nodeId));
+    this.schedule(deadlineMilliseconds, { kind: 'ripBeacon', nodeId });
+  }
+
+  /**
+   * RIPBeacon.broadcast: per interface a message from its address (the
+   * socket bound to it) to 255.255.255.255:520, with every route that does
+   * not go out on that interface (split horizon).
+   */
+  private advertiseRipRoutes(nodeId: Id, socketId: Id): void {
+    const table = this.stateValue.ripTablesByNodeId.get(nodeId) ?? [];
+    const interfaces = this.networkInterfaces(nodeId);
+    const publicIPAddress = interfaces[0]?.ipAddress;
+    if (publicIPAddress === undefined) return;
+    for (const networkInterface of interfaces) {
+      const message: RipMessage = {
+        ipAddress: networkInterface.ipAddress,
+        publicIPAddress,
+        infinity: RIP_INFINITY,
+        timeoutMilliseconds: RIP_TIMEOUT_MILLISECONDS,
+        routes: [],
+      };
+      for (const route of table) {
+        if (route.interfaceIPAddress === networkInterface.ipAddress) continue;
+        addRipMessageRoute(message, { network: route.destinationNetwork, mask: route.subnetMask, hops: route.metric ?? RIP_INFINITY });
+      }
+      const socket = this.stateValue.socketsById.get(socketId);
+      if (socket === undefined) return;
+      this.stateValue.socketsById.set(socketId, { ...socket, localIPAddress: networkInterface.ipAddress });
+      this.recordTrace({
+        nodeId,
+        interfaceId: networkInterface.portId,
+        direction: 'outbound',
+        layer: 'application',
+        operation: 'sent',
+        detail: `RIP advertisement routes=${message.routes.length}`,
+      });
+      this.sendUdp(socketId, new TextEncoder().encode(encodeRipMessage(message)));
+    }
+  }
+
+  /** RIPServerMitarbeiter.verarbeiteNachricht for every message on the server's socket. */
+  private serveRipMessages(nodeId: Id): void {
+    const router = this.ripRoutersByNodeId.get(nodeId);
+    if (router === undefined) return;
+    for (let received = this.receiveUdp(router.serverSocketId); received !== undefined; received = this.receiveUdp(router.serverSocketId)) {
+      const message = decodeRipMessage(new TextDecoder().decode(received.datagram.payload));
+      if (message !== undefined) this.learnRipRoutes(nodeId, message);
+    }
+  }
+
+  /**
+   * A neighbour's table: each route one hop further (16 at most), taken
+   * when it is new, shorter, or from the router the route already goes
+   * through; a new route or a longer one from there sends the table at once.
+   * Messages from an address in none of the router's networks, or from its
+   * own, are ignored.
+   */
+  private learnRipRoutes(nodeId: Id, message: RipMessage): void {
+    const state = this.stateValue;
+    const interfaceIPAddress = this.networkInterfaces(nodeId).find((each) => sameSubnet(each.ipAddress, message.ipAddress, each.subnetMask))?.ipAddress;
+    if (interfaceIPAddress === undefined || interfaceIPAddress === message.ipAddress) return;
+    const table = [...(state.ripTablesByNodeId.get(nodeId) ?? [])];
+    const expiresAtMilliseconds = state.currentTimeMilliseconds + message.timeoutMilliseconds;
+    let announce = false;
+    for (const entry of message.routes) {
+      const hops = entry.hops >= message.infinity || entry.hops + 1 >= RIP_INFINITY ? RIP_INFINITY : entry.hops + 1;
+      const index = table.findIndex((route) => route.destinationNetwork === entry.network && route.subnetMask === entry.mask);
+      const route = table[index];
+      if (route !== undefined) {
+        const routeHops = route.metric ?? RIP_INFINITY;
+        if (route.nextHop !== message.ipAddress && routeHops <= hops) continue;
+        let { nextHop, interfaceIPAddress: routeInterface } = route;
+        if (routeHops > hops) {
+          nextHop = message.ipAddress;
+          routeInterface = interfaceIPAddress;
+        } else if (routeHops < hops) {
+          announce = true;
+        }
+        table[index] = { ...route, nextHop, interfaceIPAddress: routeInterface, metric: hops, expiresAtMilliseconds };
+      } else if (hops < RIP_INFINITY) {
+        table.push({
+          destinationNetwork: entry.network,
+          subnetMask: entry.mask,
+          nextHop: message.ipAddress,
+          interfaceIPAddress,
+          origin: 'rip',
+          isEditable: false,
+          metric: hops,
+          expiresAtMilliseconds,
+        });
+        announce = true;
+      }
+    }
+    state.ripTablesByNodeId.set(nodeId, table);
+    if (announce) this.scheduleRipBeacon(nodeId, state.currentTimeMilliseconds);
+  }
+
+  /**
+   * Weiterleitungstabelle.determineRouteFromDynamicRoutingTable: of the routes
+   * with fewer than 16 hops that hold the address, the one with the fewest,
+   * then the longest mask; to the address itself when it lies in the
+   * interface's network, else to the route's next router.
+   */
+  private ripRouteForPacket(nodeId: Id, targetIPAddress: string): PacketRoute {
+    const target = parseIPv4(targetIPAddress);
+    if (target === undefined) return { type: 'unavailable' };
+    let selected: RouteRow | undefined;
+    let selectedHops = RIP_INFINITY - 1;
+    let selectedMask = -1;
+    for (const route of this.stateValue.ripTablesByNodeId.get(nodeId) ?? []) {
+      const destination = parseIPv4(route.destinationNetwork);
+      const mask = parseIPv4(route.subnetMask);
+      const hops = route.metric ?? RIP_INFINITY;
+      if (destination === undefined || mask === undefined || destination !== maskAddress(target, mask)) continue;
+      if (selectedHops < hops) continue;
+      if (selectedHops > hops || selectedMask < mask) {
+        selected = route;
+        selectedHops = hops;
+        selectedMask = mask;
+      }
+    }
+    const egress = this.networkInterfaces(nodeId).find((candidate) => candidate.ipAddress === selected?.interfaceIPAddress);
+    if (selected === undefined || egress === undefined) return { type: 'unavailable' };
+    return { type: 'egress', interface: egress, nextHop: sameSubnet(egress.ipAddress, targetIPAddress, egress.subnetMask) ? targetIPAddress : selected.nextHop };
   }
 
   private clearDhcpState(): void {
@@ -2918,10 +3182,6 @@ export class NetworkRuntimeEngine {
     if (this.stateValue.topologySnapshot.nodes.some((node) => node.kind === 'gateway')) {
       throw new NotPortedError('gateway NAT');
     }
-  }
-
-  private expireRipRoutes(): void {
-    // RIP (F2): marks timed-out learned routes with metric infinity.
   }
 
   private isRipEnabledRouter(nodeId: Id): boolean {
@@ -4066,7 +4326,7 @@ export class NetworkRuntimeEngine {
     if (targetIPAddress === LOCALHOST_IP_ADDRESS) return { type: 'local', interface: interfaces[0] };
     const local = interfaces.find((candidate) => candidate.ipAddress === targetIPAddress);
     if (local !== undefined) return { type: 'local', interface: local };
-    if (this.isRipEnabledRouter(nodeId)) throw new NotPortedError('RIP routing');
+    if (this.isRipEnabledRouter(nodeId)) return this.ripRouteForPacket(nodeId, targetIPAddress);
     if (preferredInterfaceId !== undefined) {
       const preferred = interfaces.find((candidate) => candidate.portId === preferredInterfaceId);
       if (preferred !== undefined && sameSubnet(preferred.ipAddress, targetIPAddress, preferred.subnetMask)) {

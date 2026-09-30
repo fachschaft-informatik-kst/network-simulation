@@ -18,7 +18,7 @@
 //    mask, upper-cased MAC).
 
 import { isJavaObject, isUnresolved, listItems, simpleClassName, type JavaObject, type JavaValue } from './javabeans.js';
-import { javaIpCheck } from './javaIp.js';
+import { javaIpCheck } from '@mdg-filius/core';
 import { readSystemSoftware, type FlsSystemSoftware } from './systemSoftware.js';
 
 export type FlsNodeClass = 'Rechner' | 'Notebook' | 'Switch' | 'Vermittlungsrechner' | 'Gateway' | 'Modem';
