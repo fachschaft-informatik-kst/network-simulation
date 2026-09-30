@@ -8,8 +8,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import type { FlsFileTree } from '../src/index.js';
-import { dnsRecordsOf, javaHostsFileContent, readJavaDnsHosts } from '../src/dnsHosts.js';
+import { dnsRecordsOf, readJavaDnsHosts } from '../src/dnsHosts.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 type Row = [string, string, number, string];
@@ -184,26 +183,5 @@ describe('the records Java answers', () => {
     const warnings: string[] = [];
     expect(modelRows(String.raw`www.filius.de A 3600 .1.2.3`, warnings)).toEqual([]);
     expect(warnings).toEqual(["DNS record 'www.filius.de A .1.2.3' has no usable IPv4 address, left out (it stays in /dns/hosts)"]);
-  });
-});
-
-describe('javaHostsFileContent', () => {
-  const file = (name: string, content: string | null): FlsFileTree => ({ kind: 'file', name, type: 'text', content, children: [] });
-  const directory = (name: string, ...children: FlsFileTree[]): FlsFileTree => ({ kind: 'directory', name, children });
-
-  it('finds /dns/hosts ignoring case, as Java does', () => {
-    expect(javaHostsFileContent(directory('root', directory('DNS', file('Hosts', 'x'))))).toBe('x');
-    expect(javaHostsFileContent(directory('root', directory('dns', file('ho\u017Fts', 'long s'))))).toBe('long s');
-  });
-
-  it('takes the first match in preorder, and nothing when that is a directory', () => {
-    expect(javaHostsFileContent(directory('root', directory('dns', file('hosts', 'first')), directory('DNS', file('hosts', 'second'))))).toBe('first');
-    expect(javaHostsFileContent(directory('root', directory('dns', directory('hosts'), file('HOSTS', 'later'))))).toBeUndefined();
-  });
-
-  it('is undefined without the file, and empty for a file without content', () => {
-    expect(javaHostsFileContent(undefined)).toBeUndefined();
-    expect(javaHostsFileContent(directory('root', file('hosts', 'x')))).toBeUndefined();
-    expect(javaHostsFileContent(directory('root', directory('dns', file('hosts', null))))).toBe('');
   });
 });

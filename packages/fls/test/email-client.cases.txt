@@ -1,0 +1,16 @@
+mail.gmx.de;mail.gmx.de;110;25;herbert;herbert1234;Schmidt;Herbert;herbert@gmx.de
+mail.gmx.de;mail.gmx.de;110;25;herbert;herbert1234;Schmidt;Herbert;herbert@gmx.de\u000A
+a;a;110;25;first;p;L;F;first@x\u000Ab;b;110;25;second;p;L;F;second@x\u000A
+a;a;110;25;first;p;L;F;first@x\u000Abroken\u000A
+
+\u000A
+\u000A\u000A\u000A
+a;b;110;25;u;p;L;F;\u000A
+a;b;110;25;u;p;L;F;u@x;extra\u000A
+a;b;110;25;u;p;L;F;u@x\u000D\u000A
+a;;110;25;u;p;;;u@x\u000A
+a;b;110;25;u;p;L;F;u@x\u000A\u000A\u000A
+\u000Aa;b;110;25;u;p;L;F;u@x
+ a ; b ;x;y; u ; p ; L ; F ; u@x \u000A
+;;;;;;;;
+;;;;;;;;x

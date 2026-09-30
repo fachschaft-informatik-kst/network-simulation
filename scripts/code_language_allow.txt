@@ -32,3 +32,27 @@ packages/fls/::adresse
 packages/fls/::ziel
 packages/fls/::teilnehmer
 packages/fls/::zahl
+# Property and method names of Java FILIUS's e-mail classes (EmailKonto:
+# benutzername, passwort, nachname, vorname, smtpserver, smtpport, nachrichten;
+# Email: absender, empfaenger, betreff, neu, versendet; EmailAnwendung:
+# empfangene/gesendete/erstellte Nachrichten; EmailServer.kontenLaden), as the
+# Java oracle writes them; our types call them username, password, lastName,
+# firstName, smtpServer, smtpPort, messages, sender, to, subject, isNew,
+# isSent, received, sent and drafts.
+packages/fls/::benutzername
+packages/fls/::passwort
+packages/fls/::nachname
+packages/fls/::vorname
+packages/fls/::smtpserver
+packages/fls/::smtpport
+packages/fls/::nachrichten
+packages/fls/::absender
+packages/fls/::empfaenger
+packages/fls/::betreff
+packages/fls/::neu
+packages/fls/::versendet
+packages/fls/::empfangene
+packages/fls/::gesendete
+packages/fls/::erstellte
+packages/fls/::konten
+packages/fls/::laden
