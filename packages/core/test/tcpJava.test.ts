@@ -11,9 +11,6 @@
 // client draws differs (Java's random, the engine's seed); it is compared as
 // "client". Times count from the client's SYN.
 //
-// The engine's calls block on its virtual clock one after the other, where
-// Java's server answers in a thread of its own: the server's answer starts
-// when the client's send returns, one cable's delay later than in Java.
 
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -26,6 +23,10 @@ import type { Scenario } from './scenario.js';
 const scenarioDirectory = join(dirname(fileURLToPath(import.meta.url)), 'scenarios');
 
 const STATE_UNSEEN_MILLISECONDS = 20;
+// The engine's calls block one after the other: in exchange, the server's
+// answer starts when the client's send returns, and the client closes when
+// the server's send returns — two cables' delay each, later than in Java.
+const STATE_TOLERANCE_MILLISECONDS = 250;
 const SERVER = '00000000-0000-0000-0000-000000000101';
 const CLIENT = '00000000-0000-0000-0000-000000000102';
 const OTHER_CLIENT = '00000000-0000-0000-0000-000000000103';
@@ -109,7 +110,7 @@ function expectSameStates(label: string, actual: [number, string][], expected: [
   for (const [time, state] of expected) {
     const index = actual.findIndex(([, each], candidate) => candidate >= next && each === state);
     expect(index, `${label}: ${state} (Java at ${time} ms)`).toBeGreaterThanOrEqual(0);
-    expect(Math.abs(actual[index]![0] - time), `${label}: time of ${state}`).toBeLessThanOrEqual(GAP_TOLERANCE_MILLISECONDS);
+    expect(Math.abs(actual[index]![0] - time), `${label}: time of ${state}`).toBeLessThanOrEqual(STATE_TOLERANCE_MILLISECONDS);
     matched.add(index);
     next = index + 1;
   }

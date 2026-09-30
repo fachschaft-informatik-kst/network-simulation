@@ -33,7 +33,10 @@ npm test                # vergleicht mit den geschriebenen *.swift.json
   DHCP-Szenarien vergleicht `dhcpJava.test.ts` mit Java-Läufen
   (`tools/java-oracle`, `DhcpRun`), am Swift-Ergebnis prüft der Test nur
   noch, dass sie abweichen. Ebenso seit F2.3c die drei TCP-Szenarien
-  (`tcpJava.test.ts`, `TcpRun`).
+  (`tcpJava.test.ts`, `TcpRun`). Seit F2.3d befördert ein Kabel des Kerns
+  einen Frame nach dem anderen wie Java; der Swift-Vergleich startet die
+  Engine mit `swiftCables` (alle Frames zugleich, wie Swift) und prüft so
+  alles andere weiter Spur für Spur.
   Das Ergebnis enthält die Sockets mit der Länge ihrer Warteschlange, dem
   TCP-Zustand, dem annehmenden Socket und den Sitzungswerten.
 
