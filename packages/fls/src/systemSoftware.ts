@@ -11,11 +11,12 @@
 // table (port forwarding) and a modem's connection settings.
 // Java counterparts as well: filius.software.dhcp.DHCPServer, ModemFirmware.
 //
-// And the file system of a PC or notebook: Java's tree of
-// DefaultMutableTreeNodes, a directory's user object its name, a file's a
-// filius.software.system.Datei. Routers and home routers have files too, but
-// Java's constructor makes them from its own templates (the start page of
-// the firewall's web interface); they are not in the file.
+// And the file system: Java's tree of DefaultMutableTreeNodes, a
+// directory's user object its name, a file's a filius.software.system.Datei.
+// A PC's or notebook's constructor leaves the root empty. A router's or home
+// router's makes files from its own templates (the start page of the
+// firewall's web interface), which are not in the file; what the file adds
+// to that root (a web server's www.conf) comes after them.
 //
 // Checked against Java (corpus.java.json, `system`). Applications are a
 // later layer.
@@ -198,8 +199,17 @@ export interface FlsSystemSoftware {
   modem?: FlsModem;
   /** Rechner, Notebook: the installed applications, in the file's order. */
   applications?: FlsApplication[];
-  /** Rechner, Notebook: the root directory (named "root" by Java's constructor). */
+  /**
+   * Every node with an IP stack: the root directory (named "root" by Java's
+   * constructor) as the file has it. A router's or home router's holds only
+   * what the file adds to the constructor's, see `templateFiles`.
+   */
   fileSystem?: FlsFileTree;
+  /**
+   * Vermittlungsrechner, Gateway: whether the files the constructor makes
+   * stay in front of the file's — false when the file sets a root of its own.
+   */
+  templateFiles?: boolean;
 }
 
 type Warn = (message: string) => void;
@@ -230,6 +240,10 @@ export function readSystemSoftware(device: JavaObject, javaClass: FlsNodeClass, 
     case 'Gateway':
     case 'Modem':
       break;
+  }
+  if (javaClass === 'Vermittlungsrechner' || javaClass === 'Gateway') {
+    result.fileSystem = fileSystem(value('dateisystem'), warn);
+    result.templateFiles = constructedRoot(value('dateisystem'));
   }
   if (javaClass !== 'Switch' && javaClass !== 'Modem') {
     result.manualRoutes = manualRoutes(value('weiterleitungstabelle'), warn);
@@ -343,10 +357,21 @@ function applications(map: JavaValue | undefined, root: FlsFileTree, warn: Warn)
  * file makes with `new DefaultMutableTreeNode()` has no user object.
  */
 function fileSystem(system: JavaValue | undefined, warn: Warn): FlsFileTree {
-  const at = (property: string) => (isJavaObject(system) ? system.properties.get(property) : undefined);
-  const root = at('root') ?? at('arbeitsVerzeichnis');
+  const root = fileSystemRoot(system);
   if (root === undefined) return { kind: 'directory', name: 'root', children: [] };
   return fileTreeNode(root, true, warn);
+}
+
+function fileSystemRoot(system: JavaValue | undefined): JavaValue | undefined {
+  const at = (property: string) => (isJavaObject(system) ? system.properties.get(property) : undefined);
+  return at('root') ?? at('arbeitsVerzeichnis');
+}
+
+/** Whether the root is the one the constructor made: none set, or reached through the getter. */
+function constructedRoot(system: JavaValue | undefined): boolean {
+  if (system !== undefined && !(isJavaObject(system) && system.fromGetter)) return false;
+  const root = fileSystemRoot(system);
+  return root === undefined || (isJavaObject(root) && root.fromGetter);
 }
 
 function fileTreeNode(node: JavaValue, constructorRoot: boolean, warn: Warn): FlsFileTree {

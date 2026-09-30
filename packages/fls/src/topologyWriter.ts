@@ -12,8 +12,9 @@
 // are set through getters. A router's or home router's firewall is reached
 // the way XMLEncoder reaches it: through the web server's `konfig` plug-in,
 // which holds the same object (its key among the installed applications
-// differs: Firewall on a router, NatGateway on a home router). Files and
-// applications are later layers.
+// differs: Firewall on a router, NatGateway on a home router). Files are
+// added to the constructor's root, as XMLEncoder adds them — on a router
+// after the files its constructor makes. Applications are a later layer.
 //
 // Checked by Java: every corpus file, read and written again, loads in Java
 // FILIUS to the same topology and system software (topologyWriter.test.ts,
@@ -31,14 +32,14 @@ import {
   type BeanValue,
   short,
 } from './javaBeansWriter.js';
-import type { FlsFirewall, FlsSystemSoftware } from './systemSoftware.js';
+import type { FlsFileTree, FlsFirewall, FlsSystemSoftware } from './systemSoftware.js';
 import type { FlsDocumentationItem, FlsInterface, FlsLink, FlsNode, FlsNodeClass } from './topology.js';
 
 /** The version line of the files this writer makes: the format of FILIUS 2.14. */
 export const WRITTEN_VERSION_LINE = 'Filius version: 2.14.0 (mdg-filius)';
 
-/** The system software's settings; its files and applications are later layers. */
-export type SystemToWrite = Omit<FlsSystemSoftware, 'fileSystem' | 'applications'>;
+/** The system software's settings and files; its applications are a later layer. */
+export type SystemToWrite = Omit<FlsSystemSoftware, 'applications'>;
 
 export type NodeToWrite = Pick<
   FlsNode,
@@ -165,6 +166,7 @@ function systemStatements(system: SystemToWrite, javaClass: FlsNodeClass): BeanS
       ],
     });
   }
+  if (system.fileSystem !== undefined) statements.push(fileSystemStatement(system.fileSystem, system.templateFiles !== false));
   if (system.dhcpServer !== undefined) {
     const server = system.dhcpServer;
     statements.push({
@@ -203,6 +205,35 @@ function systemStatements(system: SystemToWrite, javaClass: FlsNodeClass): BeanS
   // SwitchFirmware.setSSID, Betriebssystem.setSsid.
   if (system.ssid !== undefined) statements.push({ set: javaClass === 'Switch' ? 'SSID' : 'ssid', value: system.ssid });
   return statements;
+}
+
+/**
+ * The file system: the root's children added to the constructor's root
+ * (named "root", empty on a PC or notebook), or a root of its own that
+ * replaces it with the files a router's constructor makes. `arbeitsVerzeichnis`
+ * is the property Java writes; `root` names the same field.
+ */
+function fileSystemStatement(root: FlsFileTree, constructedRoot: boolean): BeanStatement {
+  if (!constructedRoot) return { get: 'dateisystem', statements: [{ set: 'arbeitsVerzeichnis', value: treeNode(root) }] };
+  const statements: BeanStatement[] = [];
+  if (!(root.kind === 'directory' && root.name === 'root')) statements.push({ set: 'userObject', value: userObject(root) });
+  statements.push(...childStatements(root));
+  return { get: 'dateisystem', statements: [{ get: 'arbeitsVerzeichnis', statements }] };
+}
+
+function childStatements(tree: FlsFileTree): BeanStatement[] {
+  return tree.children.map((child) => ({ call: 'add', args: [treeNode(child)] }));
+}
+
+/** A DefaultMutableTreeNode; one of another kind than directory or file is written without a user object. */
+function treeNode(tree: FlsFileTree): BeanObject {
+  return object('javax.swing.tree.DefaultMutableTreeNode', childStatements(tree), tree.kind === 'other' ? [] : [userObject(tree)]);
+}
+
+/** A directory's name, or a file as `new Datei(name, typ, inhalt)`. */
+function userObject(tree: FlsFileTree): BeanValue {
+  if (tree.kind === 'file') return object('filius.software.system.Datei', [], [tree.name, tree.type, tree.content]);
+  return tree.kind === 'directory' ? tree.name : null;
 }
 
 /** A LinkedList of String arrays: routes, static NAT. */

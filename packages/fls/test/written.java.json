@@ -222,7 +222,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 538,
+                    "sha256": "1966c377d3651754cfc513da8f425ec0e943e6cc5e8f7112aa06102e21eb0775",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -263,7 +283,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 36,
+                    "sha256": "c4f62d9c112a0def5f67e6b803e8a55886a46712b52bfb73941e12f2f8a63c59",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -711,7 +744,7 @@
         ]
       }
     ],
-    "sha256": "718275f0dc630c0bda82a6d5edca29686680f8723ecce85509ce3bb33d9a2d3e"
+    "sha256": "f3e4412bc98f0e9a830351c0ee7e3602f42d3afeb9f089d55466920857f054af"
   },
   "ipad-fixtures/dns_server.fls": {
     "success": true,
@@ -783,7 +816,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 84,
+                    "sha256": "84d02c9a311e5cc7d1c45f3da3f30331903e8f8fc6c45e0d8a2500d393a6adb9",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -824,7 +870,31 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "7d56103add4688141350c5901c1c9bb2c9495a054531b71a32cc9f96aed4ef45",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -906,7 +976,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 47,
+                    "sha256": "d6fcb4528251a65a261ddefad36602c40aa55574cdb88d711a8955d999f2473a",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -988,7 +1071,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 68,
+                    "sha256": "2f916dbcb3ff8d29840ee37fe341fd8d323960526e0c891128963217d4039e53",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -1029,7 +1125,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 34,
+                    "sha256": "fdba09cf276c8c66cf4676b2c5b741075268911b5ebac2c384c187a6f7137282",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -1167,7 +1276,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "ca9505af52e19316161a7232e76572fc8a81ea9ae3aa37c20e067e96f2d20ca8"
+    "sha256": "be1b914f699d28779ff0d5dc4d180e64dca9f3613b75f87626a7677a823b4525"
   },
   "ipad-fixtures/zwei_rechnernetze_komplett.fls": {
     "success": true,
@@ -1280,7 +1389,51 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 33,
+                    "sha256": "3d801783d135a0e42a61ecbba025a318f92c79945e0ca7ae6ea54698b6f5e917",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "156dfa798344ce7f75e3f40ab416c5e2c994c68a110cec5c8d686c31a403f10b",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": [
+                  {
+                    "file": "vhosts",
+                    "type": null,
+                    "length": 52,
+                    "sha256": "528219400a878871604b1ed891f8926fcf142fbaa329722d1b6fcec159c54241",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -1362,7 +1515,39 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "7d56103add4688141350c5901c1c9bb2c9495a054531b71a32cc9f96aed4ef45",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": [
+                  {
+                    "file": "vhosts",
+                    "type": null,
+                    "length": 50,
+                    "sha256": "49583d26538d3b0a66f4332e97ffeaeee1b91c4199dc44deaaa5f1e40ffc6089",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -1424,6 +1609,18 @@
                     "type": "png",
                     "length": 8397,
                     "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": [
+                  {
+                    "file": "vhosts",
+                    "type": null,
+                    "length": 50,
+                    "sha256": "49583d26538d3b0a66f4332e97ffeaeee1b91c4199dc44deaaa5f1e40ffc6089",
                     "children": []
                   }
                 ]
@@ -1539,7 +1736,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "fe0e282c850160c3187dbe920984ce63fa7580d4ae965ffbd5b15a43e443245e"
+    "sha256": "ece4089025f0c4c1e7ee39fef5b8fbcc62239a8a32e57c505f83750fc5c8e936"
   },
   "java-examples/Internet_Complete_with_e-Mail_Webserver_Intranet_Portforwarding_Firewall_DHCP_EN.fls": {
     "success": true,
@@ -1570,7 +1767,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 84,
+                "sha256": "011c91d5e632db92ddd42ddf351d2741a99be3410f76b6528fbeca029ce90ab5",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -1652,7 +1857,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 88,
+                "sha256": "f4692cfecba61e6a4f0c6db1009cf76756d0a0239b1d2ca4ab5bd95693c3d63f",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -1724,6 +1937,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -1811,6 +2028,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -1891,6 +2112,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -1985,6 +2210,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -2065,6 +2294,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -2138,6 +2371,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -2187,7 +2424,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 214,
+                    "sha256": "8c8286bc4ce20a063fd6bcea621c7e576ec1b55b172c3f33d226be0d34cb32a4",
+                    "children": []
+                  },
+                  {
+                    "file": "restored-1770036475063",
+                    "type": "text",
+                    "length": 215,
+                    "sha256": "024f81af0105fc629070ef4c3de21426c0e37cac4a415c1cb3ad01edf726e8ab",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -2228,7 +2485,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 500,
+                    "sha256": "94fc9cc5ea871634a045e3e2c01838796d4623ec4488ea23cff50e949c2929b4",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -2269,7 +2546,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "mailserver",
+                "children": [
+                  {
+                    "file": "konten.txt",
+                    "type": "txt",
+                    "length": 90,
+                    "sha256": "378f8265131d36031047d7918f0e5931c746c52bea39758143f7a42ed16cc379",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -2310,7 +2600,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "mailserver",
+                "children": [
+                  {
+                    "file": "konten.txt",
+                    "type": "txt",
+                    "length": 46,
+                    "sha256": "d860c7be31f9fa05c689eba6f5b527371e3c81de5e54aa93719a09decd44fb93",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -2351,7 +2654,39 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 502,
+                    "sha256": "742fcdde965a05cb80624374067cab0560a9196d224d97d5e7ab9bae6c507127",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 33,
+                    "sha256": "5f8235d016bcc8024b554ec91df22ec0bebab7f799fc6009bbd34073224c87d4",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -2468,7 +2803,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 78,
+                "sha256": "37acca898f0c5587824be7fe2ea7ca4771976a2a16b90dc262531126d4970437",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -2509,7 +2852,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 81,
+                "sha256": "cd35dc5dacfe0681c4ca63b0930d64586328f35313bfd207fe90c9647361de63",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -3699,7 +4050,7 @@
         ]
       }
     ],
-    "sha256": "777856a436b4345deeaa73e3a1131a24d14e1d196df1a0afafaf4f71b97cccb0"
+    "sha256": "daf5209b27f4adb4aa634bfb7900caf54a370d366626b7b20c1c5fc71499388f"
   },
   "java-examples/Internet_Komplett_mit_eMail_Webserver_Intranet_Portforwarding_Firewall_DHCP_DE.fls": {
     "success": true,
@@ -3730,7 +4081,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 81,
+                "sha256": "cd35dc5dacfe0681c4ca63b0930d64586328f35313bfd207fe90c9647361de63",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -3812,7 +4171,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 85,
+                "sha256": "584f97b2108104e758f2896f914a8c02f91bedc28dc4d762714596c116c853c5",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -3884,6 +4251,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -3971,6 +4342,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -4051,6 +4426,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -4145,6 +4524,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -4225,6 +4608,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -4298,6 +4685,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -4347,7 +4738,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 210,
+                    "sha256": "609f4ac4d06ac54a04b080458b83ed7ee2f523807ffa2bf9a64849117c921368",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -4388,7 +4792,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 500,
+                    "sha256": "94fc9cc5ea871634a045e3e2c01838796d4623ec4488ea23cff50e949c2929b4",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -4429,7 +4853,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "mailserver",
+                "children": [
+                  {
+                    "file": "konten.txt",
+                    "type": "txt",
+                    "length": 88,
+                    "sha256": "d5eef2ffc8970f093433912ff9ef74e0b0d166310d9ed56f5f4f8ff3ed7c97e6",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -4470,7 +4907,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "mailserver",
+                "children": [
+                  {
+                    "file": "konten.txt",
+                    "type": "txt",
+                    "length": 45,
+                    "sha256": "63cba5c91ef0bc92aec8c3c5b800397a59f4959dde5a818dde9abd8ab37946b6",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -4511,7 +4961,39 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 518,
+                    "sha256": "534e5a8f60e38149d47c863b4b7c143ade68a31744a44e02ed1e770f9e7a7b3f",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 33,
+                    "sha256": "5f8235d016bcc8024b554ec91df22ec0bebab7f799fc6009bbd34073224c87d4",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -4628,7 +5110,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 75,
+                "sha256": "6d8585e1f74b612e758505a156694dfb412b842bdc28e8ed3841199a3970682c",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -4669,7 +5159,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 81,
+                "sha256": "cd35dc5dacfe0681c4ca63b0930d64586328f35313bfd207fe90c9647361de63",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -5817,7 +6315,7 @@
         ]
       }
     ],
-    "sha256": "53aa09d69118faa598e136fdee9291bd7b1bc66058dd8afad22ca5af065f0679"
+    "sha256": "a92858c7e050434ad977fc018922439ed1b5a2fef161befbf79caaa430fbd403"
   },
   "java-examples/Public_and_Private_Networks_2_EN.fls": {
     "success": true,
@@ -6042,7 +6540,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 538,
+                    "sha256": "1966c377d3651754cfc513da8f425ec0e943e6cc5e8f7112aa06102e21eb0775",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -6083,7 +6601,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 36,
+                    "sha256": "c4f62d9c112a0def5f67e6b803e8a55886a46712b52bfb73941e12f2f8a63c59",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -6531,7 +7062,7 @@
         ]
       }
     ],
-    "sha256": "718275f0dc630c0bda82a6d5edca29686680f8723ecce85509ce3bb33d9a2d3e"
+    "sha256": "f3e4412bc98f0e9a830351c0ee7e3602f42d3afeb9f089d55466920857f054af"
   },
   "java-examples/anwendung_komplett.fls": {
     "success": true,
@@ -6755,7 +7286,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "8071c9219fafecb45d1fc4484c9cd4bf58307505b2526e251c64028eb46e813f"
+    "sha256": "0a7d6ed55a5770fd76015b7e29c43122a64971153bf6f88503140a39d08eb416"
   },
   "java-examples/dhcp_test_scenario.fls": {
     "success": true,
@@ -7168,7 +7699,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "863f5d67e356ba363db33d31ec818fa3de17a022812644551bf0c9838d90247d"
+    "sha256": "5b6c8f0ef9ff86ac3c2646ad17c451ef8dfc801420d8fe550ac0f33dd2a94169"
   },
   "java-examples/dns_server.fls": {
     "success": true,
@@ -7240,7 +7771,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 84,
+                    "sha256": "84d02c9a311e5cc7d1c45f3da3f30331903e8f8fc6c45e0d8a2500d393a6adb9",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -7281,7 +7825,31 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "7d56103add4688141350c5901c1c9bb2c9495a054531b71a32cc9f96aed4ef45",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -7363,7 +7931,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 47,
+                    "sha256": "d6fcb4528251a65a261ddefad36602c40aa55574cdb88d711a8955d999f2473a",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -7445,7 +8026,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 68,
+                    "sha256": "2f916dbcb3ff8d29840ee37fe341fd8d323960526e0c891128963217d4039e53",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -7486,7 +8080,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 34,
+                    "sha256": "fdba09cf276c8c66cf4676b2c5b741075268911b5ebac2c384c187a6f7137282",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -7624,7 +8231,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "ca9505af52e19316161a7232e76572fc8a81ea9ae3aa37c20e067e96f2d20ca8"
+    "sha256": "be1b914f699d28779ff0d5dc4d180e64dca9f3613b75f87626a7677a823b4525"
   },
   "java-examples/einfaches_rechnernetz_komplett.fls": {
     "success": true,
@@ -7819,7 +8426,65 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 615,
+                    "sha256": "c7682b3a9758588021d73ec7a01769c1a3056b666a252822ecaea18514b6e784",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  },
+                  {
+                    "file": "800px-Loewe_3.JPG",
+                    "type": "image",
+                    "length": 117116,
+                    "sha256": "04d6353a6e750e8af80058fc299ebaaf85a14d740eaa7c19b5db8b42e9000f9d",
+                    "children": []
+                  },
+                  {
+                    "file": "meine-seite.html",
+                    "type": "text",
+                    "length": 121,
+                    "sha256": "3f9f9a107b72e97f97671f00232db9ab60e96859d6be66553faf329b64136427",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": [
+                  {
+                    "file": "vhosts",
+                    "type": null,
+                    "length": 52,
+                    "sha256": "528219400a878871604b1ed891f8926fcf142fbaa329722d1b6fcec159c54241",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 64,
+                    "sha256": "94c7a19c36a5e11af62ffba031840ce9c238231f18f1e999f1a908b3956540aa",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -8312,7 +8977,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "f8b624c4948cb85b860c3fe85ba94ec00eaacaf5d5f3f1035cfdf246d6bf410a"
+    "sha256": "1358ba3d271cf02c256e9fa77058ac30494375cb7443e0c4a8d5cb46ee80bdeb"
   },
   "java-examples/email_komplett.fls": {
     "success": true,
@@ -8343,7 +9008,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "7d56103add4688141350c5901c1c9bb2c9495a054531b71a32cc9f96aed4ef45",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -8384,7 +9069,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 82,
+                "sha256": "db07ea20f140dc28e0c08d4379c3745c527012935d14b006c481c4e66db101b9",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -8425,7 +9118,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 82,
+                "sha256": "46fda62f5183c745e1ea1fc627511761a3532c6240a70230b8d2b7c022fad134",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -8466,7 +9167,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 82,
+                "sha256": "a1d89620fc770742f30003283d9db30a2993b0f22eb53eed5bfb9fd38bb5514b",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -8507,7 +9216,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 82,
+                "sha256": "0884e1ff30882ed87c758e949b05df36a3c38f8af9a2461d449517f143eeb92b",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -8589,7 +9306,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 173,
+                    "sha256": "597ad9f41447233f8bb178a0ade919345ac79dbb599d748abea2564b496193eb",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -8630,7 +9360,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "mailserver",
+                "children": [
+                  {
+                    "file": "konten.txt",
+                    "type": "txt",
+                    "length": 92,
+                    "sha256": "0899cce8e063b7287c0b73b011adf1e02bfab11e834765b3e6d43ebf3a37d478",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -8671,7 +9414,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "mailserver",
+                "children": [
+                  {
+                    "file": "konten.txt",
+                    "type": "txt",
+                    "length": 92,
+                    "sha256": "bb3604ef16c2182b5097e628624b62e95c4872b45ffecba550e983cef5b066ab",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -8826,7 +9582,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "fcc772f583aacee7b33f545e7b6b6b30eb204b2384cd6591808fe22945d539f7"
+    "sha256": "f201d1a5e06d4972d417f05d09a5da7053efd0c16f60d15be1aad3e582df6059"
   },
   "java-examples/internetwork_komplett.fls": {
     "success": true,
@@ -9219,7 +9975,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 33,
+                    "sha256": "6d4d6e43368e520d27734832db0ba83ba078865398d0ee6c57b3345a733b66ba",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -9301,7 +10070,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "7d56103add4688141350c5901c1c9bb2c9495a054531b71a32cc9f96aed4ef45",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -9383,7 +10172,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "7d56103add4688141350c5901c1c9bb2c9495a054531b71a32cc9f96aed4ef45",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -9746,7 +10555,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "b6939517e32ece3b7b93404a8489c5a0526c88fad4565e9e005f8a5090c16c12"
+    "sha256": "3a779fd246d0d48a318a8cd0a05acc48b005a2a041fdbc1ec0b35a1d69f5f348"
   },
   "java-examples/man-in-the-middle.fls": {
     "success": true,
@@ -9777,7 +10586,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 71,
+                "sha256": "2bc178b534af284e8e997b2306c83630e4eca07bf5ffcd110e6de9725c103a4f",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -9818,7 +10635,39 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 82,
+                "sha256": "46fda62f5183c745e1ea1fc627511761a3532c6240a70230b8d2b7c022fad134",
+                "children": []
+              },
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 144,
+                    "sha256": "15be56da82ced21860c3c859f7d615a2e0e2393ddba8823fb603958ee875cd4e",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "mailserver",
+                "children": [
+                  {
+                    "file": "konten.txt",
+                    "type": "txt",
+                    "length": 0,
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -9859,7 +10708,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "konten.txt",
+                "type": "text/txt",
+                "length": 63,
+                "sha256": "e8c73d7f647fad92ef790fe273b4685b376c3ebfab403e66e2982b077eabe1bc",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -9941,7 +10798,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 180,
+                    "sha256": "0978bc12de5a52832ee7b7df9d5aa2bbdcd2e6b506f8a5ea58173dc148b0daf0",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -9982,7 +10852,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "mailserver",
+                "children": [
+                  {
+                    "file": "konten.txt",
+                    "type": "txt",
+                    "length": 216,
+                    "sha256": "96e965caacdef402e4041d55f337e1113f7d59b500658ec2b74ae20a9feca59c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -10023,7 +10906,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "mailserver",
+                "children": [
+                  {
+                    "file": "konten.txt",
+                    "type": "txt",
+                    "length": 40,
+                    "sha256": "336d0c1e9a13c917c64d91f072e56891c7685562d7cefcb9d8c548e13bb11b41",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -10204,7 +11100,7 @@
         "font": null
       }
     ],
-    "sha256": "96c0d85613d78df73d34f2e3f51814672feb59d38c0e6061972ffa58126ea8ce"
+    "sha256": "1bebf9563fba47ec0736801fe756ef5c0ea729be08521462da77e2ffdf68c7a3"
   },
   "java-examples/modem_beispiel.fls": {
     "success": true,
@@ -10235,7 +11131,31 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 504,
+                    "sha256": "28c812abf90ecf38cb27490ba231b3ae2b9c9a5311744038a7c248d4ebdbd145",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -10371,7 +11291,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "7eff44c23697abe0e710a03074dc5412cff8e4ef0ca391292a463ae5edc66d9a"
+    "sha256": "a991def7a79b73a5dad067720248cbff5e35e819c9c4a403441a6811cdcef785"
   },
   "java-examples/multicast_server.fls": {
     "success": true,
@@ -10443,7 +11363,19 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "peer2peer",
+                "children": []
+              },
+              {
+                "file": "test.txt",
+                "type": "txt",
+                "length": 5,
+                "sha256": "6382c29c5fdcdc94705afc46f1d9b37c21e1663042ae0a3778ade3f5556a9254",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -10595,7 +11527,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "f5947a48daf5f974b2a89a7aef8b6ece8427e391bc159464c97e8528ed1d3973"
+    "sha256": "b695aacd7121eeb327d59cb307b510b3119ec42cd70bd812d6d294d7f6af42e0"
   },
   "java-examples/nat.fls": {
     "success": true,
@@ -10699,7 +11631,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 538,
+                    "sha256": "1966c377d3651754cfc513da8f425ec0e943e6cc5e8f7112aa06102e21eb0775",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -10851,7 +11803,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "4ead19012d1bb245f5649fca807561ba8974544e720e6cb486c4b1fd9c6c82ea"
+    "sha256": "7cb3a2b634f3ad69e291997ec9df4dbf10d9355f26a4a0d6422e909dc4eceb95"
   },
   "java-examples/nat_with_mapped_port.fls": {
     "success": true,
@@ -11203,7 +12155,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 69,
+                    "sha256": "39238be537759ecfb24fc46723a27fe5e7136996792df18c6daa647929017529",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -11285,7 +12250,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "7d56103add4688141350c5901c1c9bb2c9495a054531b71a32cc9f96aed4ef45",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -11326,7 +12311,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 213,
+                    "sha256": "36a1dbc59a58840d2308fbecefa3646902a143938c36892628bd12d2e5645928",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -11367,7 +12372,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 393,
+                    "sha256": "a914b401e99f75d1d9becb3e290e92f0a77b6d7bff44b5f2f4039bafc18d974b",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -12078,7 +13103,7 @@
         ]
       }
     ],
-    "sha256": "ab7d156c76685822aa799cd4a9f18c771d8f5bc236d8bbd53561d19b52b935ab"
+    "sha256": "7f0024da8cd8987be50324c0681a997ce9a63c8fbb35cfbfabfe35944fa3aa53"
   },
   "java-examples/private_and_public_network.fls": {
     "success": true,
@@ -12191,7 +13216,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "7d56103add4688141350c5901c1c9bb2c9495a054531b71a32cc9f96aed4ef45",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -12346,7 +13391,39 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 34,
+                    "sha256": "83b965bcc5eef638772b9cb7e0db056797e9a1201da798dd100151a0413a0043",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 429,
+                    "sha256": "225419200943fbe708a6680b66570b3fe609cbbd4e05f1c2faa0d96d9e98b980",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -12590,7 +13667,7 @@
         ]
       }
     ],
-    "sha256": "6b97e493fb3f7bda150ae695d5adf01f3e4d90e53988ab0adb50fd9e41cb8f84"
+    "sha256": "db6b4a855c7ef1e768c28e76ac294138b6e87fe96955e36a667ae7e1201170db"
   },
   "java-examples/private_und_public_networks_mit_provider_DE.fls": {
     "success": true,
@@ -12703,7 +13780,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "7d56103add4688141350c5901c1c9bb2c9495a054531b71a32cc9f96aed4ef45",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -12858,7 +13955,39 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 31,
+                    "sha256": "91576d35c0857efcc36c4af0ed40a90cd231f3a905ee4c411ed929f0ed2e0bae",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 445,
+                    "sha256": "7436e0ed47fdaaefc06b8ee991cae129e09231007a302f8af83eb9ee14182b3f",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -12979,7 +14108,27 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 540,
+                    "sha256": "c31760d4ecb049671d80666845f315f35f44bcb94ecc8905cdad5976aa95047c",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -13020,7 +14169,20 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 36,
+                    "sha256": "2ada78d7cdaf174e4657b0ab6fe37b912287577c07d65ec43db3ffc4768d1f4b",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -13467,7 +14629,7 @@
         ]
       }
     ],
-    "sha256": "4d0a1a0da17fdc0c94f50cb941c41506f112d93645a7093533498c268a5717f0"
+    "sha256": "abc89889367fcc4f075242c20937e91adb19995b1e85ff8c275949e8b77186fb"
   },
   "java-examples/webserver.fls": {
     "success": true,
@@ -13498,7 +14660,45 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 443,
+                    "sha256": "61e19fe97d2681ae0ec7c8a53ccda98577a0716b92af0c7f5e8d9bbe2bedffcd",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  },
+                  {
+                    "file": "Ahornblatt.jpg",
+                    "type": "image",
+                    "length": 33069,
+                    "sha256": "bf38aff1cafd1bf38df6cf47c25448b3c25ee0a9ffa35f28e98f327902c111ac",
+                    "children": []
+                  },
+                  {
+                    "file": "beispiel.html",
+                    "type": "text",
+                    "length": 149,
+                    "sha256": "8ba3a312c296ee02d5dfcb69a931d95582ac5b5d67884d25230fc27f1e16208a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -13539,7 +14739,15 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "file": "test",
+                "type": "txt",
+                "length": 5,
+                "sha256": "6382c29c5fdcdc94705afc46f1d9b37c21e1663042ae0a3778ade3f5556a9254",
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -13633,7 +14841,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "d53de15a3b9f75a62dcd977a171b581249f4b2c0aa071b9201c9f10439ce76eb"
+    "sha256": "2e8080fae2900c1089c91e375a966ec82c580aa3157c65f59628fe10408e83ab"
   },
   "java-examples/zwei_rechnernetze_komplett.fls": {
     "success": true,
@@ -13746,7 +14954,51 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 33,
+                    "sha256": "3d801783d135a0e42a61ecbba025a318f92c79945e0ca7ae6ea54698b6f5e917",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "156dfa798344ce7f75e3f40ab416c5e2c994c68a110cec5c8d686c31a403f10b",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": [
+                  {
+                    "file": "vhosts",
+                    "type": null,
+                    "length": 52,
+                    "sha256": "528219400a878871604b1ed891f8926fcf142fbaa329722d1b6fcec159c54241",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -13828,7 +15080,39 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 557,
+                    "sha256": "7d56103add4688141350c5901c1c9bb2c9495a054531b71a32cc9f96aed4ef45",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": [
+                  {
+                    "file": "vhosts",
+                    "type": null,
+                    "length": 50,
+                    "sha256": "49583d26538d3b0a66f4332e97ffeaeee1b91c4199dc44deaaa5f1e40ffc6089",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -13890,6 +15174,18 @@
                     "type": "png",
                     "length": 8397,
                     "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": [
+                  {
+                    "file": "vhosts",
+                    "type": null,
+                    "length": 50,
+                    "sha256": "49583d26538d3b0a66f4332e97ffeaeee1b91c4199dc44deaaa5f1e40ffc6089",
                     "children": []
                   }
                 ]
@@ -14005,7 +15301,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "fe0e282c850160c3187dbe920984ce63fa7580d4ae965ffbd5b15a43e443245e"
+    "sha256": "ece4089025f0c4c1e7ee39fef5b8fbcc62239a8a32e57c505f83750fc5c8e936"
   },
   "java-tests/einfaches_rechnernetz_komplett.fls": {
     "success": true,
@@ -14200,7 +15496,65 @@
           "manualRoutes": [],
           "fileSystem": {
             "directory": "root",
-            "children": []
+            "children": [
+              {
+                "directory": "webserver",
+                "children": [
+                  {
+                    "file": "index.html",
+                    "type": "html",
+                    "length": 615,
+                    "sha256": "c7682b3a9758588021d73ec7a01769c1a3056b666a252822ecaea18514b6e784",
+                    "children": []
+                  },
+                  {
+                    "file": "splashscreen-mini.png",
+                    "type": "png",
+                    "length": 8397,
+                    "sha256": "c876b828d7258ddfce4aa01ecaa69d4685d238bccf6a94842972165bd1a0107c",
+                    "children": []
+                  },
+                  {
+                    "file": "800px-Loewe_3.JPG",
+                    "type": "image",
+                    "length": 117116,
+                    "sha256": "04d6353a6e750e8af80058fc299ebaaf85a14d740eaa7c19b5db8b42e9000f9d",
+                    "children": []
+                  },
+                  {
+                    "file": "meine-seite.html",
+                    "type": "text",
+                    "length": 121,
+                    "sha256": "3f9f9a107b72e97f97671f00232db9ab60e96859d6be66553faf329b64136427",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "www.conf",
+                "children": [
+                  {
+                    "file": "vhosts",
+                    "type": null,
+                    "length": 52,
+                    "sha256": "528219400a878871604b1ed891f8926fcf142fbaa329722d1b6fcec159c54241",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "directory": "dns",
+                "children": [
+                  {
+                    "file": "hosts",
+                    "type": null,
+                    "length": 64,
+                    "sha256": "94c7a19c36a5e11af62ffba031840ce9c238231f18f1e999f1a908b3956540aa",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": false,
@@ -14693,7 +16047,7 @@
       }
     ],
     "documentation": [],
-    "sha256": "f8b624c4948cb85b860c3fe85ba94ec00eaacaf5d5f3f1035cfdf246d6bf410a"
+    "sha256": "1358ba3d271cf02c256e9fa77058ac30494375cb7443e0c4a8d5cb46ee80bdeb"
   },
   "java-tests/empty.fls": {
     "success": true,
@@ -14737,8 +16091,32 @@
             ]
           ],
           "fileSystem": {
-            "directory": "root",
-            "children": []
+            "directory": "/",
+            "children": [
+              {
+                "directory": "docs",
+                "children": [
+                  {
+                    "file": "a.txt",
+                    "type": "text",
+                    "length": 36,
+                    "sha256": "3865dce4d14e3f5b917784099902b0fae2f6f920130816365286222d4bbc1eaa",
+                    "children": []
+                  },
+                  {
+                    "directory": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "file": "untyped",
+                "type": null,
+                "length": null,
+                "sha256": null,
+                "children": []
+              }
+            ]
           },
           "applications": [],
           "dhcpClient": true,
@@ -14832,6 +16210,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "directory": "www.conf",
+                "children": []
               }
             ]
           },
@@ -14912,6 +16294,67 @@
             "ipAdresse": "192.168.1.5"
           }
         }
+      },
+      {
+        "class": "Gateway",
+        "name": "G",
+        "label": "Heimrouter",
+        "bounds": [
+          400,
+          20,
+          21,
+          20
+        ],
+        "ports": [
+          {
+            "ip": "10.0.4.1",
+            "mask": "255.255.255.0",
+            "mac": "AA:BB:CC:DD:EE:14",
+            "gateway": "",
+            "dns": ""
+          },
+          {
+            "ip": "10.0.5.1",
+            "mask": "255.255.255.0",
+            "mac": "AA:BB:CC:DD:EE:15",
+            "gateway": "",
+            "dns": ""
+          }
+        ],
+        "system": {
+          "manualRoutes": [],
+          "fileSystem": {
+            "directory": "own",
+            "children": [
+              {
+                "file": "x",
+                "type": "text",
+                "length": 1,
+                "sha256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+                "children": []
+              }
+            ]
+          },
+          "dhcpClient": false,
+          "dhcpServer": {
+            "aktiv": false,
+            "untergrenze": "0.0.0.0",
+            "obergrenze": "0.0.0.0",
+            "gatewayip": "0.0.0.0",
+            "dnsserverip": "0.0.0.0",
+            "ownSettings": false,
+            "staticAssignedAddresses": []
+          },
+          "staticNAT": [],
+          "firewall": {
+            "activated": false,
+            "defaultPolicy": 0,
+            "dropICMP": false,
+            "filterSYNSegmentsOnly": true,
+            "filterUdp": true,
+            "rules": []
+          }
+        }
       }
     ],
     "cables": [
@@ -14964,6 +16407,6 @@
         "font": null
       }
     ],
-    "sha256": "85bc2cdcc2a4f424c2f407bd6a6ba0e0ebc4495cb27b7147dae76bd720e4ad44"
+    "sha256": "e56688890c714802d1c8256710ac800b99a6cc3c7b9467ae7c5e981124cc5fa9"
   }
 }
