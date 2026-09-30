@@ -48,6 +48,7 @@ import java.util.TreeMap;
 
 public class ScenarioNetwork {
     final Map<String, Knoten> nodes = new LinkedHashMap<>();
+    /** Each card's MAC address, under its node's id (the first card) or `id#index` (the others). */
     final Map<String, String> macByNode = new LinkedHashMap<>();
     final List<String> servers = new ArrayList<>();
     long start;
@@ -109,7 +110,7 @@ public class ScenarioNetwork {
                     nic.setMac(mac);
                     ports.put((String) port.get("id"), nic.getPort());
                     nicsByPort.put((String) port.get("id"), nic);
-                    if (index == 0) macByNode.put(id, mac);
+                    macByNode.put(index == 0 ? id : id + "#" + index, mac);
                 }
             } else {
                 LinkedList<Port> switchPorts = ((LokalerKnoten) knoten).getAnschluesse();

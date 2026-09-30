@@ -390,6 +390,12 @@ Port an 42.0.0.30), `tcpOut`, `forward` (von 42.0.0.20 an 42.0.0.10:8080),
 Ein UDP-Server im Werkzeug ist ein aktiver Socket auf Port 7: ein passiver
 trägt seinen Port erst ein, wenn Daten da sind, die vorher nicht ankommen.
 
+`ScenarioNetwork` schreibt seit F2.6 die Frames **jeder** Karte eines Knotens
+(die erste unter der Knoten-ID, weitere unter `id#index`); vorher nur die
+erste, so dass bei Routern und Heimroutern die zweite Karte fehlte. Die
+ARP-, RIP- und NAT-Läufe sind damit neu aufgenommen; die übrigen Knoten haben
+nur eine Karte.
+
 Gemessen (30.09.2026), was der Heimrouter tut (`NatGateway`, dessen
 Threads zwischen Karte und Ethernet-Schicht sitzen):
 
