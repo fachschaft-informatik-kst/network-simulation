@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="17" class="java.beans.XMLDecoder">
+ <object class="filius.software.system.Datei">
+  <void property="name">
+   <string>hosts</string>
+  </void>
+  <void property="dateiTyp">
+   <string>text</string>
+  </void>
+  <void property="dateiInhalt">
+   <string>a.de. A 3600 1.2.3.4
+</string>
+  </void>
+ </object>
+ <object class="filius.software.email.EmailKonto">
+  <void property="benutzername">
+   <string>bob</string>
+  </void>
+  <void property="passwort">
+   <null/>
+  </void>
+  <void property="nachname">
+   <null/>
+  </void>
+  <void property="nachrichten">
+   <void method="add">
+    <object class="filius.software.email.Email">
+     <void property="absender">
+      <object class="filius.software.email.AddressEntry">
+       <void property="name">
+        <string>Alice</string>
+       </void>
+       <void property="mailAddress">
+        <string>a@x</string>
+       </void>
+      </object>
+     </void>
+     <void property="empfaenger">
+      <void method="add">
+       <object class="filius.software.email.AddressEntry">
+        <void property="mailAddress">
+         <string>b@y</string>
+        </void>
+       </object>
+      </void>
+     </void>
+     <void property="betreff">
+      <string>Hi</string>
+     </void>
+     <void property="neu">
+      <boolean>false</boolean>
+     </void>
+    </object>
+   </void>
+  </void>
+ </object>
+ <object class="filius.software.email.Kontakt">
+  <void property="hausnr">
+   <int>12</int>
+  </void>
+  <void property="name">
+   <string>Lang</string>
+  </void>
+ </object>
+</java>

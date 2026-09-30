@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="17" class="java.beans.XMLDecoder">
+ <object class="java.awt.Rectangle">
+  <int>1</int>
+  <int>2</int>
+  <int>3</int>
+  <int>4</int>
+ </object>
+ <object class="java.awt.Color">
+  <int>10</int>
+  <int>20</int>
+  <int>30</int>
+  <int>40</int>
+ </object>
+</java>

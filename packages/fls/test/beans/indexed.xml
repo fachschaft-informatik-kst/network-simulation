@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="17" class="java.beans.XMLDecoder">
+ <object class="java.util.LinkedList">
+  <void method="add">
+   <object class="filius.software.system.Datei">
+    <void property="name">
+     <string>first</string>
+    </void>
+   </object>
+  </void>
+  <void index="0">
+   <void property="name">
+    <string>renamed</string>
+   </void>
+  </void>
+  <void method="add">
+   <string>second</string>
+  </void>
+  <void index="1">
+   <string>replaced</string>
+  </void>
+ </object>
+</java>

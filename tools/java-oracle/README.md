@@ -85,6 +85,16 @@ wird leer, der Eintrag bleibt trotzdem; Typen außer A/MX/NS (auch `a`,
 `CNAME`, eine Kommentarzeile) gelten als gültig; eine TTL, die kein `int`
 ist, wird still 3600.
 
+## Was Java aus unserem XML macht
+
+`BeansDump` liest jede `*.xml` unter `packages/fls/test/beans/` mit
+`XMLDecoder` und beschreibt, was dabei herauskommt (Beans über ihre
+Eigenschaften mit Lese- und Schreibmethode, Listen, Maps, Arrays,
+`Rectangle`, `Color`; ein zweites Mal gesehenes Objekt als Verweis) —
+`beans.java.json`. Fehler, die der Decoder sonst nur ins Log schreibt,
+sammelt ein `ExceptionListener`. Zeichenketten stehen als ASCII mit
+`\uXXXX`, weil ein einsames Surrogat in UTF-8 sonst zu „?“ würde.
+
 ## E-Mail-Kontodateien
 
 `EmailFileCases server|client` legt für jede Zeile von

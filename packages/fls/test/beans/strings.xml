@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="17" class="java.beans.XMLDecoder">
+ <object class="java.util.LinkedList">
+  <void method="add">
+   <string>plain</string>
+  </void>
+  <void method="add">
+   <string></string>
+  </void>
+  <void method="add">
+   <string>  spaced  </string>
+  </void>
+  <void method="add">
+   <string>&lt;&amp;&gt;"'</string>
+  </void>
+  <void method="add">
+   <string>]]&gt;</string>
+  </void>
+  <void method="add">
+   <string>tab	here</string>
+  </void>
+  <void method="add">
+   <string>line
+break</string>
+  </void>
+  <void method="add">
+   <string>cr<char code="#D"/>here</string>
+  </void>
+  <void method="add">
+   <string>crlf<char code="#D"/>
+here</string>
+  </void>
+  <void method="add">
+   <string><char code="#0"/><char code="#1"/><char code="#1F"/></string>
+  </void>
+  <void method="add">
+   <string>  </string>
+  </void>
+  <void method="add">
+   <string>﻿bom</string>
+  </void>
+  <void method="add">
+   <string>Grüße 😀</string>
+  </void>
+  <void method="add">
+   <string>lone <char code="#D800"/> high</string>
+  </void>
+  <void method="add">
+   <string>lone <char code="#DC00"/> low</string>
+  </void>
+  <void method="add">
+   <string><char code="#FFFE"/><char code="#FFFF"/></string>
+  </void>
+ </object>
+</java>

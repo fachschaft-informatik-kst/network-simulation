@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="17" class="java.beans.XMLDecoder">
+ <int>-1</int>
+ <int>2147483647</int>
+ <long>-9007199254740991</long>
+ <long>9223372036854775807</long>
+ <double>0.1</double>
+ <double>-0.0</double>
+ <double>1e+300</double>
+ <double>NaN</double>
+ <double>-Infinity</double>
+ <float>1.5</float>
+ <short>-3</short>
+ <byte>127</byte>
+ <char>x</char>
+ <char code="#1"/>
+ <boolean>true</boolean>
+ <boolean>false</boolean>
+ <null/>
+ <class>java.lang.String</class>
+</java>

@@ -56,3 +56,9 @@ packages/fls/::gesendete
 packages/fls/::erstellte
 packages/fls/::konten
 packages/fls/::laden
+# Property names of Java FILIUS's Datei (dateiTyp, dateiInhalt) and Kontakt
+# (hausnr), as Java's XMLDecoder and the Java oracle name them.
+packages/fls/::datei
+packages/fls/::hausnr
+packages/fls/::typ
+packages/fls/::inhalt
