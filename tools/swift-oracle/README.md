@@ -24,7 +24,11 @@ npm test                # vergleicht mit den geschriebenen *.swift.json
   `closeSocket`; TCP: `openTcpServer`, `openTcpClient`, `connectTcp`
   (Ergebnis `connected`, `invalidSocket`, `unreachable`, `timedOut`),
   `sendTcp` (mit `repeatCount` für lange Nachrichten), `receiveTcp`,
-  `acceptedTcp`, `peerTcp`, `cleanTcp`; `closeSocket` schließt auch TCP.
+  `acceptedTcp`, `peerTcp`, `cleanTcp`; `closeSocket` schließt auch TCP;
+  DHCP: `runDhcp` (Ergebnis der Client-Status). Szenarien können
+  `dhcpServers` (Bereich, eigene Einstellungen, feste Zuordnungen) und
+  `dhcpClients` angeben; das Ergebnis enthält die Gerätekonfiguration und
+  den DHCP-Zustand (Clients, Leases, Angebote, Sperrliste, Server).
   Das Ergebnis enthält die Sockets mit der Länge ihrer Warteschlange, dem
   TCP-Zustand, dem annehmenden Socket und den Sitzungswerten.
 

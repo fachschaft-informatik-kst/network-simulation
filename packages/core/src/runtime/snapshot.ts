@@ -2,13 +2,15 @@
 //   State/TopologyNetworkRuntimeEngine.swift (TopologyNetworkRuntimeTopologySnapshot)
 // What the runtime starts from: the topology and every configuration, frozen
 // at the moment the simulation starts. Later protocol slices add their
-// configuration maps here (DHCP, NAT, remote link, wireless).
+// configuration maps here (NAT, remote link, wireless).
 
 import { compareIds, type Id } from '../ids.js';
 import type { NodeKind } from '../model/node.js';
 import { canonicalMacAddress } from '../model/node.js';
 import type {
   DeviceConfiguration,
+  DhcpClientConfiguration,
+  DhcpServerConfiguration,
   FirewallConfiguration,
   InterfaceConfiguration,
   InterfaceKey,
@@ -51,6 +53,8 @@ export interface TopologySnapshot {
   readonly interfaceConfigurations: ReadonlyMap<InterfaceKey, InterfaceConfiguration>;
   readonly manualRoutesByNodeId: ReadonlyMap<Id, readonly ManualRoute[]>;
   readonly ripEnabledByNodeId: ReadonlyMap<Id, boolean>;
+  readonly dhcpClientConfigurationsByNodeId: ReadonlyMap<Id, DhcpClientConfiguration>;
+  readonly dhcpServerConfigurationsByNodeId: ReadonlyMap<Id, DhcpServerConfiguration>;
   readonly firewallConfigurationsByNodeId: ReadonlyMap<Id, FirewallConfiguration>;
   readonly switchConfigurationsByNodeId: ReadonlyMap<Id, SwitchConfiguration>;
 }
@@ -62,6 +66,8 @@ export interface TopologySnapshotInput {
   interfaceConfigurations?: ReadonlyMap<InterfaceKey, InterfaceConfiguration>;
   manualRoutesByNodeId?: ReadonlyMap<Id, readonly ManualRoute[]>;
   ripEnabledByNodeId?: ReadonlyMap<Id, boolean>;
+  dhcpClientConfigurationsByNodeId?: ReadonlyMap<Id, DhcpClientConfiguration>;
+  dhcpServerConfigurationsByNodeId?: ReadonlyMap<Id, DhcpServerConfiguration>;
   firewallConfigurationsByNodeId?: ReadonlyMap<Id, FirewallConfiguration>;
   switchConfigurationsByNodeId?: ReadonlyMap<Id, SwitchConfiguration>;
 }
@@ -74,6 +80,8 @@ export function topologySnapshot(input: TopologySnapshotInput): TopologySnapshot
     interfaceConfigurations: input.interfaceConfigurations ?? new Map(),
     manualRoutesByNodeId: input.manualRoutesByNodeId ?? new Map(),
     ripEnabledByNodeId: input.ripEnabledByNodeId ?? new Map(),
+    dhcpClientConfigurationsByNodeId: input.dhcpClientConfigurationsByNodeId ?? new Map(),
+    dhcpServerConfigurationsByNodeId: input.dhcpServerConfigurationsByNodeId ?? new Map(),
     firewallConfigurationsByNodeId: input.firewallConfigurationsByNodeId ?? new Map(),
     switchConfigurationsByNodeId: input.switchConfigurationsByNodeId ?? new Map(),
   };
