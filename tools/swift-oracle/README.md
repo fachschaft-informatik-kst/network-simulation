@@ -21,8 +21,12 @@ npm test                # vergleicht mit den geschriebenen *.swift.json
   `sat`, `speed`; UDP (seit F2): `bindUdp` (Knoten, optional Port, lokale
   Adresse, Gegenstelle; Ergebnis die Socket-ID), `sendUdp` (Socket, Text,
   optional Ziel und Port), `receiveUdp` (Socket, optional Wartezeit),
-  `closeSocket`. Das Ergebnis enthält die Sockets mit der Länge ihrer
-  Warteschlange.
+  `closeSocket`; TCP: `openTcpServer`, `openTcpClient`, `connectTcp`
+  (Ergebnis `connected`, `invalidSocket`, `unreachable`, `timedOut`),
+  `sendTcp` (mit `repeatCount` für lange Nachrichten), `receiveTcp`,
+  `acceptedTcp`, `peerTcp`, `cleanTcp`; `closeSocket` schließt auch TCP.
+  Das Ergebnis enthält die Sockets mit der Länge ihrer Warteschlange, dem
+  TCP-Zustand, dem annehmenden Socket und den Sitzungswerten.
 
 ## Korpus
 

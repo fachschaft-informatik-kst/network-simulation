@@ -39,6 +39,8 @@ struct ScenarioStep: Decodable {
     // UDP: a socket is named by the id bindUdp returned.
     let port: UInt16?; let localIp: String?; let remoteIp: String?; let remotePort: UInt16?
     let socket: String?; let payload: String?; let timeout: UInt64?
+    // TCP: the payload repeated this many times, for messages longer than a segment.
+    let repeatCount: Int?; let localPort: UInt16?
 }
 struct Scenario: Decodable {
     let seed: UInt64
@@ -245,6 +247,28 @@ func run(_ scenario: Scenario) -> JSON {
                     "payload": String(decoding: item.datagram.payload, as: UTF8.self), "at": item.receivedAtMilliseconds,
                 ]
             } ?? NSNull())
+        case "openTcpServer":
+            results.append(engine.openTCPServerSocket(
+                nodeID: uuid(step.node!), localPort: step.port!, localIPAddress: step.localIp
+            )?.uuidString ?? NSNull())
+        case "openTcpClient":
+            results.append(engine.openTCPClientSocket(
+                nodeID: uuid(step.node!), remoteIPAddress: step.target!, remotePort: step.port!,
+                localIPAddress: step.localIp, localPort: step.localPort
+            )?.uuidString ?? NSNull())
+        case "connectTcp":
+            results.append(String(describing: engine.connectTCPWithResult(socketID: uuid(step.socket!))))
+        case "sendTcp":
+            let text = String(repeating: step.payload ?? "", count: step.repeatCount ?? 1)
+            results.append(engine.sendTCP(socketID: uuid(step.socket!), payload: Data(text.utf8)))
+        case "receiveTcp":
+            results.append(engine.receiveTCP(socketID: uuid(step.socket!)).map { String(decoding: $0, as: UTF8.self) } ?? NSNull())
+        case "acceptedTcp":
+            results.append((engine.state.tcpAcceptedSocketIDsByListenerID[uuid(step.socket!)] ?? []).map(\.uuidString))
+        case "peerTcp":
+            results.append(engine.peerTCPSocketID(socketID: uuid(step.socket!))?.uuidString ?? NSNull())
+        case "cleanTcp":
+            results.append(engine.cleanClosedTCPSocket(socketID: uuid(step.socket!)))
         case "closeSocket":
             engine.closeSocket(socketID: uuid(step.socket!))
             results.append(engine.state.socketsByID[uuid(step.socket!)] == nil)
@@ -280,6 +304,15 @@ func run(_ scenario: Scenario) -> JSON {
                 "localIp": socket.localIPAddress ?? NSNull(), "localPort": socket.localPort,
                 "remoteIp": socket.remoteIPAddress ?? NSNull(), "remotePort": socket.remotePort.map { $0 as Any } ?? NSNull(),
                 "queued": state.udpReceiveQueuesBySocketID[socket.id]?.count ?? 0,
+                "tcpState": socket.tcpState?.rawValue ?? NSNull(),
+                "parent": socket.parentListenerSocketID?.uuidString ?? NSNull(),
+                "session": state.tcpSessionsByID[socket.id].map { session -> JSON in
+                    [
+                        "attempts": session.sendAttempts, "next": session.nextSendSequenceNumber,
+                        "remote": session.remoteSequenceNumber, "pending": session.lastSentSegment != nil,
+                        "assembly": session.receiveAssembly.count, "messages": session.receivedMessages.count,
+                    ]
+                } ?? NSNull(),
             ]
         },
         "firewallDecisions": state.firewallDecisions.map { decision -> JSON in

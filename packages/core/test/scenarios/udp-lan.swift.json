@@ -84,30 +84,39 @@
       "localIp" : null,
       "localPort" : 51180,
       "node" : "00000000-0000-0000-0000-000000000102",
+      "parent" : null,
       "protocol" : "udp",
       "queued" : 0,
       "remoteIp" : "192.168.0.10",
-      "remotePort" : 5000
+      "remotePort" : 5000,
+      "session" : null,
+      "tcpState" : null
     },
     {
       "id" : "00000000-0000-0000-0000-000000000003",
       "localIp" : "192.168.0.30",
       "localPort" : 7000,
       "node" : "00000000-0000-0000-0000-000000000103",
+      "parent" : null,
       "protocol" : "udp",
       "queued" : 0,
       "remoteIp" : null,
-      "remotePort" : null
+      "remotePort" : null,
+      "session" : null,
+      "tcpState" : null
     },
     {
       "id" : "00000000-0000-0000-0000-000000000004",
       "localIp" : null,
       "localPort" : 5000,
       "node" : "00000000-0000-0000-0000-000000000101",
+      "parent" : null,
       "protocol" : "udp",
       "queued" : 0,
       "remoteIp" : null,
-      "remotePort" : null
+      "remotePort" : null,
+      "session" : null,
+      "tcpState" : null
     }
   ],
   "switchTables" : {

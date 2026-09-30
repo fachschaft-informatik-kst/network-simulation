@@ -75,6 +75,9 @@ interface Scenario {
     socket?: string;
     payload?: string;
     timeout?: number;
+    // TCP: the payload repeated this many times, for messages longer than a segment.
+    repeatCount?: number;
+    localPort?: number;
   }[];
 }
 
@@ -281,6 +284,37 @@ function run(scenario: Scenario): Record<string, unknown> {
         );
         break;
       }
+      case 'openTcpServer':
+        results.push(engine.openTcpServerSocket(step.node!, step.port!, step.localIp) ?? null);
+        break;
+      case 'openTcpClient':
+        results.push(
+          engine.openTcpClientSocket(step.node!, step.target!, step.port!, {
+            ...(step.localIp === undefined ? {} : { localIPAddress: step.localIp }),
+            ...(step.localPort === undefined ? {} : { localPort: step.localPort }),
+          }) ?? null,
+        );
+        break;
+      case 'connectTcp':
+        results.push(engine.connectTcpWithResult(step.socket!));
+        break;
+      case 'sendTcp':
+        results.push(engine.sendTcp(step.socket!, new TextEncoder().encode((step.payload ?? '').repeat(step.repeatCount ?? 1))));
+        break;
+      case 'receiveTcp': {
+        const message = engine.receiveTcp(step.socket!);
+        results.push(message === undefined ? null : new TextDecoder().decode(message));
+        break;
+      }
+      case 'acceptedTcp':
+        results.push(engine.state.tcpAcceptedSocketIdsByListenerId.get(step.socket!) ?? []);
+        break;
+      case 'peerTcp':
+        results.push(engine.peerTcpSocketId(step.socket!) ?? null);
+        break;
+      case 'cleanTcp':
+        results.push(engine.cleanClosedTcpSocket(step.socket!));
+        break;
       case 'closeSocket':
         engine.closeSocket(step.socket!);
         results.push(!engine.state.socketsById.has(step.socket!));
@@ -316,6 +350,19 @@ function run(scenario: Scenario): Record<string, unknown> {
         remoteIp: socket.remoteIPAddress ?? null,
         remotePort: socket.remotePort ?? null,
         queued: state.udpReceiveQueuesBySocketId.get(socket.id)?.length ?? 0,
+        tcpState: socket.tcpState ?? null,
+        parent: socket.parentListenerSocketId === undefined ? null : upper(socket.parentListenerSocketId),
+        session: ((session) =>
+          session === undefined
+            ? null
+            : {
+                attempts: session.sendAttempts,
+                next: session.nextSendSequenceNumber,
+                remote: session.remoteSequenceNumber,
+                pending: session.lastSentSegment !== undefined,
+                assembly: session.receiveAssembly.length,
+                messages: session.receivedMessages.length,
+              })(state.tcpSessionsById.get(socket.id)),
       })),
     firewallDecisions: state.firewallDecisions.map((decision) => ({
       packet: decision.packetIdentity,
