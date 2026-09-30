@@ -38,6 +38,11 @@ Sortierung, Base64 — und die ganzen Mengen `whitespacesAndNewlines` und
 unter Linux; ihre Steuerzeichen-Tabelle hat in Ebene 14 einen Fehler, den
 der Port nicht übernimmt.
 
+`--dns-hosts` liest dieselben `/dns/hosts`-Fälle wie das Java-Orakel
+(`packages/fls/test/dns-hosts.cases.txt`) mit Swifts
+`TopologyDNSHostsFileCodec`; unter `state` stehen die DNS-Einträge jedes
+Servers (`dnsServer.records`).
+
 ## Wie es gebaut wird
 
 `fetch-upstream.sh` holt `filius-ipad` am festen Stand `3b5ded0` und kopiert

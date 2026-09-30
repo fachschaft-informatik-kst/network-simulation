@@ -180,10 +180,25 @@ export interface GnutellaConfiguration {
   readonly maximumKnownPeers: number;
 }
 
-/** The DNS records follow with the hosts file (Java's /dns/hosts). */
+export type DnsRecordType = 'A' | 'MX' | 'NS';
+
+/**
+ * One record a DNS server answers with (Swift's TopologyDNSResourceRecord):
+ * `name` in lower case without the final dot (the root is "."), `target` an
+ * IPv4 address for A, an absolute name ("mail.filius.de.") for MX and NS.
+ */
+export interface DnsResourceRecord {
+  readonly name: string;
+  readonly type: DnsRecordType;
+  readonly ttlSeconds: number;
+  readonly target: string;
+}
+
 export interface DnsServerConfiguration {
   readonly recursiveResolutionEnabled: boolean;
   readonly forwardingServerIPAddress?: string;
+  /** In the order of Java's /dns/hosts, which stays in the file system as it is. */
+  readonly records: readonly DnsResourceRecord[];
 }
 
 /**

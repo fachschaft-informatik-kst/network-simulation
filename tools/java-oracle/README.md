@@ -64,3 +64,16 @@ Java-Filius schickt jede IP-Adresse und Maske beim Laden durch
 zählen nicht (`10..0.0.1`), Vorzeichen und führende Nullen gehen, ebenso
 Ziffern jeder Schrift in der BMP (Thai, Devanagari, Vollbreite) — aber kein
 Leerzeichen und kein 𝟏 (Ersatzpaar).
+
+## `/dns/hosts`
+
+Javas DNS-Server liest seine Einträge bei jeder Anfrage aus der Textdatei
+`/dns/hosts`. `DnsHostsCases` legt für jede Zeile von
+`packages/fls/test/dns-hosts.cases.txt` (eine ganze Datei je Zeile, ASCII,
+Zeilenumbruch als `\u000A`) einen Rechner mit dieser Datei an und schreibt,
+was `DNSServer.holeResourceRecords()` liefert, nach `dns-hosts.java.json`.
+Gemessen: Felder trennt nur ein einzelnes Leerzeichen (Tab und NBSP nicht),
+Zeilen nur LF; ein Name, den Javas Muster ablehnt (`1und1.de`, `müller.de`),
+wird leer, der Eintrag bleibt trotzdem; Typen außer A/MX/NS (auch `a`,
+`CNAME`, eine Kommentarzeile) gelten als gültig; eine TTL, die kein `int`
+ist, wird still 3600.

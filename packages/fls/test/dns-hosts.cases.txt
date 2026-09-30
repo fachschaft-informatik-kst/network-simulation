@@ -1,0 +1,76 @@
+www.filius.de. A 3600 1.2.3.4\u000A
+www.filius.de A 3600 1.2.3.4\u000A
+www.filius.de A 3600 1.2.3.4
+WWW.Filius.DE A 3600 1.2.3.4\u000A
+www.filius.de a 3600 1.2.3.4\u000A
+filius.de mx 3600 mail.filius.de\u000A
+www.filius.de  A 3600 1.2.3.4\u000A
+www.filius.de\u0009A\u00093600\u00091.2.3.4\u000A
+   www.filius.de A 3600 1.2.3.4   \u000A
+www.filius.de A 3600 1.2.3.4 # comment\u000A
+# www.filius.de A 3600 1.2.3.4\u000A
+www.filius.de A 3600 1.2.3.4#x\u000A
+www.filius.de A IN 3600 1.2.3.4\u000A
+www.filius.de 3600 IN A 1.2.3.4\u000A
+www.filius.de A x 1.2.3.4\u000A
+www.filius.de A -5 1.2.3.4\u000A
+www.filius.de A 0 1.2.3.4\u000A
+www.filius.de A +5 1.2.3.4\u000A
+www.filius.de A 4294967295 1.2.3.4\u000A
+www.filius.de A 99999999999 1.2.3.4\u000A
+www.filius.de A 3600 010.0.0.1\u000A
+www.filius.de A 3600 1.2.3\u000A
+www.filius.de A 3600 256.0.0.1\u000A
+www.filius.de A 3600 1.2.3.4.\u000A
+www.filius.de A 3600 1.2.3.4 extra\u000A
+www.filius.de A 3600\u000A
+1und1.de A 3600 1.2.3.4\u000A
+a_b.de A 3600 1.2.3.4\u000A
+-a.de A 3600 1.2.3.4\u000A
+a-.de A 3600 1.2.3.4\u000A
+www..de A 3600 1.2.3.4\u000A
+www.filius.de.. A 3600 1.2.3.4\u000A
+www.1und1.de A 3600 1.2.3.4\u000A
+www.a\u005Cb.de A 3600 1.2.3.4\u000A
+m\u00FCller.de A 3600 1.2.3.4\u000A
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.de A 3600 1.2.3.4\u000A
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.de A 3600 1.2.3.4\u000A
+localhost A 3600 127.0.0.1\u000A
+. NS 3600 dns-root.\u000A
+de NS 3600 dns.de\u000A
+de. NS 3600 .\u000A
+filius.de MX 3600 mail.filius.de\u000A
+filius.de MX 3600 10 mail.filius.de\u000A
+filius.de MX 3600 1.2.3.4\u000A
+filius.de CNAME 3600 www.filius.de\u000A
+filius.de TXT 3600 hello\u000A
+www.filius.de A 3600 1.2.3.4\u000Awww.filius.de A 3600 1.2.3.4\u000A
+www.filius.de A 3600 1.2.3.4\u000Awww.filius.de A 7200 1.2.3.4\u000A
+www.filius.de A 3600 1.2.3.4\u000AWWW.filius.de. A 3600 1.2.3.4\u000A
+www.filius.de A 3600 1.2.3.4\u000Awww.filius.de A 3600 1.2.3.5\u000A
+www.filius.de A 3600 1.2.3.4\u000D\u000Amail.filius.de A 3600 1.2.3.5\u000D\u000A
+www.filius.de A 3600 1.2.3.4\u000Dmail.filius.de A 3600 1.2.3.5\u000D
+www.filius.de A 3600 1.2.3.4\u2028mail.filius.de A 3600 1.2.3.5\u000A
+www.filius.de\u00A0A 3600 1.2.3.4\u000A
+www.filius.de A 3600 1.2.3.4\u0085\u000A
+
+\u000A\u000Awww.filius.de A 3600 1.2.3.4\u000A\u000A
+filius.de. MX 3600 smtp.filius.de.\u000Adns-root. A 3600 141.99.5.13\u000A. NS 3600 dns-root.\u000A
+www.filius.de A \u0661\u0660 1.2.3.4\u000A
+www.filius.de A 2147483647 1.2.3.4\u000A
+www.filius.de A -2147483648 1.2.3.4\u000A
+www.filius.de A 2147483648 1.2.3.4\u000A
+www.filius.de \u0009 A 3600 1.2.3.4\u000A
+www.filius.de A \u0009 3600 1.2.3.4\u000A
+www.filius.de A 3600 1.2.3.4 \u0009\u000A
+www.filius.de A 3600  1.2.3.4\u000A
+www.filius.de A  3600 1.2.3.4\u000A
+www.filius.de A 3600 0.0.0.0\u000A
+www.filius.de A 3600 00000000000000000001.2.3.4\u000A
+filius.de NS 3600 dns..de\u000A
+filius.de NS 3600 dns.filius.de..\u000A
+filius.de. MX 3600 Mail.Filius.DE.\u000A
+www.filius.de A 3600 .1.2.3\u000A
+www.filius.de A 3600 1.2.3.4\u0001\u000A
+www.filius.de A 3600 1.2.3.4\u00A0\u000A
+\u001Fwww.filius.de A 3600 1.2.3.4\u000A
