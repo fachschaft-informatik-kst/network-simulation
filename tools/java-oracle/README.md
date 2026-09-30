@@ -88,9 +88,11 @@ ist, wird still 3600.
 ## Was Java aus unseren Dateien lädt
 
 `run.sh` lädt auch die Dateien unter `packages/fls/test/written/`, die
-`topologyWriter.test.ts` mit `UPDATE_WRITTEN=1` schreibt (nicht
-eingecheckt), mit derselben Lademethode wie den Korpus, und schreibt
-`packages/fls/test/written.java.json` samt SHA-256 jeder Datei
+`topologyWriter.test.ts` mit `UPDATE_WRITTEN=1` schreibt, und unter
+`packages/fls/test/exported/`, die `exportProject.test.ts` mit
+`UPDATE_EXPORTED=1` schreibt (beide nicht eingecheckt), mit derselben
+Lademethode wie den Korpus, und schreibt `written.java.json` bzw.
+`exported.java.json` daneben, samt SHA-256 jeder Datei
 (`--sha256`), damit der Test merkt, wenn der Befund nicht mehr zur Ausgabe
 passt. Je Kabel steht auch `panel`: die Geräte, zwischen denen die
 Oberfläche es zeichnet (`JCablePanel.ziel1/ziel2`) — im Korpus bei allen 183

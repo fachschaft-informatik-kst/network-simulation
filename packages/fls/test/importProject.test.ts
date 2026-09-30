@@ -664,24 +664,30 @@ describe('importProject rules', () => {
     ]);
   });
 
-  it("gives a switch without SSID one from its id, and joins a host to a wireless network only with an SSID", () => {
+  it("gives a switch without SSID one from its id, and keeps a host's wireless card and SSID", () => {
+    const wirelessNic = (ip: string) => ({ ...nic(ip), wireless: true });
     const project = importProject(
       topology({
         nodes: [
           flsNode('Switch', { portCount: 24, system: { ssid: undefined, retentionTime: 2000 } }),
           flsNode('Switch', { portCount: 24, system: { ssid: ' MyWiFi ', retentionTime: 300_000 } }),
-          flsNode('Notebook', { interfaces: [nic('10.0.0.1')], system: { ssid: 'MyWiFi', manualRoutes: [] } }),
+          flsNode('Notebook', { interfaces: [wirelessNic('10.0.0.1')], system: { ssid: 'MyWiFi', manualRoutes: [] } }),
           flsNode('Rechner', { interfaces: [nic('10.0.0.2')], system: { ssid: '  ', manualRoutes: [] } }),
+          flsNode('Notebook', { interfaces: [nic('10.0.0.3')], system: { ssid: 'MyWiFi', manualRoutes: [] } }),
+          flsNode('Notebook', { interfaces: [wirelessNic('10.0.0.4')], system: { ssid: null, manualRoutes: [] } }),
         ],
       }),
       counter(),
     );
-    const [first, second, notebook, pc] = project.graph.nodes.map((node) => node.id);
+    const [first, second, notebook, pc, wired, withoutNetwork] = project.graph.nodes.map((node) => node.id);
 
     expect(project.switchConfigurations.get(first!)).toEqual({ ssid: defaultSwitchConfiguration(first!).ssid, retentionTimeMilliseconds: 2000 });
     expect(project.switchConfigurations.get(second!)).toEqual({ ssid: 'MyWiFi', retentionTimeMilliseconds: 300_000 });
     expect(project.hostWirelessConfigurations.get(notebook!)).toEqual({ isEnabled: true, ssid: 'MyWiFi' });
     expect(project.hostWirelessConfigurations.has(pc!)).toBe(false);
+    // Java joins only with a wireless card: an SSID alone keeps the cable.
+    expect(project.hostWirelessConfigurations.get(wired!)).toEqual({ isEnabled: false, ssid: 'MyWiFi' });
+    expect(project.hostWirelessConfigurations.get(withoutNetwork!)).toEqual({ isEnabled: true, ssid: '' });
   });
 
   it('takes DHCP settings for hosts and home routers, trimmed, and only when they are not the defaults', () => {

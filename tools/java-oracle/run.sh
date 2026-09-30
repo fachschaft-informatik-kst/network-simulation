@@ -89,12 +89,14 @@ rm -f "$beans/beans.java.json"
 HOME="$here/.build/home" xvfb-run -a java -cp "$classpath:$here/.build" BeansDump "$beans" "$beans/beans.java.json" 2>&1 | grep -v 'logback\|^$' || true
 test -s "$beans/beans.java.json"
 
-# What Java loads from the files packages/fls writes (topologyWriter.test.ts
-# writes them with UPDATE_WRITTEN=1; the files are not checked in, their
-# SHA-256 is).
-written="$root/packages/fls/test/written"
-if [ -d "$written" ]; then
-    rm -f "$written.java.json"
-    HOME="$here/.build/home" xvfb-run -a java -cp "$classpath:$here/.build" FlsOracle "$written" "$written.java.json" --sha256 2>&1 | grep -v 'logback\|^$' || true
-    test -s "$written.java.json"
-fi
+# What Java loads from the files packages/fls writes: Java's view written
+# again (topologyWriter.test.ts, UPDATE_WRITTEN=1) and the editor model
+# exported (exportProject.test.ts, UPDATE_EXPORTED=1). The files are not
+# checked in, their SHA-256 is.
+for written in "$root/packages/fls/test/written" "$root/packages/fls/test/exported"; do
+    if [ -d "$written" ]; then
+        rm -f "$written.java.json"
+        HOME="$here/.build/home" xvfb-run -a java -cp "$classpath:$here/.build" FlsOracle "$written" "$written.java.json" --sha256 2>&1 | grep -v 'logback\|^$' || true
+        test -s "$written.java.json"
+    fi
+done

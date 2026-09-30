@@ -22,6 +22,9 @@
 //    without one the core behaves as with an inactive one).
 //  - configuration text is trimmed, as Swift trims every value it reads;
 //    names stay as Java has them;
+//  - a host's wireless: enabled when its card is wireless, as in Java, which
+//    joins a network only then — also without an SSID; Swift enables it for
+//    every SSID;
 //  - a Java modem becomes an in-project remote link pair keyed by its port,
 //    as in Swift — two FILIUS instances on different hosts are not joined.
 //  - a PC or notebook whose file has no file system gets an empty one, as in
@@ -564,8 +567,11 @@ function registerSystemConfigurations(
       retentionTimeMilliseconds: source.system.retentionTime ?? 300_000,
     });
   }
-  if ((node.kind === 'pc' || node.kind === 'notebook') && ssid !== '') {
-    system.hostWirelessConfigurations.set(node.id, { isEnabled: true, ssid });
+  // Java joins a wireless network when the card is wireless and an SSID is set
+  // (JHostKonfiguration.updateWifiConnection); the model keeps both.
+  const wireless = source.interfaces[0]?.wireless === true;
+  if ((node.kind === 'pc' || node.kind === 'notebook') && (ssid !== '' || wireless)) {
+    system.hostWirelessConfigurations.set(node.id, { isEnabled: wireless, ssid });
   }
   const routes: ManualRoute[] = [];
   for (const row of source.system.manualRoutes ?? []) {
