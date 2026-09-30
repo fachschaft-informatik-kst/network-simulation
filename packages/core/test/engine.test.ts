@@ -1,8 +1,9 @@
 // Ported from filius-ipad ios/FiliusPadTests/TopologyNetworkRuntimeEngineTests.swift:
 // the event queue, the virtual clock, Java-compatible randomness, restart,
 // Ethernet/switch/ARP/IPv4/ICMP, routing errors, the firewall, packet loss
-// and trace retention. The remaining Swift tests (UDP, TCP, DHCP, DNS, RIP,
-// NAT, remote link, packet viewer) follow with their protocol slices.
+// and trace retention, UDP sockets. The remaining Swift tests (TCP, DHCP,
+// DNS, RIP, NAT, remote link, packet viewer) follow with their protocol
+// slices.
 
 import { describe, expect, it } from 'vitest';
 import {
@@ -190,6 +191,114 @@ describe('event queue and virtual clock', () => {
     expect(state.firewallDecisions).toEqual([]);
     expect(engine.allocateFrameIdentity()).toBe(1);
     expect(engine.allocatePacketIdentity()).toBe(1);
+  });
+
+  it('forgets UDP sockets on stop, binds none while stopped, and numbers them from one again', () => {
+    const nodeId = uuid(0x13);
+    const portId = uuid(0x14);
+    const input = { nodes: [pc(nodeId, portId)], links: [], deviceConfigurations: new Map([[nodeId, device('10.2.0.1')]]) };
+    const engine = startedEngine(input);
+    expect(engine.bindUdpSocket(nodeId, { localPort: 7 })).toBe(uuid(1));
+    expect(engine.bindUdpSocket(nodeId)).toBe(uuid(2));
+
+    engine.handle({ type: 'stop' });
+    expect(engine.state.socketsById.size).toBe(0);
+    expect(engine.state.udpReceiveQueuesBySocketId.size).toBe(0);
+    expect(engine.bindUdpSocket(nodeId, { localPort: 7 })).toBeUndefined();
+
+    engine.handle({ type: 'start', snapshot: topologySnapshot(input), seed: 14, initialTimeMilliseconds: 0 });
+    expect(engine.bindUdpSocket(nodeId, { localPort: 7 })).toBe(uuid(1));
+  });
+});
+
+describe('UDP sockets', () => {
+  const text = (payload: Uint8Array | undefined) => new TextDecoder().decode(payload ?? new Uint8Array());
+
+  it('binds, delivers and releases a port', () => {
+    const [sourceNodeId, sourcePortId, targetNodeId, targetPortId] = [0x15b1, 0x15b2, 0x15b3, 0x15b4].map(uuid) as [string, string, string, string];
+    const engine = startedEngine({
+      nodes: [pc(sourceNodeId, sourcePortId), pc(targetNodeId, targetPortId)],
+      links: [link(sourceNodeId, sourcePortId, targetNodeId, targetPortId)],
+      deviceConfigurations: new Map([
+        [sourceNodeId, device('192.168.5.10')],
+        [targetNodeId, device('192.168.5.20')],
+      ]),
+    });
+    const automatic = engine.bindUdpSocket(targetNodeId);
+    const automaticPort = automatic === undefined ? undefined : engine.state.socketsById.get(automatic)?.localPort;
+    expect(automaticPort).toBeGreaterThanOrEqual(49_152);
+    expect(automaticPort).toBeLessThan(65_535);
+
+    const receiver = engine.bindUdpSocket(targetNodeId, { localPort: 9000 });
+    const sender = engine.bindUdpSocket(sourceNodeId, { localPort: 8000, remoteIPAddress: '192.168.5.20', remotePort: 9000 });
+    expect(receiver).toBeDefined();
+    expect(sender).toBeDefined();
+    expect(engine.bindUdpSocket(targetNodeId, { localPort: 9000 })).toBeUndefined();
+
+    engine.sendUdp(sender!, new TextEncoder().encode('hello'));
+    const received = engine.receiveUdp(receiver!);
+    expect(text(received?.datagram.payload)).toBe('hello');
+    expect(received?.senderIPAddress).toBe('192.168.5.10');
+
+    engine.closeSocket(receiver!);
+    expect(engine.bindUdpSocket(targetNodeId, { localPort: 9000 })).toBeDefined();
+  });
+
+  it('draws ephemeral ports without disturbing the seeded RIP jitter', () => {
+    const nodeId = uuid(0x15f1);
+    const input = { nodes: [pc(nodeId, uuid(0x15f2))], links: [], deviceConfigurations: new Map([[nodeId, device('192.168.10.10')]]) };
+    const socketEngine = startedEngine(input);
+    const ripOnlyEngine = startedEngine(input);
+
+    expect(socketEngine.bindUdpSocket(nodeId)).toBeDefined();
+    expect(socketEngine.nextRipJitterMilliseconds()).toBe(ripOnlyEngine.nextRipJitterMilliseconds());
+  });
+
+  it('broadcasts on every interface, and the receiver replies to its last peer', () => {
+    const [routerId, routerPortA, routerPortB, pcAId, pcAPort, pcBId, pcBPort] = [0x15e1, 0x15e2, 0x15e3, 0x15e4, 0x15e5, 0x15e6, 0x15e7].map(
+      uuid,
+    ) as [string, string, string, string, string, string, string];
+    const engine = startedEngine(
+      {
+        nodes: [
+          { id: routerId, kind: 'router', ports: [portSnapshot(routerPortA, 'rt1'), portSnapshot(routerPortB, 'rt2')] },
+          pc(pcAId, pcAPort),
+          pc(pcBId, pcBPort),
+        ],
+        links: [link(routerId, routerPortA, pcAId, pcAPort), link(routerId, routerPortB, pcBId, pcBPort)],
+        deviceConfigurations: new Map([
+          [pcAId, device('10.0.0.2')],
+          [pcBId, device('20.0.0.2')],
+        ]),
+        interfaceConfigurations: new Map([
+          [interfaceKey(routerId, routerPortA), { ipAddress: '10.0.0.1', subnetMask: '255.255.255.0' }],
+          [interfaceKey(routerId, routerPortB), { ipAddress: '20.0.0.1', subnetMask: '255.255.255.0' }],
+        ]),
+      },
+      15,
+    );
+    const sender = engine.bindUdpSocket(routerId, { localPort: 8000 })!;
+    const receiverA = engine.bindUdpSocket(pcAId, { localPort: 9000 })!;
+    const receiverB = engine.bindUdpSocket(pcBId, { localPort: 9000 })!;
+
+    engine.sendUdp(sender, new TextEncoder().encode('broadcast'), { ipAddress: '255.255.255.255', port: 9000 });
+
+    expect(engine.receiveUdp(receiverA)?.senderIPAddress).toBe('10.0.0.1');
+    expect(engine.receiveUdp(receiverB)?.senderIPAddress).toBe('20.0.0.1');
+    expect(engine.state.socketsById.get(receiverA)?.remoteIPAddress).toBe('10.0.0.1');
+    expect(engine.state.socketsById.get(receiverA)?.remotePort).toBe(8000);
+
+    engine.sendUdp(receiverA, new TextEncoder().encode('reply'));
+    expect(text(engine.receiveUdp(sender)?.datagram.payload)).toBe('reply');
+  });
+
+  it('advances the virtual clock for a receive timeout and returns nothing', () => {
+    const nodeId = uuid(0x15d1);
+    const engine = startedEngine({ nodes: [pc(nodeId, uuid(0x15d2))], links: [], deviceConfigurations: new Map([[nodeId, device('10.1.0.1')]]) });
+    const socketId = engine.bindUdpSocket(nodeId, { localPort: 9999 })!;
+
+    expect(engine.receiveUdp(socketId, 250)).toBeUndefined();
+    expect(engine.state.currentTimeMilliseconds).toBe(250);
   });
 });
 

@@ -67,6 +67,14 @@ interface Scenario {
     to?: number;
     enabled?: boolean;
     percent?: number;
+    // UDP: a socket is named by the id bindUdp returned.
+    port?: number;
+    localIp?: string;
+    remoteIp?: string;
+    remotePort?: number;
+    socket?: string;
+    payload?: string;
+    timeout?: number;
   }[];
 }
 
@@ -239,6 +247,44 @@ function run(scenario: Scenario): Record<string, unknown> {
         engine.setSimulationSpeed(step.percent!);
         results.push(engine.simulationSpeed.percent);
         break;
+      case 'bindUdp':
+        results.push(
+          engine.bindUdpSocket(step.node!, {
+            ...(step.port === undefined ? {} : { localPort: step.port }),
+            ...(step.localIp === undefined ? {} : { localIPAddress: step.localIp }),
+            ...(step.remoteIp === undefined ? {} : { remoteIPAddress: step.remoteIp }),
+            ...(step.remotePort === undefined ? {} : { remotePort: step.remotePort }),
+          }) ?? null,
+        );
+        break;
+      case 'sendUdp': {
+        const result = engine.sendUdp(step.socket!, new TextEncoder().encode(step.payload ?? ''), {
+          ...(step.target === undefined ? {} : { ipAddress: step.target }),
+          ...(step.port === undefined ? {} : { port: step.port }),
+        });
+        results.push(result === undefined ? null : deliveryJson(result));
+        break;
+      }
+      case 'receiveUdp': {
+        const item = engine.receiveUdp(step.socket!, step.timeout ?? 0);
+        results.push(
+          item === undefined
+            ? null
+            : {
+                sender: item.senderIPAddress,
+                receiver: item.receiverIPAddress,
+                sourcePort: item.datagram.sourcePort,
+                destinationPort: item.datagram.destinationPort,
+                payload: new TextDecoder().decode(item.datagram.payload),
+                at: item.receivedAtMilliseconds,
+              },
+        );
+        break;
+      }
+      case 'closeSocket':
+        engine.closeSocket(step.socket!);
+        results.push(!engine.state.socketsById.has(step.socket!));
+        break;
       default:
         throw new Error(`unknown step ${step.op}`);
     }
@@ -259,6 +305,18 @@ function run(scenario: Scenario): Record<string, unknown> {
       Object.fromEntries([...table].map(([mac, port]) => [mac, upper(port)])),
     ),
     icmpObservations: mapOf(state.icmpObservationsByNodeId, (items) => items.map(observationJson)),
+    sockets: [...state.socketsById.values()]
+      .sort((lhs, rhs) => (upper(lhs.id) < upper(rhs.id) ? -1 : 1))
+      .map((socket) => ({
+        id: upper(socket.id),
+        node: upper(socket.nodeId),
+        protocol: socket.protocol,
+        localIp: socket.localIPAddress ?? null,
+        localPort: socket.localPort,
+        remoteIp: socket.remoteIPAddress ?? null,
+        remotePort: socket.remotePort ?? null,
+        queued: state.udpReceiveQueuesBySocketId.get(socket.id)?.length ?? 0,
+      })),
     firewallDecisions: state.firewallDecisions.map((decision) => ({
       packet: decision.packetIdentity,
       node: upper(decision.nodeId),

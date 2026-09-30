@@ -17,6 +17,12 @@ npm test                # vergleicht mit den geschriebenen *.swift.json
   die Tests ohne Docker und ohne Swift laufen.
 * Vergleich: `packages/core/test/oracle.test.ts`. Er meldet das **erste**
   abweichende Spurereignis mit Nummer.
+* Schritte: `ping`, `traceroute`, `resolveMac`, `advance`, `packetLoss`,
+  `sat`, `speed`; UDP (seit F2): `bindUdp` (Knoten, optional Port, lokale
+  Adresse, Gegenstelle; Ergebnis die Socket-ID), `sendUdp` (Socket, Text,
+  optional Ziel und Port), `receiveUdp` (Socket, optional Wartezeit),
+  `closeSocket`. Das Ergebnis enthält die Sockets mit der Länge ihrer
+  Warteschlange.
 
 ## Korpus
 

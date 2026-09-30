@@ -36,6 +36,9 @@ struct ScenarioStep: Decodable {
     let from: String?; let node: String?; let target: String?
     let ttl: UInt8?; let identifier: UInt16?; let sequence: UInt16?; let maxTtl: UInt8?
     let to: UInt64?; let enabled: Bool?; let percent: Int?
+    // UDP: a socket is named by the id bindUdp returned.
+    let port: UInt16?; let localIp: String?; let remoteIp: String?; let remotePort: UInt16?
+    let socket: String?; let payload: String?; let timeout: UInt64?
 }
 struct Scenario: Decodable {
     let seed: UInt64
@@ -222,6 +225,29 @@ func run(_ scenario: Scenario) -> JSON {
         case "speed":
             engine.setSimulationSpeed(percent: step.percent!)
             results.append(engine.simulationSpeed.percent)
+        case "bindUdp":
+            results.append(engine.bindUDPSocket(
+                nodeID: uuid(step.node!), localPort: step.port, localIPAddress: step.localIp,
+                remoteIPAddress: step.remoteIp, remotePort: step.remotePort
+            )?.uuidString ?? NSNull())
+        case "sendUdp":
+            results.append(engine.sendUDP(
+                socketID: uuid(step.socket!), payload: Data((step.payload ?? "").utf8),
+                destinationIPAddress: step.target, destinationPort: step.port
+            ).map(delivery) ?? NSNull())
+        case "receiveUdp":
+            let received = step.timeout.map { engine.receiveUDP(socketID: uuid(step.socket!), timeoutMilliseconds: $0) }
+                ?? engine.receiveUDP(socketID: uuid(step.socket!))
+            results.append(received.map { item -> JSON in
+                [
+                    "sender": item.senderIPAddress, "receiver": item.receiverIPAddress,
+                    "sourcePort": item.datagram.sourcePort, "destinationPort": item.datagram.destinationPort,
+                    "payload": String(decoding: item.datagram.payload, as: UTF8.self), "at": item.receivedAtMilliseconds,
+                ]
+            } ?? NSNull())
+        case "closeSocket":
+            engine.closeSocket(socketID: uuid(step.socket!))
+            results.append(engine.state.socketsByID[uuid(step.socket!)] == nil)
         default:
             fatalError("unknown step \(step.op)")
         }
@@ -248,6 +274,14 @@ func run(_ scenario: Scenario) -> JSON {
         "arp": arp,
         "switchTables": switchTables,
         "icmpObservations": observations,
+        "sockets": state.socketsByID.values.sorted { $0.id.uuidString < $1.id.uuidString }.map { socket -> JSON in
+            [
+                "id": socket.id.uuidString, "node": socket.nodeID.uuidString, "protocol": socket.protocolKind.rawValue,
+                "localIp": socket.localIPAddress ?? NSNull(), "localPort": socket.localPort,
+                "remoteIp": socket.remoteIPAddress ?? NSNull(), "remotePort": socket.remotePort.map { $0 as Any } ?? NSNull(),
+                "queued": state.udpReceiveQueuesBySocketID[socket.id]?.count ?? 0,
+            ]
+        },
         "firewallDecisions": state.firewallDecisions.map { decision -> JSON in
             var json: JSON = [
                 "packet": decision.packetIdentity, "node": decision.nodeID.uuidString, "accepted": decision.accepted,

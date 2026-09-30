@@ -205,6 +205,9 @@
       "type" : "delivered"
     }
   ],
+  "sockets" : [
+
+  ],
   "switchTables" : {
 
   },
