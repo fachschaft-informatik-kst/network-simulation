@@ -32,7 +32,8 @@ npm test                # vergleicht mit den geschriebenen *.swift.json
   F2.3b folgt der DHCP-Client des Kerns Java statt Swift; die vier
   DHCP-Szenarien vergleicht `dhcpJava.test.ts` mit Java-Läufen
   (`tools/java-oracle`, `DhcpRun`), am Swift-Ergebnis prüft der Test nur
-  noch, dass sie abweichen.
+  noch, dass sie abweichen. Ebenso seit F2.3c die drei TCP-Szenarien
+  (`tcpJava.test.ts`, `TcpRun`).
   Das Ergebnis enthält die Sockets mit der Länge ihrer Warteschlange, dem
   TCP-Zustand, dem annehmenden Socket und den Sitzungswerten.
 

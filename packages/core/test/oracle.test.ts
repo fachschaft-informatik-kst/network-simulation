@@ -285,7 +285,8 @@ const SWIFT_ERRORS: Record<string, (expected: Record<string, unknown>) => Record
 
 /**
  * Scenarios where the engine follows Java instead of Swift; the Java
- * comparison checks them (dhcpJava.test.ts, measured with Java FILIUS). Here
+ * comparisons check that behaviour (dhcpJava.test.ts, tcpJava.test.ts,
+ * measured with Java FILIUS). Here
  * they must differ from Swift, or the departure is not real.
  */
 const JAVA_INSTEAD_OF_SWIFT: Record<string, string> = {
@@ -293,6 +294,9 @@ const JAVA_INSTEAD_OF_SWIFT: Record<string, string> = {
   'dhcp-two-servers': 'DHCP client: the second OFFER is read and dropped, no REQUEST twice (Swift: answered with NAK)',
   'dhcp-conflict': 'DHCP client: the ARP check finds the address taken and declines (Swift: it does not wait, two cards share the address)',
   'dhcp-no-server': 'DHCP client: a link-local address after five timeouts (Swift: the old address after ten)',
+  'tcp-lan': 'TCP: the other end closes by itself on FIN, TIME_WAIT lasts 3 round trips, the accepted socket has the listener\'s sequence number',
+  'tcp-routed-loss': 'TCP: 3 round trips per attempt follow the speed (8250 ms at 90 %), failed data closes with FIN',
+  'tcp-closing': 'TCP: TIME_WAIT lasts 3 round trips and ends with the next segment; the other end closes by itself',
 };
 
 describe('same result as the Swift engine', () => {
