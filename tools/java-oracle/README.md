@@ -41,7 +41,7 @@ virtuellen Bildschirm statt „headless".
   die installierten Programme eines Rechners mit ihren Einstellungen (die
   persönliche Firewall samt Regeln) (Klassen, die Filius
   nicht mitbringt — eigene Anwendungen im Archiv unter `projekt/anwendungen`
-  — fehlen, weil das Werkzeug nur `konfiguration.xml` lädt); E-Mail: Konten des Servers aus der Bean-Liste und aus `/mailserver/konten.txt` (`kontenLaden`), Ordner und Adressbuch des Clients und sein Konto aus `/konten.txt` (`laden`); Kabel (Enden als Gerät/Schnittstelle),
+  — fehlen, weil das Werkzeug nur `konfiguration.xml` lädt); E-Mail: Konten des Servers aus der Bean-Liste und aus `/mailserver/konten.txt` (`kontenLaden`), Ordner und Adressbuch des Clients und sein Konto aus `/konten.txt` (`laden`); ein Empfänger, den eine ältere Datei als Zeichenkette hält, samt dem, was Javas `AddressEntry(String)` daraus macht; Kabel (Enden als Gerät/Schnittstelle),
   Doku-Elemente.
 
 ## Getter-Standardwerte

@@ -11791,7 +11791,11 @@
                   "empfaenger": [
                     [
                       "string",
-                      "rechner3@senior.de"
+                      "rechner3@senior.de",
+                      [
+                        null,
+                        "rechner3@senior.de"
+                      ]
                     ]
                   ],
                   "cc": [],
@@ -11811,7 +11815,11 @@
                   "empfaenger": [
                     [
                       "string",
-                      "alice@senior.de"
+                      "alice@senior.de",
+                      [
+                        null,
+                        "alice@senior.de"
+                      ]
                     ]
                   ],
                   "cc": [],
@@ -11853,7 +11861,11 @@
                   "empfaenger": [
                     [
                       "string",
-                      "Bob@filius.de"
+                      "Bob@filius.de",
+                      [
+                        null,
+                        "Bob@filius.de"
+                      ]
                     ]
                   ],
                   "cc": [],
@@ -11873,7 +11885,11 @@
                   "empfaenger": [
                     [
                       "string",
-                      "bob@filius.de"
+                      "bob@filius.de",
+                      [
+                        null,
+                        "bob@filius.de"
+                      ]
                     ]
                   ],
                   "cc": [],
@@ -11893,7 +11909,11 @@
                   "empfaenger": [
                     [
                       "string",
-                      "bob@filius.de"
+                      "bob@filius.de",
+                      [
+                        null,
+                        "bob@filius.de"
+                      ]
                     ]
                   ],
                   "cc": [],
@@ -11913,7 +11933,11 @@
                   "empfaenger": [
                     [
                       "string",
-                      "bob@filius.de"
+                      "bob@filius.de",
+                      [
+                        null,
+                        "bob@filius.de"
+                      ]
                     ]
                   ],
                   "cc": [],
@@ -12144,7 +12168,11 @@
                   "empfaenger": [
                     [
                       "string",
-                      "bob@filius.de"
+                      "bob@filius.de",
+                      [
+                        null,
+                        "bob@filius.de"
+                      ]
                     ]
                   ],
                   "cc": [],
@@ -12166,7 +12194,11 @@
                   "empfaenger": [
                     [
                       "string",
-                      "rechner3@senior.de"
+                      "rechner3@senior.de",
+                      [
+                        null,
+                        "rechner3@senior.de"
+                      ]
                     ]
                   ],
                   "cc": [],
@@ -12186,7 +12218,11 @@
                   "empfaenger": [
                     [
                       "string",
-                      "alice@senior.de"
+                      "alice@senior.de",
+                      [
+                        null,
+                        "alice@senior.de"
+                      ]
                     ]
                   ],
                   "cc": [],

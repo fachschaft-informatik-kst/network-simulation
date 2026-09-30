@@ -56,6 +56,9 @@ packages/fls/::gesendete
 packages/fls/::erstellte
 packages/fls/::konten
 packages/fls/::laden
+# The directory Java FILIUS's EmailServer keeps its accounts in
+# (/mailserver/konten.txt).
+packages/fls/::mailserver
 # Property names of Java FILIUS's Datei (dateiTyp, dateiInhalt) and Kontakt
 # (hausnr), as Java's XMLDecoder and the Java oracle name them.
 packages/fls/::datei

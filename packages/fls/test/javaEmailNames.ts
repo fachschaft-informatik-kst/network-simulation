@@ -1,7 +1,7 @@
 // The e-mail beans under Java's property names, as FlsOracle.java and
 // EmailFileCases.java write them.
 
-import type { JavaEmail, JavaEmailAccount, JavaRecipient } from '../src/index.js';
+import { addressEntry, type JavaEmail, type JavaEmailAccount, type JavaRecipient } from '../src/index.js';
 
 export function javaEmailAccount(account: JavaEmailAccount) {
   return {
@@ -19,8 +19,13 @@ export function javaEmailAccount(account: JavaEmailAccount) {
 }
 
 export function javaEmail(email: JavaEmail) {
-  const recipient = (entry: JavaRecipient) =>
-    entry === null ? null : typeof entry === 'string' ? ['string', entry] : [entry.name, entry.mailAddress];
+  // A string with how AddressEntry(String) reads it.
+  const recipient = (entry: JavaRecipient) => {
+    if (entry === null) return null;
+    if (typeof entry !== 'string') return [entry.name, entry.mailAddress];
+    const parsed = addressEntry(entry);
+    return ['string', entry, [parsed.name, parsed.mailAddress]];
+  };
   return {
     absender: [email.sender.name, email.sender.mailAddress],
     empfaenger: email.to.map(recipient),

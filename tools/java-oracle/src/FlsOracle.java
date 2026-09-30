@@ -440,13 +440,15 @@ public class FlsOracle {
 
     /**
      * Older files keep recipients as strings: the list is typed, but the
-     * decoder does not check, so an element may be a String.
+     * decoder does not check, so an element may be a String. With it, how
+     * Java's own AddressEntry(String) reads it.
      */
     static List<Object> addresses(List<AddressEntry> entries) {
         List<Object> result = new ArrayList<>();
         for (Object entry : entries) {
             if (entry == null) result.add(null);
-            else result.add(entry instanceof AddressEntry address ? address(address) : Arrays.asList("string", entry.toString()));
+            else result.add(entry instanceof AddressEntry address ? address(address)
+                    : Arrays.asList("string", entry.toString(), address(new AddressEntry(entry.toString()))));
         }
         return result;
     }
