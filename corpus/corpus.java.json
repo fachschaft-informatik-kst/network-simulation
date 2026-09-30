@@ -30,6 +30,16 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -243,6 +253,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": true
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -296,6 +315,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": true
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -336,6 +364,16 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -802,6 +840,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": true
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -866,6 +913,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -906,6 +962,12 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -959,6 +1021,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -1053,6 +1124,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -1106,6 +1186,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -1371,6 +1460,26 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            },
+            {
+              "key": "filius.software.lokal.FileExplorer",
+              "class": "filius.software.lokal.FileExplorer"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -1411,6 +1520,12 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -1483,6 +1598,19 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -1689,6 +1817,20 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -1778,6 +1920,20 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -2356,6 +2512,23 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": true
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -2416,6 +2589,23 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -2469,6 +2659,12 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailServer",
+              "class": "filius.software.email.EmailServer"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -2522,6 +2718,12 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailServer",
+              "class": "filius.software.email.EmailServer"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -2594,6 +2796,30 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": true
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": true,
@@ -2718,6 +2944,20 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -2766,6 +3006,20 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -2806,6 +3060,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -2846,6 +3101,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -2886,6 +3142,16 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -3175,6 +3441,12 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": true,
@@ -3885,6 +4157,20 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -3974,6 +4260,20 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -4545,6 +4845,23 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": true
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -4605,6 +4922,23 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -4658,6 +4992,12 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailServer",
+              "class": "filius.software.email.EmailServer"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -4711,6 +5051,12 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailServer",
+              "class": "filius.software.email.EmailServer"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -4783,6 +5129,30 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": true
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": true,
@@ -4907,6 +5277,20 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -4955,6 +5339,20 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -4995,6 +5393,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -5035,6 +5434,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -5075,6 +5475,16 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -5364,6 +5774,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": true,
@@ -6024,6 +6435,16 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -6237,6 +6658,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": true
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -6290,6 +6720,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": true
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -6330,6 +6769,16 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -6742,6 +7191,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -6782,6 +7232,14 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ClientBaustein",
+              "class": "filius.software.clientserver.ClientBaustein",
+              "zielIPAdresse": "192.168.0.10",
+              "zielPort": 55555
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -6863,6 +7321,14 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ClientBaustein",
+              "class": "filius.software.clientserver.ClientBaustein",
+              "zielIPAdresse": "192.168.0.10",
+              "zielPort": 55555
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -6950,6 +7416,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": true,
@@ -6990,6 +7457,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -7030,6 +7498,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -7111,6 +7580,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -7224,6 +7694,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -7391,6 +7862,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": true
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -7455,6 +7935,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -7495,6 +7984,12 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -7548,6 +8043,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -7642,6 +8146,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -7695,6 +8208,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -7834,6 +8356,12 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -7874,6 +8402,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -7914,6 +8443,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -7954,6 +8484,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -8052,6 +8583,38 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            },
+            {
+              "key": "filius.software.lokal.FileExplorer",
+              "class": "filius.software.lokal.FileExplorer"
+            },
+            {
+              "key": "filius.software.lokal.ImageViewer",
+              "class": "filius.software.lokal.ImageViewer"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": true,
@@ -8133,6 +8696,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -8173,6 +8737,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -8213,6 +8778,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -8253,6 +8819,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -8546,6 +9113,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -8594,6 +9170,16 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -8642,6 +9228,16 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -8690,6 +9286,16 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -8738,6 +9344,16 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -8832,6 +9448,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -8885,6 +9510,12 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailServer",
+              "class": "filius.software.email.EmailServer"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -8938,6 +9569,12 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailServer",
+              "class": "filius.software.email.EmailServer"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -9465,6 +10102,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -9505,6 +10151,16 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -9565,6 +10221,19 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -9605,6 +10274,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -9665,6 +10335,19 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -9705,6 +10388,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -9786,6 +10470,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10011,6 +10696,20 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10083,6 +10782,23 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            },
+            {
+              "key": "filius.software.email.EmailServer",
+              "class": "filius.software.email.EmailServer"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10131,6 +10847,20 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailAnwendung",
+              "class": "filius.software.email.EmailAnwendung"
+            },
+            {
+              "key": "filius.software.lokal.FileExplorer",
+              "class": "filius.software.lokal.FileExplorer"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10225,6 +10955,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10278,6 +11017,12 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailServer",
+              "class": "filius.software.email.EmailServer"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10331,6 +11076,12 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.email.EmailServer",
+              "class": "filius.software.email.EmailServer"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10541,6 +11292,25 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ServerBaustein",
+              "class": "filius.software.clientserver.ServerBaustein",
+              "aktiv": false,
+              "port": 55555
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10581,6 +11351,22 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ClientBaustein",
+              "class": "filius.software.clientserver.ClientBaustein",
+              "zielIPAdresse": null,
+              "zielPort": 55555
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10697,6 +11483,14 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ServerBaustein",
+              "class": "filius.software.clientserver.ServerBaustein",
+              "aktiv": false,
+              "port": 55555
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10749,6 +11543,23 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ClientBaustein",
+              "class": "filius.software.clientserver.ClientBaustein",
+              "zielIPAdresse": "192.168.0.1",
+              "zielPort": 55555
+            },
+            {
+              "key": "filius.software.dateiaustausch.PeerToPeerAnwendung",
+              "class": "filius.software.dateiaustausch.PeerToPeerAnwendung",
+              "maxTeilnehmerZahl": 4
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -10789,6 +11600,14 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ClientBaustein",
+              "class": "filius.software.clientserver.ClientBaustein",
+              "zielIPAdresse": "192.168.0.1",
+              "zielPort": 55555
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -11010,6 +11829,23 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -11050,6 +11886,16 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -11512,6 +12358,19 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -11552,6 +12411,22 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ClientBaustein",
+              "class": "filius.software.clientserver.ClientBaustein",
+              "zielIPAdresse": "www.jupiter.de",
+              "zielPort": 55555
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -11612,6 +12487,19 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -11672,6 +12560,29 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ServerBaustein",
+              "class": "filius.software.clientserver.ServerBaustein",
+              "aktiv": true,
+              "port": 55555
+            },
+            {
+              "key": "filius.software.lokal.FileExplorer",
+              "class": "filius.software.lokal.FileExplorer"
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -11732,6 +12643,25 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ServerBaustein",
+              "class": "filius.software.clientserver.ServerBaustein",
+              "aktiv": true,
+              "port": 55555
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -11813,6 +12743,18 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.clientserver.ClientBaustein",
+              "class": "filius.software.clientserver.ClientBaustein",
+              "zielIPAdresse": "192.168.0.10",
+              "zielPort": 55555
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -12456,6 +13398,16 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -12516,6 +13468,19 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -12702,6 +13667,22 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": true,
@@ -12996,6 +13977,16 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -13056,6 +14047,16 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -13242,6 +14243,26 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": true
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": true,
@@ -13382,6 +14403,19 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": true
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -13435,6 +14469,15 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -13913,6 +14956,27 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.FileExplorer",
+              "class": "filius.software.lokal.FileExplorer"
+            },
+            {
+              "key": "filius.software.lokal.ImageViewer",
+              "class": "filius.software.lokal.ImageViewer"
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -13961,6 +15025,16 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -14202,6 +15276,26 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            },
+            {
+              "key": "filius.software.lokal.FileExplorer",
+              "class": "filius.software.lokal.FileExplorer"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -14242,6 +15336,12 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -14314,6 +15414,19 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -14512,6 +15625,12 @@
             "directory": "root",
             "children": []
           },
+          "applications": [
+            {
+              "key": "filius.software.www.WebBrowser",
+              "class": "filius.software.www.WebBrowser"
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -14552,6 +15671,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -14592,6 +15712,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -14632,6 +15753,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": false,
@@ -14730,6 +15852,38 @@
               }
             ]
           },
+          "applications": [
+            {
+              "key": "filius.software.dns.DNSServer",
+              "class": "filius.software.dns.DNSServer",
+              "aktiv": true,
+              "port": 53,
+              "recursiveResolutionEnabled": false
+            },
+            {
+              "key": "filius.software.lokal.FileExplorer",
+              "class": "filius.software.lokal.FileExplorer"
+            },
+            {
+              "key": "filius.software.lokal.ImageViewer",
+              "class": "filius.software.lokal.ImageViewer"
+            },
+            {
+              "key": "filius.software.lokal.Terminal",
+              "class": "filius.software.lokal.Terminal"
+            },
+            {
+              "key": "filius.software.lokal.TextEditor",
+              "class": "filius.software.lokal.TextEditor"
+            },
+            {
+              "key": "filius.software.www.WebServer",
+              "class": "filius.software.www.WebServer",
+              "aktiv": true,
+              "port": 80,
+              "useVHost": false
+            }
+          ],
           "dhcpClient": false,
           "dhcpServer": {
             "aktiv": true,
@@ -14811,6 +15965,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -14851,6 +16006,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -14891,6 +16047,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,
@@ -14931,6 +16088,7 @@
             "directory": "root",
             "children": []
           },
+          "applications": [],
           "dhcpClient": true,
           "dhcpServer": {
             "aktiv": false,

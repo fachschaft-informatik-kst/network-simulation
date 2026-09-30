@@ -50,6 +50,13 @@ HOME="$here/.build/home" xvfb-run -a java -cp "$classpath:$here/.build" GetterDe
     filius.software.rip.RIPServer#port \
     filius.software.www.WebServer#port \
     javax.swing.SwingConstants::CENTER \
+    filius.software.clientserver.ServerBaustein#aktiv \
+    filius.software.clientserver.ClientBaustein#zielPort \
+    filius.software.clientserver.ClientBaustein#zielIPAdresse \
+    filius.software.dns.DNSServer#aktiv \
+    filius.software.www.WebServer#aktiv \
+    filius.software.www.WebServer#useVHost \
+    filius.software.dateiaustausch.PeerToPeerAnwendung#maxTeilnehmerZahl \
     2>&1 | grep -v 'logback\|^$' || true
 test -s "$defaults"
 

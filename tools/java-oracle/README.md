@@ -30,7 +30,10 @@ virtuellen Bildschirm statt „headless".
   NAT-Tabelle des Heimrouters, die Verbindung eines Modems und das
   Dateisystem (Inhalte als Länge und SHA-256, damit die Referenz klein
   bleibt; die Dateien von Router und Heimrouter erzeugt Javas Konstruktor aus
-  eigenen Vorlagen, sie stehen nicht in der Datei); Kabel (Enden als Gerät/Schnittstelle),
+  eigenen Vorlagen, sie stehen nicht in der Datei) und die installierten
+  Programme eines Rechners mit ihren Einstellungen (Klassen, die Filius
+  nicht mitbringt — eigene Anwendungen im Archiv unter `projekt/anwendungen`
+  — fehlen, weil das Werkzeug nur `konfiguration.xml` lädt); Kabel (Enden als Gerät/Schnittstelle),
   Doku-Elemente.
   Systemsoftware, Dateisysteme und Anwendungen folgen schrittweise.
 

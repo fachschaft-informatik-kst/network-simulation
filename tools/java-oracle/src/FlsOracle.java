@@ -15,7 +15,13 @@ import filius.hardware.knoten.InternetKnoten;
 import filius.hardware.knoten.Knoten;
 import filius.hardware.knoten.LokalerKnoten;
 import filius.rahmenprogramm.SzenarioVerwaltung;
+import filius.software.Anwendung;
+import filius.software.clientserver.ClientBaustein;
+import filius.software.clientserver.ServerAnwendung;
+import filius.software.dateiaustausch.PeerToPeerAnwendung;
 import filius.software.dhcp.DHCPServer;
+import filius.software.dns.DNSServer;
+import filius.software.www.WebServer;
 import filius.software.firewall.Firewall;
 import filius.software.firewall.FirewallRule;
 import filius.software.system.Betriebssystem;
@@ -239,6 +245,7 @@ public class FlsOracle {
             }
             json.put("manualRoutes", routes);
             json.put("fileSystem", system.getDateisystem() == null ? null : fileTree(system.getDateisystem().getRoot()));
+            if (system instanceof Betriebssystem) json.put("applications", applications(system));
             json.put("dhcpClient", system.isDHCPKonfiguration());
             DHCPServer server = system.getDHCPServer();
             if (server != null) {
@@ -285,6 +292,43 @@ public class FlsOracle {
             json.put("firewall", settings);
         }
         return json;
+    }
+
+    /**
+     * The installed applications of a PC or notebook, by key: the class, and
+     * the settings the topology layer reads. E-mail accounts and messages are
+     * a later layer.
+     */
+    static List<Object> applications(InternetKnotenBetriebssystem system) {
+        List<Object> result = new ArrayList<>();
+        Map<String, Anwendung> installed = new TreeMap<>(system.getInstallierteAnwendungen());
+        for (Map.Entry<String, Anwendung> entry : installed.entrySet()) {
+            Anwendung application = entry.getValue();
+            Map<String, Object> json = new LinkedHashMap<>();
+            json.put("key", entry.getKey());
+            json.put("class", application == null ? null : application.getClass().getName());
+            if (application instanceof ServerAnwendung server) {
+                json.put("aktiv", server.isAktiv());
+                json.put("port", server.getPort());
+            }
+            if (application instanceof ClientBaustein client) {
+                json.put("zielIPAdresse", client.getZielIPAdresse());
+                json.put("zielPort", client.getZielPort());
+            }
+            if (application instanceof DNSServer dns) json.put("recursiveResolutionEnabled", dns.isRecursiveResolutionEnabled());
+            if (application instanceof WebServer web) json.put("useVHost", web.isUseVHost());
+            if (application instanceof PeerToPeerAnwendung peer) json.put("maxTeilnehmerZahl", peer.getMaxTeilnehmerZahl());
+            if (application instanceof Firewall firewall) {
+                json.put("activated", firewall.isActivated());
+                json.put("defaultPolicy", (int) firewall.getDefaultPolicy());
+                json.put("dropICMP", firewall.getDropICMP());
+                json.put("filterSYNSegmentsOnly", firewall.getFilterSYNSegmentsOnly());
+                json.put("filterUdp", firewall.getFilterUdp());
+                json.put("rules", firewall.getRuleset().size());
+            }
+            result.add(json);
+        }
+        return result;
     }
 
     /**

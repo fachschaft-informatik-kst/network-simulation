@@ -26,3 +26,9 @@ packages/fls/::obergrenze
 packages/fls/::gatewayip
 packages/fls/::dnsserverip
 packages/fls/::adresse
+# Property names of Java FILIUS's ClientBaustein (zielIPAdresse, zielPort) and
+# PeerToPeerAnwendung (maxTeilnehmerZahl), as the Java oracle writes them;
+# our types call them targetAddress, targetPort and maxPeers.
+packages/fls/::ziel
+packages/fls/::teilnehmer
+packages/fls/::zahl

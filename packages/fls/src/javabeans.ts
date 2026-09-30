@@ -219,6 +219,15 @@ export function decodeXmlBytes(bytes: Uint8Array): string {
 const PRIMITIVE_ID_PREFIXES = new Set(['Integer', 'Boolean', 'Long', 'Short', 'Byte', 'Float', 'Double', 'Character']);
 const DEFAULTS = javaDefaults as Readonly<Record<string, string | number | boolean | null>>;
 
+/**
+ * What a getter returns on a freshly constructed object of `simpleClass`, as
+ * measured (javaDefaults.json) — undefined where nothing was measured.
+ */
+export function javaDefault(simpleClass: string, property: string): string | number | boolean | null | undefined {
+  const key = `${simpleClass}#${property}`;
+  return Object.hasOwn(DEFAULTS, key) ? DEFAULTS[key] : undefined;
+}
+
 /** `getFoo`/`isFoo` → `foo`, as java.beans.Introspector derives it. */
 function propertyOfGetter(method: string): string | undefined {
   const match = /^(?:get|is)([A-Z].*)$/.exec(method);

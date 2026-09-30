@@ -33,6 +33,7 @@ import {
   type FlsTopology,
   type ImportedProject,
 } from '../src/index.js';
+import { EXPECTED_WARNINGS } from './expectedWarnings.js';
 
 const corpusRoot = join(dirname(fileURLToPath(import.meta.url)), '../../../corpus');
 interface SwiftSummary {
@@ -289,7 +290,7 @@ describe('corpus: the imported model as Swift builds it', () => {
       expect(withoutApplicationDirectories(asSwiftState(project), swiftWebRoots(expected))).toEqual(
         withoutApplicationDirectories(expected),
       );
-      expect(project.warnings).toEqual([]);
+      expect(project.warnings).toEqual(EXPECTED_WARNINGS[name] ?? []);
     });
   }
 });
@@ -309,7 +310,7 @@ describe('corpus: every file imports completely', () => {
 
       expect(project.graph.nodes).toHaveLength(javaView[name]!.nodes.length);
       expect(project.graph.links).toHaveLength(javaView[name]!.cables.length);
-      expect(project.warnings).toEqual([]);
+      expect(project.warnings).toEqual(EXPECTED_WARNINGS[name] ?? []);
     });
   }
 });

@@ -1,5 +1,8 @@
 {
+  "ClientBaustein#zielIPAdresse": null,
+  "ClientBaustein#zielPort": 55555,
   "DHCPServer#port": 67,
+  "DNSServer#aktiv": false,
   "DNSServer#port": 53,
   "Gateway#maxLayerOfOperation": 2,
   "JSidebarButton#debugGraphicsOptions": 0,
@@ -8,11 +11,15 @@
   "JSidebarButton#iconTextGap": 4,
   "JSidebarButton#verticalTextPosition": 3,
   "Notebook#maxLayerOfOperation": 4,
+  "PeerToPeerAnwendung#maxTeilnehmerZahl": 5,
   "RIPServer#port": 520,
   "Rechner#maxLayerOfOperation": 4,
+  "ServerBaustein#aktiv": false,
   "ServerBaustein#port": 55555,
   "SwingConstants.CENTER": 0,
   "ThreadGroup#maxPriority": 10,
   "Vermittlungsrechner#maxLayerOfOperation": 2,
-  "WebServer#port": 80
+  "WebServer#aktiv": false,
+  "WebServer#port": 80,
+  "WebServer#useVHost": false
 }
