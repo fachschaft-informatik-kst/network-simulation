@@ -21,6 +21,7 @@ import {
   type JavaEmailAccount,
 } from '../src/index.js';
 import { EXPECTED_WARNINGS } from './expectedWarnings.js';
+import { hasOwnApplications, OWN_APPLICATION_FILES, withoutOwnApplications } from './ownApplications.js';
 import { javaEmail, javaEmailAccount } from './javaEmailNames.js';
 
 const corpusRoot = join(dirname(fileURLToPath(import.meta.url)), '../../../corpus');
@@ -250,10 +251,17 @@ describe('corpus: the topology as Java loads it', () => {
       const topology = readTopology(values);
       const expected = javaView[name] as { nodes: { bounds: number[] | null }[] };
 
-      expect(asJavaView(topology, expected.nodes.map((node) => node.bounds))).toEqual(withoutTemplateFiles(expected, topology));
+      expect(asJavaView(topology, expected.nodes.map((node) => node.bounds))).toEqual(
+        withoutTemplateFiles(withoutOwnApplications(expected), topology),
+      );
       expect(topology.warnings).toEqual(EXPECTED_WARNINGS[name] ?? []);
     });
   }
+
+  it('leaves out own applications only where Java installs some', () => {
+    const files = flsFiles(corpusRoot).map((file) => relative(corpusRoot, file));
+    expect(files.filter((name) => hasOwnApplications(javaView[name]))).toEqual(OWN_APPLICATION_FILES);
+  });
 
   it("a router's constructor makes the same files in every corpus file", () => {
     for (const javaClass of ['Vermittlungsrechner', 'Gateway']) {

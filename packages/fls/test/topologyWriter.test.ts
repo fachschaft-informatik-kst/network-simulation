@@ -18,6 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { decodeJavaBeans, readFlsArchive, readTopology, writeFlsArchive } from '../src/index.js';
 import type { JavaEmail } from '../src/javaEmail.js';
 import { writeTopologyXml, type TopologyToWrite } from '../src/topologyWriter.js';
+import { withoutOwnApplications } from './ownApplications.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const corpusRoot = join(here, '../../../corpus');
@@ -103,7 +104,8 @@ describe('the topology written again, as Java loads it', () => {
       expect(java?.sha256, 'written.java.json is not about this output: UPDATE_WRITTEN=1, then npm run oracle:java').toBe(
         createHash('sha256').update(archive).digest('hex'),
       );
-      expect(topologyOf(java!)).toEqual(topologyOf(withRecipientsRead(original[name]!) as JavaFile));
+      // The written file has no archive entries: Java installs no own application (B2).
+      expect(topologyOf(java!)).toEqual(topologyOf(withRecipientsRead(withoutOwnApplications(original[name]!)) as JavaFile));
     });
   }
 

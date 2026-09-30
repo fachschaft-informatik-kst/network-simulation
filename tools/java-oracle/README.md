@@ -20,8 +20,17 @@ Braucht JDK 17+, Maven und `xvfb-run`. Filius öffnet beim Laden sein
 Hauptfenster (`Information.reset` → `JMainFrame`), deshalb läuft es an einem
 virtuellen Bildschirm statt „headless".
 
-* Gelesen wird über Filius' eigene, private Lademethode
-  `SzenarioVerwaltung.netzwerkLaden` (per Reflection) — Javas Weg, kein Nachbau.
+* Gelesen wird so, wie Filius eine Datei öffnet: `SzenarioVerwaltung.laden`
+  entpackt das Archiv, kopiert die eigenen Anwendungen
+  (`projekt/anwendungen`) dorthin, wo Filius' Klassenlader sucht, und lädt
+  dann die Konfiguration — Javas Weg, kein Nachbau (seit 30.09.2026, M8).
+  `--network` lädt nur die Konfiguration über die private Methode
+  `netzwerkLaden` (per Reflection), wie vorher. Der Unterschied am Korpus:
+  In `anwendung_komplett.fls` und `multicast_server.fls` sind dann die
+  eigenen Anwendungen `Accumulator` und `Broadcast` installiert. Filius'
+  Klassenlader ist ein Singleton: Eine einmal geladene eigene Klasse bleibt
+  für die übrigen Dateien desselben Laufs geladen. Am Korpus stört das
+  nicht, denn keine Datei nutzt eine Klasse, die sie nicht mitbringt.
 * Stand: `gitlab.com/filius1/filius` @ `6640354` (2.14.0), wird beim ersten
   Lauf nach `.upstream/` geholt und gebaut.
 * **Gewürfeltes:** Was nicht in der Datei steht, würfelt Filius zum Teil
