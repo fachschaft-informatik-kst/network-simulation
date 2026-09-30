@@ -34,6 +34,7 @@ import {
   javaContacts,
   javaEmailAccounts,
   javaEmails,
+  javaLegacyEmailAccounts,
   readEmailClientFile,
   readEmailServerFile,
   type JavaContact,
@@ -167,6 +168,8 @@ export interface FlsApplication {
   addressBook?: JavaContact[];
   /** EmailAnwendung: the account of /konten.txt, null without one. */
   fileAccount?: JavaEmailAccount | null;
+  /** EmailAnwendung: the accounts of an older file's kontoListe, which FILIUS 2.14 ignores. */
+  legacyAccounts?: JavaEmailAccount[];
   /** The application's JavaBean, for the e-mail layer. */
   source: JavaObject;
 }
@@ -325,6 +328,7 @@ function applications(map: JavaValue | undefined, root: FlsFileTree, warn: Warn)
         entry.addressBook = javaContacts(at('adressbuch'), warn);
         const file = javaFileContent(root, EMAIL_CLIENT_FILE);
         entry.fileAccount = file === undefined ? null : readEmailClientFile(file, warn);
+        entry.legacyAccounts = javaLegacyEmailAccounts(at('kontoListe'), warn);
         break;
       }
     }

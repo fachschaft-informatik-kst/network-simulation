@@ -41,7 +41,7 @@ der Port nicht übernimmt.
 `--dns-hosts` liest dieselben `/dns/hosts`-Fälle wie das Java-Orakel
 (`packages/fls/test/dns-hosts.cases.txt`) mit Swifts
 `TopologyDNSHostsFileCodec`; unter `state` stehen die DNS-Einträge jedes
-Servers (`dnsServer.records`).
+Servers (`dnsServer.records`) und E-Mail-Client und -Server mit Konten und Nachrichten (`emailClient`, `emailServer`).
 
 ## Wie es gebaut wird
 

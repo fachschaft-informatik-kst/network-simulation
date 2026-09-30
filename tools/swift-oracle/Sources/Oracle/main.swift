@@ -404,6 +404,30 @@ func describeSystem(_ state: TopologyEditorState, _ node: TopologyNode) -> JSON 
             "records": dns.typedRecords.map { dnsRecordJSON($0) },
         ] as JSON
     }
+    if let client = state.runtimeEmailClientConfigurationsByNodeID[node.id] {
+        json["emailClient"] = [
+            "pop3Host": client.pop3Host, "pop3Port": client.pop3Port,
+            "smtpHost": client.smtpHost, "smtpPort": client.smtpPort,
+            "username": client.username, "password": client.password,
+            "name": client.name, "email": client.email,
+            "inbox": client.inbox.map(emailMessageJSON),
+            "sent": client.sent.map(emailMessageJSON),
+            "drafts": client.drafts.map(emailMessageJSON),
+            "nextMessageID": Int(client.nextMessageID),
+        ] as JSON
+    }
+    if let server = state.runtimeEmailServerConfigurationsByNodeID[node.id] {
+        json["emailServer"] = [
+            "domain": server.domain, "pop3Port": server.pop3Port,
+            "accounts": server.accounts.map { account in
+                [
+                    "username": account.username, "password": account.password, "name": account.name,
+                    "mailbox": account.mailbox.map(emailMessageJSON),
+                ] as JSON
+            },
+            "nextMessageID": Int(server.nextMessageID),
+        ] as JSON
+    }
     if let link = state.remoteLinkConfigurationsByNodeID[node.id] {
         json["remoteLink"] = [
             "pairIdentifier": link.pairIdentifier,
@@ -613,6 +637,27 @@ func foldPaths(_ cases: [PathCase]) -> [JSON] {
         }
         return result
     }
+}
+
+func emailAddressJSON(_ address: TopologyRuntimeEmailAddress) -> [Any] {
+    [address.name ?? NSNull(), address.mailAddress]
+}
+
+func emailMessageJSON(_ message: TopologyRuntimeEmailMessage) -> JSON {
+    [
+        "id": Int(message.id),
+        "from": emailAddressJSON(message.from),
+        "to": message.to.map(emailAddressJSON),
+        "cc": message.cc.map(emailAddressJSON),
+        "bcc": message.bcc.map(emailAddressJSON),
+        "subject": message.subject,
+        "body": message.body,
+        "deliveryIdentity": message.deliveryIdentity ?? NSNull(),
+        "receivedAtMilliseconds": message.receivedAtMilliseconds.map { Int($0) } ?? NSNull(),
+        "isNew": message.isNew,
+        "isMarkedForDeletion": message.isMarkedForDeletion,
+        "isSent": message.isSent,
+    ]
 }
 
 // MARK: - /dns/hosts cases (packages/fls/test/dns-hosts.cases.txt)

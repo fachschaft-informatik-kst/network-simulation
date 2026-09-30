@@ -478,6 +478,27 @@ describe('readTopology rules', () => {
     expect(server.beanAccounts![0]!.messages[0]!.sender).toEqual({ name: 'Alice', mailAddress: 'alice@senior.de' });
   });
 
+  it("reads an older file's kontoListe, which FILIUS 2.14 ignores, in the order of its entries", () => {
+    const legacyAccount = (username: string) =>
+      `<void method="put"><string>${username}@senior.de</string><object class="filius.software.email.EmailKonto">
+        <void property="benutzername"><string>${username}</string></void>
+        <void property="pop3port"><string>110</string></void>
+      </object></void>`;
+    const { nodes } = topologyOf(`<object class="java.util.LinkedList">${nodeItem(`<object class="filius.hardware.knoten.Rechner">
+        <void property="systemSoftware"><void property="installierteAnwendungen">
+          <void method="put"><string>filius.software.email.EmailAnwendung</string><object class="filius.software.email.EmailAnwendung">
+            <void property="kontoListe">${legacyAccount('rechner3')}${legacyAccount('rechner4')}</void>
+          </object></void>
+        </void></void></object>`)}</object>`);
+    const client = nodes[0]!.system.applications![0]!;
+
+    expect(client.fileAccount).toBeNull();
+    expect(client.legacyAccounts!.map((account) => [account.username, account.pop3Port])).toEqual([
+      ['rechner3', '110'],
+      ['rechner4', '110'],
+    ]);
+  });
+
   it("gives a modem Java's defaults and keeps an address the file sets to null", () => {
     const { nodes } = topologyOf(`<object class="java.util.LinkedList">
         ${nodeItem('<object class="filius.hardware.knoten.Modem"/>')}

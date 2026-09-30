@@ -11,7 +11,7 @@
 // the account files of test/email-*.cases.txt, where Java's errors in reading
 // them are not copied (see readEmailServerFile, readEmailClientFile).
 
-import { isJavaObject, listItems, simpleClassName, type JavaObject, type JavaValue } from './javabeans.js';
+import { isJavaObject, listItems, mapEntries, simpleClassName, type JavaObject, type JavaValue } from './javabeans.js';
 import { javaSplit, javaTrim } from './javaString.js';
 
 /** AddressEntry: a display name, an address, or both. */
@@ -73,7 +73,23 @@ type Warn = (message: string) => void;
 // JavaBeans
 
 export function javaEmailAccounts(list: JavaValue | undefined, warn: Warn): JavaEmailAccount[] {
-  return objectsOf(list, 'EmailKonto', warn).map((account) => {
+  return emailAccountsOf(listItems(list), warn);
+}
+
+/**
+ * The client accounts of older files (EmailAnwendung's kontoListe, a map by
+ * address). FILIUS 2.14 has no such property and loses them; they are read
+ * for files without /konten.txt.
+ */
+export function javaLegacyEmailAccounts(map: JavaValue | undefined, warn: Warn): JavaEmailAccount[] {
+  return emailAccountsOf(
+    mapEntries(map).map(([, account]) => account),
+    warn,
+  );
+}
+
+function emailAccountsOf(items: JavaValue[], warn: Warn): JavaEmailAccount[] {
+  return objectsOf(items, 'EmailKonto', warn).map((account) => {
     const at = (property: string) => text(account.properties.get(property), `EmailKonto ${property}`, warn);
     return {
       username: at('benutzername'),
@@ -92,7 +108,7 @@ export function javaEmailAccounts(list: JavaValue | undefined, warn: Warn): Java
 }
 
 export function javaEmails(list: JavaValue | undefined, warn: Warn): JavaEmail[] {
-  return objectsOf(list, 'Email', warn).map((email) => {
+  return objectsOf(listItems(list), 'Email', warn).map((email) => {
     const at = (property: string) => email.properties.get(property);
     const flag = (property: string, fallback: boolean) => {
       const value = at(property);
@@ -117,7 +133,7 @@ export function javaEmails(list: JavaValue | undefined, warn: Warn): JavaEmail[]
 }
 
 export function javaContacts(list: JavaValue | undefined, warn: Warn): JavaContact[] {
-  return objectsOf(list, 'Kontakt', warn).map((contact) => {
+  return objectsOf(listItems(list), 'Kontakt', warn).map((contact) => {
     const at = (property: string) => text(contact.properties.get(property), `Kontakt ${property}`, warn);
     const number = (property: string) => {
       const value = contact.properties.get(property);
@@ -172,8 +188,8 @@ function beanAddressEntry(entry: JavaObject, warn: Warn): JavaAddressEntry {
   };
 }
 
-function objectsOf(list: JavaValue | undefined, simpleClass: string, warn: Warn): JavaObject[] {
-  return listItems(list).flatMap((item) => {
+function objectsOf(items: JavaValue[], simpleClass: string, warn: Warn): JavaObject[] {
+  return items.flatMap((item) => {
     if (isJavaObject(item) && simpleClassName(item.className) === simpleClass) return [item];
     warn(`a list of ${simpleClass} holds something else, left out`);
     return [];

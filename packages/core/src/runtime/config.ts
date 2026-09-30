@@ -202,6 +202,86 @@ export interface DnsServerConfiguration {
 }
 
 /**
+ * An e-mail address as Java's AddressEntry holds it: a display name, an
+ * address, or both (Swift's TopologyRuntimeEmailAddress wants the address).
+ */
+export interface EmailAddress {
+  readonly name: string | null;
+  readonly mailAddress: string | null;
+}
+
+/** An e-mail (Swift's TopologyRuntimeEmailMessage without its run-time delivery identity). */
+export interface EmailMessage {
+  /** Numbered from 1 per program, in folder order, as Swift numbers them. */
+  readonly id: number;
+  readonly from: EmailAddress;
+  readonly to: readonly EmailAddress[];
+  readonly cc: readonly EmailAddress[];
+  readonly bcc: readonly EmailAddress[];
+  readonly subject: string;
+  readonly body: string;
+  /** Only when the file gives one; Java never sets it. */
+  readonly receivedAtMilliseconds?: number;
+  readonly isNew: boolean;
+  readonly isMarkedForDeletion: boolean;
+  /** A message of the sent folder. */
+  readonly isSent: boolean;
+}
+
+/** The account an e-mail client uses. First and last name stay apart, as Java keeps them. */
+export interface EmailClientAccount {
+  readonly pop3Host: string;
+  readonly pop3Port: number;
+  readonly smtpHost: string;
+  readonly smtpPort: number;
+  readonly username: string;
+  readonly password: string;
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly email: string;
+}
+
+/** Java's Kontakt: an address book entry. */
+export interface EmailContact {
+  readonly name: string;
+  readonly firstName: string;
+  readonly street: string;
+  readonly houseNumber: number;
+  readonly postalCode: number;
+  readonly city: string;
+  readonly email: string;
+  readonly phone: string;
+}
+
+export interface EmailClientConfiguration {
+  /** Null when the client has none (Java opens it without one). */
+  readonly account: EmailClientAccount | null;
+  readonly inbox: readonly EmailMessage[];
+  readonly sent: readonly EmailMessage[];
+  readonly drafts: readonly EmailMessage[];
+  readonly addressBook: readonly EmailContact[];
+  readonly nextMessageID: number;
+}
+
+export interface EmailServerAccount {
+  readonly username: string;
+  readonly password: string;
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly mailbox: readonly EmailMessage[];
+}
+
+export interface EmailServerConfiguration {
+  readonly domain: string;
+  readonly pop3Port: number;
+  readonly accounts: readonly EmailServerAccount[];
+  readonly nextMessageID: number;
+}
+
+export const DEFAULT_POP3_PORT = 110;
+export const DEFAULT_SMTP_PORT = 25;
+
+/**
  * Java's echo server (ServerBaustein) and generic client (ClientBaustein)
  * keep their port and target in the file; Swift asks for them at run time.
  */
