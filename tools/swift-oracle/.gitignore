@@ -2,3 +2,4 @@
 .build/
 Sources/FiliusCore/
 Package.resolved
+core.*
