@@ -34,11 +34,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -264,6 +266,7 @@
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": true
@@ -327,6 +330,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": true
@@ -376,11 +380,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -878,6 +884,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": true
@@ -952,6 +959,7 @@
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -1001,7 +1009,8 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -1062,6 +1071,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -1166,6 +1176,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -1229,6 +1240,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -1532,17 +1544,20 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
             },
             {
               "key": "filius.software.lokal.FileExplorer",
-              "class": "filius.software.lokal.FileExplorer"
+              "class": "filius.software.lokal.FileExplorer",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -1592,7 +1607,8 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -1671,11 +1687,13 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -1914,6 +1932,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [],
               "drafts": [],
@@ -1933,11 +1952,13 @@
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -2034,6 +2055,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [],
               "drafts": [],
@@ -2053,11 +2075,13 @@
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -2663,17 +2687,20 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": true
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -2740,15 +2767,18 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -2812,6 +2842,7 @@
             {
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
+              "onItsSystem": true,
               "aktiv": true,
               "mailDomain": "gmx.com",
               "beanAccounts": [
@@ -2926,6 +2957,7 @@
             {
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
+              "onItsSystem": true,
               "aktiv": true,
               "mailDomain": "webmail.com",
               "beanAccounts": [
@@ -3035,21 +3067,25 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": true
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -3186,6 +3222,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [],
               "drafts": [],
@@ -3205,11 +3242,13 @@
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -3265,6 +3304,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [],
               "drafts": [],
@@ -3284,11 +3324,13 @@
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -3419,11 +3461,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -3723,7 +3767,8 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -4545,6 +4590,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [
                 {
@@ -4625,11 +4671,13 @@
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -4726,6 +4774,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [
                 {
@@ -4806,11 +4855,13 @@
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -5409,17 +5460,20 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": true
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -5486,15 +5540,18 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -5558,6 +5615,7 @@
             {
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
+              "onItsSystem": true,
               "aktiv": true,
               "mailDomain": "gmx.de",
               "beanAccounts": [
@@ -5672,6 +5730,7 @@
             {
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
+              "onItsSystem": true,
               "aktiv": true,
               "mailDomain": "webmail.de",
               "beanAccounts": [
@@ -5781,21 +5840,25 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": true
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -5932,6 +5995,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [],
               "drafts": [],
@@ -5951,11 +6015,13 @@
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -6011,6 +6077,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [],
               "drafts": [],
@@ -6030,11 +6097,13 @@
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -6165,11 +6234,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -7235,11 +7306,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -7465,6 +7538,7 @@
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": true
@@ -7528,6 +7602,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": true
@@ -7577,11 +7652,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -8025,6 +8102,7 @@
             {
               "key": "filius.software.clientserver.Accumulator",
               "class": "filius.software.clientserver.Accumulator",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 55555
             }
@@ -8074,6 +8152,7 @@
             {
               "key": "filius.software.clientserver.ClientBaustein",
               "class": "filius.software.clientserver.ClientBaustein",
+              "onItsSystem": true,
               "zielIPAdresse": "192.168.0.10",
               "zielPort": 55555
             }
@@ -8164,6 +8243,7 @@
             {
               "key": "filius.software.clientserver.ClientBaustein",
               "class": "filius.software.clientserver.ClientBaustein",
+              "onItsSystem": true,
               "zielIPAdresse": "192.168.0.10",
               "zielPort": 55555
             }
@@ -8745,6 +8825,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": true
@@ -8819,6 +8900,7 @@
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -8868,7 +8950,8 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -8929,6 +9012,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -9033,6 +9117,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -9096,6 +9181,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -9272,7 +9358,8 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -9504,29 +9591,35 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
             },
             {
               "key": "filius.software.lokal.FileExplorer",
-              "class": "filius.software.lokal.FileExplorer"
+              "class": "filius.software.lokal.FileExplorer",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.ImageViewer",
-              "class": "filius.software.lokal.ImageViewer"
+              "class": "filius.software.lokal.ImageViewer",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -10083,6 +10176,7 @@
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -10141,6 +10235,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [],
               "drafts": [],
@@ -10160,7 +10255,8 @@
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -10216,6 +10312,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [],
               "drafts": [],
@@ -10235,7 +10332,8 @@
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -10291,6 +10389,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [],
               "drafts": [],
@@ -10310,7 +10409,8 @@
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -10366,6 +10466,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [],
               "sent": [],
               "drafts": [],
@@ -10385,7 +10486,8 @@
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -10487,6 +10589,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -10550,6 +10653,7 @@
             {
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
+              "onItsSystem": true,
               "aktiv": true,
               "mailDomain": "filius.de",
               "beanAccounts": [
@@ -10664,6 +10768,7 @@
             {
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
+              "onItsSystem": true,
               "aktiv": true,
               "mailDomain": "senior.de",
               "beanAccounts": [
@@ -11291,6 +11396,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -11340,11 +11446,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -11411,11 +11519,13 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -11527,11 +11637,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -11944,6 +12056,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [
                 {
                   "absender": [
@@ -12169,11 +12282,13 @@
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -12253,6 +12368,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -12260,6 +12376,7 @@
             {
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
+              "onItsSystem": true,
               "aktiv": true,
               "mailDomain": "eve.de",
               "beanAccounts": [],
@@ -12267,7 +12384,8 @@
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -12323,6 +12441,7 @@
             {
               "key": "filius.software.email.EmailAnwendung",
               "class": "filius.software.email.EmailAnwendung",
+              "onItsSystem": true,
               "received": [
                 {
                   "absender": [
@@ -12436,11 +12555,13 @@
             },
             {
               "key": "filius.software.lokal.FileExplorer",
-              "class": "filius.software.lokal.FileExplorer"
+              "class": "filius.software.lokal.FileExplorer",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -12542,6 +12663,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -12605,6 +12727,7 @@
             {
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
+              "onItsSystem": true,
               "aktiv": true,
               "mailDomain": "filius.de",
               "beanAccounts": [
@@ -12777,6 +12900,7 @@
             {
               "key": "filius.software.email.EmailServer",
               "class": "filius.software.email.EmailServer",
+              "onItsSystem": true,
               "aktiv": true,
               "mailDomain": "senior.de",
               "beanAccounts": [
@@ -13048,16 +13172,19 @@
             {
               "key": "filius.software.clientserver.ServerBaustein",
               "class": "filius.software.clientserver.ServerBaustein",
+              "onItsSystem": true,
               "aktiv": false,
               "port": 55555
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -13108,16 +13235,19 @@
             {
               "key": "filius.software.clientserver.ClientBaustein",
               "class": "filius.software.clientserver.ClientBaustein",
+              "onItsSystem": true,
               "zielIPAdresse": null,
               "zielPort": 55555
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -13249,12 +13379,14 @@
             {
               "key": "filius.software.clientserver.Broadcast",
               "class": "filius.software.clientserver.Broadcast",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 55555
             },
             {
               "key": "filius.software.clientserver.ServerBaustein",
               "class": "filius.software.clientserver.ServerBaustein",
+              "onItsSystem": true,
               "aktiv": false,
               "port": 55555
             }
@@ -13316,17 +13448,20 @@
             {
               "key": "filius.software.clientserver.ClientBaustein",
               "class": "filius.software.clientserver.ClientBaustein",
+              "onItsSystem": true,
               "zielIPAdresse": "192.168.0.1",
               "zielPort": 55555
             },
             {
               "key": "filius.software.dateiaustausch.PeerToPeerAnwendung",
               "class": "filius.software.dateiaustausch.PeerToPeerAnwendung",
+              "onItsSystem": true,
               "maxTeilnehmerZahl": 4
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -13374,6 +13509,7 @@
             {
               "key": "filius.software.clientserver.ClientBaustein",
               "class": "filius.software.clientserver.ClientBaustein",
+              "onItsSystem": true,
               "zielIPAdresse": "192.168.0.1",
               "zielPort": 55555
             }
@@ -13617,15 +13753,18 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -13675,11 +13814,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -14168,13 +14309,15 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -14222,16 +14365,19 @@
             {
               "key": "filius.software.clientserver.ClientBaustein",
               "class": "filius.software.clientserver.ClientBaustein",
+              "onItsSystem": true,
               "zielIPAdresse": "www.jupiter.de",
               "zielPort": 55555
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -14298,11 +14444,13 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -14373,20 +14521,24 @@
             {
               "key": "filius.software.clientserver.ServerBaustein",
               "class": "filius.software.clientserver.ServerBaustein",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 55555
             },
             {
               "key": "filius.software.lokal.FileExplorer",
-              "class": "filius.software.lokal.FileExplorer"
+              "class": "filius.software.lokal.FileExplorer",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -14457,16 +14609,19 @@
             {
               "key": "filius.software.clientserver.ServerBaustein",
               "class": "filius.software.clientserver.ServerBaustein",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 55555
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -14558,12 +14713,14 @@
             {
               "key": "filius.software.clientserver.ClientBaustein",
               "class": "filius.software.clientserver.ClientBaustein",
+              "onItsSystem": true,
               "zielIPAdresse": "192.168.0.10",
               "zielPort": 55555
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -15273,11 +15430,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -15344,11 +15503,13 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -15547,6 +15708,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -15554,6 +15716,7 @@
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -15877,11 +16040,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -15948,11 +16113,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": true,
@@ -16148,17 +16315,20 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -16311,11 +16481,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": true
@@ -16379,6 +16551,7 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
@@ -16905,19 +17078,23 @@
           "applications": [
             {
               "key": "filius.software.lokal.FileExplorer",
-              "class": "filius.software.lokal.FileExplorer"
+              "class": "filius.software.lokal.FileExplorer",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.ImageViewer",
-              "class": "filius.software.lokal.ImageViewer"
+              "class": "filius.software.lokal.ImageViewer",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -16975,11 +17152,13 @@
           "applications": [
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -17236,17 +17415,20 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
             },
             {
               "key": "filius.software.lokal.FileExplorer",
-              "class": "filius.software.lokal.FileExplorer"
+              "class": "filius.software.lokal.FileExplorer",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -17296,7 +17478,8 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -17375,11 +17558,13 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false
@@ -17609,7 +17794,8 @@
           "applications": [
             {
               "key": "filius.software.www.WebBrowser",
-              "class": "filius.software.www.WebBrowser"
+              "class": "filius.software.www.WebBrowser",
+              "onItsSystem": true
             }
           ],
           "dhcpClient": false,
@@ -17841,29 +18027,35 @@
             {
               "key": "filius.software.dns.DNSServer",
               "class": "filius.software.dns.DNSServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 53,
               "recursiveResolutionEnabled": false
             },
             {
               "key": "filius.software.lokal.FileExplorer",
-              "class": "filius.software.lokal.FileExplorer"
+              "class": "filius.software.lokal.FileExplorer",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.ImageViewer",
-              "class": "filius.software.lokal.ImageViewer"
+              "class": "filius.software.lokal.ImageViewer",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.Terminal",
-              "class": "filius.software.lokal.Terminal"
+              "class": "filius.software.lokal.Terminal",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.lokal.TextEditor",
-              "class": "filius.software.lokal.TextEditor"
+              "class": "filius.software.lokal.TextEditor",
+              "onItsSystem": true
             },
             {
               "key": "filius.software.www.WebServer",
               "class": "filius.software.www.WebServer",
+              "onItsSystem": true,
               "aktiv": true,
               "port": 80,
               "useVHost": false

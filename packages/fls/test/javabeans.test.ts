@@ -92,6 +92,28 @@ describe('XMLDecoder rules', () => {
     expect(object(rectangle).properties.get('y')).toBe(true);
   });
 
+  it('keeps the Java type of each primitive a setter, a constructor or a call gets', () => {
+    // A shared getter result, as in the corpus: a button's measured icon text gap.
+    const [, bean] = decodeJavaBeans(
+      doc(`<object class="filius.gui.netzwerksicht.JSidebarButton"><void id="Integer0" property="iconTextGap"/></object>
+           <object class="example.Bean"><short>3</short><char>x</char>
+             <void property="count"><long>7</long></void>
+             <void property="ratio"><float>0.5</float></void>
+             <void property="gap"><object idref="Integer0"/></void>
+             <void property="shared"><byte id="Byte0">2</byte></void>
+             <void property="again"><object idref="Byte0"/></void>
+             <void property="text"><string>7</string></void>
+             <void property="count2"><int>1</int></void>
+             <void property="count2"><string>no longer a number</string></void>
+             <void method="put"><string>key</string><double>1.0</double></void>
+           </object>`),
+    );
+
+    expect(object(bean).argKinds).toEqual(['short', 'char']);
+    expect(Object.fromEntries(object(bean).propertyKinds)).toEqual({ count: 'long', ratio: 'float', gap: 'int', shared: 'byte', again: 'byte' });
+    expect(object(bean).calls).toEqual([{ method: 'put', args: ['key', 1], kinds: [undefined, 'double'] }]);
+  });
+
   it('says "unresolved" for a shared getter value it has no measurement for', () => {
     const [, holder] = decodeJavaBeans(
       doc(`<object class="com.example.Unknown"><void id="Integer0" property="size"/></object>

@@ -1,7 +1,7 @@
 // A project's own applications (classes under projekt/anwendungen): Java
-// installs them when it loads the whole archive (tools/java-oracle, laden);
-// this package reads, writes and exports them in a later step (B2). Until
-// then the tests compare Java's views without them.
+// installs them when it loads the whole archive (tools/java-oracle, laden).
+// The reader keeps them as beans, without knowing what Java makes of them;
+// its test compares them by key and class.
 
 import { FILIUS_APPLICATION_CLASSES } from '../src/index.js';
 
@@ -25,6 +25,30 @@ export function withoutOwnApplications<T>(view: T): T {
               ...node.system,
               applications: (node.system.applications as { class: string }[]).filter((application) =>
                 (FILIUS_APPLICATION_CLASSES as readonly string[]).includes(application.class),
+              ),
+            },
+          },
+    ),
+  };
+}
+
+/** Java's view with each own application as its key, class and whether it runs on its node's system software. */
+export function withOwnApplicationsByClass<T>(view: T): T {
+  const { nodes } = view as View;
+  if (nodes === undefined) return view;
+  return {
+    ...view,
+    nodes: nodes.map((node) =>
+      node.system.applications === undefined
+        ? node
+        : {
+            ...node,
+            system: {
+              ...node.system,
+              applications: (node.system.applications as { key: string; class: string }[]).map((application) =>
+                (FILIUS_APPLICATION_CLASSES as readonly string[]).includes(application.class)
+                  ? application
+                  : { key: application.key, class: application.class, onItsSystem: (application as { onItsSystem?: boolean }).onItsSystem },
               ),
             },
           },

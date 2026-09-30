@@ -360,6 +360,8 @@ public class FlsOracle {
             Map<String, Object> json = new LinkedHashMap<>();
             json.put("key", entry.getKey());
             json.put("class", application == null ? null : application.getClass().getName());
+            // Whether it runs on the system software of its own node.
+            json.put("onItsSystem", application != null && application.getSystemSoftware() == system);
             if (application instanceof ServerAnwendung server) {
                 json.put("aktiv", server.isAktiv());
                 json.put("port", server.getPort());

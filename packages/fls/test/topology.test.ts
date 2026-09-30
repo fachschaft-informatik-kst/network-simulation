@@ -21,7 +21,9 @@ import {
   type JavaEmailAccount,
 } from '../src/index.js';
 import { EXPECTED_WARNINGS } from './expectedWarnings.js';
-import { hasOwnApplications, OWN_APPLICATION_FILES, withoutOwnApplications } from './ownApplications.js';
+import { SYSTEM_SOFTWARE_CLASS } from '../src/beanCapture.js';
+import type { BeanValue } from '../src/javaBeansWriter.js';
+import { hasOwnApplications, OWN_APPLICATION_FILES, withOwnApplicationsByClass } from './ownApplications.js';
 import { javaEmail, javaEmailAccount } from './javaEmailNames.js';
 
 const corpusRoot = join(dirname(fileURLToPath(import.meta.url)), '../../../corpus');
@@ -69,12 +71,18 @@ function javaFileTree(tree: FlsFileTree): unknown {
 }
 
 /** FlsOracle.applications' shape: Java's property names, sorted by key. */
+function isSystemSoftwareMark(value: BeanValue): boolean {
+  return value !== null && typeof value === 'object' && value.kind === 'object' && value.className === SYSTEM_SOFTWARE_CLASS;
+}
+
 function javaApplications(applications: FlsApplication[]): unknown[] {
   return [...applications]
     .sort((lhs, rhs) => ((lhs.key ?? '') < (rhs.key ?? '') ? -1 : 1))
     .map((application) => ({
       key: application.key,
       class: application.javaClass,
+      // The reader's applications are its node's: each file gives them its system software.
+      onItsSystem: true,
       ...(application.isActive === undefined ? {} : { aktiv: application.isActive, port: application.port }),
       ...(application.targetPort === undefined
         ? {}
@@ -178,7 +186,21 @@ function asJavaView(topology: FlsTopology, javaBounds: (number[] | null)[]) {
         ...(node.system.modem === undefined ? {} : { modem: javaModem(node.system.modem) }),
         ...(node.system.fileSystem === undefined ? {} : { fileSystem: javaFileTree(node.system.fileSystem) }),
         ...('templateFiles' in node.system ? { templateFiles: undefined } : {}),
-        ...(node.system.applications === undefined ? {} : { applications: javaApplications(node.system.applications) }),
+        ...(node.system.applications === undefined
+          ? {}
+          : {
+              applications: [
+                ...(javaApplications(node.system.applications) as { key: string | null }[]),
+                ...(node.system.ownApplications ?? []).map((application) => ({
+                  key: application.key,
+                  class: application.javaClass,
+                  onItsSystem: application.bean.statements?.some(
+                    (statement) => 'set' in statement && statement.set === 'systemSoftware' && isSystemSoftwareMark(statement.value),
+                  ),
+                })),
+              ].sort((lhs, rhs) => ((lhs.key ?? '') < (rhs.key ?? '') ? -1 : 1)),
+            }),
+        ...('ownApplications' in node.system ? { ownApplications: undefined } : {}),
         ...(node.system.firewall === undefined
           ? {}
           : {
@@ -252,7 +274,7 @@ describe('corpus: the topology as Java loads it', () => {
       const expected = javaView[name] as { nodes: { bounds: number[] | null }[] };
 
       expect(asJavaView(topology, expected.nodes.map((node) => node.bounds))).toEqual(
-        withoutTemplateFiles(withoutOwnApplications(expected), topology),
+        withoutTemplateFiles(withOwnApplicationsByClass(expected), topology),
       );
       expect(topology.warnings).toEqual(EXPECTED_WARNINGS[name] ?? []);
     });

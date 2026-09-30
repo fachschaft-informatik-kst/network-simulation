@@ -48,7 +48,8 @@ virtuellen Bildschirm statt „headless".
   bleibt; bei Router und Heimrouter stehen vorn die Dateien, die Javas
   Konstruktor aus eigenen Vorlagen erzeugt, dahinter die aus der Datei) und
   die installierten Programme eines Rechners mit ihren Einstellungen (die
-  persönliche Firewall samt Regeln) (Klassen, die Filius
+  persönliche Firewall samt Regeln; je Programm `onItsSystem`: ob es am
+  Betriebssystem seines Knotens hängt) (Klassen, die Filius
   nicht mitbringt — eigene Anwendungen im Archiv unter `projekt/anwendungen`
   — fehlen, weil das Werkzeug nur `konfiguration.xml` lädt); E-Mail: Konten des Servers aus der Bean-Liste und aus `/mailserver/konten.txt` (`kontenLaden`), Ordner und Adressbuch des Clients und sein Konto aus `/konten.txt` (`laden`); ein Empfänger, den eine ältere Datei als Zeichenkette hält, samt dem, was Javas `AddressEntry(String)` daraus macht; Kabel (Enden als Gerät/Schnittstelle),
   Doku-Elemente.

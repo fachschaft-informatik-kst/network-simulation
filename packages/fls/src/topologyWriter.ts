@@ -19,7 +19,8 @@
 // the web server, the peer-to-peer application and the e-mail server make
 // their directories only where the files lack them, and the DNS server reads
 // /dns/hosts when it is installed. Each is put under its key and given the
-// system software, as installApp does.
+// system software, as installApp does. A project's own application is
+// written as the file had it (beanCapture.ts).
 //
 // E-mail: the server's domain and bean accounts with their mailboxes, the
 // client's three folders and address book. The client's account is no bean
@@ -33,6 +34,7 @@
 // FILIUS to the same topology and system software (topologyWriter.test.ts,
 // tools/java-oracle).
 
+import { withSystemSoftware } from './beanCapture.js';
 import {
   encodeJavaBeans,
   int,
@@ -165,7 +167,8 @@ function device(node: NodeToWrite, ports: BeanValue[]): BeanObject {
     );
   }
   // Named for the applications, which are given it.
-  const system = (node.system.applications?.length ?? 0) > 0 ? reference('SystemSoftware') : undefined;
+  const applicationCount = (node.system.applications?.length ?? 0) + (node.system.ownApplications?.length ?? 0);
+  const system = applicationCount > 0 ? reference('SystemSoftware') : undefined;
   const systemStatementList = systemStatements(node.system, node.javaClass, system);
   statements.push(
     system === undefined
@@ -198,13 +201,20 @@ function systemStatements(system: SystemToWrite, javaClass: FlsNodeClass, self: 
     });
   }
   if (system.fileSystem !== undefined) statements.push(fileSystemStatement(system.fileSystem, system.templateFiles !== false));
-  if (self !== undefined && system.applications !== undefined) {
+  if (self !== undefined) {
     statements.push({
       get: 'installierteAnwendungen',
-      statements: system.applications.map((application) => ({
-        call: 'put',
-        args: [application.key, object(application.javaClass, applicationStatements(application, self))],
-      })),
+      statements: [
+        ...(system.applications ?? []).map((application): BeanStatement => ({
+          call: 'put',
+          args: [application.key, object(application.javaClass, applicationStatements(application, self))],
+        })),
+        // A project's own: its bean as the file had it, on this node's system software.
+        ...(system.ownApplications ?? []).map((application): BeanStatement => ({
+          call: 'put',
+          args: [application.key, withSystemSoftware(application.bean, self)],
+        })),
+      ],
     });
   }
   if (system.dhcpServer !== undefined) {

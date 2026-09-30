@@ -18,7 +18,6 @@ import { describe, expect, it } from 'vitest';
 import { decodeJavaBeans, readFlsArchive, readTopology, writeFlsArchive } from '../src/index.js';
 import type { JavaEmail } from '../src/javaEmail.js';
 import { writeTopologyXml, type TopologyToWrite } from '../src/topologyWriter.js';
-import { withoutOwnApplications } from './ownApplications.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const corpusRoot = join(here, '../../../corpus');
@@ -94,8 +93,10 @@ describe('the topology written again, as Java loads it', () => {
   for (const file of flsFiles(corpusRoot)) {
     const name = relative(corpusRoot, file);
     it(name, () => {
-      const topology = readTopology(decodeJavaBeans(readFlsArchive(new Uint8Array(readFileSync(file))).configurationXml));
-      const archive = writeFlsArchive(new TextEncoder().encode(writeTopologyXml(topology)));
+      const contents = readFlsArchive(new Uint8Array(readFileSync(file)));
+      const topology = readTopology(decodeJavaBeans(contents.configurationXml));
+      // With the archive's other entries: the classes of the project's own applications.
+      const archive = writeFlsArchive(new TextEncoder().encode(writeTopologyXml(topology)), contents.supplementalEntries);
       if (process.env.UPDATE_WRITTEN === '1') {
         mkdirSync(dirname(join(writtenRoot, name)), { recursive: true });
         writeFileSync(join(writtenRoot, name), archive);
@@ -104,8 +105,7 @@ describe('the topology written again, as Java loads it', () => {
       expect(java?.sha256, 'written.java.json is not about this output: UPDATE_WRITTEN=1, then npm run oracle:java').toBe(
         createHash('sha256').update(archive).digest('hex'),
       );
-      // The written file has no archive entries: Java installs no own application (B2).
-      expect(topologyOf(java!)).toEqual(topologyOf(withRecipientsRead(withoutOwnApplications(original[name]!)) as JavaFile));
+      expect(topologyOf(java!)).toEqual(topologyOf(withRecipientsRead(original[name]!) as JavaFile));
     });
   }
 
@@ -448,13 +448,13 @@ describe('a topology beyond the corpus, as Java loads it', () => {
             },
             // In the order of Java's key.
             applications: [
-              { key: 'filius.software.clientserver.ClientBaustein', class: 'filius.software.clientserver.ClientBaustein', zielIPAdresse: '10.0.0.9', zielPort: 7777 },
-              { key: 'filius.software.clientserver.ServerBaustein', class: 'filius.software.clientserver.ServerBaustein', aktiv: true, port: 7777 },
-              { key: 'filius.software.dateiaustausch.PeerToPeerAnwendung', class: 'filius.software.dateiaustausch.PeerToPeerAnwendung', maxTeilnehmerZahl: 7 },
-              { key: 'filius.software.dns.DNSServer', class: 'filius.software.dns.DNSServer', aktiv: true, port: 5353, recursiveResolutionEnabled: true },
+              { key: 'filius.software.clientserver.ClientBaustein', class: 'filius.software.clientserver.ClientBaustein', onItsSystem: true, zielIPAdresse: '10.0.0.9', zielPort: 7777 },
+              { key: 'filius.software.clientserver.ServerBaustein', class: 'filius.software.clientserver.ServerBaustein', onItsSystem: true, aktiv: true, port: 7777 },
+              { key: 'filius.software.dateiaustausch.PeerToPeerAnwendung', class: 'filius.software.dateiaustausch.PeerToPeerAnwendung', onItsSystem: true, maxTeilnehmerZahl: 7 },
+              { key: 'filius.software.dns.DNSServer', class: 'filius.software.dns.DNSServer', onItsSystem: true, aktiv: true, port: 5353, recursiveResolutionEnabled: true },
               {
                 key: 'filius.software.email.EmailAnwendung',
-                class: 'filius.software.email.EmailAnwendung',
+                class: 'filius.software.email.EmailAnwendung', onItsSystem: true,
                 received: [javaMail()],
                 sent: [javaMail({ versendet: true, neu: false })],
                 drafts: [javaMail({ betreff: null, text: null, dateReceived: null, empfaenger: [] })],
@@ -464,7 +464,7 @@ describe('a topology beyond the corpus, as Java loads it', () => {
               },
               {
                 key: 'filius.software.email.EmailServer',
-                class: 'filius.software.email.EmailServer',
+                class: 'filius.software.email.EmailServer', onItsSystem: true,
                 aktiv: true,
                 mailDomain: 'schule.de',
                 beanAccounts: [
@@ -486,7 +486,7 @@ describe('a topology beyond the corpus, as Java loads it', () => {
               },
               {
                 key: 'filius.software.firewall.Firewall',
-                class: 'filius.software.firewall.Firewall',
+                class: 'filius.software.firewall.Firewall', onItsSystem: true,
                 activated: false,
                 defaultPolicy: 1,
                 dropICMP: true,
@@ -494,12 +494,12 @@ describe('a topology beyond the corpus, as Java loads it', () => {
                 filterUdp: false,
                 rules: [['10.0.0.0', '255.0.0.0', '', '', 22, 6, 1]],
               },
-              { key: 'filius.software.lokal.FileExplorer', class: 'filius.software.lokal.FileExplorer' },
-              { key: 'filius.software.lokal.ImageViewer', class: 'filius.software.lokal.ImageViewer' },
-              { key: 'filius.software.lokal.Terminal', class: 'filius.software.lokal.Terminal' },
-              { key: 'filius.software.lokal.TextEditor', class: 'filius.software.lokal.TextEditor' },
-              { key: 'filius.software.www.WebBrowser', class: 'filius.software.www.WebBrowser' },
-              { key: 'filius.software.www.WebServer', class: 'filius.software.www.WebServer', aktiv: true, port: 8080, useVHost: true },
+              { key: 'filius.software.lokal.FileExplorer', class: 'filius.software.lokal.FileExplorer', onItsSystem: true },
+              { key: 'filius.software.lokal.ImageViewer', class: 'filius.software.lokal.ImageViewer', onItsSystem: true },
+              { key: 'filius.software.lokal.Terminal', class: 'filius.software.lokal.Terminal', onItsSystem: true },
+              { key: 'filius.software.lokal.TextEditor', class: 'filius.software.lokal.TextEditor', onItsSystem: true },
+              { key: 'filius.software.www.WebBrowser', class: 'filius.software.www.WebBrowser', onItsSystem: true },
+              { key: 'filius.software.www.WebServer', class: 'filius.software.www.WebServer', onItsSystem: true, aktiv: true, port: 8080, useVHost: true },
             ],
           },
         },
