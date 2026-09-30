@@ -384,6 +384,25 @@ func describeSystem(_ state: TopologyEditorState, _ node: TopologyNode) -> JSON 
     if let rows = state.runtimePortForwardingRowsByNodeID[node.id] {
         json["portForwarding"] = rows.map { [$0.protocolValue, $0.publicPortValue, $0.lanIPAddress, $0.lanPortValue] }
     }
+    if let programs = state.runtimeInstalledProgramsByNodeID[node.id] {
+        json["installedPrograms"] = programs.map(\.rawValue).sorted()
+    }
+    if let web = state.runtimeWebServerConfigurationsByNodeID[node.id] {
+        json["webServer"] = [
+            "port": web.port,
+            "documentRoot": web.documentRoot,
+            "virtualHosts": web.virtualHostConfiguration != nil,
+        ] as JSON
+    }
+    if let gnutella = state.runtimeGnutellaConfigurationsByNodeID[node.id] {
+        json["gnutella"] = ["maximumKnownPeers": gnutella.maximumKnownPeers] as JSON
+    }
+    if let dns = state.runtimeDNSServerConfigurationsByNodeID[node.id] {
+        json["dnsServer"] = [
+            "recursiveResolutionEnabled": dns.recursiveResolutionEnabled,
+            "forwardingServerIPAddress": dns.forwardingServerIPAddress ?? NSNull(),
+        ] as JSON
+    }
     if let link = state.remoteLinkConfigurationsByNodeID[node.id] {
         json["remoteLink"] = [
             "pairIdentifier": link.pairIdentifier,

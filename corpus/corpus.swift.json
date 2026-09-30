@@ -264,7 +264,13 @@
             16
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : true
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -318,7 +324,14 @@
             83
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -404,7 +417,9 @@
             313
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -447,7 +462,13 @@
             25
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -655,7 +676,13 @@
             145
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -698,7 +725,13 @@
             276
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         }
       ]
@@ -1036,7 +1069,10 @@
             "hostWireless" : {
               "isEnabled" : true,
               "ssid" : "MyWiFi"
-            }
+            },
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -1131,7 +1167,14 @@
             419
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -1174,7 +1217,13 @@
             422
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -1211,7 +1260,10 @@
             "hostWireless" : {
               "isEnabled" : true,
               "ssid" : "MyWiFi"
-            }
+            },
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -1832,7 +1884,19 @@
             19
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -1918,7 +1982,9 @@
             100
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -1977,7 +2043,15 @@
             235
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -3404,7 +3478,13 @@
             16
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : true
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -3458,7 +3538,14 @@
             83
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -3544,7 +3631,9 @@
             313
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -3587,7 +3676,13 @@
             25
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -3795,7 +3890,13 @@
             145
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -3838,7 +3939,13 @@
             276
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         }
       ]
@@ -4015,7 +4122,9 @@
             97
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -4363,6 +4472,19 @@
               ],
               "upperBoundIPAddress" : "192.168.0.29",
               "useOwnSettings" : false
+            },
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
             }
           }
         },
@@ -5325,7 +5447,14 @@
             147
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -5373,7 +5502,10 @@
             266
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -5421,7 +5553,10 @@
             375
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -5469,7 +5604,10 @@
             59
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -5517,7 +5655,10 @@
             161
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -5725,7 +5866,13 @@
             30
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -5773,7 +5920,9 @@
             285
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailServer"
+            ]
           }
         },
         {
@@ -5821,7 +5970,9 @@
             414
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailServer"
+            ]
           }
         }
       ]
@@ -6250,7 +6401,10 @@
             169
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -6463,7 +6617,10 @@
             274
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -6799,7 +6956,13 @@
             606
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -6849,7 +7012,14 @@
             793
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -6897,7 +7067,9 @@
             417
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailServer"
+            ]
           }
         },
         {
@@ -6945,7 +7117,9 @@
             684
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailServer"
+            ]
           }
         },
         {
@@ -7021,6 +7195,19 @@
               ],
               "upperBoundIPAddress" : "10.50.50.254",
               "useOwnSettings" : false
+            },
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
             }
           }
         },
@@ -7069,7 +7256,10 @@
             840
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -7195,7 +7385,10 @@
             "hostWireless" : {
               "isEnabled" : true,
               "ssid" : "MyWiFiNetwork"
-            }
+            },
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -7993,7 +8186,10 @@
             165
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -8489,7 +8685,13 @@
             606
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -8539,7 +8741,14 @@
             777
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -8587,7 +8796,9 @@
             417
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailServer"
+            ]
           }
         },
         {
@@ -8635,7 +8846,9 @@
             649
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailServer"
+            ]
           }
         },
         {
@@ -8711,6 +8924,19 @@
               ],
               "upperBoundIPAddress" : "10.50.50.254",
               "useOwnSettings" : false
+            },
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
             }
           }
         },
@@ -8759,7 +8985,10 @@
             826
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -8885,7 +9114,10 @@
             "hostWireless" : {
               "isEnabled" : true,
               "ssid" : "MyWiFiNetwork"
-            }
+            },
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -10127,7 +10359,13 @@
             19
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -10177,7 +10415,15 @@
             235
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -10313,7 +10559,14 @@
             366
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -10822,7 +11075,10 @@
             264
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -10884,7 +11140,15 @@
             169
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer",
+              "emailServer",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -10932,7 +11196,10 @@
             120
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailClient",
+              "webBrowser"
+            ]
           }
         },
         {
@@ -11140,7 +11407,13 @@
             49
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -11188,7 +11461,9 @@
             382
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailServer"
+            ]
           }
         },
         {
@@ -11236,7 +11511,9 @@
             405
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "emailServer"
+            ]
           }
         }
       ]
@@ -11327,7 +11604,14 @@
             46
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -11361,7 +11645,9 @@
             182
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -11595,10 +11881,16 @@
             175
           ],
           "system" : {
+            "gnutella" : {
+              "maximumKnownPeers" : 3
+            },
             "hostWireless" : {
               "isEnabled" : true,
               "ssid" : "Filius Wi Fi"
-            }
+            },
+            "installedPrograms" : [
+              "gnutella"
+            ]
           }
         },
         {
@@ -12629,7 +12921,13 @@
             119
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -12663,7 +12961,9 @@
             54
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -12713,7 +13013,15 @@
             202
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -12763,7 +13071,14 @@
             307
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -12813,7 +13128,14 @@
             363
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -13263,7 +13585,15 @@
             135
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -13297,7 +13627,9 @@
             148
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -13852,7 +14184,9 @@
             100
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -13902,7 +14236,15 @@
             235
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -14136,6 +14478,19 @@
               ],
               "upperBoundIPAddress" : "141.99.2.250",
               "useOwnSettings" : false
+            },
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
             }
           }
         }
@@ -14614,7 +14969,9 @@
             100
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -14664,7 +15021,9 @@
             227
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -14898,6 +15257,19 @@
               ],
               "upperBoundIPAddress" : "42.0.0.254",
               "useOwnSettings" : false
+            },
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
             }
           }
         },
@@ -14993,7 +15365,14 @@
             255
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -15036,7 +15415,13 @@
             72
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -15421,7 +15806,10 @@
             "hostWireless" : {
               "isEnabled" : true,
               "ssid" : "MyWiFi"
-            }
+            },
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -15516,7 +15904,14 @@
             419
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -15559,7 +15954,13 @@
             422
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer"
+            ]
           }
         },
         {
@@ -15596,7 +15997,10 @@
             "hostWireless" : {
               "isEnabled" : true,
               "ssid" : "MyWiFi"
-            }
+            },
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -15866,7 +16270,14 @@
             93
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -15905,7 +16316,9 @@
             151
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -16524,7 +16937,19 @@
             19
           ],
           "system" : {
-
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -16610,7 +17035,9 @@
             100
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -16669,7 +17096,15 @@
             235
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
+            }
           }
         },
         {
@@ -16882,7 +17317,9 @@
             97
           ],
           "system" : {
-
+            "installedPrograms" : [
+              "webBrowser"
+            ]
           }
         },
         {
@@ -17230,6 +17667,19 @@
               ],
               "upperBoundIPAddress" : "192.168.0.29",
               "useOwnSettings" : false
+            },
+            "dnsServer" : {
+              "forwardingServerIPAddress" : null,
+              "recursiveResolutionEnabled" : false
+            },
+            "installedPrograms" : [
+              "dnsServer",
+              "webServer"
+            ],
+            "webServer" : {
+              "documentRoot" : "\/www",
+              "port" : 80,
+              "virtualHosts" : false
             }
           }
         },

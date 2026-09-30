@@ -149,6 +149,56 @@ export interface RemoteLinkConfiguration {
 
 export const DEFAULT_REMOTE_LINK_LATENCY_MILLISECONDS = 20;
 
+// ── Installed programs (Java installierteAnwendungen) ──────────────────────
+
+/** Swift's TopologyRuntimeInstallableProgram. */
+export type InstallableProgram =
+  | 'commandPrompt'
+  | 'fileExplorer'
+  | 'imageViewer'
+  | 'textEditor'
+  | 'webServer'
+  | 'webBrowser'
+  | 'echoServer'
+  | 'simpleClient'
+  | 'dnsServer'
+  | 'dhcpServer'
+  | 'firewall'
+  | 'emailClient'
+  | 'emailServer'
+  | 'gnutella';
+
+export interface WebServerConfiguration {
+  readonly port: number;
+  /** Where the served files are: Java keeps them in /webserver, Swift moves them to /www. */
+  readonly documentRoot: string;
+}
+
+export const DEFAULT_WEB_SERVER_PORT = 80;
+
+export interface GnutellaConfiguration {
+  readonly maximumKnownPeers: number;
+}
+
+/** The DNS records follow with the hosts file (Java's /dns/hosts). */
+export interface DnsServerConfiguration {
+  readonly recursiveResolutionEnabled: boolean;
+  readonly forwardingServerIPAddress?: string;
+}
+
+/**
+ * Java's echo server (ServerBaustein) and generic client (ClientBaustein)
+ * keep their port and target in the file; Swift asks for them at run time.
+ */
+export interface EchoServerConfiguration {
+  readonly port: number;
+}
+
+export interface SimpleClientConfiguration {
+  readonly targetAddress: string;
+  readonly targetPort: number;
+}
+
 // ── Firewall (Java filius.software.firewall.Firewall, FirewallRule) ─────────
 
 export const FIREWALL_PROTOCOL = { all: -1, icmp: 1, tcp: 6, udp: 17 } as const;
