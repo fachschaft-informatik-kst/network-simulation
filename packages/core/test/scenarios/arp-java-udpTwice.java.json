@@ -1,0 +1,91 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000301": [
+      {
+        "time": 722,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      },
+      {
+        "time": 3473,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      },
+      {
+        "time": 6228,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      },
+      {
+        "time": 8978,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000302": [
+      {
+        "time": 844,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      },
+      {
+        "time": 3584,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      },
+      {
+        "time": 6339,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      },
+      {
+        "time": 9090,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000303": []
+  },
+  "events": [
+    [
+      713,
+      "senden eins called"
+    ],
+    [
+      718,
+      "senden eins returned "
+    ],
+    [
+      718,
+      "senden zwei called"
+    ],
+    [
+      6228,
+      "senden zwei returned "
+    ]
+  ]
+}

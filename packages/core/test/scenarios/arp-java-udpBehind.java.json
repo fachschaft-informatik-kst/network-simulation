@@ -1,0 +1,141 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000301": [
+      {
+        "time": 724,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      },
+      {
+        "time": 3475,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      },
+      {
+        "time": 6230,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.1"
+      },
+      {
+        "time": 6453,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "arp": 2,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      },
+      {
+        "time": 6453,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "20.0.0.2",
+        "protocol": 17,
+        "sourcePort": 64055,
+        "destinationPort": 9,
+        "payload": "dahinter"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000302": [
+      {
+        "time": 846,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      },
+      {
+        "time": 3586,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.9"
+      },
+      {
+        "time": 6341,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.1"
+      },
+      {
+        "time": 6342,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "arp": 2,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      },
+      {
+        "time": 6566,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "20.0.0.2",
+        "protocol": 17,
+        "sourcePort": 64055,
+        "destinationPort": 9,
+        "payload": "dahinter"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000303": [
+      {
+        "time": 6622,
+        "source": "02:00:00:00:03:22",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "20.0.0.1",
+        "targetIp": "20.0.0.2"
+      },
+      {
+        "time": 6622,
+        "source": "02:00:00:00:03:13",
+        "destination": "02:00:00:00:03:22",
+        "arp": 2,
+        "senderIp": "20.0.0.2",
+        "targetIp": "20.0.0.1"
+      },
+      {
+        "time": 6733,
+        "source": "02:00:00:00:03:22",
+        "destination": "02:00:00:00:03:13",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "20.0.0.2",
+        "protocol": 17,
+        "sourcePort": 64055,
+        "destinationPort": 9,
+        "payload": "dahinter"
+      }
+    ]
+  },
+  "events": [
+    [
+      716,
+      "senden verloren called"
+    ],
+    [
+      720,
+      "senden verloren returned "
+    ],
+    [
+      720,
+      "senden dahinter called"
+    ],
+    [
+      6230,
+      "senden dahinter returned "
+    ]
+  ]
+}
