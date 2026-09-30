@@ -36,7 +36,10 @@ npm test                # vergleicht mit den geschriebenen *.swift.json
   (`tcpJava.test.ts`, `TcpRun`). Seit F2.3d befördert ein Kabel des Kerns
   einen Frame nach dem anderen wie Java; der Swift-Vergleich startet die
   Engine mit `swiftCables` (alle Frames zugleich, wie Swift) und prüft so
-  alles andere weiter Spur für Spur.
+  alles andere weiter Spur für Spur. Ebenso stellt `swiftArp` Swifts ARP in
+  der Ereignisverarbeitung nach (beide Anfragen zugleich, Warteliste ohne
+  Ende); drei Szenarien vergleicht der Test nur bis zu der Spur, an der ARP
+  scheitert oder ein Ping unbeantwortet bleibt (`SWIFT_UNTIL_TRACE`).
   Das Ergebnis enthält die Sockets mit der Länge ihrer Warteschlange, dem
   TCP-Zustand, dem annehmenden Socket und den Sitzungswerten.
 

@@ -62,6 +62,15 @@ function javaText(frame: JavaFrame): string {
   return `${macs} UDP ${ends} ${frame.payload}`;
 }
 
+/** The ICMP type numbers Java logs. */
+const ICMP_TYPES: Record<string, number> = {
+  echoReply: 0,
+  destinationNetworkUnreachable: 3,
+  destinationHostUnreachable: 3,
+  echoRequest: 8,
+  timeExceeded: 11,
+};
+
 const FLAG_LETTERS: [number, string][] = [
   [TCP_FLAG.synchronize, 'S'],
   [TCP_FLAG.acknowledgement, 'A'],
@@ -77,7 +86,7 @@ function engineText(frame: EthernetFrame): string {
     return `${macs} ARP ${arp.operation} ${arp.senderIPAddress} > ${arp.targetIPAddress}`;
   }
   const packet = frame.payload.packet;
-  if (packet.payload.kind === 'icmp') return `${macs} ICMP`;
+  if (packet.payload.kind === 'icmp') return `${macs} ICMP ${ICMP_TYPES[packet.payload.message.kind]}`;
   if (packet.payload.kind === 'tcp') {
     const segment = packet.payload.segment;
     const flags = FLAG_LETTERS.filter(([bit]) => (segment.flags & bit) !== 0).map(([, letter]) => letter).join('');

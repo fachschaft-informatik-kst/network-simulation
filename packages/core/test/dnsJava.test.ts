@@ -53,17 +53,8 @@ function normalized(frames: readonly SeenFrame[]): SeenFrame[] {
   }));
 }
 
-/**
- * Stories the engine does not play like Java yet, with the reason; each must
- * still differ from Java (else it belongs to the others) and return the same.
- *
- * noServer: Java's transport thread sends while the resolver already waits,
- * and asks ARP twice, a round trip apart. The engine's ARP (Swift's) blocks
- * the call and asks again at once — rebuilt after Java in its own step.
- */
-const NOT_YET_LIKE_JAVA: Record<string, string> = {
-  noServer: "ARP: Java's second request comes a round trip after the first, while the resolver waits",
-};
+/** Stories the engine does not play like Java yet, with the reason; each must still differ from Java. */
+const NOT_YET_LIKE_JAVA: Record<string, string> = {};
 
 describe('DNS as Java FILIUS runs it', () => {
   const scenario = JSON.parse(readFileSync(join(scenarioDirectory, 'dns-lan.scenario.json'), 'utf8')) as Scenario;
