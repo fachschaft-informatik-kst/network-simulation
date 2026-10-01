@@ -12,8 +12,8 @@
 // not reachable" when its request cannot go out or the answer cannot be
 // read (Java shows nothing).
 //
-// Not yet: the pages a router's or home router's server makes itself
-// (Java's plug-ins: firewall log and settings, routing table).
+// A server may make pages itself (Java's plug-ins, WebServerPlugIn): a
+// router's or home router's firewall log and routing table (routerPages.ts).
 
 import type { Id } from '../../ids.js';
 import type { VirtualFileSystem } from '../../model/virtualFileSystem.js';
@@ -36,6 +36,9 @@ import { TcpServerProgram } from './server.js';
 
 /** The port FILIUS' browser always connects to (WebBrowser.initConnection). */
 export const WEB_BROWSER_PORT = 80;
+
+/** A page the server makes itself (WebServerPlugIn.holeHtmlSeite): from a POST's data, or undefined; undefined for none (500). */
+export type WebServerPage = (postData: string | undefined) => string | undefined;
 
 /** WebServer's table of virtual hosts: five rows of host name and folder. */
 const VIRTUAL_HOST_ROWS = 5;
@@ -81,6 +84,7 @@ export class WebServer extends TcpServerProgram {
     nodeId: Id,
     configuration: WebServerSnapshot,
     private readonly fileSystem: VirtualFileSystem | undefined,
+    private readonly pages: ReadonlyMap<string, WebServerPage> = new Map(),
   ) {
     super(engine, nodeId, configuration);
     this.documentRoot = configuration.documentRoot;
@@ -131,6 +135,12 @@ export class WebServer extends TcpServerProgram {
     if (!folder.endsWith('/')) folder += '/';
     file = folder + file;
     if (file.startsWith('/')) file = file.slice(1);
+    // WebServer.holePlugin: a page of its own by its exact path.
+    const page = this.pages.get(file);
+    if (page !== undefined) {
+      const html = page(parsed.request.method === HTTP_POST ? parsed.request.data : undefined);
+      return html === undefined ? response(500) : response(200, 'text/html', html);
+    }
     const absolute = evaluatePath(`${this.documentRoot}/${file}`);
     if (!absolute.toLowerCase().startsWith(`${this.documentRoot.toLowerCase()}/`)) return response(404);
     let content: string;

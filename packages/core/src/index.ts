@@ -22,6 +22,7 @@ export * from './runtime/apps/program.js';
 export * from './runtime/apps/server.js';
 export * from './runtime/apps/echo.js';
 export * from './runtime/apps/web.js';
+export * from './runtime/apps/routerPages.js';
 export * from './runtime/http.js';
 export * from './util/equal.js';
 export * from './util/javaBase64.js';

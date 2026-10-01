@@ -2100,8 +2100,8 @@ describe('RIP', () => {
   it('starts with a route of hop count 0 to each own network that never expires, the first beacon after a second', () => {
     const engine = ripTopology();
     expect(engine.state.ripTablesByNodeId.get(routerAId)).toEqual([
-      { destinationNetwork: '10.0.0.0', subnetMask: '255.255.255.0', nextHop: '10.0.0.1', interfaceIPAddress: '10.0.0.1', origin: 'connected', isEditable: false, metric: 0 },
-      { destinationNetwork: '192.168.0.0', subnetMask: '255.255.255.0', nextHop: '192.168.0.1', interfaceIPAddress: '192.168.0.1', origin: 'connected', isEditable: false, metric: 0 },
+      { destinationNetwork: '10.0.0.0', subnetMask: '255.255.255.0', nextHop: '10.0.0.1', interfaceIPAddress: '10.0.0.1', origin: 'connected', isEditable: false, metric: 0, hopPublicIPAddress: '10.0.0.1' },
+      { destinationNetwork: '192.168.0.0', subnetMask: '255.255.255.0', nextHop: '192.168.0.1', interfaceIPAddress: '192.168.0.1', origin: 'connected', isEditable: false, metric: 0, hopPublicIPAddress: '10.0.0.1' },
     ]);
     expect(beacons(engine, routerAId)).toEqual([1_000]);
     // The server's socket on 520, the beacon's on 521.
@@ -2113,7 +2113,7 @@ describe('RIP', () => {
     const engine = ripTopology();
     engine.handle({ type: 'advance', toMilliseconds: 2_000 });
 
-    expect(route(engine, routerAId, '172.16.0.0')).toMatchObject({ nextHop: '10.0.0.2', interfaceIPAddress: '10.0.0.1', metric: 1, origin: 'rip', expiresAtMilliseconds: 1_110 + 75_000 });
+    expect(route(engine, routerAId, '172.16.0.0')).toMatchObject({ nextHop: '10.0.0.2', interfaceIPAddress: '10.0.0.1', metric: 1, origin: 'rip', expiresAtMilliseconds: 1_110 + 75_000, hopPublicIPAddress: '10.0.0.2' });
     expect(route(engine, routerBId, '192.168.0.0')).toMatchObject({ nextHop: '10.0.0.1', metric: 1 });
     const payloads = (engine.state.deliveredIPv4PacketsByNodeId.get(routerBId) ?? [])
       .filter((delivered) => delivered.packet.senderIPAddress === '10.0.0.1')

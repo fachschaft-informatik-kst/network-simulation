@@ -19,6 +19,8 @@ export interface RouteRow {
   readonly isEditable: boolean;
   readonly metric?: number;
   readonly expiresAtMilliseconds?: number;
+  /** A RIP route: the router that told it, by its first address (Java's hopPublicIp, a hint for the administrator). */
+  readonly hopPublicIPAddress?: string;
 }
 
 export type RouteTableColumn = 'destination' | 'subnetMask' | 'nextGateway' | 'interface';

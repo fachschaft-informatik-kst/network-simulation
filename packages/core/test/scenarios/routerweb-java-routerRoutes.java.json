@@ -1,0 +1,1941 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000301": [
+      {
+        "time": 525,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.1"
+      },
+      {
+        "time": 761,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "arp": 2,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      },
+      {
+        "time": 763,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "S",
+        "sequence": 2000000,
+        "acknowledgement": 0
+      },
+      {
+        "time": 993,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": null,
+        "tcpFlags": "SA",
+        "sequence": 1000000,
+        "acknowledgement": 2000001
+      },
+      {
+        "time": 993,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000001,
+        "acknowledgement": 1000001
+      },
+      {
+        "time": 1049,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": "GET /routes HTTP/1.1\nHost: 10.0.0.1\n",
+        "tcpFlags": "P",
+        "sequence": 2000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1272,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1000001,
+        "acknowledgement": 2000037
+      },
+      {
+        "time": 1328,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-/Weiterleitungs-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-/Weiterleitungs-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>20.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>20.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://20.0.0.1/routes\">20.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://10.0.0.1/routes\">10.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>127.0.0.0</td><td>255.0.0.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr>\n\n    </table>",
+        "tcpFlags": "",
+        "sequence": 1000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1328,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000037,
+        "acknowledgement": 1001461
+      },
+      {
+        "time": 1552,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": "\n    <p>\nDiese Tabelle wurde aus der IP-Konfiguration des Vermittlungsrechners und manuellen Einträgen erstellt.\n    </p>\n  </body>\n</html>\n",
+        "tcpFlags": "P",
+        "sequence": 1001461,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1552,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000037,
+        "acknowledgement": 1001601
+      },
+      {
+        "time": 1608,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 2000037,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1831,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1001601,
+        "acknowledgement": 2000038
+      },
+      {
+        "time": 1887,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 1001601,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1887,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000038,
+        "acknowledgement": 1001602
+      }
+    ],
+    "00000000-0000-0000-0000-000000000302": [
+      {
+        "time": 648,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.1"
+      },
+      {
+        "time": 649,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "arp": 2,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      },
+      {
+        "time": 877,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "S",
+        "sequence": 2000000,
+        "acknowledgement": 0
+      },
+      {
+        "time": 881,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": null,
+        "tcpFlags": "SA",
+        "sequence": 1000000,
+        "acknowledgement": 2000001
+      },
+      {
+        "time": 1105,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000001,
+        "acknowledgement": 1000001
+      },
+      {
+        "time": 1160,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": "GET /routes HTTP/1.1\nHost: 10.0.0.1\n",
+        "tcpFlags": "P",
+        "sequence": 2000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1161,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1000001,
+        "acknowledgement": 2000037
+      },
+      {
+        "time": 1217,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-/Weiterleitungs-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-/Weiterleitungs-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>20.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>20.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://20.0.0.1/routes\">20.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://10.0.0.1/routes\">10.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>127.0.0.0</td><td>255.0.0.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr>\n\n    </table>",
+        "tcpFlags": "",
+        "sequence": 1000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1440,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000037,
+        "acknowledgement": 1001461
+      },
+      {
+        "time": 1441,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": "\n    <p>\nDiese Tabelle wurde aus der IP-Konfiguration des Vermittlungsrechners und manuellen Einträgen erstellt.\n    </p>\n  </body>\n</html>\n",
+        "tcpFlags": "P",
+        "sequence": 1001461,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1664,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000037,
+        "acknowledgement": 1001601
+      },
+      {
+        "time": 1719,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 2000037,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1720,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1001601,
+        "acknowledgement": 2000038
+      },
+      {
+        "time": 1775,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 58050,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 1001601,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1998,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 58050,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000038,
+        "acknowledgement": 1001602
+      }
+    ],
+    "00000000-0000-0000-0000-000000000302#1": [],
+    "00000000-0000-0000-0000-000000000303": []
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000301": [
+      [
+        "1",
+        "02:00:00:00:03:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.1 [op=REQUEST, sender=02:00:00:00:03:11|10.0.0.2, target=FF:FF:FF:FF:FF:FF|10.0.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:03:21 [op=REPLY, sender=02:00:00:00:03:21|10.0.0.1, target=02:00:00:00:03:11|10.0.0.2]"
+      ],
+      [
+        "3",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "HTTP",
+        "Anwendung",
+        "GET /routes HTTP/1.1\nHost: 10.0.0.1\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.037"
+      ],
+      [
+        "8",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-/Weiterleitungs-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-/Weiterleitungs-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>20.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>20.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://20.0.0.1/routes\">20.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://10.0.0.1/routes\">10.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>127.0.0.0</td><td>255.0.0.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr>\n\n    </table>"
+      ],
+      [
+        "9",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.037, ACK: 1.001.461"
+      ],
+      [
+        "10",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.461"
+      ],
+      [
+        "10",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "HTTP",
+        "Anwendung",
+        "\n    <p>\nDiese Tabelle wurde aus der IP-Konfiguration des Vermittlungsrechners und manuellen Einträgen erstellt.\n    </p>\n  </body>\n</html>\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.037, ACK: 1.001.601"
+      ],
+      [
+        "12",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.037"
+      ],
+      [
+        "13",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.601, ACK: 2.000.038"
+      ],
+      [
+        "14",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "14",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.001.601"
+      ],
+      [
+        "15",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "15",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.038, ACK: 1.001.602"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000302": [
+      [
+        "1",
+        "02:00:00:00:03:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.1 [op=REQUEST, sender=02:00:00:00:03:11|10.0.0.2, target=FF:FF:FF:FF:FF:FF|10.0.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:03:21 [op=REPLY, sender=02:00:00:00:03:21|10.0.0.1, target=02:00:00:00:03:11|10.0.0.2]"
+      ],
+      [
+        "3",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "HTTP",
+        "Anwendung",
+        "GET /routes HTTP/1.1\nHost: 10.0.0.1\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.037"
+      ],
+      [
+        "8",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-/Weiterleitungs-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-/Weiterleitungs-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>20.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>20.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://20.0.0.1/routes\">20.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://10.0.0.1/routes\">10.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>127.0.0.0</td><td>255.0.0.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr>\n\n    </table>"
+      ],
+      [
+        "9",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.037, ACK: 1.001.461"
+      ],
+      [
+        "10",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.461"
+      ],
+      [
+        "10",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "HTTP",
+        "Anwendung",
+        "\n    <p>\nDiese Tabelle wurde aus der IP-Konfiguration des Vermittlungsrechners und manuellen Einträgen erstellt.\n    </p>\n  </body>\n</html>\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.037, ACK: 1.001.601"
+      ],
+      [
+        "12",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.037"
+      ],
+      [
+        "13",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.601, ACK: 2.000.038"
+      ],
+      [
+        "14",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "14",
+        "10.0.0.1:80",
+        "10.0.0.2:58050",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.001.601"
+      ],
+      [
+        "15",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "15",
+        "10.0.0.2:58050",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.038, ACK: 1.001.602"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000302#1": [],
+    "00000000-0000-0000-0000-000000000303": []
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000301": [
+      [
+        "1",
+        "02:00:00:00:03:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.1 [op=REQUEST, sender=02:00:00:00:03:11|10.0.0.2, target=FF:FF:FF:FF:FF:FF|10.0.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:03:21 [op=REPLY, sender=02:00:00:00:03:21|10.0.0.1, target=02:00:00:00:03:11|10.0.0.2]"
+      ],
+      [
+        "3",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "GET /routes HTTP/1.1\nHost: 10.0.0.1\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.037"
+      ],
+      [
+        "8",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-/Weiterleitungs-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-/Weiterleitungs-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>20.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>20.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://20.0.0.1/routes\">20.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://10.0.0.1/routes\">10.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>127.0.0.0</td><td>255.0.0.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr>\n\n    </table>"
+      ],
+      [
+        "9",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.037, ACK: 1.001.461"
+      ],
+      [
+        "10",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.461"
+      ],
+      [
+        "10",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "\n    <p>\nDiese Tabelle wurde aus der IP-Konfiguration des Vermittlungsrechners und manuellen Einträgen erstellt.\n    </p>\n  </body>\n</html>\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.037, ACK: 1.001.601"
+      ],
+      [
+        "12",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.037"
+      ],
+      [
+        "13",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.601, ACK: 2.000.038"
+      ],
+      [
+        "14",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "14",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.001.601"
+      ],
+      [
+        "15",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "15",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.038, ACK: 1.001.602"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000302": [
+      [
+        "1",
+        "02:00:00:00:03:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.1 [op=REQUEST, sender=02:00:00:00:03:11|10.0.0.2, target=FF:FF:FF:FF:FF:FF|10.0.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:03:21 [op=REPLY, sender=02:00:00:00:03:21|10.0.0.1, target=02:00:00:00:03:11|10.0.0.2]"
+      ],
+      [
+        "3",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "GET /routes HTTP/1.1\nHost: 10.0.0.1\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.037"
+      ],
+      [
+        "8",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-/Weiterleitungs-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-/Weiterleitungs-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>20.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>20.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://20.0.0.1/routes\">20.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://10.0.0.1/routes\">10.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>127.0.0.0</td><td>255.0.0.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr>\n\n    </table>"
+      ],
+      [
+        "9",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.037, ACK: 1.001.461"
+      ],
+      [
+        "10",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.461"
+      ],
+      [
+        "10",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "\n    <p>\nDiese Tabelle wurde aus der IP-Konfiguration des Vermittlungsrechners und manuellen Einträgen erstellt.\n    </p>\n  </body>\n</html>\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.037, ACK: 1.001.601"
+      ],
+      [
+        "12",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.037"
+      ],
+      [
+        "13",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.601, ACK: 2.000.038"
+      ],
+      [
+        "14",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "14",
+        "80",
+        "58050",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.001.601"
+      ],
+      [
+        "15",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "15",
+        "58050",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.038, ACK: 1.001.602"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000302#1": [],
+    "00000000-0000-0000-0000-000000000303": []
+  },
+  "events": [
+    [
+      211,
+      "browser",
+      "update"
+    ],
+    [
+      212,
+      "server",
+      "null"
+    ],
+    [
+      213,
+      "server",
+      "Annahme von Verbindungsanfragen gestartet"
+    ],
+    [
+      500,
+      "browser",
+      "call holeWebseite 10.0.0.1/routes"
+    ],
+    [
+      1120,
+      "server",
+      "Verbindung zu 10.0.0.2:58050 hergestellt"
+    ],
+    [
+      1161,
+      "server",
+      ">>GET /routes HTTP/1.1\nHost: 10.0.0.1\n"
+    ],
+    [
+      1576,
+      "browser",
+      "page 200 text/html\n<html>\n  <head>\n    <title>\nRouting-/Weiterleitungs-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-/Weiterleitungs-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>20.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>20.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://20.0.0.1/routes\">20.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://10.0.0.1/routes\">10.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>127.0.0.0</td><td>255.0.0.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr>\n\n    </table>\n    <p>\nDiese Tabelle wurde aus der IP-Konfiguration des Vermittlungsrechners und manuellen Einträgen erstellt.\n    </p>\n  </body>\n</html>"
+    ],
+    [
+      1664,
+      "server",
+      "<<HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-/Weiterleitungs-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-/Weiterleitungs-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>20.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.1</td><td>255.255.255.255</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>20.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://20.0.0.1/routes\">20.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>10.0.0.0</td><td>255.255.255.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://10.0.0.1/routes\">10.0.0.1</a></td><td> - </td></tr><tr style='background-color:#aaffaa'><td>127.0.0.0</td><td>255.0.0.0</td><td> 0 </td><td>unbegrenzt</td><td><a href=\"http://127.0.0.1/routes\">127.0.0.1</a></td><td> - </td></tr>\n\n    </table>\n    <p>\nDiese Tabelle wurde aus der IP-Konfiguration des Vermittlungsrechners und manuellen Einträgen erstellt.\n    </p>\n  </body>\n</html>\n"
+    ],
+    [
+      1720,
+      "server",
+      "Socket zu 10.0.0.2:58050 geschlossen"
+    ]
+  ]
+}

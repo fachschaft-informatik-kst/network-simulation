@@ -12,9 +12,11 @@
 // follows those threads, so it is not compared. Free ports — a client's, and the WAN port
 // the router draws for an entry — are Java's random and the engine's seed:
 // both are compared as "port". Java numbers the TCP sockets' initial
-// sequence numbers over all sockets, and its home router's web server (not
-// in the engine yet) takes the first: each is compared by the order it first
-// shows in. Frames that show within TIE_MILLISECONDS of each other Java's
+// sequence numbers over all sockets; its home router's web server takes the
+// first when it listens — in these runs it did not (setAktiv wakes its thread
+// only when it already waits), in the engine it always does: each initial
+// number is compared by the order it first shows in, and in the tables only
+// below the millions. Frames that show within TIE_MILLISECONDS of each other Java's
 // packet log writes in any order; they are compared sorted by their text.
 
 import { readFileSync } from 'node:fs';
@@ -265,6 +267,7 @@ describe('NAT as Java FILIUS runs it', () => {
       expectSameCaptures(engine, scenario, java.frames, {
         normalized: withPlaceholders,
         tables: measured,
+        cell: (text) => text.replace(/\b\d+\.(\d{3}\.\d{3})\b/g, 'n.$1'),
         tolerance: TCP_STORIES.has(name) ? TCP_TOLERANCE_MILLISECONDS : GAP_TOLERANCE_MILLISECONDS,
       });
 

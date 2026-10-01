@@ -154,7 +154,8 @@ const ICMP_MESSAGES: Record<IcmpMessage['kind'], string> = {
   timeExceeded: 'ICMP Time Exceeded (poof)',
 };
 
-const ICMP_TYPE_CODE: Record<IcmpMessage['kind'], [number, number]> = {
+/** An ICMP message's type and code. */
+export const ICMP_TYPE_CODE: Readonly<Record<IcmpMessage['kind'], readonly [number, number]>> = {
   echoReply: [0, 0],
   destinationNetworkUnreachable: [3, 0],
   destinationHostUnreachable: [3, 1],

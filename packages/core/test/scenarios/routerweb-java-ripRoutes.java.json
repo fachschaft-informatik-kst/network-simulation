@@ -1,0 +1,5141 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000401": [
+      {
+        "time": 1296,
+        "source": "02:00:00:00:04:21",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      },
+      {
+        "time": 1360,
+        "source": "02:00:00:00:04:21",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1"
+      },
+      {
+        "time": 1472,
+        "source": "02:00:00:00:04:21",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      },
+      {
+        "time": 27461,
+        "source": "02:00:00:00:04:21",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      },
+      {
+        "time": 40014,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.1.2",
+        "targetIp": "10.0.1.1"
+      },
+      {
+        "time": 40126,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "10.0.1.1",
+        "targetIp": "10.0.1.2"
+      },
+      {
+        "time": 40126,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "S",
+        "sequence": 3000000,
+        "acknowledgement": 0
+      },
+      {
+        "time": 40239,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "10.0.1.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 60075,
+        "payload": null,
+        "tcpFlags": "SA",
+        "sequence": 1000000,
+        "acknowledgement": 3000001
+      },
+      {
+        "time": 40239,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 3000001,
+        "acknowledgement": 1000001
+      },
+      {
+        "time": 40310,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": "GET /routes HTTP/1.1\nHost: 10.0.1.1\n",
+        "tcpFlags": "P",
+        "sequence": 3000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 40422,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "10.0.1.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 60075,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1000001,
+        "acknowledgement": 3000037
+      },
+      {
+        "time": 40478,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "10.0.1.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 60075,
+        "payload": "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>10.0.1.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.1.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr style='background-color:#aaffaa'><td>10.0.12.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.12.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr><td>10.0.23.0</td><td>255.255.255.0</td><td>1</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr><tr><td>10.0.3.0</td><td>255.255.255.0</td><td>2</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr>\n\n    </table>\n    <p>\nDiese Tabelle wird durch das Routing Information Protocol (RIP) aufgebaut und aktualisiert.\n    </p>\n  </body>\n</html>\n",
+        "tcpFlags": "P",
+        "sequence": 1000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 40478,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 3000037,
+        "acknowledgement": 1001311
+      },
+      {
+        "time": 40534,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 3000037,
+        "acknowledgement": 0
+      },
+      {
+        "time": 40645,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "10.0.1.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 60075,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1001311,
+        "acknowledgement": 3000038
+      },
+      {
+        "time": 40701,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "10.0.1.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 60075,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 1001311,
+        "acknowledgement": 0
+      },
+      {
+        "time": 40701,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 3000038,
+        "acknowledgement": 1001312
+      }
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      {
+        "time": 1218,
+        "source": "02:00:00:00:04:21",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      },
+      {
+        "time": 1304,
+        "source": "02:00:00:00:04:21",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1"
+      },
+      {
+        "time": 1416,
+        "source": "02:00:00:00:04:21",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      },
+      {
+        "time": 27406,
+        "source": "02:00:00:00:04:21",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      },
+      {
+        "time": 40070,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.1.2",
+        "targetIp": "10.0.1.1"
+      },
+      {
+        "time": 40071,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "10.0.1.1",
+        "targetIp": "10.0.1.2"
+      },
+      {
+        "time": 40182,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "S",
+        "sequence": 3000000,
+        "acknowledgement": 0
+      },
+      {
+        "time": 40183,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "10.0.1.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 60075,
+        "payload": null,
+        "tcpFlags": "SA",
+        "sequence": 1000000,
+        "acknowledgement": 3000001
+      },
+      {
+        "time": 40295,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 3000001,
+        "acknowledgement": 1000001
+      },
+      {
+        "time": 40366,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": "GET /routes HTTP/1.1\nHost: 10.0.1.1\n",
+        "tcpFlags": "P",
+        "sequence": 3000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 40366,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "10.0.1.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 60075,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1000001,
+        "acknowledgement": 3000037
+      },
+      {
+        "time": 40422,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "10.0.1.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 60075,
+        "payload": "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>10.0.1.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.1.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr style='background-color:#aaffaa'><td>10.0.12.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.12.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr><td>10.0.23.0</td><td>255.255.255.0</td><td>1</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr><tr><td>10.0.3.0</td><td>255.255.255.0</td><td>2</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr>\n\n    </table>\n    <p>\nDiese Tabelle wird durch das Routing Information Protocol (RIP) aufgebaut und aktualisiert.\n    </p>\n  </body>\n</html>\n",
+        "tcpFlags": "P",
+        "sequence": 1000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 40534,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 3000037,
+        "acknowledgement": 1001311
+      },
+      {
+        "time": 40589,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 3000037,
+        "acknowledgement": 0
+      },
+      {
+        "time": 40589,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "10.0.1.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 60075,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1001311,
+        "acknowledgement": 3000038
+      },
+      {
+        "time": 40645,
+        "source": "02:00:00:00:04:21",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "10.0.1.1",
+        "destinationIp": "10.0.1.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 60075,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 1001311,
+        "acknowledgement": 0
+      },
+      {
+        "time": 40756,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:21",
+        "sourceIp": "10.0.1.2",
+        "destinationIp": "10.0.1.1",
+        "protocol": 6,
+        "sourcePort": 60075,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 3000038,
+        "acknowledgement": 1001312
+      }
+    ],
+    "00000000-0000-0000-0000-000000000402#1": [
+      {
+        "time": 1218,
+        "source": "02:00:00:00:04:22",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      },
+      {
+        "time": 1295,
+        "source": "02:00:00:00:04:31",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      },
+      {
+        "time": 1304,
+        "source": "02:00:00:00:04:22",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      },
+      {
+        "time": 1360,
+        "source": "02:00:00:00:04:31",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      },
+      {
+        "time": 1416,
+        "source": "02:00:00:00:04:31",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      },
+      {
+        "time": 1416,
+        "source": "02:00:00:00:04:22",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      },
+      {
+        "time": 27406,
+        "source": "02:00:00:00:04:22",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      },
+      {
+        "time": 33467,
+        "source": "02:00:00:00:04:31",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      {
+        "time": 1295,
+        "source": "02:00:00:00:04:22",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      },
+      {
+        "time": 1304,
+        "source": "02:00:00:00:04:31",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      },
+      {
+        "time": 1360,
+        "source": "02:00:00:00:04:22",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      },
+      {
+        "time": 1360,
+        "source": "02:00:00:00:04:31",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      },
+      {
+        "time": 1472,
+        "source": "02:00:00:00:04:22",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      },
+      {
+        "time": 27461,
+        "source": "02:00:00:00:04:22",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      },
+      {
+        "time": 33411,
+        "source": "02:00:00:00:04:31",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.12.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000403#1": [
+      {
+        "time": 1218,
+        "source": "02:00:00:00:04:32",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      },
+      {
+        "time": 1296,
+        "source": "02:00:00:00:04:41",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.3",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      },
+      {
+        "time": 1304,
+        "source": "02:00:00:00:04:32",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      },
+      {
+        "time": 1359,
+        "source": "02:00:00:00:04:41",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.3",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      },
+      {
+        "time": 1360,
+        "source": "02:00:00:00:04:32",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      },
+      {
+        "time": 1416,
+        "source": "02:00:00:00:04:41",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.3",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      },
+      {
+        "time": 31668,
+        "source": "02:00:00:00:04:41",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.3",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      },
+      {
+        "time": 33411,
+        "source": "02:00:00:00:04:32",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      {
+        "time": 1295,
+        "source": "02:00:00:00:04:32",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      },
+      {
+        "time": 1303,
+        "source": "02:00:00:00:04:41",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.3",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      },
+      {
+        "time": 1360,
+        "source": "02:00:00:00:04:32",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      },
+      {
+        "time": 1361,
+        "source": "02:00:00:00:04:41",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.3",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      },
+      {
+        "time": 1416,
+        "source": "02:00:00:00:04:32",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      },
+      {
+        "time": 31612,
+        "source": "02:00:00:00:04:41",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.3",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      },
+      {
+        "time": 33467,
+        "source": "02:00:00:00:04:32",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.23.2",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000404#1": [
+      {
+        "time": 1218,
+        "source": "02:00:00:00:04:42",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.3.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      },
+      {
+        "time": 1304,
+        "source": "02:00:00:00:04:42",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.3.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1"
+      },
+      {
+        "time": 1361,
+        "source": "02:00:00:00:04:42",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.3.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      },
+      {
+        "time": 31613,
+        "source": "02:00:00:00:04:42",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.3.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      {
+        "time": 1296,
+        "source": "02:00:00:00:04:42",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.3.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      },
+      {
+        "time": 1360,
+        "source": "02:00:00:00:04:42",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.3.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1"
+      },
+      {
+        "time": 1416,
+        "source": "02:00:00:00:04:42",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.3.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      },
+      {
+        "time": 31668,
+        "source": "02:00:00:00:04:42",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "10.0.3.1",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 521,
+        "destinationPort": 520,
+        "payload": "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      }
+    ]
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "10.0.1.2",
+        "10.0.1.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.1.1 [op=REQUEST, sender=02:00:00:00:04:11|10.0.1.2, target=FF:FF:FF:FF:FF:FF|10.0.1.1]"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "6",
+        "10.0.1.1",
+        "10.0.1.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:21 [op=REPLY, sender=02:00:00:00:04:21|10.0.1.1, target=02:00:00:00:04:11|10.0.1.2]"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 3.000.000"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 3.000.001"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.001, ACK: 1.000.001"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.001"
+      ],
+      [
+        "10",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "HTTP",
+        "Anwendung",
+        "GET /routes HTTP/1.1\nHost: 10.0.1.1\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 3.000.037"
+      ],
+      [
+        "12",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "12",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>10.0.1.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.1.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr style='background-color:#aaffaa'><td>10.0.12.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.12.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr><td>10.0.23.0</td><td>255.255.255.0</td><td>1</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr><tr><td>10.0.3.0</td><td>255.255.255.0</td><td>2</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr>\n\n    </table>\n    <p>\nDiese Tabelle wird durch das Routing Information Protocol (RIP) aufgebaut und aktualisiert.\n    </p>\n  </body>\n</html>\n"
+      ],
+      [
+        "13",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.037, ACK: 1.001.311"
+      ],
+      [
+        "14",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "14",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 3.000.037"
+      ],
+      [
+        "15",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "15",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.311, ACK: 3.000.038"
+      ],
+      [
+        "16",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "16",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.001.311"
+      ],
+      [
+        "17",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "17",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "17",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.038, ACK: 1.001.312"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      [
+        "1",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "10.0.1.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "10.0.1.2",
+        "10.0.1.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.1.1 [op=REQUEST, sender=02:00:00:00:04:11|10.0.1.2, target=FF:FF:FF:FF:FF:FF|10.0.1.1]"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "6",
+        "10.0.1.1",
+        "10.0.1.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:21 [op=REPLY, sender=02:00:00:00:04:21|10.0.1.1, target=02:00:00:00:04:11|10.0.1.2]"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 3.000.000"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 3.000.001"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.001, ACK: 1.000.001"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.001"
+      ],
+      [
+        "10",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "HTTP",
+        "Anwendung",
+        "GET /routes HTTP/1.1\nHost: 10.0.1.1\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 3.000.037"
+      ],
+      [
+        "12",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "12",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>10.0.1.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.1.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr style='background-color:#aaffaa'><td>10.0.12.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.12.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr><td>10.0.23.0</td><td>255.255.255.0</td><td>1</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr><tr><td>10.0.3.0</td><td>255.255.255.0</td><td>2</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr>\n\n    </table>\n    <p>\nDiese Tabelle wird durch das Routing Information Protocol (RIP) aufgebaut und aktualisiert.\n    </p>\n  </body>\n</html>\n"
+      ],
+      [
+        "13",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.037, ACK: 1.001.311"
+      ],
+      [
+        "14",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "14",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 3.000.037"
+      ],
+      [
+        "15",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "15",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.311, ACK: 3.000.038"
+      ],
+      [
+        "16",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "16",
+        "10.0.1.1:80",
+        "10.0.1.2:60075",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.001.311"
+      ],
+      [
+        "17",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "17",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "17",
+        "10.0.1.2:60075",
+        "10.0.1.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.038, ACK: 1.001.312"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000402#1": [
+      [
+        "1",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "8",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      [
+        "1",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "10.0.12.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "10.0.12.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403#1": [
+      [
+        "1",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "8",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      [
+        "1",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "10.0.23.3:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "10.0.23.2:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000404#1": [
+      [
+        "1",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      [
+        "1",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "10.0.3.1:521",
+        "255.255.255.255:520",
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "10.0.1.2",
+        "10.0.1.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.1.1 [op=REQUEST, sender=02:00:00:00:04:11|10.0.1.2, target=FF:FF:FF:FF:FF:FF|10.0.1.1]"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "6",
+        "10.0.1.1",
+        "10.0.1.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:21 [op=REPLY, sender=02:00:00:00:04:21|10.0.1.1, target=02:00:00:00:04:11|10.0.1.2]"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 3.000.000"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "80",
+        "60075",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 3.000.001"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.001, ACK: 1.000.001"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.001"
+      ],
+      [
+        "10",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "GET /routes HTTP/1.1\nHost: 10.0.1.1\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "80",
+        "60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 3.000.037"
+      ],
+      [
+        "12",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "80",
+        "60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "12",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>10.0.1.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.1.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr style='background-color:#aaffaa'><td>10.0.12.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.12.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr><td>10.0.23.0</td><td>255.255.255.0</td><td>1</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr><tr><td>10.0.3.0</td><td>255.255.255.0</td><td>2</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr>\n\n    </table>\n    <p>\nDiese Tabelle wird durch das Routing Information Protocol (RIP) aufgebaut und aktualisiert.\n    </p>\n  </body>\n</html>\n"
+      ],
+      [
+        "13",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.037, ACK: 1.001.311"
+      ],
+      [
+        "14",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "14",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 3.000.037"
+      ],
+      [
+        "15",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "15",
+        "80",
+        "60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.311, ACK: 3.000.038"
+      ],
+      [
+        "16",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "16",
+        "80",
+        "60075",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.001.311"
+      ],
+      [
+        "17",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "17",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "17",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.038, ACK: 1.001.312"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      [
+        "1",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.1.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.1.1\n10.0.1.1\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.23.0 255.255.255.0 1\n10.0.3.0 255.255.255.0 2"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "10.0.1.2",
+        "10.0.1.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.1.1 [op=REQUEST, sender=02:00:00:00:04:11|10.0.1.2, target=FF:FF:FF:FF:FF:FF|10.0.1.1]"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "6",
+        "10.0.1.1",
+        "10.0.1.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:21 [op=REPLY, sender=02:00:00:00:04:21|10.0.1.1, target=02:00:00:00:04:11|10.0.1.2]"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 3.000.000"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "80",
+        "60075",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 3.000.001"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.001, ACK: 1.000.001"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.001"
+      ],
+      [
+        "10",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "GET /routes HTTP/1.1\nHost: 10.0.1.1\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "80",
+        "60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 3.000.037"
+      ],
+      [
+        "12",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "80",
+        "60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "12",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>10.0.1.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.1.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr style='background-color:#aaffaa'><td>10.0.12.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.12.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr><td>10.0.23.0</td><td>255.255.255.0</td><td>1</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr><tr><td>10.0.3.0</td><td>255.255.255.0</td><td>2</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr>\n\n    </table>\n    <p>\nDiese Tabelle wird durch das Routing Information Protocol (RIP) aufgebaut und aktualisiert.\n    </p>\n  </body>\n</html>\n"
+      ],
+      [
+        "13",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.037, ACK: 1.001.311"
+      ],
+      [
+        "14",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "14",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 3.000.037"
+      ],
+      [
+        "15",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "15",
+        "80",
+        "60075",
+        "TCP",
+        "Transport",
+        "SEQ: 1.001.311, ACK: 3.000.038"
+      ],
+      [
+        "16",
+        "02:00:00:00:04:21",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "10.0.1.1",
+        "10.0.1.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "16",
+        "80",
+        "60075",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.001.311"
+      ],
+      [
+        "17",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "17",
+        "10.0.1.2",
+        "10.0.1.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "17",
+        "60075",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 3.000.038, ACK: 1.001.312"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000402#1": [
+      [
+        "1",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "8",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      [
+        "1",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:22",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.12.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.1\n10.0.1.1\n16\n75000\n10.0.1.0 255.255.255.0 0"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:31",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.12.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.12.2\n10.0.12.2\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.3.0 255.255.255.0 1"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403#1": [
+      [
+        "1",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "8",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      [
+        "1",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:41",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.23.3",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.3\n10.0.23.3\n16\n75000\n10.0.3.0 255.255.255.0 0"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:32",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.23.2",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.23.2\n10.0.12.2\n16\n75000\n10.0.12.0 255.255.255.0 0\n10.0.1.0 255.255.255.0 1"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000404#1": [
+      [
+        "1",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      [
+        "1",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "3",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:42",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.3.1",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "4",
+        "521",
+        "520",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "RIP",
+        "Anwendung",
+        "10.0.3.1\n10.0.23.3\n16\n75000\n10.0.23.0 255.255.255.0 0\n10.0.12.0 255.255.255.0 1\n10.0.1.0 255.255.255.0 2"
+      ]
+    ]
+  },
+  "events": [
+    [
+      205,
+      "browser",
+      "update"
+    ],
+    [
+      206,
+      "server",
+      "null"
+    ],
+    [
+      207,
+      "server",
+      "Annahme von Verbindungsanfragen gestartet"
+    ],
+    [
+      40000,
+      "browser",
+      "call holeWebseite 10.0.1.1/routes"
+    ],
+    [
+      40338,
+      "server",
+      "Verbindung zu 10.0.1.2:60075 hergestellt"
+    ],
+    [
+      40366,
+      "server",
+      ">>GET /routes HTTP/1.1\nHost: 10.0.1.1\n"
+    ],
+    [
+      40499,
+      "browser",
+      "page 200 text/html\n<html>\n  <head>\n    <title>\nRouting-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>10.0.1.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.1.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr style='background-color:#aaffaa'><td>10.0.12.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.12.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr><td>10.0.23.0</td><td>255.255.255.0</td><td>1</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr><tr><td>10.0.3.0</td><td>255.255.255.0</td><td>2</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr>\n\n    </table>\n    <p>\nDiese Tabelle wird durch das Routing Information Protocol (RIP) aufgebaut und aktualisiert.\n    </p>\n  </body>\n</html>"
+    ],
+    [
+      40534,
+      "server",
+      "<<HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>\nRouting-Tabelle\n    </title>\n  </head>\n  <body>\n    <h1>\nRouting-Tabelle\n    </h1>\n\n    <table border=1>\n      <tr>\n        <th colspan=2>Rechnernetz</th>\n        <th>Hops</th>\n        <th>G&uuml;ltigkeit</th>\n        <th colspan=2>N&auml;chster Hop</th>\n      </tr>\n      <tr>\n        <th>Adresse</th>\n        <th>Netzmaske</th>\n        <th></th>\n        <th>(sec)</th>\n        <th>Ziel</th>\n        <th>&Ouml;ffentliche Adresse</th>\n      </tr>\n\n<tr style='background-color:#aaffaa'><td>10.0.1.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.1.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr style='background-color:#aaffaa'><td>10.0.12.0</td><td>255.255.255.0</td><td>0</td><td>unbegrenzt</td><td>10.0.12.1</td><td><a href=\"http://10.0.1.1/routes\">10.0.1.1</a></td></tr><tr><td>10.0.23.0</td><td>255.255.255.0</td><td>1</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr><tr><td>10.0.3.0</td><td>255.255.255.0</td><td>2</td><td>68</td><td>10.0.12.2</td><td><a href=\"http://10.0.12.2/routes\">10.0.12.2</a></td></tr>\n\n    </table>\n    <p>\nDiese Tabelle wird durch das Routing Information Protocol (RIP) aufgebaut und aktualisiert.\n    </p>\n  </body>\n</html>\n"
+    ],
+    [
+      40589,
+      "server",
+      "Socket zu 10.0.1.2:60075 geschlossen"
+    ]
+  ]
+}

@@ -2,7 +2,7 @@
 // message bundle says them: for comparing the core's structured lines with
 // what the Java oracle recorded (echoJava.test.ts, webJava.test.ts).
 
-import type { EchoServerLogEntry, SendFailure, SimpleClientLogEntry } from '../src/index.js';
+import type { EchoServerLogEntry, SendFailure, SimpleClientLogEntry, WebBrowserLogEntry } from '../src/index.js';
 
 /** Java's client and server look every 100 ms whether they are connected, or switched off; the core at once. */
 export const POLL_MILLISECONDS = 100;
@@ -69,5 +69,22 @@ export function clientText(entry: SimpleClientLogEntry): string {
       return `Socket zu ${entry.address}:${entry.port} getrennt`;
     case 'receiveFailed':
       return 'Keine Verbindung hergestellt!';
+  }
+}
+
+const IMAGE_TYPES = new Set(['png', 'gif', 'jpg', 'bmp']);
+
+/** A browser's line as its window took it: a page (with its text only for 200), or "update" for an image. */
+export function browserText(entry: WebBrowserLogEntry): string | undefined {
+  switch (entry.kind) {
+    case 'page':
+      return `page ${entry.statusCode} ${entry.contentType ?? 'null'}${entry.statusCode === 200 ? `\n${entry.body ?? 'null'}` : ''}`;
+    case 'unreachable':
+      return 'page 0 null';
+    case 'image': {
+      // WebBrowser.retrieveImages tells the window of an image that came, or of a status other than 200.
+      const isImage = entry.contentType !== undefined && IMAGE_TYPES.has(entry.contentType.toLowerCase().replace('image/', ''));
+      return entry.statusCode !== 200 || isImage ? 'update' : undefined;
+    }
   }
 }

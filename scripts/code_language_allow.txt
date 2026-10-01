@@ -76,3 +76,6 @@ packages/core/src/runtime/apps/::tcpsocket
 packages/core/src/runtime/apps/::senden
 packages/core/test/echoJava.test.ts::tcpsocket
 packages/core/test/programLines.ts::tcpsocket
+# Java's German firewall log page closes its title with the typo </titel>; quoted where the core names the departure.
+packages/core/src/runtime/apps/routerPages.ts::titel
+packages/core/test/routerWebJava.test.ts::titel
