@@ -65,3 +65,13 @@ packages/fls/::datei
 packages/fls/::hausnr
 packages/fls/::typ
 packages/fls/::inhalt
+# Keys of Java FILIUS's message bundle for the window lines of its programs
+# (sw_serveranwendung_msg1, sw_servermitarbeiter_msg1, sw_clientbaustein_msg1,
+# sw_tcpsocket_msg8 …) and the method ClientBaustein.senden, cited where the
+# core's structured lines and tests say which of Java's lines they stand for.
+packages/core/src/runtime/apps/::serveranwendung
+packages/core/src/runtime/apps/::servermitarbeiter
+packages/core/src/runtime/apps/::clientbaustein
+packages/core/src/runtime/apps/::tcpsocket
+packages/core/src/runtime/apps/::senden
+packages/core/test/echoJava.test.ts::tcpsocket

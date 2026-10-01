@@ -12,13 +12,20 @@ import type {
   DhcpClientConfiguration,
   DhcpServerConfiguration,
   DnsServerConfiguration,
+  EchoServerConfiguration,
   FirewallConfiguration,
   GatewayPortForwardingRow,
   InterfaceConfiguration,
   InterfaceKey,
   ManualRoute,
+  SimpleClientConfiguration,
   SwitchConfiguration,
 } from './config.js';
+
+/** An installed echo server: its port, and whether it is switched on (Java: ServerBaustein.aktiv). */
+export interface EchoServerSnapshot extends EchoServerConfiguration {
+  readonly isActive: boolean;
+}
 
 export interface PortSnapshot {
   readonly id: Id;
@@ -65,6 +72,10 @@ export interface TopologySnapshot {
   readonly switchConfigurationsByNodeId: ReadonlyMap<Id, SwitchConfiguration>;
   /** Nodes whose IP forwarding differs from their kind's (forwardsIPv4ByDefault): a host that forwards. */
   readonly ipForwardingByNodeId: ReadonlyMap<Id, boolean>;
+  /** The installed echo servers (ServerBaustein), by node. */
+  readonly echoServersByNodeId: ReadonlyMap<Id, EchoServerSnapshot>;
+  /** The installed generic clients (ClientBaustein) with the server they last talked to, by node. */
+  readonly simpleClientsByNodeId: ReadonlyMap<Id, SimpleClientConfiguration>;
 }
 
 export interface TopologySnapshotInput {
@@ -81,6 +92,8 @@ export interface TopologySnapshotInput {
   portForwardingRowsByNodeId?: ReadonlyMap<Id, readonly GatewayPortForwardingRow[]>;
   switchConfigurationsByNodeId?: ReadonlyMap<Id, SwitchConfiguration>;
   ipForwardingByNodeId?: ReadonlyMap<Id, boolean>;
+  echoServersByNodeId?: ReadonlyMap<Id, EchoServerSnapshot>;
+  simpleClientsByNodeId?: ReadonlyMap<Id, SimpleClientConfiguration>;
 }
 
 export function topologySnapshot(input: TopologySnapshotInput): TopologySnapshot {
@@ -98,6 +111,8 @@ export function topologySnapshot(input: TopologySnapshotInput): TopologySnapshot
     portForwardingRowsByNodeId: input.portForwardingRowsByNodeId ?? new Map(),
     switchConfigurationsByNodeId: input.switchConfigurationsByNodeId ?? new Map(),
     ipForwardingByNodeId: input.ipForwardingByNodeId ?? new Map(),
+    echoServersByNodeId: input.echoServersByNodeId ?? new Map(),
+    simpleClientsByNodeId: input.simpleClientsByNodeId ?? new Map(),
   };
 }
 

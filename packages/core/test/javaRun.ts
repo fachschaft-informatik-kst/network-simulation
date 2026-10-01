@@ -30,6 +30,7 @@ import {
   type CapturedFrame,
   type CaptureLayer,
   type EthernetFrame,
+  type TopologySnapshot,
 } from '../src/index.js';
 import { snapshotOf, type Scenario } from './scenario.js';
 
@@ -117,8 +118,11 @@ export function engineText(frame: EthernetFrame): string {
   return `${macs} UDP ${packet.senderIPAddress}:${datagram.sourcePort} > ${packet.receiverIPAddress}:${datagram.destinationPort} ${new TextDecoder().decode(datagram.payload)}`;
 }
 
-/** A started engine on the scenario's network whose frames can be read afterwards as FILIUS logs them. */
-export function watchedEngine(scenario: Scenario) {
+/**
+ * A started engine on the scenario's network (or on `snapshot`, made from
+ * it) whose frames can be read afterwards as FILIUS logs them.
+ */
+export function watchedEngine(scenario: Scenario, snapshot: TopologySnapshot = snapshotOf(scenario)) {
   const engine = new NetworkRuntimeEngine(scenario.seed);
   const framesByIdentity = new Map<number, EthernetFrame>();
   const send = engine.sendEthernetFrame.bind(engine);
@@ -126,7 +130,7 @@ export function watchedEngine(scenario: Scenario) {
     framesByIdentity.set(frame.identity, frame);
     send(fromNodeId, outgoingPortId, frame);
   };
-  engine.handle({ type: 'start', snapshot: snapshotOf(scenario), seed: scenario.seed, initialTimeMilliseconds: 0 });
+  engine.handle({ type: 'start', snapshot, seed: scenario.seed, initialTimeMilliseconds: 0 });
 
   /** Every frame when it first shows on a host's card (sent, or received). */
   const frames = (): SeenFrame[] => {
