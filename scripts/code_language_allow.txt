@@ -75,3 +75,4 @@ packages/core/src/runtime/apps/::clientbaustein
 packages/core/src/runtime/apps/::tcpsocket
 packages/core/src/runtime/apps/::senden
 packages/core/test/echoJava.test.ts::tcpsocket
+packages/core/test/programLines.ts::tcpsocket

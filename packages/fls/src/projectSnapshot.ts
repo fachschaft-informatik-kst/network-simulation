@@ -5,10 +5,11 @@
 // Only the cables count: a host's SSID connects nothing at run time, as in
 // Java (Swift joins a wireless host to the switch of its SSID; not taken).
 // A DNS server runs only when it is switched on (Java: DNSServer.aktiv); an
-// echo server is there either way, switched on or off (it can be switched at
-// run time).
+// echo or web server is there either way, switched on or off (it can be
+// switched at run time). The programs read the nodes' files (a web server its
+// pages).
 
-import { portSnapshot, topologySnapshot, type DnsServerConfiguration, type EchoServerSnapshot, type Id, type TopologySnapshot } from '@mdg-filius/core';
+import { portSnapshot, topologySnapshot, type DnsServerConfiguration, type EchoServerSnapshot, type Id, type WebServerSnapshot, type TopologySnapshot } from '@mdg-filius/core';
 import type { ImportedProject } from './importProject.js';
 
 export function projectSnapshot(project: ImportedProject): TopologySnapshot {
@@ -20,6 +21,11 @@ export function projectSnapshot(project: ImportedProject): TopologySnapshot {
   for (const [nodeId, configuration] of project.echoServerConfigurations) {
     echoServers.set(nodeId, { ...configuration, isActive: project.activePrograms.get(nodeId)?.has('echoServer') === true });
   }
+  const webServers = new Map<Id, WebServerSnapshot>();
+  for (const [nodeId, configuration] of project.webServerConfigurations) {
+    webServers.set(nodeId, { ...configuration, isActive: project.activePrograms.get(nodeId)?.has('webServer') === true });
+  }
+  const webBrowsers = new Set([...project.installedPrograms].filter(([, programs]) => programs.has('webBrowser')).map(([nodeId]) => nodeId));
   return topologySnapshot({
     nodes: project.graph.nodes.map((node) => ({
       id: node.id,
@@ -40,5 +46,8 @@ export function projectSnapshot(project: ImportedProject): TopologySnapshot {
     ipForwardingByNodeId: project.ipForwardingByNodeId,
     echoServersByNodeId: echoServers,
     simpleClientsByNodeId: project.simpleClientConfigurations,
+    webServersByNodeId: webServers,
+    webBrowserNodeIds: webBrowsers,
+    fileSystemsByNodeId: project.virtualFileSystems,
   });
 }

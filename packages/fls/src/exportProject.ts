@@ -74,7 +74,7 @@
 // Java FILIUS to the topology of the original up to those departures.
 
 import {
-  base64Encode,
+  javaBase64,
   defaultSwitchConfiguration,
   dhcpServerConfiguration,
   forwardsIPv4ByDefault,
@@ -534,20 +534,7 @@ function fileTrees(files: VirtualFileSystem, directory: string): FlsFileTree[] {
   });
 }
 
-/**
- * FILIUS's Base64.encodeBytes (iHarder Base64 2.x): a line break after every
- * 76 characters — also after the last full line — then the padded rest.
- */
-export function javaBase64(bytes: Uint8Array): string {
-  const full = bytes.length - (bytes.length % 3);
-  let text = '';
-  for (let offset = 0; offset < full; offset += 57) {
-    const end = Math.min(offset + 57, full);
-    text += base64Encode(bytes.subarray(offset, end));
-    if (end - offset === 57) text += '\n';
-  }
-  return text + base64Encode(bytes.subarray(full));
-}
+export { javaBase64 };
 
 /** "image/png" → "png", "image/jpeg" → "jpg", as Java names them. */
 function subtype(mediaType: string): string {

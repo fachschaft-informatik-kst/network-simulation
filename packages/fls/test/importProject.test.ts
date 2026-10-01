@@ -749,6 +749,30 @@ describe('importProject rules', () => {
     expect([...snapshot.simpleClientsByNodeId]).toEqual([[off, { targetAddress: '10.0.0.1', targetPort: 7 }]]);
   });
 
+  it('runs every web server, switched on or off, every web browser, on the nodes\' files (projectSnapshot)', () => {
+    const source = flsNode('Rechner').source;
+    const webServer = (isActive: boolean): FlsApplication => ({ key: 'web', javaClass: 'filius.software.www.WebServer', source, isActive, port: 80 });
+    const browser: FlsApplication = { key: 'browser', javaClass: 'filius.software.www.WebBrowser', source };
+    const project = importProject(
+      topology({
+        nodes: [
+          flsNode('Rechner', { interfaces: [nic('10.0.0.1')], system: { applications: [webServer(true)] } }),
+          flsNode('Rechner', { interfaces: [nic('10.0.0.2')], system: { applications: [webServer(false), browser] } }),
+        ],
+      }),
+      counter(),
+    );
+    const [on, off] = project.graph.nodes.map((node) => node.id);
+    const snapshot = projectSnapshot(project);
+
+    expect([...snapshot.webServersByNodeId]).toEqual([
+      [on, { port: 80, documentRoot: '/webserver', virtualHosts: false, isActive: true }],
+      [off, { port: 80, documentRoot: '/webserver', virtualHosts: false, isActive: false }],
+    ]);
+    expect([...snapshot.webBrowserNodeIds]).toEqual([off]);
+    expect(snapshot.fileSystemsByNodeId).toBe(project.virtualFileSystems);
+  });
+
   it("keeps a node's IP forwarding where it differs from its kind's: a host that forwards, a router that does not", () => {
     const system = (ipForwardingEnabled: boolean) => ({ manualRoutes: [], ipForwardingEnabled });
     const project = importProject(

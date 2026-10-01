@@ -1,0 +1,343 @@
+// FILIUS' web server and web browser (filius.software.www: WebServer,
+// WebServerMitarbeiter, WebBrowser; the address line of
+// GUIApplicationWebBrowserWindow). The server answers GET and POST with the
+// files below its document root (/webserver), by host name from the virtual
+// hosts of /www.conf/vhosts; the browser loads a page over port 80, then its
+// images one after the other over the same connection, and closes.
+//
+// Better than Java: the server serves nothing outside its document root
+// (Java resolves "/../" and serves any file of the host); a request it
+// cannot read gets 400 or 501, one without a version is HTTP/1.1 (Java's
+// thread dies of it and closes the connection); the browser shows "server
+// not reachable" when its request cannot go out or the answer cannot be
+// read (Java shows nothing).
+//
+// Not yet: the pages a router's or home router's server makes itself
+// (Java's plug-ins: firewall log and settings, routing table).
+
+import type { Id } from '../../ids.js';
+import type { VirtualFileSystem } from '../../model/virtualFileSystem.js';
+import { javaBase64, javaBase64Decode } from '../../util/javaBase64.js';
+import type { WebServerSnapshot } from '../snapshot.js';
+import type { NetworkRuntimeEngine } from '../engine.js';
+import {
+  formatHttpRequest,
+  formatHttpResponse,
+  HTTP_GET,
+  HTTP_POST,
+  httpPath,
+  parseHttpRequest,
+  parseHttpResponse,
+  type HttpResponse,
+} from '../http.js';
+import type { Steps } from '../threads.js';
+import { CommandThread, ProgramLog } from './program.js';
+import { TcpServerProgram } from './server.js';
+
+/** The port FILIUS' browser always connects to (WebBrowser.initConnection). */
+export const WEB_BROWSER_PORT = 80;
+
+/** WebServer's table of virtual hosts: five rows of host name and folder. */
+const VIRTUAL_HOST_ROWS = 5;
+
+/** Dateisystem.evaluatePathString: "." and empty parts dropped, ".." steps back (above the root: nothing left). */
+function evaluatePath(path: string): string {
+  const parts: string[] = [];
+  let depth = -1;
+  for (const part of path.split('/')) {
+    if (part === '') continue;
+    if (part === '..') {
+      depth -= 1;
+    } else if (part !== '.') {
+      depth += 1;
+      parts[depth] = part;
+    }
+  }
+  if (depth < 0) return '';
+  const joined = parts.slice(0, depth + 1).join('/');
+  return path.startsWith('/') ? `/${joined}` : joined;
+}
+
+/** WebServerMitarbeiter: the content type by the file's name. */
+function contentTypeOf(name: string): string {
+  const lower = name.toLowerCase();
+  if (lower.endsWith('html') || lower.endsWith('htm')) return 'text/html';
+  if (lower.endsWith('png')) return 'image/png';
+  if (lower.endsWith('bmp')) return 'image/bmp';
+  if (lower.endsWith('gif')) return 'image/gif';
+  if (lower.endsWith('jpg')) return 'image/jpg';
+  return 'text/plain';
+}
+
+const IMAGE_TYPES = new Set(['image/bmp', 'image/gif', 'image/jpg', 'image/png']);
+
+export class WebServer extends TcpServerProgram {
+  private readonly documentRoot: string;
+  private readonly virtualHosts: readonly (readonly [string, string])[];
+  private readonly useVirtualHosts: boolean;
+
+  constructor(
+    engine: NetworkRuntimeEngine,
+    nodeId: Id,
+    configuration: WebServerSnapshot,
+    private readonly fileSystem: VirtualFileSystem | undefined,
+  ) {
+    super(engine, nodeId, configuration);
+    this.documentRoot = configuration.documentRoot;
+    // WebServer.initialisiereVHosts: the file's lines, trimmed and without
+    // empty ones, in pairs; a file there switches the table on.
+    const vhosts = this.readText('/www.conf/vhosts');
+    const lines = (vhosts ?? '').split('\n').filter((line) => line !== '').map((line) => line.trim());
+    const rows: [string, string][] = [];
+    for (let index = 0; index < lines.length && rows.length < VIRTUAL_HOST_ROWS; index += 2) {
+      rows.push([lines[index]!, lines[index + 1] ?? '']);
+    }
+    this.virtualHosts = rows;
+    this.useVirtualHosts = configuration.virtualHosts || vhosts !== undefined;
+  }
+
+  /** WebServer.vhostPrefix: the folder of the host name, ignoring case; "" when none. */
+  private virtualHostFolder(host: string | undefined): string {
+    if (!this.useVirtualHosts || host === undefined) return '';
+    return this.virtualHosts.find(([name]) => name.toLowerCase() === host.toLowerCase())?.[1] ?? '';
+  }
+
+  private readText(path: string): string | undefined {
+    try {
+      const entry = this.fileSystem?.entry(path);
+      return entry?.content.kind === 'text' ? entry.content.text : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  /** WebServerMitarbeiter.verarbeiteNachricht. */
+  protected answer(message: string): string {
+    return formatHttpResponse(this.respond(message));
+  }
+
+  private respond(message: string): HttpResponse {
+    const response = (statusCode: number, contentType?: string, body?: string): HttpResponse => ({
+      protocolVersion: 'HTTP/1.1',
+      statusCode,
+      contentType,
+      body,
+    });
+    const parsed = parseHttpRequest(message);
+    if (parsed.type === 'invalid') return response(parsed.statusCode);
+    const path = httpPath(parsed.request.path);
+    let file = path === '/' ? 'index.html' : path.startsWith('/') ? path.slice(1) : path;
+    let folder = this.virtualHostFolder(parsed.request.host);
+    if (!folder.endsWith('/')) folder += '/';
+    file = folder + file;
+    if (file.startsWith('/')) file = file.slice(1);
+    const absolute = evaluatePath(`${this.documentRoot}/${file}`);
+    if (!absolute.toLowerCase().startsWith(`${this.documentRoot.toLowerCase()}/`)) return response(404);
+    let content: string;
+    let name: string;
+    try {
+      const entry = this.fileSystem?.entry(absolute);
+      if (entry === undefined || entry.content.kind === 'directory') return response(404);
+      content = entry.content.kind === 'text' ? entry.content.text : javaBase64(entry.content.data);
+      name = entry.path.slice(entry.path.lastIndexOf('/') + 1);
+    } catch {
+      return response(404);
+    }
+    return response(200, contentTypeOf(name), content);
+  }
+}
+
+/**
+ * GUIApplicationWebBrowserWindow.erzeugeURL: the host and path of what was
+ * typed into the address line ("host/path" or "http://host/path"; a host
+ * Java's patterns accept, also empty: the browser's last); undefined when
+ * it is no address.
+ */
+export function webBrowserAddress(typed: string): { readonly host: string; readonly path: string } | undefined {
+  const parts = javaSplit(typed, '/');
+  let host: string | undefined;
+  let path = '';
+  if (parts.length > 0 && parts[0]!.toLowerCase() !== 'http:' && isHostName(parts[0]!)) {
+    host = parts[0]!;
+    for (const part of parts.slice(1)) path += `/${part}`;
+  }
+  if (parts.length > 2 && parts[0]!.toLowerCase() === 'http:') {
+    if (isHostName(parts[2]!)) host = parts[2]!;
+    for (const part of parts.slice(3)) path += `/${part}`;
+  }
+  if (host === undefined) return undefined;
+  return { host, path: path === '' ? '/' : path };
+}
+
+/** Java's String.split: trailing empty parts dropped. */
+function javaSplit(text: string, separator: string): string[] {
+  if (text === '') return [''];
+  const parts = text.split(separator);
+  while (parts.length > 0 && parts[parts.length - 1] === '') parts.pop();
+  return parts;
+}
+
+/** EingabenUeberpruefung.musterDomain and musterIpAdresse. */
+const DOMAIN_PATTERN = /^([a-zA-Z]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9]){0,1}(\.[a-zA-Z]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9]){0,1})*){0,1}\.{0,1}$/;
+const IP_ADDRESS_PATTERN =
+  /^(0*([1-9]?[0-9]?|1[0-9]{1,2}|2[0-4]?[0-9]|25[0-5]))\.((0*(1?[0-9]{1,2}|2[0-4]?[0-9]|25[0-5]))\.){2}(0*(1?[0-9]{1,2}|2[0-4]?[0-9]|25[0-5]))$/;
+
+function isHostName(text: string): boolean {
+  return DOMAIN_PATTERN.test(text) || IP_ADDRESS_PATTERN.test(text);
+}
+
+/**
+ * The src of each img tag, in order, as Java's HTML parser gives it
+ * (TagFindingVisitor, ImageTag.getImageURL): the tag and attribute names in
+ * any case, the value in double, single or no quotes.
+ */
+export function imageSources(html: string): string[] {
+  const sources: string[] = [];
+  const tag = /<img(?=[\s/>])([^>]*)>/gi;
+  for (const match of html.matchAll(tag)) {
+    const attribute = /([^\s=/]+)\s*(?:=\s*("[^"]*"|'[^']*'|[^\s>]*))?/g;
+    for (const [, name, value] of match[1]!.matchAll(attribute)) {
+      if (name!.toLowerCase() !== 'src' || value === undefined) continue;
+      sources.push(/^["']/.test(value) ? value.slice(1, -1) : value);
+      break;
+    }
+  }
+  return sources;
+}
+
+export type WebBrowserLogEntry =
+  /** A page came: shown as it is with status 200, else as the browser's error page for the status. */
+  | { readonly kind: 'page'; readonly statusCode: number; readonly contentType: string | undefined; readonly body: string | undefined }
+  /** sw_webbrowser_msg1: the server could not be reached (no address, no connection, no answer). */
+  | { readonly kind: 'unreachable' }
+  /** An image of the page came (or not: its status); Java tells its window, which loads it anew. */
+  | { readonly kind: 'image'; readonly source: string; readonly statusCode: number; readonly contentType: string | undefined };
+
+/** The page the browser shows: as it came, with the images that came for it. */
+export interface WebBrowserPage {
+  readonly statusCode: number;
+  readonly contentType: string | undefined;
+  readonly body: string | undefined;
+  readonly images: ReadonlyMap<string, Uint8Array>;
+}
+
+export class WebBrowser {
+  readonly log: ProgramLog<WebBrowserLogEntry>;
+  private hostValue: string | undefined;
+  private socketId: Id | undefined;
+  private images: string[] = [];
+  private shown: { statusCode: number; contentType: string | undefined; body: string | undefined; images: Map<string, Uint8Array> } | undefined;
+  private readonly commands: CommandThread;
+
+  constructor(
+    private readonly engine: NetworkRuntimeEngine,
+    private readonly nodeId: Id,
+  ) {
+    this.log = new ProgramLog(engine);
+    this.commands = new CommandThread(engine);
+  }
+
+  /** The host of the last address with one (links without a host go there). */
+  get host(): string | undefined {
+    return this.hostValue;
+  }
+
+  get page(): WebBrowserPage | undefined {
+    return this.shown;
+  }
+
+  /** What was typed into the address line, as the window loads it; false when it is no address (nothing happens). */
+  open(typed: string, post?: string): boolean {
+    const address = webBrowserAddress(typed);
+    if (address === undefined) return false;
+    this.load(address.host, address.path, post);
+    return true;
+  }
+
+  /**
+   * WebBrowser.holeWebseite: the page at the path (with its query) on the
+   * host, or on the last host when it is "". Java first hands over a close
+   * when a connection is open; it never is then here: every load ends with
+   * its close, which runs before the next load's commands.
+   */
+  load(host: string, path: string, post?: string): void {
+    this.images = [];
+    this.commands.hand(() => this.initConnection(host));
+    this.commands.hand(() => this.retrieveWebpage(path, post));
+    this.commands.hand(() => this.retrieveImages());
+    this.commands.hand(() => this.closeConnection());
+    this.engine.resumeThreads();
+  }
+
+  private get isConnected(): boolean {
+    return this.socketId !== undefined && this.engine.state.socketsById.get(this.socketId)?.tcpState === 'ESTABLISHED';
+  }
+
+  /** WebBrowser.initConnection: to port 80 of the host. */
+  private *initConnection(host: string): Steps {
+    if (host !== '') this.hostValue = host;
+    if (this.socketId === undefined) {
+      const ipAddress = this.hostValue === undefined ? undefined : yield* this.engine.resolveHostSteps(this.nodeId, this.hostValue);
+      const socketId = ipAddress === undefined ? undefined : this.engine.openTcpClientSocket(this.nodeId, ipAddress, WEB_BROWSER_PORT);
+      if (socketId === undefined) {
+        this.log.write({ kind: 'unreachable' });
+        return;
+      }
+      this.socketId = socketId;
+    }
+    if (!this.isConnected && (yield* this.engine.connectTcpSteps(this.socketId)) !== 'connected') {
+      this.log.write({ kind: 'unreachable' });
+    }
+  }
+
+  /** One request and its answer over the connection; undefined when it could not go out or no answer came. */
+  private *exchange(path: string, post: string | undefined): Steps<HttpResponse | undefined> {
+    const request = formatHttpRequest({
+      method: post !== undefined && post !== '' ? HTTP_POST : HTTP_GET,
+      path,
+      host: this.hostValue,
+      data: post,
+    });
+    if ((yield* this.engine.sendTcpSteps(this.socketId!, new TextEncoder().encode(request))) !== 'sent') return undefined;
+    const received = yield* this.engine.receiveTcpSteps(this.socketId!);
+    return received.type === 'message' ? parseHttpResponse(new TextDecoder().decode(received.payload)) : undefined;
+  }
+
+  /** WebBrowser.retrieveWebpage. */
+  private *retrieveWebpage(path: string, post: string | undefined): Steps {
+    if (!this.isConnected) return;
+    const response = yield* this.exchange(path, post);
+    if (response === undefined) {
+      this.log.write({ kind: 'unreachable' });
+      return;
+    }
+    if (response.statusCode === 200 && response.contentType?.toLowerCase() === 'text/html' && response.body !== undefined) {
+      this.images = imageSources(response.body);
+    }
+    this.shown = { statusCode: response.statusCode, contentType: response.contentType, body: response.body, images: new Map() };
+    this.log.write({ kind: 'page', statusCode: response.statusCode, contentType: response.contentType, body: response.body });
+  }
+
+  /** WebBrowser.retrieveImages: each over the same connection, as long as it lasts. */
+  private *retrieveImages(): Steps {
+    for (const source of this.images) {
+      if (!this.isConnected) return;
+      const response = yield* this.exchange(source, undefined);
+      if (response === undefined) continue;
+      const isImage = response.contentType !== undefined && IMAGE_TYPES.has(response.contentType.toLowerCase());
+      if (response.statusCode === 200 && isImage) {
+        const data = javaBase64Decode(response.body ?? '');
+        if (data !== undefined) this.shown?.images.set(source, data);
+      }
+      this.log.write({ kind: 'image', source, statusCode: response.statusCode, contentType: response.contentType });
+    }
+  }
+
+  /** WebBrowser.closeConnection. */
+  private *closeConnection(): Steps {
+    if (this.socketId !== undefined) {
+      this.engine.requestTcpClose(this.socketId);
+      this.socketId = undefined;
+    }
+  }
+}

@@ -20,7 +20,14 @@ import type {
   ManualRoute,
   SimpleClientConfiguration,
   SwitchConfiguration,
+  WebServerConfiguration,
 } from './config.js';
+import type { VirtualFileSystem } from '../model/virtualFileSystem.js';
+
+/** An installed web server: its configuration, and whether it is switched on (Java: WebServer.aktiv). */
+export interface WebServerSnapshot extends WebServerConfiguration {
+  readonly isActive: boolean;
+}
 
 /** An installed echo server: its port, and whether it is switched on (Java: ServerBaustein.aktiv). */
 export interface EchoServerSnapshot extends EchoServerConfiguration {
@@ -76,6 +83,12 @@ export interface TopologySnapshot {
   readonly echoServersByNodeId: ReadonlyMap<Id, EchoServerSnapshot>;
   /** The installed generic clients (ClientBaustein) with the server they last talked to, by node. */
   readonly simpleClientsByNodeId: ReadonlyMap<Id, SimpleClientConfiguration>;
+  /** The installed web servers (WebServer), by node. */
+  readonly webServersByNodeId: ReadonlyMap<Id, WebServerSnapshot>;
+  /** The nodes with the web browser installed (WebBrowser). */
+  readonly webBrowserNodeIds: ReadonlySet<Id>;
+  /** Each node's files, which its programs read (a web server its pages). */
+  readonly fileSystemsByNodeId: ReadonlyMap<Id, VirtualFileSystem>;
 }
 
 export interface TopologySnapshotInput {
@@ -94,6 +107,9 @@ export interface TopologySnapshotInput {
   ipForwardingByNodeId?: ReadonlyMap<Id, boolean>;
   echoServersByNodeId?: ReadonlyMap<Id, EchoServerSnapshot>;
   simpleClientsByNodeId?: ReadonlyMap<Id, SimpleClientConfiguration>;
+  webServersByNodeId?: ReadonlyMap<Id, WebServerSnapshot>;
+  webBrowserNodeIds?: ReadonlySet<Id>;
+  fileSystemsByNodeId?: ReadonlyMap<Id, VirtualFileSystem>;
 }
 
 export function topologySnapshot(input: TopologySnapshotInput): TopologySnapshot {
@@ -113,6 +129,9 @@ export function topologySnapshot(input: TopologySnapshotInput): TopologySnapshot
     ipForwardingByNodeId: input.ipForwardingByNodeId ?? new Map(),
     echoServersByNodeId: input.echoServersByNodeId ?? new Map(),
     simpleClientsByNodeId: input.simpleClientsByNodeId ?? new Map(),
+    webServersByNodeId: input.webServersByNodeId ?? new Map(),
+    webBrowserNodeIds: input.webBrowserNodeIds ?? new Set(),
+    fileSystemsByNodeId: input.fileSystemsByNodeId ?? new Map(),
   };
 }
 
