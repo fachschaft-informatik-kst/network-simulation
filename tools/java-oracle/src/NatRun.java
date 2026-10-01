@@ -15,6 +15,7 @@
 //   forward        42.0.0.20 connects to 42.0.0.10:8080, forwarded to
 //                  192.168.0.10:80; sends, receives, closes
 //   pingWan        42.0.0.20 pings 42.0.0.10, then 192.168.0.10
+//   ttlOut         192.168.0.10 pings 42.0.0.20 with TTL 1: time exceeded
 
 import filius.software.nat.NatEntry;
 import filius.software.nat.NatGateway;
@@ -193,6 +194,9 @@ public class NatRun {
                 tcpServer(LAN_PC);
                 Thread.sleep(200);
                 tcpClient(SERVER, "42.0.0.10", 8080);
+                break;
+            case "ttlOut":
+                call("sendProbe 42.0.0.20", () -> icmp(os(LAN_PC).holeICMP().sendProbe("42.0.0.20", 1, 1, 1)));
                 break;
             case "pingWan":
                 call("sendProbe 42.0.0.10", () -> icmp(os(SERVER).holeICMP().sendProbe("42.0.0.10", 64, 1, 1)));

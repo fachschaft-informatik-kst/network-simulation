@@ -154,7 +154,7 @@ done
 
 # NAT as Java FILIUS runs it: nat-home's home router between a LAN PC and two
 # WAN hosts (NatRun); frames, calls and the router's NAT table at the end.
-for run in pingOut:10000 udpOut:10000 udpTwoRemotes:25000 tcpOut:20000 forward:20000 pingWan:15000; do
+for run in pingOut:10000 udpOut:10000 udpTwoRemotes:25000 tcpOut:20000 forward:20000 pingWan:15000 ttlOut:10000; do
     story="${run%%:*}"
     output="$root/packages/core/test/scenarios/nat-java-$story.java.json"
     rm -f "$output"

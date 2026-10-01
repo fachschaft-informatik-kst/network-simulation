@@ -17,14 +17,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { Id, NetworkRuntimeEngine } from '../src/index.js';
-import { expectSameCaptures, GAP_TOLERANCE_MILLISECONDS, gaps, javaFrames, watchedEngine, type JavaFrame } from './javaRun.js';
+import { expectSameCaptures, GAP_TOLERANCE_MILLISECONDS, gaps, javaFrames, watchedEngine, type JavaFrame, type JavaTables } from './javaRun.js';
 import type { Scenario } from './scenario.js';
 
 const scenarioDirectory = join(dirname(fileURLToPath(import.meta.url)), 'scenarios');
 const NOTEBOOK = '00000000-0000-0000-0000-000000000601';
 const UNCABLED = '00000000-0000-0000-0000-000000000605';
 
-interface JavaRun {
+interface JavaRun extends JavaTables {
   frames: Record<string, JavaFrame[]>;
   events: [number, string][];
 }
@@ -76,7 +76,7 @@ describe('WLAN as Java FILIUS runs it', () => {
         expect(actual[index]?.text, `frame #${index + 1}`).toBe(expected[index]?.text);
         expect(Math.abs(actual[index]!.gap - expected[index]!.gap), `gap before frame #${index + 1}`).toBeLessThanOrEqual(GAP_TOLERANCE_MILLISECONDS);
       }
-      expectSameCaptures(engine, scenario, java.frames);
+      expectSameCaptures(engine, scenario, java.frames, { tables: java });
     });
   }
 });

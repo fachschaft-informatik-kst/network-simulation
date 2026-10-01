@@ -2,7 +2,7 @@
   "frames": {
     "00000000-0000-0000-0000-000000000501": [
       {
-        "time": 943,
+        "time": 934,
         "source": "02:00:00:00:05:11",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -10,7 +10,7 @@
         "targetIp": "192.168.0.1"
       },
       {
-        "time": 1063,
+        "time": 1056,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "arp": 2,
@@ -18,13 +18,13 @@
         "targetIp": "192.168.0.10"
       },
       {
-        "time": 1066,
+        "time": 1058,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "S",
@@ -32,27 +32,27 @@
         "acknowledgement": 0
       },
       {
-        "time": 1633,
+        "time": 1623,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "sourceIp": "42.0.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 49413,
+        "destinationPort": 49833,
         "payload": null,
         "tcpFlags": "SA",
         "sequence": 1000000,
         "acknowledgement": 2000001
       },
       {
-        "time": 1633,
+        "time": 1623,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -60,13 +60,13 @@
         "acknowledgement": 1000001
       },
       {
-        "time": 1726,
+        "time": 1717,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": "hello",
         "tcpFlags": "P",
@@ -74,41 +74,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 2061,
+        "time": 2051,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "sourceIp": "42.0.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 49413,
+        "destinationPort": 49833,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1000001,
         "acknowledgement": 2000006
       },
       {
-        "time": 2117,
+        "time": 2107,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "sourceIp": "42.0.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 49413,
+        "destinationPort": 49833,
         "payload": "reply hello",
         "tcpFlags": "P",
         "sequence": 1000001,
         "acknowledgement": 0
       },
       {
-        "time": 2117,
+        "time": 2107,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -116,13 +116,13 @@
         "acknowledgement": 1000012
       },
       {
-        "time": 2173,
+        "time": 2163,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "F",
@@ -130,41 +130,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 2507,
+        "time": 2497,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "sourceIp": "42.0.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 49413,
+        "destinationPort": 49833,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1000012,
         "acknowledgement": 2000007
       },
       {
-        "time": 2562,
+        "time": 2552,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "sourceIp": "42.0.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 49413,
+        "destinationPort": 49833,
         "payload": null,
         "tcpFlags": "F",
         "sequence": 1000012,
         "acknowledgement": 0
       },
       {
-        "time": 2563,
+        "time": 2553,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -174,7 +174,7 @@
     ],
     "00000000-0000-0000-0000-000000000502": [
       {
-        "time": 1124,
+        "time": 1117,
         "source": "02:00:00:00:05:21",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -182,7 +182,7 @@
         "targetIp": "42.0.0.20"
       },
       {
-        "time": 1352,
+        "time": 1342,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "arp": 2,
@@ -190,13 +190,13 @@
         "targetIp": "42.0.0.10"
       },
       {
-        "time": 1352,
+        "time": 1343,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "S",
@@ -204,27 +204,27 @@
         "acknowledgement": 0
       },
       {
-        "time": 1577,
+        "time": 1567,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "sourceIp": "42.0.0.20",
         "destinationIp": "42.0.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 65308,
+        "destinationPort": 57218,
         "payload": null,
         "tcpFlags": "SA",
         "sequence": 1000000,
         "acknowledgement": 2000001
       },
       {
-        "time": 1689,
+        "time": 1679,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -232,13 +232,13 @@
         "acknowledgement": 1000001
       },
       {
-        "time": 1782,
+        "time": 1773,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": "hello",
         "tcpFlags": "P",
@@ -246,41 +246,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 2005,
+        "time": 1996,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "sourceIp": "42.0.0.20",
         "destinationIp": "42.0.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 65308,
+        "destinationPort": 57218,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1000001,
         "acknowledgement": 2000006
       },
       {
-        "time": 2061,
+        "time": 2051,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "sourceIp": "42.0.0.20",
         "destinationIp": "42.0.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 65308,
+        "destinationPort": 57218,
         "payload": "reply hello",
         "tcpFlags": "P",
         "sequence": 1000001,
         "acknowledgement": 0
       },
       {
-        "time": 2173,
+        "time": 2163,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -288,13 +288,13 @@
         "acknowledgement": 1000012
       },
       {
-        "time": 2229,
+        "time": 2219,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "F",
@@ -302,41 +302,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 2451,
+        "time": 2441,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "sourceIp": "42.0.0.20",
         "destinationIp": "42.0.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 65308,
+        "destinationPort": 57218,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1000012,
         "acknowledgement": 2000007
       },
       {
-        "time": 2507,
+        "time": 2496,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "sourceIp": "42.0.0.20",
         "destinationIp": "42.0.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 65308,
+        "destinationPort": 57218,
         "payload": null,
         "tcpFlags": "F",
         "sequence": 1000012,
         "acknowledgement": 0
       },
       {
-        "time": 2619,
+        "time": 2608,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -346,7 +346,7 @@
     ],
     "00000000-0000-0000-0000-000000000502#1": [
       {
-        "time": 1006,
+        "time": 998,
         "source": "02:00:00:00:05:11",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -354,7 +354,7 @@
         "targetIp": "192.168.0.1"
       },
       {
-        "time": 1007,
+        "time": 1000,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "arp": 2,
@@ -362,13 +362,13 @@
         "targetIp": "192.168.0.10"
       },
       {
-        "time": 1123,
+        "time": 1115,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "S",
@@ -376,27 +376,27 @@
         "acknowledgement": 0
       },
       {
-        "time": 1577,
+        "time": 1567,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "sourceIp": "42.0.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 49413,
+        "destinationPort": 49833,
         "payload": null,
         "tcpFlags": "SA",
         "sequence": 1000000,
         "acknowledgement": 2000001
       },
       {
-        "time": 1689,
+        "time": 1679,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -404,13 +404,13 @@
         "acknowledgement": 1000001
       },
       {
-        "time": 1782,
+        "time": 1773,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": "hello",
         "tcpFlags": "P",
@@ -418,41 +418,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 2005,
+        "time": 1996,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "sourceIp": "42.0.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 49413,
+        "destinationPort": 49833,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1000001,
         "acknowledgement": 2000006
       },
       {
-        "time": 2061,
+        "time": 2051,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "sourceIp": "42.0.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 49413,
+        "destinationPort": 49833,
         "payload": "reply hello",
         "tcpFlags": "P",
         "sequence": 1000001,
         "acknowledgement": 0
       },
       {
-        "time": 2172,
+        "time": 2163,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -460,13 +460,13 @@
         "acknowledgement": 1000012
       },
       {
-        "time": 2228,
+        "time": 2218,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "F",
@@ -474,41 +474,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 2452,
+        "time": 2441,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "sourceIp": "42.0.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 49413,
+        "destinationPort": 49833,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1000012,
         "acknowledgement": 2000007
       },
       {
-        "time": 2507,
+        "time": 2497,
         "source": "02:00:00:00:05:22",
         "destination": "02:00:00:00:05:11",
         "sourceIp": "42.0.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 49413,
+        "destinationPort": 49833,
         "payload": null,
         "tcpFlags": "F",
         "sequence": 1000012,
         "acknowledgement": 0
       },
       {
-        "time": 2618,
+        "time": 2608,
         "source": "02:00:00:00:05:11",
         "destination": "02:00:00:00:05:22",
         "sourceIp": "192.168.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 49413,
+        "sourcePort": 49833,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -518,7 +518,7 @@
     ],
     "00000000-0000-0000-0000-000000000504": [
       {
-        "time": 1240,
+        "time": 1231,
         "source": "02:00:00:00:05:21",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -526,7 +526,7 @@
         "targetIp": "42.0.0.20"
       },
       {
-        "time": 1240,
+        "time": 1231,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "arp": 2,
@@ -534,13 +534,13 @@
         "targetIp": "42.0.0.10"
       },
       {
-        "time": 1464,
+        "time": 1454,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "S",
@@ -548,27 +548,27 @@
         "acknowledgement": 0
       },
       {
-        "time": 1466,
+        "time": 1456,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "sourceIp": "42.0.0.20",
         "destinationIp": "42.0.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 65308,
+        "destinationPort": 57218,
         "payload": null,
         "tcpFlags": "SA",
         "sequence": 1000000,
         "acknowledgement": 2000001
       },
       {
-        "time": 1800,
+        "time": 1790,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -576,13 +576,13 @@
         "acknowledgement": 1000001
       },
       {
-        "time": 1894,
+        "time": 1884,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": "hello",
         "tcpFlags": "P",
@@ -590,41 +590,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 1894,
+        "time": 1885,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "sourceIp": "42.0.0.20",
         "destinationIp": "42.0.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 65308,
+        "destinationPort": 57218,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1000001,
         "acknowledgement": 2000006
       },
       {
-        "time": 1949,
+        "time": 1940,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "sourceIp": "42.0.0.20",
         "destinationIp": "42.0.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 65308,
+        "destinationPort": 57218,
         "payload": "reply hello",
         "tcpFlags": "P",
         "sequence": 1000001,
         "acknowledgement": 0
       },
       {
-        "time": 2284,
+        "time": 2274,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -632,13 +632,13 @@
         "acknowledgement": 1000012
       },
       {
-        "time": 2340,
+        "time": 2330,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "F",
@@ -646,41 +646,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 2340,
+        "time": 2330,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "sourceIp": "42.0.0.20",
         "destinationIp": "42.0.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 65308,
+        "destinationPort": 57218,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1000012,
         "acknowledgement": 2000007
       },
       {
-        "time": 2396,
+        "time": 2385,
         "source": "02:00:00:00:05:41",
         "destination": "02:00:00:00:05:21",
         "sourceIp": "42.0.0.20",
         "destinationIp": "42.0.0.10",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 65308,
+        "destinationPort": 57218,
         "payload": null,
         "tcpFlags": "F",
         "sequence": 1000012,
         "acknowledgement": 0
       },
       {
-        "time": 2730,
+        "time": 2719,
         "source": "02:00:00:00:05:21",
         "destination": "02:00:00:00:05:41",
         "sourceIp": "42.0.0.10",
         "destinationIp": "42.0.0.20",
         "protocol": 6,
-        "sourcePort": 65308,
+        "sourcePort": 57218,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -690,7 +690,7 @@
     ],
     "00000000-0000-0000-0000-000000000505": [
       {
-        "time": 1240,
+        "time": 1231,
         "source": "02:00:00:00:05:21",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -699,65 +699,2617 @@
       }
     ]
   },
+  "rows": {
+    "00000000-0000-0000-0000-000000000501": [
+      [
+        "1",
+        "02:00:00:00:05:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.10",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:05:11|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:05:22 [op=REPLY, sender=02:00:00:00:05:22|192.168.0.1, target=02:00:00:00:05:11|192.168.0.10]"
+      ],
+      [
+        "3",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "4",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "",
+        "Anwendung",
+        "hello"
+      ],
+      [
+        "7",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "7",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.006"
+      ],
+      [
+        "8",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "8",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "HTTP",
+        "Anwendung",
+        "reply hello"
+      ],
+      [
+        "9",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.006, ACK: 1.000.012"
+      ],
+      [
+        "10",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.006"
+      ],
+      [
+        "11",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "11",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.012, ACK: 2.000.007"
+      ],
+      [
+        "12",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "12",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.012"
+      ],
+      [
+        "13",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.007, ACK: 1.000.013"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000502": [
+      [
+        "1",
+        "02:00:00:00:05:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "42.0.0.10",
+        "42.0.0.20",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 42.0.0.20 [op=REQUEST, sender=02:00:00:00:05:21|42.0.0.10, target=FF:FF:FF:FF:FF:FF|42.0.0.20]"
+      ],
+      [
+        "2",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "42.0.0.20",
+        "42.0.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:05:41 [op=REPLY, sender=02:00:00:00:05:41|42.0.0.20, target=02:00:00:00:05:21|42.0.0.10]"
+      ],
+      [
+        "3",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "3",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "5",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "6",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "",
+        "Anwendung",
+        "hello"
+      ],
+      [
+        "7",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.006"
+      ],
+      [
+        "8",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "HTTP",
+        "Anwendung",
+        "reply hello"
+      ],
+      [
+        "9",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "9",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.006, ACK: 1.000.012"
+      ],
+      [
+        "10",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "10",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.006"
+      ],
+      [
+        "11",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.012, ACK: 2.000.007"
+      ],
+      [
+        "12",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.012"
+      ],
+      [
+        "13",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "13",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.007, ACK: 1.000.013"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000502#1": [
+      [
+        "1",
+        "02:00:00:00:05:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.10",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:05:11|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:05:22 [op=REPLY, sender=02:00:00:00:05:22|192.168.0.1, target=02:00:00:00:05:11|192.168.0.10]"
+      ],
+      [
+        "3",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "4",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "",
+        "Anwendung",
+        "hello"
+      ],
+      [
+        "7",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "7",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.006"
+      ],
+      [
+        "8",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "8",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "HTTP",
+        "Anwendung",
+        "reply hello"
+      ],
+      [
+        "9",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.006, ACK: 1.000.012"
+      ],
+      [
+        "10",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.006"
+      ],
+      [
+        "11",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "11",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.012, ACK: 2.000.007"
+      ],
+      [
+        "12",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "12",
+        "42.0.0.20:80",
+        "192.168.0.10:49833",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.012"
+      ],
+      [
+        "13",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "192.168.0.10:49833",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.007, ACK: 1.000.013"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000504": [
+      [
+        "1",
+        "02:00:00:00:05:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "42.0.0.10",
+        "42.0.0.20",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 42.0.0.20 [op=REQUEST, sender=02:00:00:00:05:21|42.0.0.10, target=FF:FF:FF:FF:FF:FF|42.0.0.20]"
+      ],
+      [
+        "2",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "42.0.0.20",
+        "42.0.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:05:41 [op=REPLY, sender=02:00:00:00:05:41|42.0.0.20, target=02:00:00:00:05:21|42.0.0.10]"
+      ],
+      [
+        "3",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "3",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "5",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "6",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "",
+        "Anwendung",
+        "hello"
+      ],
+      [
+        "7",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.006"
+      ],
+      [
+        "8",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "HTTP",
+        "Anwendung",
+        "reply hello"
+      ],
+      [
+        "9",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "9",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.006, ACK: 1.000.012"
+      ],
+      [
+        "10",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "10",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.006"
+      ],
+      [
+        "11",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.012, ACK: 2.000.007"
+      ],
+      [
+        "12",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "42.0.0.20:80",
+        "42.0.0.10:57218",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.012"
+      ],
+      [
+        "13",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "13",
+        "42.0.0.10:57218",
+        "42.0.0.20:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.007, ACK: 1.000.013"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000505": [
+      [
+        "1",
+        "02:00:00:00:05:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "42.0.0.10",
+        "42.0.0.20",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 42.0.0.20 [op=REQUEST, sender=02:00:00:00:05:21|42.0.0.10, target=FF:FF:FF:FF:FF:FF|42.0.0.20]"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000501": [
+      [
+        "1",
+        "02:00:00:00:05:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.10",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:05:11|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:05:22 [op=REPLY, sender=02:00:00:00:05:22|192.168.0.1, target=02:00:00:00:05:11|192.168.0.10]"
+      ],
+      [
+        "3",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "4",
+        "80",
+        "49833",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        null,
+        null,
+        "",
+        "Anwendung",
+        "hello"
+      ],
+      [
+        "7",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "7",
+        "80",
+        "49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.006"
+      ],
+      [
+        "8",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "8",
+        "80",
+        "49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "reply hello"
+      ],
+      [
+        "9",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.006, ACK: 1.000.012"
+      ],
+      [
+        "10",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.006"
+      ],
+      [
+        "11",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "11",
+        "80",
+        "49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.012, ACK: 2.000.007"
+      ],
+      [
+        "12",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "12",
+        "80",
+        "49833",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.012"
+      ],
+      [
+        "13",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.007, ACK: 1.000.013"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000502": [
+      [
+        "1",
+        "02:00:00:00:05:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "42.0.0.10",
+        "42.0.0.20",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 42.0.0.20 [op=REQUEST, sender=02:00:00:00:05:21|42.0.0.10, target=FF:FF:FF:FF:FF:FF|42.0.0.20]"
+      ],
+      [
+        "2",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "42.0.0.20",
+        "42.0.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:05:41 [op=REPLY, sender=02:00:00:00:05:41|42.0.0.20, target=02:00:00:00:05:21|42.0.0.10]"
+      ],
+      [
+        "3",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "3",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "80",
+        "57218",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "5",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "6",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        null,
+        null,
+        "",
+        "Anwendung",
+        "hello"
+      ],
+      [
+        "7",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "80",
+        "57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.006"
+      ],
+      [
+        "8",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "80",
+        "57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "reply hello"
+      ],
+      [
+        "9",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "9",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.006, ACK: 1.000.012"
+      ],
+      [
+        "10",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "10",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.006"
+      ],
+      [
+        "11",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "80",
+        "57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.012, ACK: 2.000.007"
+      ],
+      [
+        "12",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "80",
+        "57218",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.012"
+      ],
+      [
+        "13",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "13",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.007, ACK: 1.000.013"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000502#1": [
+      [
+        "1",
+        "02:00:00:00:05:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.10",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:05:11|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:05:22 [op=REPLY, sender=02:00:00:00:05:22|192.168.0.1, target=02:00:00:00:05:11|192.168.0.10]"
+      ],
+      [
+        "3",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "4",
+        "80",
+        "49833",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        null,
+        null,
+        "",
+        "Anwendung",
+        "hello"
+      ],
+      [
+        "7",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "7",
+        "80",
+        "49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.006"
+      ],
+      [
+        "8",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "8",
+        "80",
+        "49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "reply hello"
+      ],
+      [
+        "9",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.006, ACK: 1.000.012"
+      ],
+      [
+        "10",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.006"
+      ],
+      [
+        "11",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "11",
+        "80",
+        "49833",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.012, ACK: 2.000.007"
+      ],
+      [
+        "12",
+        "02:00:00:00:05:22",
+        "02:00:00:00:05:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "42.0.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "12",
+        "80",
+        "49833",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.012"
+      ],
+      [
+        "13",
+        "02:00:00:00:05:11",
+        "02:00:00:00:05:22",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "192.168.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "49833",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.007, ACK: 1.000.013"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000504": [
+      [
+        "1",
+        "02:00:00:00:05:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "42.0.0.10",
+        "42.0.0.20",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 42.0.0.20 [op=REQUEST, sender=02:00:00:00:05:21|42.0.0.10, target=FF:FF:FF:FF:FF:FF|42.0.0.20]"
+      ],
+      [
+        "2",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "42.0.0.20",
+        "42.0.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:05:41 [op=REPLY, sender=02:00:00:00:05:41|42.0.0.20, target=02:00:00:00:05:21|42.0.0.10]"
+      ],
+      [
+        "3",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "3",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "80",
+        "57218",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "5",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "6",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        null,
+        null,
+        "",
+        "Anwendung",
+        "hello"
+      ],
+      [
+        "7",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "80",
+        "57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.006"
+      ],
+      [
+        "8",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "80",
+        "57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "reply hello"
+      ],
+      [
+        "9",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "9",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.006, ACK: 1.000.012"
+      ],
+      [
+        "10",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "10",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.006"
+      ],
+      [
+        "11",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "80",
+        "57218",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.012, ACK: 2.000.007"
+      ],
+      [
+        "12",
+        "02:00:00:00:05:41",
+        "02:00:00:00:05:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "42.0.0.20",
+        "42.0.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "80",
+        "57218",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.012"
+      ],
+      [
+        "13",
+        "02:00:00:00:05:21",
+        "02:00:00:00:05:41",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "42.0.0.10",
+        "42.0.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 63"
+      ],
+      [
+        "13",
+        "57218",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.007, ACK: 1.000.013"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000505": [
+      [
+        "1",
+        "02:00:00:00:05:21",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "42.0.0.10",
+        "42.0.0.20",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 42.0.0.20 [op=REQUEST, sender=02:00:00:00:05:21|42.0.0.10, target=FF:FF:FF:FF:FF:FF|42.0.0.20]"
+      ]
+    ]
+  },
   "events": [
     [
-      725,
+      716,
       "server oeffnen called"
     ],
     [
-      925,
+      916,
       "client verbinden called"
     ],
     [
-      1726,
+      1717,
       "client verbinden returned "
     ],
     [
-      1726,
+      1717,
       "client senden called"
     ],
     [
-      1829,
-      "server oeffnen returned filius.software.transportschicht.TCPSocket@678eb1ba"
+      1819,
+      "server oeffnen returned filius.software.transportschicht.TCPSocket@37a760c6"
     ],
     [
-      1829,
+      1819,
       "server empfangen called"
     ],
     [
-      1894,
+      1884,
       "server empfangen returned hello"
     ],
     [
-      1894,
+      1885,
       "server senden called"
     ],
     [
-      2061,
+      2052,
       "client senden returned "
     ],
     [
-      2061,
+      2052,
       "client empfangen called"
     ],
     [
-      2117,
+      2107,
       "client empfangen returned reply hello"
     ],
     [
-      2117,
+      2108,
       "client schliessen called"
     ],
     [
-      2117,
+      2108,
       "client schliessen returned "
     ],
     [
-      2284,
+      2274,
       "server senden returned "
     ]
   ],
   "nat": [
-    "6 42.0.0.20:65308 -> 192.168.0.10:49413 DynamicEntry"
+    "6 42.0.0.20:57218 -> 192.168.0.10:49833 DynamicEntry"
   ]
 }

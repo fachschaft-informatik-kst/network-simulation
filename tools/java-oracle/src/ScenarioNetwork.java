@@ -242,6 +242,32 @@ public class ScenarioNetwork {
             out.close(']');
         }
         out.close('}');
+        writeRows(out, "rows", true);
+        writeRows(out, "layeredRows", false);
+    }
+
+    /**
+     * The packet capture's table of each card as FILIUS shows it
+     * (Lauscher.getDaten): with addresses and ports (`rows`, the data exchange
+     * window) or ports only (`layeredRows`, the layered view). Each row: number,
+     * source, destination, protocol, layer, comment — its time (the wall clock)
+     * left out.
+     */
+    void writeRows(Json out, String key, boolean withAddresses) {
+        out.key(key).open('{');
+        for (Map.Entry<String, String> entry : macByNode.entrySet()) {
+            out.key(entry.getKey()).open('[');
+            for (Object[] row : Lauscher.getLauscher().getDaten(entry.getValue(), withAddresses, 1)) {
+                out.open('[');
+                for (int column = 0; column < row.length; column++) {
+                    if (column == 1) continue;
+                    out.string(row[column] == null ? null : String.valueOf(row[column]));
+                }
+                out.close(']');
+            }
+            out.close(']');
+        }
+        out.close('}');
     }
 
     /** Each host's address, mask, gateway and DNS server. */

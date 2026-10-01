@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { TCP_FLAG, type Id, type NetworkRuntimeEngine, type TcpSegment } from '../src/index.js';
 import { loseFirst } from './fixtures.js';
-import { expectSameCaptures, GAP_TOLERANCE_MILLISECONDS, gaps, javaFrames, watchedEngine, withClientPortText, type JavaFrame, type SeenFrame } from './javaRun.js';
+import { expectSameCaptures, GAP_TOLERANCE_MILLISECONDS, gaps, javaFrames, watchedEngine, withClientPortText, type JavaFrame, type SeenFrame, type JavaTables } from './javaRun.js';
 import type { Scenario } from './scenario.js';
 
 const scenarioDirectory = join(dirname(fileURLToPath(import.meta.url)), 'scenarios');
@@ -34,7 +34,7 @@ const SERVER = '00000000-0000-0000-0000-000000000101';
 const CLIENT = '00000000-0000-0000-0000-000000000102';
 const OTHER_CLIENT = '00000000-0000-0000-0000-000000000103';
 
-interface JavaRun {
+interface JavaRun extends JavaTables {
   frames: Record<string, JavaFrame[]>;
   events: [number, string][];
   states: Record<string, [number, string][]>;
@@ -299,7 +299,7 @@ describe('TCP as Java FILIUS runs it', () => {
         );
       }
 
-      expectSameCaptures(engine, scenario, java.frames, { text: withClientPortText, until: CAPTURE_UNTIL[name]?.(measured) });
+      expectSameCaptures(engine, scenario, java.frames, { text: withClientPortText, until: CAPTURE_UNTIL[name]?.(measured), tables: measured });
 
       const shift = (states: [number, string][], syn: number): [number, string][] => before(states.map(([time, state]) => [time - syn, state]));
       // From SYN_SENT: Java's first CLOSED is when the socket was made.
