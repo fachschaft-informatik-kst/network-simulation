@@ -81,6 +81,11 @@ const TEXTS: Record<PageLanguage, PageTexts> = {
   },
 };
 
+/** jfirewalldialog_msg33, msg34: a rule's action as the pages name it. */
+export function firewallActionText(action: 'accept' | 'drop', language: PageLanguage): string {
+  return action === 'accept' ? TEXTS[language].accept : TEXTS[language].drop;
+}
+
 /** The index page a router or home router keeps in /webserver (WebServer.erzeugeIndexDatei). */
 export function routerIndexPage(kind: 'router' | 'gateway', language: PageLanguage): string {
   return TEMPLATES[kind === 'router' ? 'routerIndex' : 'gatewayIndex'][language];
@@ -114,7 +119,7 @@ export function firewallLogText(entry: FirewallLogEntry, language: PageLanguage)
   if (entry.kind === 'icmpDropped') {
     return `${texts.icmpDropped} ${entry.senderIPAddress} -> ${entry.receiverIPAddress} (code: ${entry.code}, type: ${entry.type})`;
   }
-  return `${texts.ruleMatched} #${entry.ruleNumber} (${firewallRuleText(entry.rule, entry.firstInterface)})  -> ${entry.accepted ? texts.accept : texts.drop}`;
+  return `${texts.ruleMatched} #${entry.ruleNumber} (${firewallRuleText(entry.rule, entry.firstInterface)})  -> ${firewallActionText(entry.accepted ? 'accept' : 'drop', language)}`;
 }
 
 /** FirewallWebLog.holeHtmlSeite: the log since the engine was made. */

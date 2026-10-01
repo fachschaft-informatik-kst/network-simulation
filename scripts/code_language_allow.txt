@@ -79,3 +79,5 @@ packages/core/test/programLines.ts::tcpsocket
 # Java's German firewall log page closes its title with the typo </titel>; quoted where the core names the departure.
 packages/core/src/runtime/apps/routerPages.ts::titel
 packages/core/test/routerWebJava.test.ts::titel
+# konfig: the path of Java's firewall settings plug-in (FirewallWebKonfig); the stories that use it are named after it, as in RouterWebRun.
+packages/core/test/routerWebJava.test.ts::konfig

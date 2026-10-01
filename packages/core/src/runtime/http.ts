@@ -41,7 +41,7 @@ function words(line: string): string[] {
 }
 
 /** Java's String.trim. */
-function javaTrim(text: string): string {
+export function javaTrim(text: string): string {
   let start = 0;
   let end = text.length;
   while (start < end && text.charCodeAt(start) <= 0x20) start += 1;
@@ -210,4 +210,38 @@ export function decodeUriPath(path: string): string | undefined {
     }
   }
   return new TextDecoder().decode(new Uint8Array(bytes));
+}
+
+/**
+ * URLDecoder.decode(text, "UTF-8"), as a form's data is read: "+" a space,
+ * each run of "%xy" the characters of those UTF-8 bytes; undefined where
+ * Java throws (an escape cut off or not hexadecimal; Java's parseInt also
+ * takes a sign there, and refuses only a negative value).
+ */
+export function javaUrlDecode(text: string): string | undefined {
+  let decoded = '';
+  let index = 0;
+  while (index < text.length) {
+    const character = text[index]!;
+    if (character === '+') {
+      decoded += ' ';
+      index += 1;
+    } else if (character === '%') {
+      const bytes: number[] = [];
+      while (index + 2 < text.length && text[index] === '%') {
+        const hex = text.slice(index + 1, index + 3);
+        if (!/^[+-]?[0-9A-Fa-f]+$/.test(hex)) return undefined;
+        const value = Number.parseInt(hex, 16);
+        if (value < 0) return undefined;
+        bytes.push(value);
+        index += 3;
+      }
+      if (index < text.length && text[index] === '%') return undefined;
+      decoded += new TextDecoder().decode(new Uint8Array(bytes));
+    } else {
+      decoded += character;
+      index += 1;
+    }
+  }
+  return decoded;
 }

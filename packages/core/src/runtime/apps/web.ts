@@ -129,6 +129,8 @@ export class WebServer extends TcpServerProgram {
     });
     const parsed = parseHttpRequest(message);
     if (parsed.type === 'invalid') return response(parsed.statusCode);
+    // HTTPNachricht reads the method in any case; the server answers only GET and POST as written.
+    if (parsed.request.method !== HTTP_GET && parsed.request.method !== HTTP_POST) return response(501);
     const path = httpPath(parsed.request.path);
     let file = path === '/' ? 'index.html' : path.startsWith('/') ? path.slice(1) : path;
     let folder = this.virtualHostFolder(parsed.request.host);
@@ -189,7 +191,7 @@ function javaSplit(text: string, separator: string): string[] {
 
 /** EingabenUeberpruefung.musterDomain and musterIpAdresse. */
 const DOMAIN_PATTERN = /^([a-zA-Z]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9]){0,1}(\.[a-zA-Z]([a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9]){0,1})*){0,1}\.{0,1}$/;
-const IP_ADDRESS_PATTERN =
+export const IP_ADDRESS_PATTERN =
   /^(0*([1-9]?[0-9]?|1[0-9]{1,2}|2[0-4]?[0-9]|25[0-5]))\.((0*(1?[0-9]{1,2}|2[0-4]?[0-9]|25[0-5]))\.){2}(0*(1?[0-9]{1,2}|2[0-4]?[0-9]|25[0-5]))$/;
 
 function isHostName(text: string): boolean {

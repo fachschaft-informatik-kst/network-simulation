@@ -15,6 +15,11 @@
 //     routerLog      a ping to 20.0.0.2 (dropped), the index, then
 //                    10.0.0.1/log
 //     routerKonfig   10.0.0.1/konfig
+//     konfigIcmp     a ping to 20.0.0.2 (dropped), the settings saved
+//                    without "drop ICMP" (the form as Java's browser window
+//                    posts it), the ping again
+//     konfigBlock    a rule added (TCP 80: drop), moved up above the rule
+//                    that accepts the browser, then the index again
 //   nat-home (home router 42.0.0.10/192.168.0.1):
 //     gatewayIndex   from the LAN PC 192.168.0.10: 192.168.0.1, then
 //                    192.168.0.1/routes (no such page on a home router)
@@ -59,6 +64,22 @@ public class RouterWebRun {
         for (int i = 1; i < parts.length; i++) path = path + "/" + parts[i];
         if (!EingabenUeberpruefung.isGueltig(parts[0], EingabenUeberpruefung.musterIpAdresse)) throw new IllegalArgumentException(typed);
         browser.holeWebseite(new URL("http", parts[0], path.isEmpty() ? "/" : path));
+    }
+
+    /** What the browser window posts when a button of the settings form is pressed (Swing: every field, the button). */
+    static void post(String typed, String data) throws Exception {
+        event("browser", "call holeWebseite " + typed + " " + data);
+        String[] parts = typed.split("/", 2);
+        browser.holeWebseite(new URL("http", parts[0], "/" + parts[1]), data);
+    }
+
+    static void ping(InternetKnotenBetriebssystem host) {
+        Thread ping = new Thread(() -> {
+            event("ping", "call sendProbe 20.0.0.2");
+            Object answer = host.holeICMP().sendProbe("20.0.0.2", 64, 1, 1);
+            event("ping", "returned " + (answer == null ? "null" : "answer"));
+        });
+        ping.start();
     }
 
     static String id(int suffix) {
@@ -124,12 +145,7 @@ public class RouterWebRun {
                 open("10.0.0.1/routes");
                 break;
             case "routerLog": {
-                Thread ping = new Thread(() -> {
-                    event("ping", "call sendProbe 20.0.0.2");
-                    Object answer = host.holeICMP().sendProbe("20.0.0.2", 64, 1, 1);
-                    event("ping", "returned " + (answer == null ? "null" : "answer"));
-                });
-                ping.start();
+                ping(host);
                 sleepUntil(3500);
                 open("10.0.0.1");
                 sleepUntil(7000);
@@ -138,6 +154,20 @@ public class RouterWebRun {
             }
             case "routerKonfig":
                 open("10.0.0.1/konfig");
+                break;
+            case "konfigIcmp":
+                ping(host);
+                sleepUntil(3500);
+                post("10.0.0.1/konfig", "firewallActivate=1&onlySYN=1&btnSave=speichern&defaultPolicy=accept&srcIP=&srcMask=&destIP=&destMask=&protocol=*&port=&action=drop");
+                sleepUntil(7000);
+                ping(host);
+                break;
+            case "konfigBlock":
+                post("10.0.0.1/konfig", "firewallActivate=1&dropICMP=1&onlySYN=1&defaultPolicy=accept&srcIP=&srcMask=&destIP=&destMask=&protocol=TCP&port=80&action=drop&addrule=hinzuf%C3%BCgen");
+                sleepUntil(4000);
+                post("10.0.0.1/konfig", "firewallActivate=1&dropICMP=1&onlySYN=1&defaultPolicy=accept&radioRule=2&moveup=rauf&srcIP=&srcMask=&destIP=&destMask=&protocol=*&port=&action=drop");
+                sleepUntil(8000);
+                open("10.0.0.1");
                 break;
             case "gatewayIndex":
                 open("192.168.0.1");
