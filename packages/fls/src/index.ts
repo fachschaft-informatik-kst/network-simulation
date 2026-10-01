@@ -11,3 +11,4 @@ export * from './topology.js';
 export * from './topologyWriter.js';
 export * from './zip.js';
 export * from './exportProject.js';
+export * from './projectSnapshot.js';

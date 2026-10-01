@@ -28,6 +28,7 @@ import {
 import {
   decodeJavaBeans,
   importProject,
+  projectSnapshot,
   readFlsArchive,
   readTopology,
   type FlsApplication,
@@ -706,6 +707,45 @@ describe('importProject rules', () => {
     // Java joins only with a wireless card: an SSID alone keeps the cable.
     expect(project.hostWirelessConfigurations.get(wired!)).toEqual({ isEnabled: false, ssid: 'MyWiFi' });
     expect(project.hostWirelessConfigurations.get(withoutNetwork!)).toEqual({ isEnabled: true, ssid: '' });
+  });
+
+  it('runs only the DNS servers that are switched on (projectSnapshot)', () => {
+    const dnsServer = (isActive: boolean): FlsApplication => ({ key: 'dns', javaClass: 'filius.software.dns.DNSServer', source: flsNode('Rechner').source, isActive });
+    const project = importProject(
+      topology({
+        nodes: [
+          flsNode('Rechner', { interfaces: [nic('10.0.0.1')], system: { applications: [dnsServer(true)] } }),
+          flsNode('Rechner', { interfaces: [nic('10.0.0.2')], system: { applications: [dnsServer(false)] } }),
+        ],
+      }),
+      counter(),
+    );
+    const [on, off] = project.graph.nodes.map((node) => node.id);
+
+    expect([...project.dnsServerConfigurations.keys()]).toEqual([on, off]);
+    expect([...projectSnapshot(project).dnsServerConfigurationsByNodeId.keys()]).toEqual([on]);
+  });
+
+  it("keeps a node's IP forwarding where it differs from its kind's: a host that forwards, a router that does not", () => {
+    const system = (ipForwardingEnabled: boolean) => ({ manualRoutes: [], ipForwardingEnabled });
+    const project = importProject(
+      topology({
+        nodes: [
+          flsNode('Rechner', { interfaces: [nic('10.0.0.1')], system: system(true) }),
+          flsNode('Notebook', { interfaces: [nic('10.0.0.2')], system: system(false) }),
+          flsNode('Vermittlungsrechner', { portCount: 2, interfaces: [nic('10.0.0.3'), nic('10.1.0.3')], system: system(true) }),
+          flsNode('Vermittlungsrechner', { portCount: 2, interfaces: [nic('10.0.0.4'), nic('10.1.0.4')], system: system(false) }),
+        ],
+      }),
+      counter(),
+    );
+    const [pc, notebook, router, quietRouter] = project.graph.nodes.map((node) => node.id);
+
+    expect([...project.ipForwardingByNodeId]).toEqual([
+      [pc, true],
+      [quietRouter, false],
+    ]);
+    expect([notebook, router].some((id) => project.ipForwardingByNodeId.has(id!))).toBe(false);
   });
 
   it('takes DHCP settings for hosts and home routers, trimmed, and only when they are not the defaults', () => {

@@ -1,0 +1,2889 @@
+{
+  "frames": {
+    "DE:A0:33:A5:0C:4A": [
+      {
+        "time": 648,
+        "source": "82:46:F9:9D:A8:B8",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.11",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 649,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "82:46:F9:9D:A8:B8",
+        "arp": 2,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.11"
+      },
+      {
+        "time": 882,
+        "source": "82:46:F9:9D:A8:B8",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "sourceIp": "141.99.5.11",
+        "destinationIp": "141.99.5.12",
+        "protocol": 17,
+        "sourcePort": 60220,
+        "destinationPort": 53,
+        "payload": "ID=12831 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 893,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.13"
+      },
+      {
+        "time": 1227,
+        "source": "8A:85:41:3A:F3:AB",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "arp": 2,
+        "senderIp": "141.99.5.13",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 1227,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "8A:85:41:3A:F3:AB",
+        "sourceIp": "141.99.5.12",
+        "destinationIp": "141.99.5.13",
+        "protocol": 17,
+        "sourcePort": 59849,
+        "destinationPort": 53,
+        "payload": "ID=58590 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 1563,
+        "source": "8A:85:41:3A:F3:AB",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "sourceIp": "141.99.5.13",
+        "destinationIp": "141.99.5.12",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 59849,
+        "payload": "ID=58590 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nde. NS 3600 dns.de.\ndns.de. A 3600 141.99.5.14\n"
+      },
+      {
+        "time": 1563,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.14"
+      },
+      {
+        "time": 1897,
+        "source": "0A:49:2C:DE:95:64",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "arp": 2,
+        "senderIp": "141.99.5.14",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 1897,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "0A:49:2C:DE:95:64",
+        "sourceIp": "141.99.5.12",
+        "destinationIp": "141.99.5.14",
+        "protocol": 17,
+        "sourcePort": 56291,
+        "destinationPort": 53,
+        "payload": "ID=259 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 2232,
+        "source": "0A:49:2C:DE:95:64",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "sourceIp": "141.99.5.14",
+        "destinationIp": "141.99.5.12",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 56291,
+        "payload": "ID=259 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. NS 3600 dns.filius.de.\ndns.filius.de. A 3600 141.99.5.15\n"
+      },
+      {
+        "time": 2233,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.15"
+      },
+      {
+        "time": 2566,
+        "source": "02:07:CC:04:7A:AB",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "arp": 2,
+        "senderIp": "141.99.5.15",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 2566,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "02:07:CC:04:7A:AB",
+        "sourceIp": "141.99.5.12",
+        "destinationIp": "141.99.5.15",
+        "protocol": 17,
+        "sourcePort": 59094,
+        "destinationPort": 53,
+        "payload": "ID=2006 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 2900,
+        "source": "02:07:CC:04:7A:AB",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "sourceIp": "141.99.5.15",
+        "destinationIp": "141.99.5.12",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 59094,
+        "payload": "ID=2006 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      },
+      {
+        "time": 2901,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "82:46:F9:9D:A8:B8",
+        "sourceIp": "141.99.5.12",
+        "destinationIp": "141.99.5.11",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 60220,
+        "payload": "ID=12831 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      },
+      {
+        "time": 3124,
+        "source": "82:46:F9:9D:A8:B8",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "sourceIp": "141.99.5.11",
+        "destinationIp": "141.99.5.12",
+        "protocol": 17,
+        "sourcePort": 50752,
+        "destinationPort": 53,
+        "payload": "ID=6611 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      },
+      {
+        "time": 3125,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "82:46:F9:9D:A8:B8",
+        "sourceIp": "141.99.5.12",
+        "destinationIp": "141.99.5.11",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 50752,
+        "payload": "ID=6611 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 smtp.filius.de.\n"
+      }
+    ],
+    "2E:50:A4:6A:98:C1": [
+      {
+        "time": 648,
+        "source": "82:46:F9:9D:A8:B8",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.11",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 1004,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.13"
+      },
+      {
+        "time": 1675,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.14"
+      },
+      {
+        "time": 2344,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.15"
+      }
+    ],
+    "82:46:F9:9D:A8:B8": [
+      {
+        "time": 526,
+        "source": "82:46:F9:9D:A8:B8",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.11",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 761,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "82:46:F9:9D:A8:B8",
+        "arp": 2,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.11"
+      },
+      {
+        "time": 768,
+        "source": "82:46:F9:9D:A8:B8",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "sourceIp": "141.99.5.11",
+        "destinationIp": "141.99.5.12",
+        "protocol": 17,
+        "sourcePort": 60220,
+        "destinationPort": 53,
+        "payload": "ID=12831 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 1004,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.13"
+      },
+      {
+        "time": 1675,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.14"
+      },
+      {
+        "time": 2344,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.15"
+      },
+      {
+        "time": 3012,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "82:46:F9:9D:A8:B8",
+        "sourceIp": "141.99.5.12",
+        "destinationIp": "141.99.5.11",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 60220,
+        "payload": "ID=12831 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      },
+      {
+        "time": 3013,
+        "source": "82:46:F9:9D:A8:B8",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "sourceIp": "141.99.5.11",
+        "destinationIp": "141.99.5.12",
+        "protocol": 17,
+        "sourcePort": 50752,
+        "destinationPort": 53,
+        "payload": "ID=6611 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      },
+      {
+        "time": 3236,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "82:46:F9:9D:A8:B8",
+        "sourceIp": "141.99.5.12",
+        "destinationIp": "141.99.5.11",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 50752,
+        "payload": "ID=6611 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 smtp.filius.de.\n"
+      }
+    ],
+    "8A:85:41:3A:F3:AB": [
+      {
+        "time": 704,
+        "source": "82:46:F9:9D:A8:B8",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.11",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 1060,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.13"
+      },
+      {
+        "time": 1060,
+        "source": "8A:85:41:3A:F3:AB",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "arp": 2,
+        "senderIp": "141.99.5.13",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 1394,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "8A:85:41:3A:F3:AB",
+        "sourceIp": "141.99.5.12",
+        "destinationIp": "141.99.5.13",
+        "protocol": 17,
+        "sourcePort": 59849,
+        "destinationPort": 53,
+        "payload": "ID=58590 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 1396,
+        "source": "8A:85:41:3A:F3:AB",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "sourceIp": "141.99.5.13",
+        "destinationIp": "141.99.5.12",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 59849,
+        "payload": "ID=58590 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nde. NS 3600 dns.de.\ndns.de. A 3600 141.99.5.14\n"
+      },
+      {
+        "time": 1730,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.14"
+      },
+      {
+        "time": 2400,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.15"
+      }
+    ],
+    "0A:49:2C:DE:95:64": [
+      {
+        "time": 704,
+        "source": "82:46:F9:9D:A8:B8",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.11",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 1060,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.13"
+      },
+      {
+        "time": 1730,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.14"
+      },
+      {
+        "time": 1730,
+        "source": "0A:49:2C:DE:95:64",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "arp": 2,
+        "senderIp": "141.99.5.14",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 2064,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "0A:49:2C:DE:95:64",
+        "sourceIp": "141.99.5.12",
+        "destinationIp": "141.99.5.14",
+        "protocol": 17,
+        "sourcePort": 56291,
+        "destinationPort": 53,
+        "payload": "ID=259 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 2065,
+        "source": "0A:49:2C:DE:95:64",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "sourceIp": "141.99.5.14",
+        "destinationIp": "141.99.5.12",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 56291,
+        "payload": "ID=259 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. NS 3600 dns.filius.de.\ndns.filius.de. A 3600 141.99.5.15\n"
+      },
+      {
+        "time": 2400,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.15"
+      }
+    ],
+    "02:07:CC:04:7A:AB": [
+      {
+        "time": 705,
+        "source": "82:46:F9:9D:A8:B8",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.11",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 1060,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.13"
+      },
+      {
+        "time": 1730,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.14"
+      },
+      {
+        "time": 2400,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.12",
+        "targetIp": "141.99.5.15"
+      },
+      {
+        "time": 2400,
+        "source": "02:07:CC:04:7A:AB",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "arp": 2,
+        "senderIp": "141.99.5.15",
+        "targetIp": "141.99.5.12"
+      },
+      {
+        "time": 2733,
+        "source": "DE:A0:33:A5:0C:4A",
+        "destination": "02:07:CC:04:7A:AB",
+        "sourceIp": "141.99.5.12",
+        "destinationIp": "141.99.5.15",
+        "protocol": 17,
+        "sourcePort": 59094,
+        "destinationPort": 53,
+        "payload": "ID=2006 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 2733,
+        "source": "02:07:CC:04:7A:AB",
+        "destination": "DE:A0:33:A5:0C:4A",
+        "sourceIp": "141.99.5.15",
+        "destinationIp": "141.99.5.12",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 59094,
+        "payload": "ID=2006 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      }
+    ]
+  },
+  "rows": {
+    "DE:A0:33:A5:0C:4A": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.11",
+        "ARP",
+        "Vermittlung",
+        "MAC ist DE:A0:33:A5:0C:4A [op=REPLY, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=82:46:F9:9D:A8:B8|141.99.5.11]"
+      ],
+      [
+        "3",
+        "82:46:F9:9D:A8:B8",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.5.11",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "141.99.5.11:60220",
+        "141.99.5.12:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "141.99.5.11:60220",
+        "141.99.5.12:53",
+        "DNS",
+        "Anwendung",
+        "ID=12831 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "5",
+        "8A:85:41:3A:F3:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "141.99.5.13",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 8A:85:41:3A:F3:AB [op=REPLY, sender=8A:85:41:3A:F3:AB|141.99.5.13, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "6",
+        "DE:A0:33:A5:0C:4A",
+        "8A:85:41:3A:F3:AB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.12",
+        "141.99.5.13",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "141.99.5.12:59849",
+        "141.99.5.13:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "141.99.5.12:59849",
+        "141.99.5.13:53",
+        "DNS",
+        "Anwendung",
+        "ID=58590 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "7",
+        "8A:85:41:3A:F3:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "141.99.5.13",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "141.99.5.13:53",
+        "141.99.5.12:59849",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "141.99.5.13:53",
+        "141.99.5.12:59849",
+        "DNS",
+        "Anwendung",
+        "ID=58590 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nde. NS 3600 dns.de.\ndns.de. A 3600 141.99.5.14\n"
+      ],
+      [
+        "8",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "8",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "9",
+        "0A:49:2C:DE:95:64",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "9",
+        "141.99.5.14",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 0A:49:2C:DE:95:64 [op=REPLY, sender=0A:49:2C:DE:95:64|141.99.5.14, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "10",
+        "DE:A0:33:A5:0C:4A",
+        "0A:49:2C:DE:95:64",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "141.99.5.12",
+        "141.99.5.14",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "10",
+        "141.99.5.12:56291",
+        "141.99.5.14:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        "141.99.5.12:56291",
+        "141.99.5.14:53",
+        "DNS",
+        "Anwendung",
+        "ID=259 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "11",
+        "0A:49:2C:DE:95:64",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "141.99.5.14",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "11",
+        "141.99.5.14:53",
+        "141.99.5.12:56291",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        "141.99.5.14:53",
+        "141.99.5.12:56291",
+        "DNS",
+        "Anwendung",
+        "ID=259 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. NS 3600 dns.filius.de.\ndns.filius.de. A 3600 141.99.5.15\n"
+      ],
+      [
+        "12",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "12",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ],
+      [
+        "13",
+        "02:07:CC:04:7A:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "13",
+        "141.99.5.15",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:07:CC:04:7A:AB [op=REPLY, sender=02:07:CC:04:7A:AB|141.99.5.15, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "14",
+        "DE:A0:33:A5:0C:4A",
+        "02:07:CC:04:7A:AB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "141.99.5.12",
+        "141.99.5.15",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "14",
+        "141.99.5.12:59094",
+        "141.99.5.15:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "14",
+        "141.99.5.12:59094",
+        "141.99.5.15:53",
+        "DNS",
+        "Anwendung",
+        "ID=2006 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "15",
+        "02:07:CC:04:7A:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "141.99.5.15",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "15",
+        "141.99.5.15:53",
+        "141.99.5.12:59094",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "15",
+        "141.99.5.15:53",
+        "141.99.5.12:59094",
+        "DNS",
+        "Anwendung",
+        "ID=2006 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      ],
+      [
+        "16",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "141.99.5.12",
+        "141.99.5.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "16",
+        "141.99.5.12:53",
+        "141.99.5.11:60220",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "16",
+        "141.99.5.12:53",
+        "141.99.5.11:60220",
+        "DNS",
+        "Anwendung",
+        "ID=12831 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      ],
+      [
+        "17",
+        "82:46:F9:9D:A8:B8",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "17",
+        "141.99.5.11",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "17",
+        "141.99.5.11:50752",
+        "141.99.5.12:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "17",
+        "141.99.5.11:50752",
+        "141.99.5.12:53",
+        "DNS",
+        "Anwendung",
+        "ID=6611 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      ],
+      [
+        "18",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "18",
+        "141.99.5.12",
+        "141.99.5.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "18",
+        "141.99.5.12:53",
+        "141.99.5.11:50752",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "18",
+        "141.99.5.12:53",
+        "141.99.5.11:50752",
+        "DNS",
+        "Anwendung",
+        "ID=6611 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 smtp.filius.de.\n"
+      ]
+    ],
+    "2E:50:A4:6A:98:C1": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "3",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "4",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ]
+    ],
+    "82:46:F9:9D:A8:B8": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.11",
+        "ARP",
+        "Vermittlung",
+        "MAC ist DE:A0:33:A5:0C:4A [op=REPLY, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=82:46:F9:9D:A8:B8|141.99.5.11]"
+      ],
+      [
+        "3",
+        "82:46:F9:9D:A8:B8",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.5.11",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "141.99.5.11:60220",
+        "141.99.5.12:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "141.99.5.11:60220",
+        "141.99.5.12:53",
+        "DNS",
+        "Anwendung",
+        "ID=12831 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "5",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "6",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "6",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ],
+      [
+        "7",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "141.99.5.12",
+        "141.99.5.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "141.99.5.12:53",
+        "141.99.5.11:60220",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "141.99.5.12:53",
+        "141.99.5.11:60220",
+        "DNS",
+        "Anwendung",
+        "ID=12831 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      ],
+      [
+        "8",
+        "82:46:F9:9D:A8:B8",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "141.99.5.11",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "8",
+        "141.99.5.11:50752",
+        "141.99.5.12:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        "141.99.5.11:50752",
+        "141.99.5.12:53",
+        "DNS",
+        "Anwendung",
+        "ID=6611 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      ],
+      [
+        "9",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "141.99.5.12",
+        "141.99.5.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "9",
+        "141.99.5.12:53",
+        "141.99.5.11:50752",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        "141.99.5.12:53",
+        "141.99.5.11:50752",
+        "DNS",
+        "Anwendung",
+        "ID=6611 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 smtp.filius.de.\n"
+      ]
+    ],
+    "8A:85:41:3A:F3:AB": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "3",
+        "8A:85:41:3A:F3:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "141.99.5.13",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 8A:85:41:3A:F3:AB [op=REPLY, sender=8A:85:41:3A:F3:AB|141.99.5.13, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "4",
+        "DE:A0:33:A5:0C:4A",
+        "8A:85:41:3A:F3:AB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.5.12",
+        "141.99.5.13",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "141.99.5.12:59849",
+        "141.99.5.13:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "141.99.5.12:59849",
+        "141.99.5.13:53",
+        "DNS",
+        "Anwendung",
+        "ID=58590 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "5",
+        "8A:85:41:3A:F3:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.5.13",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "141.99.5.13:53",
+        "141.99.5.12:59849",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "141.99.5.13:53",
+        "141.99.5.12:59849",
+        "DNS",
+        "Anwendung",
+        "ID=58590 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nde. NS 3600 dns.de.\ndns.de. A 3600 141.99.5.14\n"
+      ],
+      [
+        "6",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "6",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "7",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "7",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ]
+    ],
+    "0A:49:2C:DE:95:64": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "3",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "4",
+        "0A:49:2C:DE:95:64",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "141.99.5.14",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 0A:49:2C:DE:95:64 [op=REPLY, sender=0A:49:2C:DE:95:64|141.99.5.14, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "5",
+        "DE:A0:33:A5:0C:4A",
+        "0A:49:2C:DE:95:64",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.5.12",
+        "141.99.5.14",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "141.99.5.12:56291",
+        "141.99.5.14:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "141.99.5.12:56291",
+        "141.99.5.14:53",
+        "DNS",
+        "Anwendung",
+        "ID=259 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "6",
+        "0A:49:2C:DE:95:64",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.14",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "141.99.5.14:53",
+        "141.99.5.12:56291",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "141.99.5.14:53",
+        "141.99.5.12:56291",
+        "DNS",
+        "Anwendung",
+        "ID=259 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. NS 3600 dns.filius.de.\ndns.filius.de. A 3600 141.99.5.15\n"
+      ],
+      [
+        "7",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "7",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ]
+    ],
+    "02:07:CC:04:7A:AB": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "3",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "4",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ],
+      [
+        "5",
+        "02:07:CC:04:7A:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "141.99.5.15",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:07:CC:04:7A:AB [op=REPLY, sender=02:07:CC:04:7A:AB|141.99.5.15, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "6",
+        "DE:A0:33:A5:0C:4A",
+        "02:07:CC:04:7A:AB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.12",
+        "141.99.5.15",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "141.99.5.12:59094",
+        "141.99.5.15:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "141.99.5.12:59094",
+        "141.99.5.15:53",
+        "DNS",
+        "Anwendung",
+        "ID=2006 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "7",
+        "02:07:CC:04:7A:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "141.99.5.15",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "141.99.5.15:53",
+        "141.99.5.12:59094",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "141.99.5.15:53",
+        "141.99.5.12:59094",
+        "DNS",
+        "Anwendung",
+        "ID=2006 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "DE:A0:33:A5:0C:4A": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.11",
+        "ARP",
+        "Vermittlung",
+        "MAC ist DE:A0:33:A5:0C:4A [op=REPLY, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=82:46:F9:9D:A8:B8|141.99.5.11]"
+      ],
+      [
+        "3",
+        "82:46:F9:9D:A8:B8",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.5.11",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "60220",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=12831 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "5",
+        "8A:85:41:3A:F3:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "141.99.5.13",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 8A:85:41:3A:F3:AB [op=REPLY, sender=8A:85:41:3A:F3:AB|141.99.5.13, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "6",
+        "DE:A0:33:A5:0C:4A",
+        "8A:85:41:3A:F3:AB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.12",
+        "141.99.5.13",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "59849",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=58590 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "7",
+        "8A:85:41:3A:F3:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "141.99.5.13",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "53",
+        "59849",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=58590 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nde. NS 3600 dns.de.\ndns.de. A 3600 141.99.5.14\n"
+      ],
+      [
+        "8",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "8",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "9",
+        "0A:49:2C:DE:95:64",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "9",
+        "141.99.5.14",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 0A:49:2C:DE:95:64 [op=REPLY, sender=0A:49:2C:DE:95:64|141.99.5.14, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "10",
+        "DE:A0:33:A5:0C:4A",
+        "0A:49:2C:DE:95:64",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "141.99.5.12",
+        "141.99.5.14",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "10",
+        "56291",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=259 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "11",
+        "0A:49:2C:DE:95:64",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "141.99.5.14",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "11",
+        "53",
+        "56291",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=259 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. NS 3600 dns.filius.de.\ndns.filius.de. A 3600 141.99.5.15\n"
+      ],
+      [
+        "12",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "12",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ],
+      [
+        "13",
+        "02:07:CC:04:7A:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "13",
+        "141.99.5.15",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:07:CC:04:7A:AB [op=REPLY, sender=02:07:CC:04:7A:AB|141.99.5.15, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "14",
+        "DE:A0:33:A5:0C:4A",
+        "02:07:CC:04:7A:AB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "141.99.5.12",
+        "141.99.5.15",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "14",
+        "59094",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "14",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=2006 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "15",
+        "02:07:CC:04:7A:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "141.99.5.15",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "15",
+        "53",
+        "59094",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "15",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=2006 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      ],
+      [
+        "16",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "141.99.5.12",
+        "141.99.5.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "16",
+        "53",
+        "60220",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "16",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=12831 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      ],
+      [
+        "17",
+        "82:46:F9:9D:A8:B8",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "17",
+        "141.99.5.11",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "17",
+        "50752",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "17",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=6611 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      ],
+      [
+        "18",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "18",
+        "141.99.5.12",
+        "141.99.5.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "18",
+        "53",
+        "50752",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "18",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=6611 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 smtp.filius.de.\n"
+      ]
+    ],
+    "2E:50:A4:6A:98:C1": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "3",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "4",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ]
+    ],
+    "82:46:F9:9D:A8:B8": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.11",
+        "ARP",
+        "Vermittlung",
+        "MAC ist DE:A0:33:A5:0C:4A [op=REPLY, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=82:46:F9:9D:A8:B8|141.99.5.11]"
+      ],
+      [
+        "3",
+        "82:46:F9:9D:A8:B8",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.5.11",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "60220",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=12831 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "5",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "6",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "6",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ],
+      [
+        "7",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "141.99.5.12",
+        "141.99.5.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "53",
+        "60220",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=12831 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      ],
+      [
+        "8",
+        "82:46:F9:9D:A8:B8",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "141.99.5.11",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "8",
+        "50752",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=6611 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      ],
+      [
+        "9",
+        "DE:A0:33:A5:0C:4A",
+        "82:46:F9:9D:A8:B8",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "141.99.5.12",
+        "141.99.5.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "9",
+        "53",
+        "50752",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=6611 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 smtp.filius.de.\n"
+      ]
+    ],
+    "8A:85:41:3A:F3:AB": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "3",
+        "8A:85:41:3A:F3:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "141.99.5.13",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 8A:85:41:3A:F3:AB [op=REPLY, sender=8A:85:41:3A:F3:AB|141.99.5.13, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "4",
+        "DE:A0:33:A5:0C:4A",
+        "8A:85:41:3A:F3:AB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.5.12",
+        "141.99.5.13",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "59849",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=58590 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "5",
+        "8A:85:41:3A:F3:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.5.13",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "53",
+        "59849",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=58590 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nde. NS 3600 dns.de.\ndns.de. A 3600 141.99.5.14\n"
+      ],
+      [
+        "6",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "6",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "7",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "7",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ]
+    ],
+    "0A:49:2C:DE:95:64": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "3",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "4",
+        "0A:49:2C:DE:95:64",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "141.99.5.14",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 0A:49:2C:DE:95:64 [op=REPLY, sender=0A:49:2C:DE:95:64|141.99.5.14, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "5",
+        "DE:A0:33:A5:0C:4A",
+        "0A:49:2C:DE:95:64",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.5.12",
+        "141.99.5.14",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "56291",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=259 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "6",
+        "0A:49:2C:DE:95:64",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.14",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "53",
+        "56291",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=259 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. NS 3600 dns.filius.de.\ndns.filius.de. A 3600 141.99.5.15\n"
+      ],
+      [
+        "7",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "7",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ]
+    ],
+    "02:07:CC:04:7A:AB": [
+      [
+        "1",
+        "82:46:F9:9D:A8:B8",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.11",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.12 [op=REQUEST, sender=82:46:F9:9D:A8:B8|141.99.5.11, target=FF:FF:FF:FF:FF:FF|141.99.5.12]"
+      ],
+      [
+        "2",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.12",
+        "141.99.5.13",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.13 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.13]"
+      ],
+      [
+        "3",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "141.99.5.12",
+        "141.99.5.14",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.14 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.14]"
+      ],
+      [
+        "4",
+        "DE:A0:33:A5:0C:4A",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "141.99.5.12",
+        "141.99.5.15",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.15 [op=REQUEST, sender=DE:A0:33:A5:0C:4A|141.99.5.12, target=FF:FF:FF:FF:FF:FF|141.99.5.15]"
+      ],
+      [
+        "5",
+        "02:07:CC:04:7A:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "141.99.5.15",
+        "141.99.5.12",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:07:CC:04:7A:AB [op=REPLY, sender=02:07:CC:04:7A:AB|141.99.5.15, target=DE:A0:33:A5:0C:4A|141.99.5.12]"
+      ],
+      [
+        "6",
+        "DE:A0:33:A5:0C:4A",
+        "02:07:CC:04:7A:AB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.12",
+        "141.99.5.15",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "59094",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=2006 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "7",
+        "02:07:CC:04:7A:AB",
+        "DE:A0:33:A5:0C:4A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "141.99.5.15",
+        "141.99.5.12",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "53",
+        "59094",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=2006 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 141.99.5.10\n"
+      ]
+    ]
+  },
+  "cards": {
+    "DE:A0:33:A5:0C:4A": "DNS-Server (lokal)/0",
+    "2E:50:A4:6A:98:C1": "Webserver/0",
+    "82:46:F9:9D:A8:B8": "Notebook/0",
+    "8A:85:41:3A:F3:AB": "DNS-Server (.)/0",
+    "0A:49:2C:DE:95:64": "DNS-Server (de.)/0",
+    "02:07:CC:04:7A:AB": "DNS-Server (filius.de.)/0"
+  },
+  "devices": {
+    "DNS-Server (lokal)": [
+      "141.99.5.12",
+      "255.255.255.0",
+      "141.99.5.1",
+      "141.99.5.12"
+    ],
+    "Webserver": [
+      "141.99.5.10",
+      "255.255.255.0",
+      "141.99.5.1",
+      "141.99.5.12"
+    ],
+    "Notebook": [
+      "141.99.5.11",
+      "255.255.255.0",
+      "141.99.5.1",
+      "141.99.5.12"
+    ],
+    "DNS-Server (.)": [
+      "141.99.5.13",
+      "255.255.255.0",
+      "",
+      ""
+    ],
+    "DNS-Server (de.)": [
+      "141.99.5.14",
+      "255.255.255.0",
+      "",
+      ""
+    ],
+    "DNS-Server (filius.de.)": [
+      "141.99.5.15",
+      "255.255.255.0",
+      "",
+      ""
+    ]
+  },
+  "ripTables": [],
+  "events": [
+    [
+      516,
+      "holeIPAdresse www.filius.de called"
+    ],
+    [
+      3012,
+      "holeIPAdresse www.filius.de returned 141.99.5.10"
+    ],
+    [
+      3012,
+      "holeIPAdresseMailServer filius.de called"
+    ],
+    [
+      3236,
+      "holeIPAdresseMailServer filius.de returned null"
+    ]
+  ]
+}

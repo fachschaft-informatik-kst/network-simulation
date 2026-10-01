@@ -77,6 +77,7 @@ import {
   base64Encode,
   defaultSwitchConfiguration,
   dhcpServerConfiguration,
+  forwardsIPv4ByDefault,
   effectiveMacAddress,
   firewallConfiguration,
   FIREWALL_PROTOCOL,
@@ -128,6 +129,8 @@ export interface ProjectToExport {
   readonly switchConfigurations: ReadonlyMap<Id, SwitchConfiguration>;
   readonly manualRoutesByNodeId: ReadonlyMap<Id, readonly ManualRoute[]>;
   readonly ripEnabledByNodeId: ReadonlyMap<Id, boolean>;
+  /** Nodes whose IP forwarding differs from their kind's; none when left out. */
+  readonly ipForwardingByNodeId?: ReadonlyMap<Id, boolean>;
   readonly firewallConfigurationsByNodeId: ReadonlyMap<Id, FirewallConfiguration>;
   readonly dhcpClientConfigurations: ReadonlyMap<Id, DhcpClientConfiguration>;
   readonly dhcpServerConfigurations: ReadonlyMap<Id, DhcpServerConfiguration>;
@@ -277,6 +280,7 @@ function exportSystem(node: TopologyNode, project: ProjectToExport, servingModem
       route.interfaceIPAddress,
     ]),
     dhcpClient: project.dhcpClientConfigurations.get(id)?.isEnabled === true,
+    ipForwardingEnabled: project.ipForwardingByNodeId?.get(id) ?? forwardsIPv4ByDefault(node.kind),
     dhcpServer: exportDhcpServer(project.dhcpServerConfigurations.get(id) ?? dhcpServerConfiguration()),
   };
   switch (node.kind) {

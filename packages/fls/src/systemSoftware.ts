@@ -200,6 +200,12 @@ export interface FlsSystemSoftware {
   firewall?: FlsFirewall;
   /** Every node with an IP stack: whether it asks a DHCP server for its address. */
   dhcpClient?: boolean;
+  /**
+   * Every node with an IP stack: whether it forwards packets for others
+   * (InternetKnotenBetriebssystem.ipForwardingEnabled; routers and home
+   * routers do from their constructor, hosts only when the file says so).
+   */
+  ipForwardingEnabled?: boolean;
   /** Every node with an IP stack. */
   dhcpServer?: FlsDhcpServer;
   /** Gateway: rows of protocol, public port, LAN address, LAN port — as the file has them. */
@@ -228,6 +234,11 @@ export interface FlsSystemSoftware {
 }
 
 type Warn = (message: string) => void;
+
+/** Whether Java's constructor switches IP forwarding on: routers and home routers (VermittlungsrechnerBetriebssystem, GatewayFirmware). */
+export function forwardsByDefault(javaClass: FlsNodeClass): boolean {
+  return javaClass === 'Vermittlungsrechner' || javaClass === 'Gateway';
+}
 
 const FIREWALL_CLASS = 'filius.software.firewall.Firewall';
 const WEB_SERVER_CLASS = 'filius.software.www.WebServer';
@@ -263,6 +274,7 @@ export function readSystemSoftware(device: JavaObject, javaClass: FlsNodeClass, 
   if (javaClass !== 'Switch' && javaClass !== 'Modem') {
     result.manualRoutes = manualRoutes(value('weiterleitungstabelle'), warn);
     result.dhcpClient = boolean(value('DHCPKonfiguration'), false, 'DHCPKonfiguration', warn);
+    result.ipForwardingEnabled = boolean(value('ipForwardingEnabled'), forwardsByDefault(javaClass), 'ipForwardingEnabled', warn);
     result.dhcpServer = dhcpServer(value('DHCPServer'), warn);
   }
   if (javaClass === 'Gateway') result.staticNAT = rowsOfStrings(value('staticNAT'));

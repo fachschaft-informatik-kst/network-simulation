@@ -56,7 +56,7 @@
 // remote links.
 
 import { compareIds, type Id } from '../ids.js';
-import { isPcClassEndpoint, stableGeneratedMacAddress } from '../model/node.js';
+import { forwardsIPv4ByDefault, isPcClassEndpoint, stableGeneratedMacAddress } from '../model/node.js';
 import type {
   DeviceConfiguration,
   DhcpServerConfiguration,
@@ -4087,7 +4087,12 @@ export class NetworkRuntimeEngine {
     nodeId: Id,
     networkInterface: NetworkInterface,
   ): void {
-    if (packet.senderIPAddress !== UNSPECIFIED_IP_ADDRESS) {
+    // Java's ARPThread: a packet from the network's own address is dropped; an entry comes from a
+    // request for the card's address or from a reply (Swift, and swiftArp: from every packet).
+    const network = maskAddress(parseIPv4(networkInterface.ipAddress) ?? 0, parseIPv4(networkInterface.subnetMask) ?? 0);
+    if (!this.swiftArp && parseIPv4(packet.senderIPAddress) === network) return;
+    const learns = this.swiftArp || packet.targetIPAddress === networkInterface.ipAddress || packet.operation === 'reply';
+    if (packet.senderIPAddress !== UNSPECIFIED_IP_ADDRESS && learns) {
       getOrCreate(this.stateValue.arpCachesByNodeId, nodeId, () => new Map()).set(packet.senderIPAddress, {
         ipAddress: packet.senderIPAddress,
         macAddress: packet.senderMacAddress,
@@ -4495,8 +4500,8 @@ export class NetworkRuntimeEngine {
       if (!this.deliverIPv4Locally(packetForProcessing, nodeId, networkInterface, finished)) finished();
       return;
     }
-    // Java: routers and home routers forward (IpForwardingEnabled), nothing else.
-    if (node.kind !== 'router' && node.kind !== 'gateway') {
+    // Java: routers and home routers forward, a host when its IP forwarding is on (ipForwardingEnabled).
+    if (!(this.stateValue.topologySnapshot.ipForwardingByNodeId.get(nodeId) ?? forwardsIPv4ByDefault(node.kind))) {
       this.recordTrace({
         frameIdentity,
         packetIdentity: packetForProcessing.identity,

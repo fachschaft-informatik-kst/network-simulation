@@ -548,6 +548,7 @@ const SYNTHETIC: ProjectToExport = {
     ['rt', [{ destinationNetwork: '10.6.0.0', subnetMask: '255.255.0.0', gateway: '10.1.0.2', interfaceIPAddress: '10.1.0.1' }]],
   ]),
   ripEnabledByNodeId: new Map([['rt', true]]),
+  ipForwardingByNodeId: new Map([['pc', true]]),
   firewallConfigurationsByNodeId: new Map([
     [
       'pc',
@@ -742,6 +743,7 @@ describe('a model beyond the corpus, as Java loads it', () => {
             ssid: null,
             manualRoutes: [['10.5.0.0', '255.255.0.0', '10.0.0.254', '10.0.0.1']],
             dhcpClient: true,
+            ipForwardingEnabled: true,
             dhcpServer: JAVA_DHCP_DEFAULTS,
             fileSystem: sortedTree({
               directory: 'root',
@@ -836,6 +838,7 @@ describe('a model beyond the corpus, as Java loads it', () => {
             ssid: 'net',
             manualRoutes: [],
             dhcpClient: false,
+            ipForwardingEnabled: false,
             dhcpServer: JAVA_DHCP_DEFAULTS,
             // Made by the peer-to-peer application.
             fileSystem: { directory: 'root', children: [{ directory: 'peer2peer', children: [] }] },
@@ -872,6 +875,7 @@ describe('a model beyond the corpus, as Java loads it', () => {
             fileSystem: sortedTree({ directory: 'root', children: templateOf('Vermittlungsrechner') as JavaTree[] }),
             manualRoutes: [['10.6.0.0', '255.255.0.0', '10.1.0.2', '10.1.0.1']],
             dhcpClient: false,
+            ipForwardingEnabled: true,
             dhcpServer: JAVA_DHCP_DEFAULTS,
             firewall: {
               activated: true,
@@ -902,6 +906,7 @@ describe('a model beyond the corpus, as Java loads it', () => {
             fileSystem: sortedTree({ directory: 'root', children: templateOf('Gateway') as JavaTree[] }),
             manualRoutes: [],
             dhcpClient: true,
+            ipForwardingEnabled: true,
             dhcpServer: {
               aktiv: true,
               untergrenze: '192.168.1.100',

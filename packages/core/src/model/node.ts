@@ -13,6 +13,11 @@ export type NodeKind =
   | 'remoteLink'
   | 'unsupported';
 
+/** Whether a node of this kind forwards packets unless its settings say otherwise: routers and home routers (Java's constructors). */
+export function forwardsIPv4ByDefault(kind: NodeKind): boolean {
+  return kind === 'router' || kind === 'gateway';
+}
+
 export function isPcClassEndpoint(kind: NodeKind): boolean {
   return kind === 'pc' || kind === 'notebook';
 }

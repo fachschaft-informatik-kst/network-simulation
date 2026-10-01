@@ -44,6 +44,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -110,6 +111,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "192.168.0.11",
@@ -194,6 +196,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -273,6 +276,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -337,6 +341,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -390,6 +395,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -891,6 +897,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -966,6 +973,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1014,6 +1022,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1078,6 +1087,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1183,6 +1193,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1247,6 +1258,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1564,6 +1576,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1612,6 +1625,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1700,6 +1714,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1779,6 +1794,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -1962,6 +1978,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2085,6 +2102,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2164,6 +2182,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2259,6 +2278,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2346,6 +2366,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2449,6 +2470,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2536,6 +2558,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2615,6 +2638,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2704,6 +2728,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2785,6 +2810,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2900,6 +2926,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -2991,6 +3018,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -3092,6 +3120,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "10.50.50.11",
@@ -3161,6 +3190,7 @@
             ]
           },
           "dhcpClient": true,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "192.168.1.11",
@@ -3252,6 +3282,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -3334,6 +3365,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -3376,6 +3408,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -3418,6 +3451,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -3471,6 +3505,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -3578,6 +3613,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -3716,6 +3752,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -3772,6 +3809,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "43.0.0.11",
@@ -4681,6 +4719,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -4865,6 +4904,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -4944,6 +4984,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5039,6 +5080,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5126,6 +5168,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5229,6 +5272,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5316,6 +5360,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5395,6 +5440,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5477,6 +5523,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5558,6 +5605,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5673,6 +5721,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5764,6 +5813,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -5865,6 +5915,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "10.50.50.11",
@@ -5934,6 +5985,7 @@
             ]
           },
           "dhcpClient": true,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "192.168.1.11",
@@ -6025,6 +6077,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -6107,6 +6160,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -6149,6 +6203,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -6191,6 +6246,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -6244,6 +6300,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -6351,6 +6408,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -6489,6 +6547,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -6539,6 +6598,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "43.0.0.11",
@@ -7316,6 +7376,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -7382,6 +7443,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "192.168.0.11",
@@ -7466,6 +7528,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -7545,6 +7608,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -7609,6 +7673,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -7662,6 +7727,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8108,6 +8174,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8158,6 +8225,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8249,6 +8317,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8350,6 +8419,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "192.168.0.100",
@@ -8392,6 +8462,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8434,6 +8505,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8517,6 +8589,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8583,6 +8656,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "192.168.0.100",
@@ -8634,6 +8708,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8832,6 +8907,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8907,6 +8983,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -8955,6 +9032,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9019,6 +9097,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9124,6 +9203,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9188,6 +9268,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9363,6 +9444,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9405,6 +9487,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9447,6 +9530,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9489,6 +9573,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9626,6 +9711,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "192.168.0.21",
@@ -9709,6 +9795,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9751,6 +9838,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9793,6 +9881,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -9835,6 +9924,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -10183,6 +10273,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -10260,6 +10351,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -10337,6 +10429,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -10414,6 +10507,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -10491,6 +10585,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -10596,6 +10691,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -10711,6 +10807,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -10826,6 +10923,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -11119,6 +11217,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -11215,6 +11314,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -11290,6 +11390,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -11403,6 +11504,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -11456,6 +11558,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -11532,6 +11635,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -11574,6 +11678,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -11650,6 +11755,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -11692,6 +11798,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -11775,6 +11882,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -12292,6 +12400,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -12389,6 +12498,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -12565,6 +12675,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -12670,6 +12781,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -12843,6 +12955,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -12934,6 +13047,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -13191,6 +13305,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -13251,6 +13366,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -13392,6 +13508,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -13465,6 +13582,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -13515,6 +13633,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -13681,6 +13800,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -13771,6 +13891,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -13824,6 +13945,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14073,6 +14195,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14169,6 +14292,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14244,6 +14368,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14321,6 +14446,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14381,6 +14507,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14457,6 +14584,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14545,6 +14673,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14628,6 +14757,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14724,6 +14854,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14790,6 +14921,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -14872,6 +15004,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -15440,6 +15573,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -15516,6 +15650,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -15582,6 +15717,7 @@
             ]
           },
           "dhcpClient": true,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "192.168.0.10",
@@ -15723,6 +15859,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "141.99.2.100",
@@ -16050,6 +16187,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -16123,6 +16261,7 @@
             }
           ],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -16189,6 +16328,7 @@
             ]
           },
           "dhcpClient": true,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "192.168.0.11",
@@ -16335,6 +16475,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "42.0.0.11",
@@ -16410,6 +16551,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -16494,6 +16636,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -16558,6 +16701,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -16633,6 +16777,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -17101,6 +17246,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -17162,6 +17308,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -17435,6 +17582,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -17483,6 +17631,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -17571,6 +17720,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -17650,6 +17800,7 @@
             ]
           },
           "dhcpClient": false,
+          "ipForwardingEnabled": true,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -17799,6 +17950,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -17841,6 +17993,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -17883,6 +18036,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -17925,6 +18079,7 @@
           },
           "applications": [],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -18062,6 +18217,7 @@
             }
           ],
           "dhcpClient": false,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": true,
             "untergrenze": "192.168.0.21",
@@ -18145,6 +18301,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -18187,6 +18344,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -18229,6 +18387,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",
@@ -18271,6 +18430,7 @@
           },
           "applications": [],
           "dhcpClient": true,
+          "ipForwardingEnabled": false,
           "dhcpServer": {
             "aktiv": false,
             "untergrenze": "0.0.0.0",

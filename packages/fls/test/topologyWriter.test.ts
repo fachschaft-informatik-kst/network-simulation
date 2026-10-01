@@ -177,6 +177,7 @@ const SYNTHETIC: TopologyToWrite = {
         ssid: 'Lab',
         manualRoutes: [['10.1.0.0', '255.255.0.0', '10.0.0.254', '10.0.0.1']],
         dhcpClient: true,
+        ipForwardingEnabled: true,
         dhcpServer: {
           isActive: true,
           lowerBound: '10.0.0.100',
@@ -425,6 +426,7 @@ describe('a topology beyond the corpus, as Java loads it', () => {
             ssid: 'Lab',
             manualRoutes: [['10.1.0.0', '255.255.0.0', '10.0.0.254', '10.0.0.1']],
             dhcpClient: true,
+            ipForwardingEnabled: true,
             dhcpServer: {
               aktiv: true,
               untergrenze: '10.0.0.100',
@@ -524,6 +526,7 @@ describe('a topology beyond the corpus, as Java loads it', () => {
             fileSystem: { directory: 'root', children: [...routerTemplate(), { directory: 'www.conf', children: [] }] },
             manualRoutes: [],
             dhcpClient: false,
+            ipForwardingEnabled: true,
             dhcpServer: JAVA_DHCP_DEFAULTS,
             firewall: {
               activated: true,
@@ -560,6 +563,7 @@ describe('a topology beyond the corpus, as Java loads it', () => {
             fileSystem: { directory: 'own', children: [javaFile('x', 'text', 'y')] },
             manualRoutes: [],
             dhcpClient: false,
+            ipForwardingEnabled: true,
             dhcpServer: JAVA_DHCP_DEFAULTS,
             staticNAT: [],
             firewall: JAVA_ROUTER_FIREWALL,

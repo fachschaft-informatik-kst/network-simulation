@@ -1,0 +1,36 @@
+// An imported project as the simulation core runs it: its nodes with their
+// ports (a port's MAC from the file, else derived from its id), its cables,
+// and the configurations the core reads.
+//
+// Only the cables count: a host's SSID connects nothing at run time, as in
+// Java (Swift joins a wireless host to the switch of its SSID; not taken).
+// A DNS server runs only when it is switched on (Java: DNSServer.aktiv).
+
+import { portSnapshot, topologySnapshot, type DnsServerConfiguration, type Id, type TopologySnapshot } from '@mdg-filius/core';
+import type { ImportedProject } from './importProject.js';
+
+export function projectSnapshot(project: ImportedProject): TopologySnapshot {
+  const dnsServers = new Map<Id, DnsServerConfiguration>();
+  for (const [nodeId, configuration] of project.dnsServerConfigurations) {
+    if (project.activePrograms.get(nodeId)?.has('dnsServer') === true) dnsServers.set(nodeId, configuration);
+  }
+  return topologySnapshot({
+    nodes: project.graph.nodes.map((node) => ({
+      id: node.id,
+      kind: node.kind,
+      ports: node.ports.map((port) => portSnapshot(port.id, port.label, port.importedMacAddress)),
+    })),
+    links: project.graph.links,
+    deviceConfigurations: project.deviceConfigurations,
+    interfaceConfigurations: project.interfaceConfigurations,
+    manualRoutesByNodeId: project.manualRoutesByNodeId,
+    ripEnabledByNodeId: project.ripEnabledByNodeId,
+    dhcpClientConfigurationsByNodeId: project.dhcpClientConfigurations,
+    dhcpServerConfigurationsByNodeId: project.dhcpServerConfigurations,
+    dnsServerConfigurationsByNodeId: dnsServers,
+    firewallConfigurationsByNodeId: project.firewallConfigurationsByNodeId,
+    portForwardingRowsByNodeId: project.portForwardingRowsByNodeId,
+    switchConfigurationsByNodeId: project.switchConfigurations,
+    ipForwardingByNodeId: project.ipForwardingByNodeId,
+  });
+}

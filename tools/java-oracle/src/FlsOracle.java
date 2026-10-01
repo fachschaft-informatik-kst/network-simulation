@@ -292,6 +292,7 @@ public class FlsOracle {
             json.put("fileSystem", system.getDateisystem() == null ? null : fileTree(system.getDateisystem().getRoot()));
             if (system instanceof Betriebssystem) json.put("applications", applications(system));
             json.put("dhcpClient", system.isDHCPKonfiguration());
+            json.put("ipForwardingEnabled", system.isIpForwardingEnabled());
             DHCPServer server = system.getDHCPServer();
             if (server != null) {
                 Map<String, Object> dhcp = new LinkedHashMap<>();

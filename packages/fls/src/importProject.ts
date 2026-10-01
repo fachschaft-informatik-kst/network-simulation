@@ -44,6 +44,7 @@
 
 import {
   canonicalMacAddress,
+  forwardsIPv4ByDefault,
   deepEqual,
   defaultSwitchConfiguration,
   dhcpServerConfiguration,
@@ -114,6 +115,8 @@ export interface ImportedProject {
   manualRoutesByNodeId: Map<Id, ManualRoute[]>;
   /** Only routers with RIP switched on. */
   ripEnabledByNodeId: Map<Id, boolean>;
+  /** Nodes whose IP forwarding differs from their kind's (forwardsIPv4ByDefault). */
+  ipForwardingByNodeId: Map<Id, boolean>;
   firewallConfigurationsByNodeId: Map<Id, FirewallConfiguration>;
   dhcpClientConfigurations: Map<Id, DhcpClientConfiguration>;
   /** Only servers whose settings differ from Java's constructor. */
@@ -178,6 +181,7 @@ export function importProject(
     hostWirelessConfigurations: new Map(),
     manualRoutesByNodeId: new Map(),
     ripEnabledByNodeId: new Map(),
+    ipForwardingByNodeId: new Map(),
     firewallConfigurationsByNodeId: new Map(),
     dhcpClientConfigurations: new Map(),
     dhcpServerConfigurations: new Map(),
@@ -398,6 +402,7 @@ type SystemConfigurations = Pick<
   | 'hostWirelessConfigurations'
   | 'manualRoutesByNodeId'
   | 'ripEnabledByNodeId'
+  | 'ipForwardingByNodeId'
   | 'firewallConfigurationsByNodeId'
   | 'dhcpClientConfigurations'
   | 'dhcpServerConfigurations'
@@ -616,6 +621,9 @@ function registerSystemConfigurations(
   }
   if (routes.length > 0) system.manualRoutesByNodeId.set(node.id, routes);
   if (node.kind === 'router' && source.system.ripEnabled === true) system.ripEnabledByNodeId.set(node.id, true);
+  if (source.system.ipForwardingEnabled !== undefined && source.system.ipForwardingEnabled !== forwardsIPv4ByDefault(node.kind)) {
+    system.ipForwardingByNodeId.set(node.id, source.system.ipForwardingEnabled);
+  }
   if ((node.kind === 'router' || node.kind === 'gateway') && source.system.firewall !== undefined) {
     system.firewallConfigurationsByNodeId.set(node.id, firewallConfigurationOf(source.system.firewall, where, warnings));
   }
