@@ -1,0 +1,633 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000201": [
+      {
+        "time": 541,
+        "source": "02:00:00:00:02:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 810,
+        "source": "02:00:00:00:02:12",
+        "destination": "02:00:00:00:02:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 819,
+        "source": "02:00:00:00:02:11",
+        "destination": "02:00:00:00:02:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 52467,
+        "destinationPort": 53,
+        "payload": "ID=30279 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      },
+      {
+        "time": 1065,
+        "source": "02:00:00:00:02:12",
+        "destination": "02:00:00:00:02:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 52467,
+        "payload": "ID=30279 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000202": [
+      {
+        "time": 687,
+        "source": "02:00:00:00:02:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 692,
+        "source": "02:00:00:00:02:12",
+        "destination": "02:00:00:00:02:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 937,
+        "source": "02:00:00:00:02:11",
+        "destination": "02:00:00:00:02:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 52467,
+        "destinationPort": 53,
+        "payload": "ID=30279 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      },
+      {
+        "time": 949,
+        "source": "02:00:00:00:02:12",
+        "destination": "02:00:00:00:02:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 52467,
+        "payload": "ID=30279 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000203": [
+      {
+        "time": 690,
+        "source": "02:00:00:00:02:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000204": [
+      {
+        "time": 688,
+        "source": "02:00:00:00:02:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ]
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000201": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:02:12 [op=REPLY, sender=02:00:00:00:02:12|192.168.0.10, target=02:00:00:00:02:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:02:11",
+        "02:00:00:00:02:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "192.168.0.20:52467",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "192.168.0.20:52467",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=30279 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "192.168.0.10:53",
+        "192.168.0.20:52467",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "192.168.0.10:53",
+        "192.168.0.20:52467",
+        "DNS",
+        "Anwendung",
+        "ID=30279 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000202": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:02:12 [op=REPLY, sender=02:00:00:00:02:12|192.168.0.10, target=02:00:00:00:02:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:02:11",
+        "02:00:00:00:02:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "192.168.0.20:52467",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "192.168.0.20:52467",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=30279 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "192.168.0.10:53",
+        "192.168.0.20:52467",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "192.168.0.10:53",
+        "192.168.0.20:52467",
+        "DNS",
+        "Anwendung",
+        "ID=30279 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000203": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000204": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000201": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:02:12 [op=REPLY, sender=02:00:00:00:02:12|192.168.0.10, target=02:00:00:00:02:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:02:11",
+        "02:00:00:00:02:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "52467",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=30279 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "53",
+        "52467",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=30279 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000202": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:02:12 [op=REPLY, sender=02:00:00:00:02:12|192.168.0.10, target=02:00:00:00:02:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:02:11",
+        "02:00:00:00:02:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "52467",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=30279 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "53",
+        "52467",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=30279 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000203": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000204": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ]
+  },
+  "events": [
+    [
+      284,
+      "client",
+      "null"
+    ],
+    [
+      304,
+      "server",
+      "null"
+    ],
+    [
+      317,
+      "otherServer",
+      "null"
+    ],
+    [
+      500,
+      "client",
+      "call versendeEmail bob@filius.de |  | "
+    ],
+    [
+      508,
+      "client",
+      "----"
+    ],
+    [
+      1069,
+      "client",
+      "filius.exception.VerbindungsException: Ziel konnte nicht bestimmt werden!"
+    ]
+  ],
+  "inbox": [],
+  "sent": [],
+  "accounts": [
+    [
+      "anna",
+      [
+        [
+          "From: Bob Beispiel <bob@filius.de>\nTo: <anna@filius.de>\nSubject: Hallo Anna\n\nErste Zeile\nZweite Zeile",
+          "true",
+          "false"
+        ],
+        [
+          "From: Carla <carla@andere.de>\nTo: Anna Muster <anna@filius.de>, <bob@filius.de>\nCc: <chef@filius.de>\nSubject: Termin\n\nMorgen um 10?",
+          "true",
+          "false"
+        ]
+      ]
+    ],
+    [
+      "bob",
+      []
+    ]
+  ],
+  "otherAccounts": [
+    [
+      "carla",
+      []
+    ]
+  ]
+}

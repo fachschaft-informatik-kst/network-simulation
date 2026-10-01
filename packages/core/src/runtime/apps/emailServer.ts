@@ -30,12 +30,13 @@
 //   connection ends).
 
 import type { Id } from '../../ids.js';
-import type { EmailMessage, EmailServerAccount } from '../config.js';
-import { addressEntry, addressList, addressText, formatMail, javaSplit, mailSize, parseMail, type Mail } from '../email.js';
+import type { EmailServerAccount } from '../config.js';
+import { addressEntry, addressText, emailMessage, formatMail, javaSplit, mailboxEntry, mailSize, parseMail, type Mail, type MailboxEntry } from '../email.js';
 import type { NetworkRuntimeEngine } from '../engine.js';
 import { javaTrim } from '../http.js';
-import type { Steps } from '../threads.js';
-import { ProgramLog } from './program.js';
+import { pause, type Steps } from '../threads.js';
+import { sendMailSteps, SMTP_SERVER_PORT, type SmtpClientLogEntry } from './emailClient.js';
+import { CommandThread, ProgramLog } from './program.js';
 import type { PageLanguage } from './routerPages.js';
 import type { EmailServerSnapshot } from '../snapshot.js';
 import { TcpServerProgram } from './server.js';
@@ -54,14 +55,9 @@ export type EmailServerLogEntry =
   /** sw_smtpmitarbeiter_msg14: the answer could not be sent. */
   | { readonly kind: 'sendFailed'; readonly address: string }
   /** sw_smtpmitarbeiter_msg12, msg13: a mail stored in the account's mailbox. */
-  | { readonly kind: 'stored'; readonly username: string };
-
-/** A message in a mailbox, as POP3 sees it. */
-export interface MailboxEntry {
-  mail: Mail;
-  isNew: boolean;
-  isMarkedForDeletion: boolean;
-}
+  | { readonly kind: 'stored'; readonly username: string }
+  /** What the SMTP client tells the server when it sends a mail on. */
+  | SmtpClientLogEntry;
 
 export interface MailAccount {
   readonly username: string;
@@ -114,6 +110,19 @@ export interface MailConnection {
   send(text: string): Steps<boolean>;
 }
 
+/** How the server sends a mail to other domains (EmailServer.weiterleiten with its SMTPClient). */
+export interface MailOutbox {
+  /** EmailServer.emailWeiterleiten: later, by the server's own thread. */
+  forward(mail: Mail, sender: string, recipients: readonly string[]): void;
+  /**
+   * SMTPClient.versendeEmail(null, …) in the calling thread: each
+   * recipient's mail exchange looked up (Resolver.holeIPAdresseMailServer),
+   * the mails then sent in a thread of their own, one after the other; the
+   * recipients without a mail exchange.
+   */
+  lookUpAndSend(mail: Mail, sender: string, recipients: readonly string[]): Steps<string[]>;
+}
+
 /** What the server's sessions share: its domain, accounts and window. */
 export class MailServerState {
   constructor(
@@ -126,6 +135,7 @@ export class MailServerState {
     /** The server's first address (primaryIPAdresse) and the wall clock, for a notice. */
     private readonly ipAddress: () => string,
     private readonly now: () => number,
+    private readonly outbox: MailOutbox,
   ) {}
 
   /** EmailServer.sucheKonto: by name in any case. */
@@ -140,9 +150,14 @@ export class MailServerState {
     return at >= 0 && address.slice(at + 1).toLowerCase() === this.domain.toLowerCase();
   }
 
-  /** SMTPMitarbeiter.verarbeiteEmail: each of the domain's recipients gets the mail as Java reads it anew. */
-  deliver(mail: Mail, sender: string, recipients: readonly string[]): void {
+  /**
+   * SMTPMitarbeiter.verarbeiteEmail: each of the domain's recipients gets
+   * the mail as Java reads it anew; the others' go on to their domains (by
+   * the server's thread); the sender hears of the unknown ones.
+   */
+  *deliver(mail: Mail, sender: string, recipients: readonly string[]): Steps {
     const unknown: string[] = [];
+    const elsewhere: string[] = [];
     for (const recipient of recipients) {
       const account = this.isOwnDomain(recipient) ? this.account(javaSplit(recipient, '@')[0] ?? '') : undefined;
       if (account !== undefined) {
@@ -150,20 +165,31 @@ export class MailServerState {
         this.log({ kind: 'stored', username: account.username });
       } else if (this.isOwnDomain(recipient) || !recipient.includes('@')) {
         unknown.push(recipient);
+      } else {
+        elsewhere.push(recipient);
       }
-      // Other domains: sent on with the e-mail program (F3.3b).
     }
     this.changed();
-    if (unknown.length > 0) this.notifyUnknown(mail, sender, unknown);
+    // Java sends on the mail as it reads it anew; written for sending, that is the same text.
+    if (elsewhere.length > 0) this.outbox.forward(mail, sender, elsewhere);
+    if (unknown.length > 0) yield* this.notifyUnknown(mail, sender, unknown);
   }
 
-  /** EmailServer.sendUnknownReceiverResponse: a notice to a sender of the domain; none for an empty sender. */
-  private notifyUnknown(mail: Mail, sender: string, unknown: readonly string[]): void {
-    const address = addressEntry(sender).mailAddress;
-    // An empty sender (<>) has no address of the domain.
-    if (address === null || !this.isOwnDomain(address)) return;
-    const account = this.account(javaSplit(address, '@')[0] ?? '');
-    if (account === undefined) return;
+  /** EmailServer.weiterleiten: the mail sent on; the sender hears of recipients without a mail exchange. */
+  *sendOn(mail: Mail, sender: string, recipients: readonly string[]): Steps {
+    const unknown = yield* this.outbox.lookUpAndSend(mail, sender, recipients);
+    if (unknown.length > 0) yield* this.notifyUnknown(mail, sender, unknown);
+  }
+
+  /**
+   * EmailServer.sendUnknownReceiverResponse: a notice to the sender, stored
+   * when the sender is the domain's, else sent on with an empty sender; none
+   * for an empty sender.
+   */
+  private *notifyUnknown(mail: Mail, sender: string, unknown: readonly string[]): Steps {
+    const senderEntry = addressEntry(sender);
+    const address = senderEntry.mailAddress;
+    if (address === null || address === '') return;
     const text =
       'The mail could not be delivered either because user or mail domain is unknown.\n' +
       'Message could not be delivered to the following recipients:\n' +
@@ -181,6 +207,12 @@ export class MailServerState {
       text,
       dateReceived: '',
     };
+    if (!this.isOwnDomain(address)) {
+      yield* this.sendOn(notice, '<>', [addressText(senderEntry)!]);
+      return;
+    }
+    const account = this.account(javaSplit(address, '@')[0] ?? '');
+    if (account === undefined) return;
     account.mailbox.push({ mail: notice, isNew: true, isMarkedForDeletion: false });
     this.log({ kind: 'stored', username: account.username });
     this.changed();
@@ -236,7 +268,7 @@ export class SmtpSession {
         const recipients = this.recipients;
         this.state = 'envelope';
         this.resetEnvelope();
-        this.server.deliver(mail, sender, recipients);
+        yield* this.server.deliver(mail, sender, recipients);
       } else {
         this.source += message;
       }
@@ -418,43 +450,6 @@ export class Pop3Session {
   }
 }
 
-/** A message of the model as Java has it after loading the server's file: new, not deleted. */
-export function mailboxEntry(message: EmailMessage): MailboxEntry {
-  const reread = (entries: EmailMessage['to']) => addressList(entries.map((entry) => addressText(entry) ?? '').join(','));
-  return {
-    mail: {
-      sender: addressEntry(addressText(message.from) ?? ''),
-      to: reread(message.to),
-      cc: reread(message.cc),
-      bcc: reread(message.bcc),
-      subject: message.subject,
-      text: message.body,
-      dateReceived: message.receivedAtMilliseconds === undefined ? '' : String(message.receivedAtMilliseconds),
-    },
-    isNew: true,
-    isMarkedForDeletion: false,
-  };
-}
-
-/** A mailbox's message back in the model, numbered by the caller. */
-export function emailMessage(entry: MailboxEntry, id: number): EmailMessage {
-  const { mail } = entry;
-  const received = /^[0-9]+$/.test(mail.dateReceived) ? Number(mail.dateReceived) : undefined;
-  return {
-    id,
-    from: mail.sender ?? { name: null, mailAddress: null },
-    to: mail.to,
-    cc: mail.cc,
-    bcc: mail.bcc,
-    subject: mail.subject ?? '',
-    body: mail.text,
-    ...(received === undefined ? {} : { receivedAtMilliseconds: received }),
-    isNew: entry.isNew,
-    isMarkedForDeletion: entry.isMarkedForDeletion,
-    isSent: false,
-  };
-}
-
 const encode = (text: string) => new TextEncoder().encode(text);
 
 /** SMTPServer, POP3Server: a server whose connections each hold a session. */
@@ -497,10 +492,12 @@ export class EmailServer {
   readonly state: MailServerState;
   private readonly smtp: MailProtocolServer;
   private readonly pop3: MailProtocolServer;
+  /** The server's own thread (Anwendung.ausfuehren): it sends mails on. */
+  private readonly commands: CommandThread;
 
   constructor(
-    engine: NetworkRuntimeEngine,
-    nodeId: Id,
+    private readonly engine: NetworkRuntimeEngine,
+    private readonly nodeId: Id,
     configuration: EmailServerSnapshot,
     changed: (accounts: readonly EmailServerAccount[]) => void,
     ipAddress: () => string,
@@ -522,7 +519,15 @@ export class EmailServer {
       () => changed(this.accounts()),
       ipAddress,
       now,
+      {
+        forward: (mail, sender, recipients) => {
+          this.commands.hand(() => this.state.sendOn(mail, sender, recipients));
+          engine.resumeThreads();
+        },
+        lookUpAndSend: (mail, sender, recipients) => this.lookUpAndSend(mail, sender, recipients),
+      },
     );
+    this.commands = new CommandThread(engine);
     // POP3 first, as EmailServer.starten (its socket draws the first initial sequence number).
     this.pop3 = new MailProtocolServer(engine, nodeId, POP3_PORT, configuration.isActive, (connection) => new Pop3Session(this.state, connection));
     this.smtp = new MailProtocolServer(engine, nodeId, SMTP_PORT, configuration.isActive, (connection) => new SmtpSession(this.state, connection));
@@ -535,6 +540,39 @@ export class EmailServer {
   setActive(active: boolean): void {
     this.pop3.setActive(active);
     this.smtp.setActive(active);
+  }
+
+  /**
+   * SMTPClient.versendeEmail(null, …): each recipient's mail exchange looked
+   * up here, then a new SMTP client sends the mail to each, one after the
+   * other, in its own thread; the recipients without a mail exchange.
+   */
+  private *lookUpAndSend(mail: Mail, sender: string, recipients: readonly string[]): Steps<string[]> {
+    const targets: [string, string][] = [];
+    const unknown: string[] = [];
+    for (const each of javaSplit(recipients.join(','), ',')) {
+      if (javaTrim(each) === '') continue;
+      const recipient = addressEntry(javaTrim(each)).mailAddress;
+      if (recipient === null) continue;
+      const domain = javaSplit(recipient, '@')[1];
+      const resolution = domain === undefined ? undefined : yield* this.engine.resolveDnsMailServerSteps(this.nodeId, domain);
+      const address = resolution?.type === 'resolved' ? resolution.address : undefined;
+      if (address === undefined) unknown.push(recipient);
+      else targets.push([address, recipient]);
+    }
+    if (targets.length > 0) {
+      const engine = this.engine;
+      const nodeId = this.nodeId;
+      const log = (entry: SmtpClientLogEntry) => this.log.write(entry);
+      engine.startThread(
+        (function* (): Steps {
+          // A new thread: it begins after the one that made it goes on (the worker reads its next message first).
+          yield pause(engine.state.currentTimeMilliseconds);
+          for (const [address, recipient] of targets) yield* sendMailSteps(engine, nodeId, log, address, SMTP_SERVER_PORT, mail, sender, recipient);
+        })(),
+      );
+    }
+    return unknown;
   }
 
   /** The accounts as the model keeps them. */

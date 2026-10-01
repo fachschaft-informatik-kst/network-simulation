@@ -9,7 +9,7 @@
 // and reads the fields after it as text); a line that is no field begins the
 // text (Java drops it).
 
-import type { EmailAddress } from './config.js';
+import type { EmailAddress, EmailMessage } from './config.js';
 import { javaTrim } from './http.js';
 
 /** An e-mail as Java's Email holds it while the programs run. */
@@ -63,6 +63,14 @@ export function addressList(text: string): EmailAddress[] {
     .map(addressEntry);
 }
 
+const RAW_MAIL_ADDRESS = '[a-zA-Z0-9]([\\-_\\.]{0,1}[a-zA-Z0-9])*@[a-zA-Z0-9]([\\-_\\.]{0,1}[a-zA-Z0-9])*\\.{0,1}';
+const MAIL_ADDRESS_PATTERN = new RegExp(`^(?:[^<]*<${RAW_MAIL_ADDRESS}>|${RAW_MAIL_ADDRESS})$`);
+
+/** EingabenUeberpruefung.musterEmailAdresse: "Name <address>" or an address. */
+export function isMailAddress(text: string): boolean {
+  return MAIL_ADDRESS_PATTERN.test(text);
+}
+
 /** Email(String): the header fields Java knows, then the text, each line ended by "\n". */
 export function parseMail(source: string): Mail {
   let sender: EmailAddress | null = null;
@@ -114,4 +122,48 @@ export function formatMail(mail: Mail): string {
 export function mailSize(mail: Mail): number {
   const sender = mail.sender === null ? 'null' : shown(mail.sender);
   return (mail.text + sender + (mail.subject ?? 'null') + `[${mail.to.map(shown).join(', ')}]` + mail.dateReceived).length;
+}
+
+/** A message in a mailbox, as POP3 sees it. */
+export interface MailboxEntry {
+  mail: Mail;
+  isNew: boolean;
+  isMarkedForDeletion: boolean;
+}
+
+/** A message of the model as Java has it after loading the server's file: new, not deleted. */
+export function mailboxEntry(message: EmailMessage): MailboxEntry {
+  const reread = (entries: EmailMessage['to']) => addressList(entries.map((entry) => addressText(entry) ?? '').join(','));
+  return {
+    mail: {
+      sender: addressEntry(addressText(message.from) ?? ''),
+      to: reread(message.to),
+      cc: reread(message.cc),
+      bcc: reread(message.bcc),
+      subject: message.subject,
+      text: message.body,
+      dateReceived: message.receivedAtMilliseconds === undefined ? '' : String(message.receivedAtMilliseconds),
+    },
+    isNew: true,
+    isMarkedForDeletion: false,
+  };
+}
+
+/** A mailbox's message back in the model, numbered by the caller. */
+export function emailMessage(entry: MailboxEntry, id: number): EmailMessage {
+  const { mail } = entry;
+  const received = /^[0-9]+$/.test(mail.dateReceived) ? Number(mail.dateReceived) : undefined;
+  return {
+    id,
+    from: mail.sender ?? { name: null, mailAddress: null },
+    to: mail.to,
+    cc: mail.cc,
+    bcc: mail.bcc,
+    subject: mail.subject ?? '',
+    body: mail.text,
+    ...(received === undefined ? {} : { receivedAtMilliseconds: received }),
+    isNew: entry.isNew,
+    isMarkedForDeletion: entry.isMarkedForDeletion,
+    isSent: false,
+  };
 }
