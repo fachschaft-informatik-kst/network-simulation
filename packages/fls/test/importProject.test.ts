@@ -490,6 +490,16 @@ describe('an imported file runs in the simulation core', () => {
     expect(engine.sendIcmpEcho(byName('Notebook 1.11'), '141.99.1.10').type).toBe('delivered');
   });
 
+  it('pings over wireless cables, a cable like any other at run time (Java Kabel.wireless)', () => {
+    const project = importFile(join(corpusRoot, 'java-examples/multicast_server.fls'));
+    const byIp = (ip: string) => project.graph.nodes.find((node) => project.deviceConfigurations.get(node.id)?.ipAddress === ip)!.id;
+    const notebook = byIp('192.168.0.10');
+
+    expect(project.hostWirelessConfigurations.get(notebook)?.isEnabled).toBe(true);
+    expect(project.graph.links).toHaveLength(3);
+    expect(startedEngine(project).sendIcmpEcho(notebook, '192.168.0.20').type).toBe('delivered');
+  });
+
   it('pings across three routers on manual routes and the routers\' default gateways', () => {
     // Router 1 (141.99.1/2) sends everything else to 2.2; router 2 has manual
     // routes to 1.0 and 5.0; router 3 (141.99.4/5) sends everything else to

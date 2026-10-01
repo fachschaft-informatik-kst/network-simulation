@@ -1,0 +1,101 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000601": [
+      {
+        "time": 720,
+        "source": "02:00:00:00:06:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.1.11",
+        "targetIp": "192.168.1.12"
+      },
+      {
+        "time": 955,
+        "source": "02:00:00:00:06:12",
+        "destination": "02:00:00:00:06:11",
+        "arp": 2,
+        "senderIp": "192.168.1.12",
+        "targetIp": "192.168.1.11"
+      },
+      {
+        "time": 959,
+        "source": "02:00:00:00:06:11",
+        "destination": "02:00:00:00:06:12",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.1.11",
+        "destinationIp": "192.168.1.12",
+        "sequence": 1
+      },
+      {
+        "time": 1184,
+        "source": "02:00:00:00:06:12",
+        "destination": "02:00:00:00:06:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "192.168.1.12",
+        "destinationIp": "192.168.1.11",
+        "sequence": 1
+      }
+    ],
+    "00000000-0000-0000-0000-000000000602": [
+      {
+        "time": 842,
+        "source": "02:00:00:00:06:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.1.11",
+        "targetIp": "192.168.1.12"
+      },
+      {
+        "time": 843,
+        "source": "02:00:00:00:06:12",
+        "destination": "02:00:00:00:06:11",
+        "arp": 2,
+        "senderIp": "192.168.1.12",
+        "targetIp": "192.168.1.11"
+      },
+      {
+        "time": 1072,
+        "source": "02:00:00:00:06:11",
+        "destination": "02:00:00:00:06:12",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.1.11",
+        "destinationIp": "192.168.1.12",
+        "sequence": 1
+      },
+      {
+        "time": 1072,
+        "source": "02:00:00:00:06:12",
+        "destination": "02:00:00:00:06:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "192.168.1.12",
+        "destinationIp": "192.168.1.11",
+        "sequence": 1
+      }
+    ],
+    "00000000-0000-0000-0000-000000000603": [
+      {
+        "time": 842,
+        "source": "02:00:00:00:06:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.1.11",
+        "targetIp": "192.168.1.12"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000605": []
+  },
+  "events": [
+    [
+      715,
+      "sendProbe 192.168.1.12 called"
+    ],
+    [
+      1185,
+      "sendProbe 192.168.1.12 returned ICMP 0/0 from 192.168.1.12"
+    ]
+  ]
+}

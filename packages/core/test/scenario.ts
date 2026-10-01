@@ -22,11 +22,14 @@ export interface Scenario {
   seed: number;
   speedPercent?: number;
   nodes: { id: string; kind: NodeKind; ports: { id: string; label: string; mac?: string }[] }[];
-  links: { id: string; sourceNode: string; sourcePort: string; targetNode: string; targetPort: string }[];
+  /** `wireless`: a wireless cable (Java only: Kabel.wireless; a cable like any other at run time). */
+  links: { id: string; sourceNode: string; sourcePort: string; targetNode: string; targetPort: string; wireless?: boolean }[];
   devices?: Record<string, { ip: string; mask: string; gateway?: string; dns?: string }>;
   interfaces?: { node: string; port: string; ip: string; mask: string }[];
   routes?: Record<string, { destination: string; mask: string; gateway: string; interface: string }[]>;
   switches?: Record<string, { ssid: string; retention?: number }>;
+  /** Hosts with a wireless card and the SSID they join (Java only: the editor lays the cable, the simulation does not ask). */
+  wireless?: Record<string, { ssid: string }>;
   firewalls?: Record<
     string,
     {

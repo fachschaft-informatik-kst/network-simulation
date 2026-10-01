@@ -1,0 +1,69 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000601": [
+      {
+        "time": 716,
+        "source": "02:00:00:00:06:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.1.11",
+        "targetIp": "192.168.1.14"
+      },
+      {
+        "time": 3466,
+        "source": "02:00:00:00:06:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.1.11",
+        "targetIp": "192.168.1.14"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000602": [
+      {
+        "time": 837,
+        "source": "02:00:00:00:06:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.1.11",
+        "targetIp": "192.168.1.14"
+      },
+      {
+        "time": 3578,
+        "source": "02:00:00:00:06:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.1.11",
+        "targetIp": "192.168.1.14"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000603": [
+      {
+        "time": 837,
+        "source": "02:00:00:00:06:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.1.11",
+        "targetIp": "192.168.1.14"
+      },
+      {
+        "time": 3578,
+        "source": "02:00:00:00:06:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.1.11",
+        "targetIp": "192.168.1.14"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000605": []
+  },
+  "events": [
+    [
+      711,
+      "sendProbe 192.168.1.14 called"
+    ],
+    [
+      6222,
+      "sendProbe 192.168.1.14 returned ICMP 3/1 from 127.0.0.1"
+    ]
+  ]
+}
