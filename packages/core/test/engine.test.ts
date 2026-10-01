@@ -2221,15 +2221,15 @@ describe('Home router NAT', () => {
     expect(engine.bindUdpSocket(gatewayId, { localPort: entry.port })).toBeUndefined();
   });
 
-  it("drops an entry at the first of Java's checks, each second from the start, when it is 300 s times the delay factor old; answers refresh it", () => {
+  it('drops an entry when it is 300 s times the delay factor old, not at the next of Java\'s checks each second; answers refresh it', () => {
     const engine = home({ speed: 100 });
     udpOut(engine);
-    // At 100 %, the factor is 1: 300 s. The entry came at 15 ms (three cables of 5 ms); it is gone at the check at 301 s.
+    // At 100 %, the factor is 1: 300 s. The entry came at 15 ms (three cables of 5 ms); it is gone at 300.015 s (Java: at its check at 301 s).
     const [entry] = engine.natEntries(gatewayId) as [NatEntry];
     expect(entry.updatedAtMilliseconds).toBe(15);
-    engine.handle({ type: 'advance', toMilliseconds: 300_999 });
+    engine.handle({ type: 'advance', toMilliseconds: 300_014 });
     expect(engine.natEntries(gatewayId)).toHaveLength(1);
-    engine.handle({ type: 'advance', toMilliseconds: 301_000 });
+    engine.handle({ type: 'advance', toMilliseconds: 300_015 });
     expect(engine.natEntries(gatewayId)).toHaveLength(0);
 
     // Another, now refreshed by an answer, and not by what goes out.
