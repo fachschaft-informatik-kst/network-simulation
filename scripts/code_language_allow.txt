@@ -81,3 +81,7 @@ packages/core/src/runtime/apps/routerPages.ts::titel
 packages/core/test/routerWebJava.test.ts::titel
 # konfig: the path of Java's firewall settings plug-in (FirewallWebKonfig); the stories that use it are named after it, as in RouterWebRun.
 packages/core/test/routerWebJava.test.ts::konfig
+# Java FILIUS's e-mail classes and message keys (SMTPMitarbeiter, POP3Mitarbeiter, sw_smtpmitarbeiter_msg12 …),
+# cited where the core's e-mail server says which of Java's classes and lines it stands for.
+packages/core/src/runtime/apps/emailServer.ts::smtpmitarbeiter
+packages/core/src/runtime/apps/emailServer.ts::pop3mitarbeiter

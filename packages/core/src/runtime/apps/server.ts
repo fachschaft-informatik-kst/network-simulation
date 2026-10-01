@@ -121,16 +121,21 @@ export abstract class TcpServerProgram {
   protected abstract answer(message: string): string;
 
   /** ServerMitarbeiter.run: each message answered (verarbeiteNachricht, sendeNachricht), until the connection ends. */
-  private *serve(socketId: Id, address: string, port: number): Steps {
+  protected *converse(socketId: Id, _address: string): Steps {
     for (;;) {
       const received = yield* this.engine.receiveTcpSteps(socketId);
-      if (received.type !== 'message') break;
+      if (received.type !== 'message') return;
       const text = decode(received.payload);
       this.log.write({ kind: 'received', text });
       const answer = this.answer(text);
       const result = yield* this.engine.sendTcpSteps(socketId, encode(answer));
       this.log.write(result === 'sent' ? { kind: 'sent', text: answer } : { kind: 'sendFailed', failure: result });
     }
+  }
+
+  /** A connection's thread: the dialogue, then the connection closed. */
+  private *serve(socketId: Id, address: string, port: number): Steps {
+    yield* this.converse(socketId, address);
     this.engine.requestTcpClose(socketId);
     this.connections.delete(socketId);
     this.log.write({ kind: 'connectionClosed', address, port });

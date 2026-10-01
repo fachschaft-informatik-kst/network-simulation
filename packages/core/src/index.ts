@@ -24,6 +24,8 @@ export * from './runtime/apps/echo.js';
 export * from './runtime/apps/web.js';
 export * from './runtime/apps/routerPages.js';
 export * from './runtime/apps/firewallSettings.js';
+export * from './runtime/apps/emailServer.js';
+export * from './runtime/email.js';
 export * from './runtime/http.js';
 export * from './util/equal.js';
 export * from './util/javaBase64.js';

@@ -21,12 +21,24 @@ import type {
   SimpleClientConfiguration,
   SwitchConfiguration,
   WebServerConfiguration,
+  EmailServerAccount,
 } from './config.js';
 import type { VirtualFileSystem } from '../model/virtualFileSystem.js';
 import type { PageLanguage } from './apps/routerPages.js';
 
 /** An installed web server: its configuration, and whether it is switched on (Java: WebServer.aktiv). */
 export interface WebServerSnapshot extends WebServerConfiguration {
+  readonly isActive: boolean;
+}
+
+/**
+ * An installed e-mail server (EmailServer): its domain, its accounts with
+ * their mailboxes, and whether it is switched on. Java's server keeps its
+ * accounts in /mailserver/konten.txt; the model's are what Java loads from it.
+ */
+export interface EmailServerSnapshot {
+  readonly domain: string;
+  readonly accounts: readonly EmailServerAccount[];
   readonly isActive: boolean;
 }
 
@@ -88,6 +100,8 @@ export interface TopologySnapshot {
   readonly webServersByNodeId: ReadonlyMap<Id, WebServerSnapshot>;
   /** The nodes with the web browser installed (WebBrowser). */
   readonly webBrowserNodeIds: ReadonlySet<Id>;
+  /** The installed e-mail servers, by node; a run's deliveries change their mailboxes here. */
+  readonly emailServersByNodeId: ReadonlyMap<Id, EmailServerSnapshot>;
   /** Each node's files, which its programs read (a web server its pages). */
   readonly fileSystemsByNodeId: ReadonlyMap<Id, VirtualFileSystem>;
   /** The language of the pages the devices write themselves (a router's), as Java's in the locale it runs in. */
@@ -112,6 +126,7 @@ export interface TopologySnapshotInput {
   simpleClientsByNodeId?: ReadonlyMap<Id, SimpleClientConfiguration>;
   webServersByNodeId?: ReadonlyMap<Id, WebServerSnapshot>;
   webBrowserNodeIds?: ReadonlySet<Id>;
+  emailServersByNodeId?: ReadonlyMap<Id, EmailServerSnapshot>;
   fileSystemsByNodeId?: ReadonlyMap<Id, VirtualFileSystem>;
   language?: PageLanguage;
 }
@@ -135,6 +150,7 @@ export function topologySnapshot(input: TopologySnapshotInput): TopologySnapshot
     simpleClientsByNodeId: input.simpleClientsByNodeId ?? new Map(),
     webServersByNodeId: input.webServersByNodeId ?? new Map(),
     webBrowserNodeIds: input.webBrowserNodeIds ?? new Set(),
+    emailServersByNodeId: input.emailServersByNodeId ?? new Map(),
     fileSystemsByNodeId: input.fileSystemsByNodeId ?? new Map(),
     language: input.language ?? 'de',
   };
