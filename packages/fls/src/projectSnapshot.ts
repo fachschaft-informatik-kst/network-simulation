@@ -7,7 +7,8 @@
 // A DNS server runs only when it is switched on (Java: DNSServer.aktiv); an
 // echo, web or e-mail server is there either way, switched on or off (it can be
 // switched at run time). The programs read the nodes' files (a web server its
-// pages).
+// pages); the command line changes them, and as they are the project's own,
+// a project saved after the run holds the change, as in Java.
 //
 // Back the other way: what the simulation changes that Java keeps in the
 // project (its objects are the project's), so a project saved after it holds
@@ -38,6 +39,7 @@ export function projectSnapshot(project: ImportedProject): TopologySnapshot {
     emailServers.set(nodeId, { domain: configuration.domain, accounts: configuration.accounts, isActive: project.activePrograms.get(nodeId)?.has('emailServer') === true });
   }
   const emailClients = new Map([...project.emailClientConfigurations].filter(([nodeId]) => project.installedPrograms.get(nodeId)?.has('emailClient') === true));
+  const terminals = new Set([...project.installedPrograms].filter(([, programs]) => programs.has('commandPrompt')).map(([nodeId]) => nodeId));
   const webBrowsers = new Set([...project.installedPrograms].filter(([, programs]) => programs.has('webBrowser')).map(([nodeId]) => nodeId));
   return topologySnapshot({
     nodes: project.graph.nodes.map((node) => ({
@@ -63,6 +65,7 @@ export function projectSnapshot(project: ImportedProject): TopologySnapshot {
     webBrowserNodeIds: webBrowsers,
     emailServersByNodeId: emailServers,
     emailClientsByNodeId: emailClients,
+    terminalNodeIds: terminals,
     fileSystemsByNodeId: project.virtualFileSystems,
   });
 }

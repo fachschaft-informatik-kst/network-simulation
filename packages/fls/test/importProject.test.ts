@@ -857,6 +857,22 @@ describe('importProject rules', () => {
     expect(client('Rechner 3').account).toEqual(project.emailClientConfigurations.get(receiver)!.account);
   });
 
+  it("keeps what the command line did to a node's files in the project saved after the run", () => {
+    const name = 'java-examples/Internet_Komplett_mit_eMail_Webserver_Intranet_Portforwarding_Firewall_DHCP_DE.fls';
+    const project = openProjectArchive(new Uint8Array(readFileSync(join(corpusRoot, name))), counter());
+    const notebook = project.graph.nodes.find((each) => each.displayName === 'Notebook' && project.deviceConfigurations.get(each.id)?.ipAddress === '10.10.20.11')!.id;
+    const snapshot = projectSnapshot(project);
+    expect(snapshot.terminalNodeIds.has(notebook)).toBe(true);
+    const engine = new NetworkRuntimeEngine(14);
+    engine.handle({ type: 'start', snapshot, seed: 14, initialTimeMilliseconds: 0 });
+    for (const line of ['mkdir Projekt', 'cd Projekt', 'touch plan.txt']) engine.terminal(notebook)!.enter(line);
+    engine.handle({ type: 'advance', toMilliseconds: 1_000 });
+
+    const reopened = openProjectArchive(saveProjectArchive(projectWithSimulationChanges(project, engine.state.topologySnapshot)).archive, counter());
+    const reopenedNotebook = reopened.graph.nodes.find((each) => each.displayName === 'Notebook' && reopened.deviceConfigurations.get(each.id)?.ipAddress === '10.10.20.11')!.id;
+    expect(reopened.virtualFileSystems.get(reopenedNotebook)!.entry('/Projekt/plan.txt').content).toEqual({ kind: 'text', text: '' });
+  });
+
   it("keeps a node's IP forwarding where it differs from its kind's: a host that forwards, a router that does not", () => {
     const system = (ipForwardingEnabled: boolean) => ({ manualRoutes: [], ipForwardingEnabled });
     const project = importProject(

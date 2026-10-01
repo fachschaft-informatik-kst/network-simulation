@@ -261,6 +261,19 @@ export class VirtualFileSystem {
       });
   }
 
+  /**
+   * A directory's entries in the order they were made, as Java's file tree
+   * keeps them (its command line lists them so); a file written anew keeps
+   * its place.
+   */
+  entriesInCreationOrder(rawDirectoryPath: string): VirtualFileEntry[] {
+    const directoryPath = this.existingPath(rawDirectoryPath);
+    if (this.get(directoryPath)?.kind !== 'directory') fail('expectedDirectory', directoryPath);
+    return [...this.store.values()]
+      .filter(({ path }) => !swiftEqual(path, directoryPath) && swiftEqual(parentPath(path), directoryPath))
+      .map(({ path, content }) => ({ path, content }));
+  }
+
   textFile(rawPath: string): string {
     const entry = this.entry(rawPath);
     if (entry.content.kind !== 'text') fail('expectedTextFile', entry.path);

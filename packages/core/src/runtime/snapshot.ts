@@ -103,6 +103,8 @@ export interface TopologySnapshot {
   readonly webBrowserNodeIds: ReadonlySet<Id>;
   /** The installed e-mail servers, by node; a run's deliveries change their mailboxes here. */
   readonly emailServersByNodeId: ReadonlyMap<Id, EmailServerSnapshot>;
+  /** The nodes with the command line installed (Terminal); it works on the node's files. */
+  readonly terminalNodeIds: ReadonlySet<Id>;
   /** The installed e-mail programs, by node; a run's sent and fetched mails change their folders here. */
   readonly emailClientsByNodeId: ReadonlyMap<Id, EmailClientConfiguration>;
   /** Each node's files, which its programs read (a web server its pages). */
@@ -131,6 +133,7 @@ export interface TopologySnapshotInput {
   webBrowserNodeIds?: ReadonlySet<Id>;
   emailServersByNodeId?: ReadonlyMap<Id, EmailServerSnapshot>;
   emailClientsByNodeId?: ReadonlyMap<Id, EmailClientConfiguration>;
+  terminalNodeIds?: ReadonlySet<Id>;
   fileSystemsByNodeId?: ReadonlyMap<Id, VirtualFileSystem>;
   language?: PageLanguage;
 }
@@ -156,6 +159,7 @@ export function topologySnapshot(input: TopologySnapshotInput): TopologySnapshot
     webBrowserNodeIds: input.webBrowserNodeIds ?? new Set(),
     emailServersByNodeId: input.emailServersByNodeId ?? new Map(),
     emailClientsByNodeId: input.emailClientsByNodeId ?? new Map(),
+    terminalNodeIds: input.terminalNodeIds ?? new Set(),
     fileSystemsByNodeId: input.fileSystemsByNodeId ?? new Map(),
     language: input.language ?? 'de',
   };
