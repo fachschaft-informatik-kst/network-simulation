@@ -144,10 +144,14 @@ public class ScenarioNetwork {
             cable.setAnschluesse(new Port[] { ports.get(link.get("sourcePort")), ports.get(link.get("targetPort")) });
             cable.setWireless(Boolean.TRUE.equals(link.get("wireless")));
         }
-        // A switch's SSID, a host's wireless card and the SSID it joins: what the
-        // editor reads to lay a wireless cable; the simulation does not ask.
+        // A switch's SSID and learning time; a host's wireless card and the SSID
+        // it joins. The SSIDs only the editor reads, to lay a wireless cable.
         for (Map.Entry<String, Object> entry : map(scenario.getOrDefault("switches", new HashMap<>())).entrySet()) {
-            ((SwitchFirmware) nodes.get(entry.getKey()).getSystemSoftware()).setSSID((String) map(entry.getValue()).get("ssid"));
+            Map<String, Object> config = map(entry.getValue());
+            SwitchFirmware firmware = (SwitchFirmware) nodes.get(entry.getKey()).getSystemSoftware();
+            firmware.setSSID((String) config.get("ssid"));
+            // How long the switch keeps a learned MAC address (Java's default 300 s).
+            if (config.containsKey("retention")) firmware.setRetentionTime(((Number) config.get("retention")).longValue());
         }
         for (Map.Entry<String, Object> entry : map(scenario.getOrDefault("wireless", new HashMap<>())).entrySet()) {
             Betriebssystem os = (Betriebssystem) system(nodes.get(entry.getKey()));

@@ -446,3 +446,26 @@ liest nur die Oberfläche):
 Swift verbindet zur Laufzeit jeden Rechner mit eingeschaltetem WLAN mit
 einem freien Port des Switches seiner SSID, auch ohne Kabel
 (`wirelessAssociations`). Der Kern folgt Java: Er kennt nur die Kabel.
+
+## Mitschnitt je Karte
+
+Was `ScenarioNetwork.writeFrames` schreibt, ist Javas Mitschnitt selbst
+(`Lauscher.datenEinheiten`): je Karte jeder Frame, den sie gesendet oder
+empfangen hat. Seit F2.8a vergleicht der Kern seinen Mitschnitt Karte für
+Karte damit (`expectSameCaptures` in `packages/core/test/javaRun.ts`), nicht
+mehr nur jeden Frame dort, wo er zuerst auftaucht.
+
+Dabei fiel auf (01.10.2026): `ScenarioNetwork` übernahm die Lernzeit eines
+Switches (`switches.<id>.retention`) nicht; Java lief mit 300 s, der Kern
+mit den 5 s der Szenarien `tcp-lan` und `dhcp-*`. Der alte Vergleich sah den
+Unterschied nicht: Ein gefluteter Frame erscheint nur auf zusätzlichen
+Karten. Seit F2.8a setzt das Werkzeug die Lernzeit
+(`SwitchFirmware.setRetentionTime`), die TCP- und DHCP-Läufe sind neu
+aufgenommen. Mit 5 s flutet auch Javas Switch in `lostData` den FIN nach
+26 s an alle Karten, wie der Kern. `dhcp-lan` behält die alte Aufnahme: Die
+neue unterscheidet sich nur darin, welcher der beiden Clients zuerst sendet;
+nach 5 s gehen dort nur noch Broadcasts.
+
+Javas Switch prüft seine Tabelle einmal je Sekunde ab dem Start
+(`SwitchFirmware.checkSAT`), ein Eintrag verfällt also bis zu einer Sekunde
+nach der Lernzeit; der Kern genau bei ihr. Noch nicht gemessen.

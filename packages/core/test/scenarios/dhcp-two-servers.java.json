@@ -2,7 +2,7 @@
   "frames": {
     "00000000-0000-0000-0000-000000000101": [
       {
-        "time": 455,
+        "time": 454,
         "source": "02:00:00:00:01:12",
         "destination": "FF:FF:FF:FF:FF:FF",
         "sourceIp": "0.0.0.0",
@@ -67,7 +67,7 @@
     ],
     "00000000-0000-0000-0000-000000000102": [
       {
-        "time": 333,
+        "time": 332,
         "source": "02:00:00:00:01:12",
         "destination": "FF:FF:FF:FF:FF:FF",
         "sourceIp": "0.0.0.0",
@@ -97,7 +97,7 @@
         "targetIp": "192.168.0.100"
       },
       {
-        "time": 627,
+        "time": 628,
         "source": "02:00:00:00:01:13",
         "destination": "FF:FF:FF:FF:FF:FF",
         "sourceIp": "192.168.0.30",
@@ -119,7 +119,7 @@
         "payload": "DHCPREQUEST\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
       },
       {
-        "time": 3547,
+        "time": 3546,
         "source": "02:00:00:00:01:11",
         "destination": "FF:FF:FF:FF:FF:FF",
         "sourceIp": "192.168.0.10",
@@ -132,7 +132,7 @@
     ],
     "00000000-0000-0000-0000-000000000103": [
       {
-        "time": 455,
+        "time": 454,
         "source": "02:00:00:00:01:12",
         "destination": "FF:FF:FF:FF:FF:FF",
         "sourceIp": "0.0.0.0",
@@ -184,7 +184,7 @@
         "payload": "DHCPREQUEST\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
       },
       {
-        "time": 3547,
+        "time": 3546,
         "source": "02:00:00:00:01:11",
         "destination": "FF:FF:FF:FF:FF:FF",
         "sourceIp": "192.168.0.10",

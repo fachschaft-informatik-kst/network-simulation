@@ -15,6 +15,7 @@ export * from './runtime/routeTable.js';
 export * from './runtime/snapshot.js';
 export * from './runtime/speed.js';
 export * from './runtime/trace.js';
+export * from './runtime/capture.js';
 export * from './util/equal.js';
 export * from './util/javaIp.js';
 export * from './util/swiftString.js';

@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { stableMacAddress } from '../src/index.js';
-import { GAP_TOLERANCE_MILLISECONDS, javaFrames, watchedEngine, type JavaFrame, type SeenFrame } from './javaRun.js';
+import { expectSameCaptures, GAP_TOLERANCE_MILLISECONDS, javaFrames, watchedEngine, type JavaFrame, type SeenFrame } from './javaRun.js';
 import { type Scenario } from './scenario.js';
 
 const scenarioDirectory = join(dirname(fileURLToPath(import.meta.url)), 'scenarios');
@@ -38,7 +38,7 @@ function runEngine(scenario: Scenario, milliseconds: number) {
       [device.ipAddress, device.subnetMask, device.defaultGateway, device.dnsServer],
     ]),
   );
-  return { frames: frames(), devices };
+  return { engine, frames: frames(), devices };
 }
 
 /** Consecutive frames without the other clients' own: the text, and the time since the one before. */
@@ -86,6 +86,10 @@ describe('DHCP as Java FILIUS runs it', () => {
           );
         }
       }
+      // Each card's capture, with one client: of two that start together, Java's
+      // log loses the DISCOVER of the one that sends second, and which sends
+      // first varies (javaRun.ts).
+      if (clients.length === 1) expectSameCaptures(engine.engine, scenario, java.frames, { text: (text) => text.replace(LINK_LOCAL, '169.254.1.x') });
       const linkLocal = (devices: Record<string, string[]>) =>
         Object.fromEntries(Object.entries(devices).map(([node, device]) => [node, device.map((value) => value.replace(LINK_LOCAL, '169.254.1.x'))]));
       expect(linkLocal(engine.devices)).toEqual(linkLocal(java.devices));

@@ -2,7 +2,7 @@
   "frames": {
     "00000000-0000-0000-0000-000000000101": [
       {
-        "time": 852,
+        "time": 853,
         "source": "02:00:00:00:01:13",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -18,13 +18,13 @@
         "targetIp": "192.168.0.30"
       },
       {
-        "time": 1081,
+        "time": 1083,
         "source": "02:00:00:00:01:13",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.30",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 62251,
+        "sourcePort": 50448,
         "destinationPort": 81,
         "payload": null,
         "tcpFlags": "S",
@@ -34,7 +34,7 @@
     ],
     "00000000-0000-0000-0000-000000000102": [
       {
-        "time": 852,
+        "time": 853,
         "source": "02:00:00:00:01:13",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -52,7 +52,7 @@
         "targetIp": "192.168.0.10"
       },
       {
-        "time": 965,
+        "time": 966,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:13",
         "arp": 2,
@@ -66,7 +66,7 @@
         "sourceIp": "192.168.0.30",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 62251,
+        "sourcePort": 50448,
         "destinationPort": 81,
         "payload": null,
         "tcpFlags": "S",
@@ -96,7 +96,7 @@
         "SYN_SENT"
       ],
       [
-        8979,
+        8978,
         "CLOSED"
       ]
     ]

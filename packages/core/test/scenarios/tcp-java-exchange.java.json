@@ -2,7 +2,7 @@
   "frames": {
     "00000000-0000-0000-0000-000000000101": [
       {
-        "time": 857,
+        "time": 856,
         "source": "02:00:00:00:01:12",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -10,7 +10,7 @@
         "targetIp": "192.168.0.10"
       },
       {
-        "time": 858,
+        "time": 857,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "arp": 2,
@@ -18,13 +18,13 @@
         "targetIp": "192.168.0.20"
       },
       {
-        "time": 1086,
+        "time": 1084,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "S",
@@ -32,27 +32,27 @@
         "acknowledgement": 0
       },
       {
-        "time": 1088,
+        "time": 1086,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": null,
         "tcpFlags": "SA",
         "sequence": 1000000,
         "acknowledgement": 2000001
       },
       {
-        "time": 1312,
+        "time": 1309,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -60,13 +60,13 @@
         "acknowledgement": 1000001
       },
       {
-        "time": 1367,
+        "time": 1364,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": "GET /",
         "tcpFlags": "P",
@@ -74,41 +74,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 1368,
+        "time": 1365,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1000001,
         "acknowledgement": 2000006
       },
       {
-        "time": 1423,
+        "time": 1420,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "tcpFlags": "",
         "sequence": 1000001,
         "acknowledgement": 0
       },
       {
-        "time": 1646,
+        "time": 1643,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -116,27 +116,27 @@
         "acknowledgement": 1001461
       },
       {
-        "time": 1647,
+        "time": 1644,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "tcpFlags": "",
         "sequence": 1001461,
         "acknowledgement": 0
       },
       {
-        "time": 1869,
+        "time": 1867,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -144,27 +144,27 @@
         "acknowledgement": 1002921
       },
       {
-        "time": 1870,
+        "time": 1867,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "tcpFlags": "P",
         "sequence": 1002921,
         "acknowledgement": 0
       },
       {
-        "time": 2092,
+        "time": 2090,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -172,13 +172,13 @@
         "acknowledgement": 1003001
       },
       {
-        "time": 2148,
+        "time": 2145,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "F",
@@ -186,41 +186,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 2148,
+        "time": 2145,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1003001,
         "acknowledgement": 2000007
       },
       {
-        "time": 2204,
+        "time": 2201,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": null,
         "tcpFlags": "F",
         "sequence": 1003001,
         "acknowledgement": 0
       },
       {
-        "time": 2426,
+        "time": 2423,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -230,7 +230,7 @@
     ],
     "00000000-0000-0000-0000-000000000102": [
       {
-        "time": 733,
+        "time": 731,
         "source": "02:00:00:00:01:12",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -238,7 +238,7 @@
         "targetIp": "192.168.0.10"
       },
       {
-        "time": 970,
+        "time": 968,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "arp": 2,
@@ -246,13 +246,13 @@
         "targetIp": "192.168.0.20"
       },
       {
-        "time": 972,
+        "time": 971,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "S",
@@ -260,27 +260,27 @@
         "acknowledgement": 0
       },
       {
-        "time": 1200,
+        "time": 1197,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": null,
         "tcpFlags": "SA",
         "sequence": 1000000,
         "acknowledgement": 2000001
       },
       {
-        "time": 1200,
+        "time": 1198,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -288,13 +288,13 @@
         "acknowledgement": 1000001
       },
       {
-        "time": 1256,
+        "time": 1253,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": "GET /",
         "tcpFlags": "P",
@@ -302,41 +302,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 1479,
+        "time": 1476,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1000001,
         "acknowledgement": 2000006
       },
       {
-        "time": 1535,
+        "time": 1532,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "tcpFlags": "",
         "sequence": 1000001,
         "acknowledgement": 0
       },
       {
-        "time": 1535,
+        "time": 1532,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -344,27 +344,27 @@
         "acknowledgement": 1001461
       },
       {
-        "time": 1758,
+        "time": 1755,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "tcpFlags": "",
         "sequence": 1001461,
         "acknowledgement": 0
       },
       {
-        "time": 1758,
+        "time": 1756,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -372,27 +372,27 @@
         "acknowledgement": 1002921
       },
       {
-        "time": 1981,
+        "time": 1978,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "tcpFlags": "P",
         "sequence": 1002921,
         "acknowledgement": 0
       },
       {
-        "time": 1981,
+        "time": 1979,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -400,13 +400,13 @@
         "acknowledgement": 1003001
       },
       {
-        "time": 2037,
+        "time": 2034,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "F",
@@ -414,41 +414,41 @@
         "acknowledgement": 0
       },
       {
-        "time": 2259,
+        "time": 2256,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": null,
         "tcpFlags": "A",
         "sequence": 1003001,
         "acknowledgement": 2000007
       },
       {
-        "time": 2315,
+        "time": 2312,
         "source": "02:00:00:00:01:11",
         "destination": "02:00:00:00:01:12",
         "sourceIp": "192.168.0.10",
         "destinationIp": "192.168.0.20",
         "protocol": 6,
         "sourcePort": 80,
-        "destinationPort": 61961,
+        "destinationPort": 49357,
         "payload": null,
         "tcpFlags": "F",
         "sequence": 1003001,
         "acknowledgement": 0
       },
       {
-        "time": 2315,
+        "time": 2312,
         "source": "02:00:00:00:01:12",
         "destination": "02:00:00:00:01:11",
         "sourceIp": "192.168.0.20",
         "destinationIp": "192.168.0.10",
         "protocol": 6,
-        "sourcePort": 61961,
+        "sourcePort": 49357,
         "destinationPort": 80,
         "payload": null,
         "tcpFlags": "A",
@@ -458,7 +458,7 @@
     ],
     "00000000-0000-0000-0000-000000000103": [
       {
-        "time": 857,
+        "time": 856,
         "source": "02:00:00:00:01:12",
         "destination": "FF:FF:FF:FF:FF:FF",
         "arp": 1,
@@ -469,104 +469,116 @@
   },
   "events": [
     [
-      216,
+      215,
       "server oeffnen called"
     ],
     [
-      717,
+      716,
       "client verbinden called"
     ],
     [
-      1218,
+      1217,
       "client verbinden returned"
     ],
     [
-      1218,
+      1217,
       "client senden called"
     ],
     [
-      1319,
+      1318,
       "server oeffnen returned"
     ],
     [
-      1319,
+      1318,
       "server empfangen called"
     ],
     [
-      1368,
+      1365,
       "server empfangen returned 5 characters"
     ],
     [
-      1368,
+      1365,
       "server senden called"
     ],
     [
-      1479,
+      1476,
       "client senden returned"
     ],
     [
-      1479,
+      1476,
       "client empfangen called"
     ],
     [
-      1981,
+      1979,
       "client empfangen returned 3000 characters"
     ],
     [
-      1981,
+      1979,
       "client schliessen called"
     ],
     [
-      1981,
+      1979,
       "client schliessen returned"
     ],
     [
-      2092,
+      2090,
       "server senden returned"
+    ],
+    [
+      3146,
+      "server schliessen called"
+    ],
+    [
+      3146,
+      "server schliessen returned"
     ]
   ],
   "states": {
     "client": [
       [
-        717,
+        716,
         "CLOSED"
       ],
       [
-        729,
+        727,
         "SYN_SENT"
       ],
       [
-        1202,
+        1199,
         "ESTABLISHED"
       ],
       [
-        1982,
+        1981,
         "FIN_WAIT_1"
       ],
       [
-        2260,
+        2256,
         "FIN_WAIT_2"
       ],
       [
-        2315,
+        2312,
         "TIME_WAIT"
       ],
       [
-        10565,
+        10562,
         "CLOSED"
       ]
     ],
     "server": [
       [
-        1319,
+        1318,
         "ESTABLISHED"
       ],
       [
-        2148,
+        2145,
+        "CLOSE_WAIT"
+      ],
+      [
+        2147,
         "LAST_ACK"
       ],
       [
-        2428,
+        2423,
         "CLOSED"
       ]
     ]
