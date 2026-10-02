@@ -43,6 +43,7 @@
 //    "IN", names with a leading digit — and drops Java's duplicates.
 
 import {
+  fileContentOfJavaType,
   canonicalMacAddress,
   forwardsIPv4ByDefault,
   deepEqual,
@@ -662,44 +663,6 @@ function firewallConfigurationOf(firewall: FlsFirewall, where: string, warnings:
   };
 }
 
-const IMAGE_TYPES = new Set(['png', 'jpg', 'jpeg', 'gif', 'bmp', 'image']);
-const TEXT_TYPES = new Set(['', 'text', 'txt', 'text/txt', 'html', 'htm', 'css', 'xml', 'csv', 'conf', 'log']);
-const encoder = new TextEncoder();
-
-/**
- * Swift's importedContent: an image by type or extension (Base64), text by
- * type, else Base64 as binary data, else text — each fallback with a warning.
- */
-function importedContent(
-  rawType: string | null,
-  rawContent: string | null,
-  path: string,
-  warn: (message: string) => void,
-): VirtualFileContent {
-  const type = swiftLowercased(trimmedOrEmpty(rawType));
-  const content = rawContent ?? '';
-  const extension = swiftLowercased(swiftPathExtension(path));
-  const binary = (data: Uint8Array): VirtualFileContent =>
-    type === '' ? { kind: 'binary', data } : { kind: 'binary', data, mediaType: `application/${type}` };
-  if (IMAGE_TYPES.has(type) || IMAGE_TYPES.has(extension)) {
-    const data = swiftBase64Decode(content);
-    if (data !== undefined) {
-      const subtype = type === 'image' || type === '' ? (extension === '' ? 'png' : extension) : type;
-      return { kind: 'image', data, mediaType: `image/${subtype === 'jpg' ? 'jpeg' : subtype}` };
-    }
-    warn(`Java file '${path}' declared image type '${type}' but was not valid Base64; imported as UTF-8 binary data.`);
-    return binary(encoder.encode(content));
-  }
-  if (TEXT_TYPES.has(type)) return { kind: 'text', text: content };
-  const data = swiftBase64Decode(content);
-  if (data !== undefined && (data.length > 0 || swiftTrim(content) === '')) {
-    warn(`Java file '${path}' used unknown type '${type}'; preserved as binary data.`);
-    return binary(data);
-  }
-  warn(`Java file '${path}' used unknown type '${type}'; preserved as UTF-8 text.`);
-  return { kind: 'text', text: content };
-}
-
 /** A usable name: not empty after trimming, no path separator. */
 function safeName(name: string | null): string | undefined {
   const trimmed = trimmedOrEmpty(name);
@@ -726,7 +689,7 @@ function importFileSystem(root: FlsFileTree | undefined, nodeName: string, warni
       const rawPath = parent === '/' ? `/${name}` : `${parent}/${name}`;
       try {
         const path = normalizedAbsolutePath(rawPath);
-        const content = importedContent(tree.type, tree.content, path, warn);
+        const content = fileContentOfJavaType(trimmedOrEmpty(tree.type), tree.content ?? '', path, warn);
         switch (content.kind) {
           case 'text':
             fileSystem.writeTextFile(path, content.text, false);

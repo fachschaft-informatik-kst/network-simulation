@@ -90,3 +90,6 @@ packages/core/src/runtime/apps/emailClient.ts::smtpclient
 packages/core/src/runtime/apps/::arpsend
 # sw_fileexplorer_msg1: the key of a message in FILIUS' bundle, read from Java's recording as Java names it.
 packages/core/test/filePrograms.test.ts::fileexplorer
+# "Hallo Welt": the content of the measured example file, quoted where the Gnutella program names Java's size of it.
+packages/core/src/runtime/apps/gnutella.ts::hallo
+packages/core/src/runtime/apps/gnutella.ts::welt

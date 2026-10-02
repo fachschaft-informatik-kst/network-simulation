@@ -286,9 +286,9 @@ for language in de en; do
     test -s "$output"
 done
 
-# The Gnutella program joining peers on terminal-net (GnutellaRun;
+# The Gnutella program joining peers, searching and downloading on terminal-net (GnutellaRun;
 # packages/core/test/gnutellaJava.test.ts).
-for run in pair:6000 chain:9000 twoPaths:15000 full:11000 reset:7000 errors:40000; do
+for run in pair:6000 chain:9000 twoPaths:15000 full:11000 reset:7000 errors:40000 search:29000 searchBoth:13000; do
     story="${run%%:*}"
     output="$root/packages/core/test/scenarios/gnutella-java-$story.java.json"
     rm -f "$output"

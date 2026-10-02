@@ -74,6 +74,7 @@
 // Java FILIUS to the topology of the original up to those departures.
 
 import {
+  javaFileTypeName,
   accountFileField,
   serverAccountsFileText,
   javaBase64,
@@ -462,36 +463,17 @@ function putFile(root: FlsFileTree, path: string, type: string, content: string)
   else directory.children[index] = file;
 }
 
-/** The text types Java's importer reads as text, named by a file's extension. */
-const TEXT_EXTENSIONS = new Set(['txt', 'html', 'htm', 'css', 'xml', 'csv', 'conf', 'log']);
-
 function fileTrees(files: VirtualFileSystem, directory: string): FlsFileTree[] {
   return files.entries(directory).map((entry): FlsFileTree => {
     const name = entry.path.slice(entry.path.lastIndexOf('/') + 1);
     const file = (type: string | null, content: string): FlsFileTree => ({ kind: 'file', name, type, content, children: [] });
-    switch (entry.content.kind) {
-      case 'directory':
-        return { kind: 'directory', name, children: fileTrees(files, entry.path) };
-      case 'text': {
-        const dot = name.lastIndexOf('.');
-        const extension = dot < 0 ? '' : name.slice(dot + 1).toLowerCase();
-        return file(TEXT_EXTENSIONS.has(extension) ? extension : 'text', entry.content.text);
-      }
-      case 'image':
-        return file(subtype(entry.content.mediaType), javaBase64(entry.content.data));
-      case 'binary':
-        return file(entry.content.mediaType === undefined ? '' : subtype(entry.content.mediaType), javaBase64(entry.content.data));
-    }
+    if (entry.content.kind === 'directory') return { kind: 'directory', name, children: fileTrees(files, entry.path) };
+    return file(javaFileTypeName(name, entry.content), entry.content.kind === 'text' ? entry.content.text : javaBase64(entry.content.data));
   });
 }
 
 export { javaBase64 };
 
-/** "image/png" → "png", "image/jpeg" → "jpg", as Java names them. */
-function subtype(mediaType: string): string {
-  const name = mediaType.slice(mediaType.indexOf('/') + 1);
-  return name === 'jpeg' ? 'jpg' : name;
-}
 
 function exportDhcpServer(server: DhcpServerConfiguration): FlsDhcpServer {
   return {
