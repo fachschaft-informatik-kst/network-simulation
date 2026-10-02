@@ -217,6 +217,11 @@ describe('the command line as Java FILIUS answers it', () => {
     const cases = javaCases(language);
     const text = (key: TerminalTextKey) => TERMINAL_TEXTS[language][key];
 
+    it(`has Java's texts (${language})`, () => {
+      const javaTexts = (JSON.parse(readFileSync(join(here, `terminal.${language}.java.json`), 'utf8')) as { texts: Record<string, string> }).texts;
+      for (const [key, value] of Object.entries(TERMINAL_TEXTS[language])) expect(value, key).toBe(javaTexts[key]);
+    });
+
     it(`corrects Java only where it errs (${language})`, () => {
       for (const [name, fix] of Object.entries(JAVA_BUGS)) {
         const javaCase = cases.find((each) => each.name === name)!;

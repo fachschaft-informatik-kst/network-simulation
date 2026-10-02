@@ -1,0 +1,2206 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000401": [
+      {
+        "time": 506,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.31"
+      },
+      {
+        "time": 741,
+        "source": "02:00:00:00:04:14",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "192.168.0.31",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 745,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:14",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.31",
+        "sequence": 1
+      },
+      {
+        "time": 970,
+        "source": "02:00:00:00:04:14",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.31",
+        "destinationIp": "192.168.0.20",
+        "sequence": 1
+      },
+      {
+        "time": 1505,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:14",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.31",
+        "sequence": 2
+      },
+      {
+        "time": 1728,
+        "source": "02:00:00:00:04:14",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.31",
+        "destinationIp": "192.168.0.20",
+        "sequence": 2
+      },
+      {
+        "time": 2506,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:14",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.31",
+        "sequence": 3
+      },
+      {
+        "time": 2728,
+        "source": "02:00:00:00:04:14",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.31",
+        "destinationIp": "192.168.0.20",
+        "sequence": 3
+      },
+      {
+        "time": 3507,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:14",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.31",
+        "sequence": 4
+      },
+      {
+        "time": 3729,
+        "source": "02:00:00:00:04:14",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.31",
+        "destinationIp": "192.168.0.20",
+        "sequence": 4
+      },
+      {
+        "time": 5506,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 5728,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 5730,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 50360,
+        "destinationPort": 53,
+        "payload": "ID=32581 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 5958,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 50360,
+        "payload": "ID=32581 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      },
+      {
+        "time": 5962,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 53045,
+        "destinationPort": 53,
+        "payload": "ID=53015 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      },
+      {
+        "time": 6187,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 53045,
+        "payload": "ID=53015 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      {
+        "time": 628,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.31"
+      },
+      {
+        "time": 5617,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 5617,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 5842,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 50360,
+        "destinationPort": 53,
+        "payload": "ID=32581 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 5847,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 50360,
+        "payload": "ID=32581 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      },
+      {
+        "time": 6074,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 53045,
+        "destinationPort": 53,
+        "payload": "ID=53015 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      },
+      {
+        "time": 6075,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 53045,
+        "payload": "ID=53015 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      {
+        "time": 628,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.31"
+      },
+      {
+        "time": 5617,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      {
+        "time": 628,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.31"
+      },
+      {
+        "time": 630,
+        "source": "02:00:00:00:04:14",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "192.168.0.31",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 858,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:14",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.31",
+        "sequence": 1
+      },
+      {
+        "time": 859,
+        "source": "02:00:00:00:04:14",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.31",
+        "destinationIp": "192.168.0.20",
+        "sequence": 1
+      },
+      {
+        "time": 1617,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:14",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.31",
+        "sequence": 2
+      },
+      {
+        "time": 1617,
+        "source": "02:00:00:00:04:14",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.31",
+        "destinationIp": "192.168.0.20",
+        "sequence": 2
+      },
+      {
+        "time": 2617,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:14",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.31",
+        "sequence": 3
+      },
+      {
+        "time": 2617,
+        "source": "02:00:00:00:04:14",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.31",
+        "destinationIp": "192.168.0.20",
+        "sequence": 3
+      },
+      {
+        "time": 3618,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:14",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.31",
+        "sequence": 4
+      },
+      {
+        "time": 3618,
+        "source": "02:00:00:00:04:14",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.31",
+        "destinationIp": "192.168.0.20",
+        "sequence": 4
+      },
+      {
+        "time": 5617,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      {
+        "time": 628,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.31"
+      },
+      {
+        "time": 5617,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000405#1": [],
+    "00000000-0000-0000-0000-000000000406": []
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.31 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.31]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:14 [op=REPLY, sender=02:00:00:00:04:14|192.168.0.31, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 2"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 3"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 3"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 4"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 4"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "11",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "12",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "12",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:12 [op=REPLY, sender=02:00:00:00:04:12|192.168.0.10, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "13",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "13",
+        "192.168.0.20:50360",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        "192.168.0.20:50360",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=32581 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "14",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "14",
+        "192.168.0.10:53",
+        "192.168.0.20:50360",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "14",
+        "192.168.0.10:53",
+        "192.168.0.20:50360",
+        "DNS",
+        "Anwendung",
+        "ID=32581 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "15",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "15",
+        "192.168.0.20:53045",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "15",
+        "192.168.0.20:53045",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=53015 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      ],
+      [
+        "16",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "16",
+        "192.168.0.10:53",
+        "192.168.0.20:53045",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "16",
+        "192.168.0.10:53",
+        "192.168.0.20:53045",
+        "DNS",
+        "Anwendung",
+        "ID=53015 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.31 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.31]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:12 [op=REPLY, sender=02:00:00:00:04:12|192.168.0.10, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "192.168.0.20:50360",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "192.168.0.20:50360",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=32581 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "192.168.0.10:53",
+        "192.168.0.20:50360",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "192.168.0.10:53",
+        "192.168.0.20:50360",
+        "DNS",
+        "Anwendung",
+        "ID=32581 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "192.168.0.20:53045",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "192.168.0.20:53045",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=53015 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "192.168.0.10:53",
+        "192.168.0.20:53045",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "192.168.0.10:53",
+        "192.168.0.20:53045",
+        "DNS",
+        "Anwendung",
+        "ID=53015 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.31 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.31]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.31 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.31]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:14 [op=REPLY, sender=02:00:00:00:04:14|192.168.0.31, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 2"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 3"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 3"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 4"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 4"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "11",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.31 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.31]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405#1": [],
+    "00000000-0000-0000-0000-000000000406": []
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.31 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.31]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:14 [op=REPLY, sender=02:00:00:00:04:14|192.168.0.31, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 2"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 3"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 3"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 4"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 4"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "11",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "12",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "12",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:12 [op=REPLY, sender=02:00:00:00:04:12|192.168.0.10, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "13",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "13",
+        "50360",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=32581 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "14",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "14",
+        "53",
+        "50360",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "14",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=32581 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "15",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "15",
+        "53045",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "15",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=53015 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      ],
+      [
+        "16",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "16",
+        "53",
+        "53045",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "16",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=53015 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.31 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.31]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:12 [op=REPLY, sender=02:00:00:00:04:12|192.168.0.10, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "50360",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=32581 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "53",
+        "50360",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=32581 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "53045",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=53015 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "53",
+        "53045",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=53015 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.31 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.31]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.31 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.31]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:14 [op=REPLY, sender=02:00:00:00:04:14|192.168.0.31, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 2"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 3"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 3"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:14",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 782, Seq.-No.: 4"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:14",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.31",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 782, Seq.-No.: 4"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "11",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.31",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.31 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.31]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405#1": [],
+    "00000000-0000-0000-0000-000000000406": []
+  },
+  "acts": [
+    [
+      500,
+      "00000000-0000-0000-0000-000000000401",
+      "ping 192.168.0.31"
+    ],
+    [
+      5500,
+      "00000000-0000-0000-0000-000000000401",
+      "host www.filius.de"
+    ],
+    [
+      7000,
+      "00000000-0000-0000-0000-000000000401",
+      "arp"
+    ],
+    [
+      7200,
+      "00000000-0000-0000-0000-000000000401",
+      "arp -a 192.168.0.31"
+    ],
+    [
+      7400,
+      "00000000-0000-0000-0000-000000000401",
+      "arp -a 192.168.0.99"
+    ],
+    [
+      7600,
+      "00000000-0000-0000-0000-000000000401",
+      "arp -d 192.168.0.31"
+    ],
+    [
+      7800,
+      "00000000-0000-0000-0000-000000000401",
+      "arp"
+    ],
+    [
+      8000,
+      "00000000-0000-0000-0000-000000000401",
+      "arp -x 1.2.3.4"
+    ],
+    [
+      8200,
+      "00000000-0000-0000-0000-000000000401",
+      "arp foo"
+    ],
+    [
+      8250,
+      "00000000-0000-0000-0000-000000000401",
+      "arp -a foo"
+    ],
+    [
+      8300,
+      "00000000-0000-0000-0000-000000000401",
+      "arp -d foo"
+    ],
+    [
+      8400,
+      "00000000-0000-0000-0000-000000000401",
+      "arp -d"
+    ],
+    [
+      8600,
+      "00000000-0000-0000-0000-000000000401",
+      "arp"
+    ],
+    [
+      8800,
+      "00000000-0000-0000-0000-000000000401",
+      "arp -d 255.255.255.255"
+    ],
+    [
+      9000,
+      "00000000-0000-0000-0000-000000000401",
+      "arp"
+    ],
+    [
+      9200,
+      "00000000-0000-0000-0000-000000000401",
+      "arp -d"
+    ]
+  ],
+  "events": [
+    [
+      500,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "ping 192.168.0.31"
+    ],
+    [
+      502,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      502,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "PING 192.168.0.31 (192.168.0.31)"
+    ],
+    [
+      973,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\nFrom 192.168.0.31: icmp_seq=1 ttl=64 time=468ms"
+    ],
+    [
+      1728,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\nFrom 192.168.0.31: icmp_seq=2 ttl=64 time=223ms"
+    ],
+    [
+      2728,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\nFrom 192.168.0.31: icmp_seq=3 ttl=64 time=222ms"
+    ],
+    [
+      3729,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\nFrom 192.168.0.31: icmp_seq=4 ttl=64 time=223ms"
+    ],
+    [
+      4508,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\n--- 192.168.0.31 Paketstatistik ---\n4 Paket(e) gesendet, 4 Paket(e) empfangen, 0% Paketverlust\n"
+    ],
+    [
+      4508,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      5500,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "host www.filius.de"
+    ],
+    [
+      5500,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      5959,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "www.filius.de. hat die IP-Adresse 192.168.0.30\n"
+    ],
+    [
+      6187,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      7000,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp"
+    ],
+    [
+      7001,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 192.168.0.31     | 02:00:00:00:04:14 |\n| 255.255.255.255  | FF:FF:FF:FF:FF:FF |\n| 192.168.0.10     | 02:00:00:00:04:12 |\n----------------------------------------\n"
+    ],
+    [
+      7200,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp -a 192.168.0.31"
+    ],
+    [
+      7200,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 192.168.0.31     | 02:00:00:00:04:14 |\n----------------------------------------\n"
+    ],
+    [
+      7400,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp -a 192.168.0.99"
+    ],
+    [
+      7400,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n----------------------------------------\n"
+    ],
+    [
+      7600,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp -d 192.168.0.31"
+    ],
+    [
+      7601,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 255.255.255.255  | FF:FF:FF:FF:FF:FF |\n| 192.168.0.10     | 02:00:00:00:04:12 |\n----------------------------------------\n"
+    ],
+    [
+      7801,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp"
+    ],
+    [
+      7801,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 255.255.255.255  | FF:FF:FF:FF:FF:FF |\n| 192.168.0.10     | 02:00:00:00:04:12 |\n----------------------------------------\n"
+    ],
+    [
+      8000,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp -x 1.2.3.4"
+    ],
+    [
+      8000,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 255.255.255.255  | FF:FF:FF:FF:FF:FF |\n| 192.168.0.10     | 02:00:00:00:04:12 |\n----------------------------------------\n"
+    ],
+    [
+      8200,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp foo"
+    ],
+    [
+      8200,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 255.255.255.255  | FF:FF:FF:FF:FF:FF |\n| 192.168.0.10     | 02:00:00:00:04:12 |\n----------------------------------------\n"
+    ],
+    [
+      8250,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp -a foo"
+    ],
+    [
+      8250,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 255.255.255.255  | FF:FF:FF:FF:FF:FF |\n| 192.168.0.10     | 02:00:00:00:04:12 |\n----------------------------------------\n"
+    ],
+    [
+      8300,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp -d foo"
+    ],
+    [
+      8300,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 255.255.255.255  | FF:FF:FF:FF:FF:FF |\n| 192.168.0.10     | 02:00:00:00:04:12 |\n----------------------------------------\n"
+    ],
+    [
+      8400,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp -d"
+    ],
+    [
+      8401,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 255.255.255.255  | FF:FF:FF:FF:FF:FF |\n----------------------------------------\n"
+    ],
+    [
+      8600,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp"
+    ],
+    [
+      8601,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 255.255.255.255  | FF:FF:FF:FF:FF:FF |\n----------------------------------------\n"
+    ],
+    [
+      8800,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp -d 255.255.255.255"
+    ],
+    [
+      8800,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n----------------------------------------\n"
+    ],
+    [
+      9000,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp"
+    ],
+    [
+      9000,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n----------------------------------------\n"
+    ],
+    [
+      9200,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "arp -d"
+    ],
+    [
+      9200,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "| Internetadresse  | Physische Adresse |\n----------------------------------------\n| 255.255.255.255  | FF:FF:FF:FF:FF:FF |\n----------------------------------------\n"
+    ]
+  ]
+}
