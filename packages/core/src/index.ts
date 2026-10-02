@@ -29,6 +29,7 @@ export * from './runtime/apps/emailClient.js';
 export * from './runtime/apps/terminal.js';
 export * from './runtime/apps/terminalTexts.js';
 export * from './runtime/email.js';
+export * from './runtime/emailAccountsFile.js';
 export * from './runtime/http.js';
 export * from './util/equal.js';
 export * from './util/javaBase64.js';

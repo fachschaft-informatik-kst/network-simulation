@@ -3,7 +3,8 @@
 // really happens: every frame each card saw, every line the server wrote
 // into its window, every line of the generic client that talks to it, and
 // the server's accounts at the end (each message as Email.toString, whether
-// it is new, whether it is marked for deletion).
+// it is new, whether it is marked for deletion), and its account file, as
+// Java left it and as Java writes those accounts (kontenSpeichern).
 //
 //   EmailRun <scenario.json> <story> <milliseconds> <out.json>
 //
@@ -139,7 +140,10 @@ public class EmailRun {
             out.close(']');
         }
         out.close(']');
+        // The account file as Java left it, and as Java writes the accounts it ends with (kontenSpeichern).
         out.key("file").string(files.holeDatei("/mailserver/konten.txt").getDateiInhalt());
+        server.kontenSpeichern();
+        out.key("savedFile").string(files.holeDatei("/mailserver/konten.txt").getDateiInhalt());
         out.close('}');
         network.stop();
         ScenarioNetwork.write(args[3], out);

@@ -726,6 +726,14 @@ Gemessen (01.10.2026):
 * Die Größe in `STAT` und `LIST` ist Javas eigene: die Länge von Text,
   Absender, Betreff, Empfängerliste (`[a, b]`) und Datum.
 
+* Die Kontendatei `/mailserver/konten.txt` (seit F3.5a mitgeschrieben, wie
+  Java sie hinterlässt und wie `kontenSpeichern` die Konten am Ende
+  schreibt, 02.10.2026): Java schreibt sie nach einer angenommenen Mail,
+  nach POP3-Befehlen, bei Kontoänderungen und beim Stoppen; die
+  Benachrichtigung an einen lokalen Absender schickt der SMTP-Arbeiter erst
+  nach dem Speichern, sie fehlt in der Datei bis zum nächsten Mal. Felder
+  ohne Wert (das Datum) schreibt Java leer.
+
 ## E-Mail-Programm (F3.3b)
 
 `EmailClientRun` lässt Javas E-Mail-Programm (`EmailAnwendung`) auf

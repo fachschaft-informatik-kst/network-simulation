@@ -11,6 +11,9 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   addressEntry,
+  EMAIL_SERVER_ACCOUNTS_FILE,
+  serverAccountsFileText,
+  VirtualFileSystem,
   deviceConfiguration,
   NetworkRuntimeEngine,
   topologySnapshot,
@@ -360,6 +363,15 @@ describe('the e-mail server in the engine', () => {
     server.setActive(true);
     expect(talk(engine, 25, 'QUIT')).toEqual(['220 Willkommen bei filius.de', '221 Server beendet Verbindung.']);
     expect(talk(engine, 110, 'QUIT')).toEqual(['+OK POP3 server ready', '+OK']);
+  });
+
+  it('writes its account file from its accounts when it starts, over one that says otherwise', () => {
+    const files = new VirtualFileSystem();
+    files.createDirectory('/mailserver');
+    files.writeTextFile(EMAIL_SERVER_ACCOUNTS_FILE, 'alt;filius.de;alt;Alt;Alt;\n');
+    const engine = new NetworkRuntimeEngine(14);
+    engine.handle({ type: 'start', snapshot: topologySnapshot({ ...mailNetwork(), fileSystemsByNodeId: new Map([[SERVER, files]]) }), seed: 14, initialTimeMilliseconds: 0 });
+    expect(files.textFile(EMAIL_SERVER_ACCOUNTS_FILE)).toBe(serverAccountsFileText('filius.de', MAIL_ACCOUNTS));
   });
 
   it('keeps its mailboxes in the snapshot: a mail taken, a mail deleted; a new start begins from there', () => {
