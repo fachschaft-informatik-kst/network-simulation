@@ -63,7 +63,7 @@ export interface SeenFrame {
   readonly text: string;
 }
 
-function javaText(frame: JavaFrame): string {
+export function javaText(frame: JavaFrame): string {
   const macs = `${frame.source} > ${frame.destination}`.toUpperCase();
   if (frame.arp !== undefined) return `${macs} ARP ${frame.arp === 1 ? 'request' : 'reply'} ${frame.senderIp} > ${frame.targetIp}`;
   if (frame.icmp !== undefined) return icmpText(macs, frame.icmp, frame.icmpCode!, frame.sourceIp!, frame.destinationIp!, frame.sequence!);

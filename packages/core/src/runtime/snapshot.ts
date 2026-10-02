@@ -23,6 +23,7 @@ import type {
   WebServerConfiguration,
   EmailServerAccount,
   EmailClientConfiguration,
+  GnutellaConfiguration,
 } from './config.js';
 import type { VirtualFileSystem } from '../model/virtualFileSystem.js';
 import type { PageLanguage } from './apps/routerPages.js';
@@ -107,6 +108,8 @@ export interface TopologySnapshot {
   readonly terminalNodeIds: ReadonlySet<Id>;
   /** The installed e-mail programs, by node; a run's sent and fetched mails change their folders here. */
   readonly emailClientsByNodeId: ReadonlyMap<Id, EmailClientConfiguration>;
+  /** The installed Gnutella programs (PeerToPeerAnwendung), by node: how many peers each keeps. */
+  readonly gnutellaByNodeId: ReadonlyMap<Id, GnutellaConfiguration>;
   /** Each node's files, which its programs read (a web server its pages). */
   readonly fileSystemsByNodeId: ReadonlyMap<Id, VirtualFileSystem>;
   /** The language of the pages the devices write themselves (a router's), as Java's in the locale it runs in. */
@@ -133,6 +136,7 @@ export interface TopologySnapshotInput {
   webBrowserNodeIds?: ReadonlySet<Id>;
   emailServersByNodeId?: ReadonlyMap<Id, EmailServerSnapshot>;
   emailClientsByNodeId?: ReadonlyMap<Id, EmailClientConfiguration>;
+  gnutellaByNodeId?: ReadonlyMap<Id, GnutellaConfiguration>;
   terminalNodeIds?: ReadonlySet<Id>;
   fileSystemsByNodeId?: ReadonlyMap<Id, VirtualFileSystem>;
   language?: PageLanguage;
@@ -159,6 +163,7 @@ export function topologySnapshot(input: TopologySnapshotInput): TopologySnapshot
     webBrowserNodeIds: input.webBrowserNodeIds ?? new Set(),
     emailServersByNodeId: input.emailServersByNodeId ?? new Map(),
     emailClientsByNodeId: input.emailClientsByNodeId ?? new Map(),
+    gnutellaByNodeId: input.gnutellaByNodeId ?? new Map(),
     terminalNodeIds: input.terminalNodeIds ?? new Set(),
     fileSystemsByNodeId: input.fileSystemsByNodeId ?? new Map(),
     language: input.language ?? 'de',
