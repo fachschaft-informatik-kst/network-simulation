@@ -4203,7 +4203,6 @@ export class NetworkRuntimeEngine {
     this.sendEthernetFrame(nodeId, networkInterface.portId, frame);
   }
 
-
   private earliestDeadline(filter: (kind: ScheduledEventKind) => boolean): number | undefined {
     let earliest: number | undefined;
     for (const event of this.stateValue.pendingEvents) {
@@ -4712,6 +4711,11 @@ export class NetworkRuntimeEngine {
       }
     }
     return result;
+  }
+
+  /** The time of day (wallClock) when the simulation was at `milliseconds`, counted back from now. */
+  wallTime(milliseconds: number): number {
+    return this.wallClock() - (this.stateValue.currentTimeMilliseconds - milliseconds);
   }
 
   /** The first ICMP identifier of a command line (Terminal.setIdentifier: new Random().nextInt(43) * 23). */
