@@ -94,7 +94,7 @@ const USAGE: Record<string, string> = {
  * Dateisystem.evaluatePathString for an absolute path: "." and empty parts
  * left out, ".." one up (at the root it stays there).
  */
-function evaluatedPath(path: string): string {
+export function evaluatedPath(path: string): string {
   const parts: string[] = [];
   for (const part of path.split('/')) {
     if (part === '..') parts.pop();

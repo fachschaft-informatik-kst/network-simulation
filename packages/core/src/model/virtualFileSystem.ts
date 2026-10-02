@@ -343,6 +343,32 @@ export class VirtualFileSystem {
     return this.existingPath(destination);
   }
 
+  /**
+   * Java's rename (Datei.setName, DefaultMutableTreeNode.setUserObject): the
+   * entry keeps its place among its folder's entries, also when only its
+   * case changes; another entry of the folder may not have the name yet.
+   * Returns the new path.
+   */
+  renameInPlace(rawPath: string, newName: string): string {
+    if (newName.includes('/') || newName.includes('\\')) fail('invalidPathComponent', newName);
+    const sourcePath = this.existingPath(rawPath);
+    if (sourcePath === '/') fail('cannotMutateRoot');
+    const destination = normalizedAbsolutePath(join(parentPath(sourcePath), newName));
+    if (entryName(destination) !== newName) fail('invalidPathComponent', newName);
+    const taken = this.existingPathIfPresent(destination);
+    if (taken !== undefined && !swiftEqual(taken, sourcePath)) fail('itemAlreadyExists', destination);
+    this.transaction((candidate) => {
+      const store: Store = new Map();
+      for (const [key, entry] of candidate.store) {
+        const inside = entry.path === sourcePath || entry.path.startsWith(`${sourcePath}/`);
+        const path = inside ? destination + entry.path.slice(sourcePath.length) : entry.path;
+        store.set(inside ? keyOf(path) : key, { path, content: entry.content });
+      }
+      candidate.store = store;
+    });
+    return destination;
+  }
+
   deleteItem(rawPath: string, recursive = false): void {
     const path = this.existingPath(rawPath);
     if (path === '/') fail('cannotMutateRoot');

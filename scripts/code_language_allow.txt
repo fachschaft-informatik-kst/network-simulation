@@ -88,3 +88,5 @@ packages/core/src/runtime/apps/emailServer.ts::pop3mitarbeiter
 packages/core/src/runtime/apps/emailClient.ts::smtpclient
 # arpsend: a command only FILIUS' terminal has (send an ARP reply); named as Java names it.
 packages/core/src/runtime/apps/::arpsend
+# sw_fileexplorer_msg1: the key of a message in FILIUS' bundle, read from Java's recording as Java names it.
+packages/core/test/filePrograms.test.ts::fileexplorer
