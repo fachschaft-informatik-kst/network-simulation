@@ -65,7 +65,17 @@ function GatewayField({ value, change }: { readonly value: string; readonly chan
   );
 }
 
-export function RouterFields({ sheet, change, onHighlight }: { readonly sheet: RouterSheet; readonly change: Change; readonly onHighlight: (link: string | null) => void }) {
+export function RouterFields({
+  sheet,
+  change,
+  onHighlight,
+  onOpen,
+}: {
+  readonly sheet: RouterSheet;
+  readonly change: Change;
+  readonly onHighlight: (link: string | null) => void;
+  readonly onOpen: (page: 'firewall') => void;
+}) {
   const t = useTranslate();
   const [tab, setTab] = useState('general');
   // Java greys the table out while RIP runs; an open table goes back to the general tab.
@@ -89,6 +99,11 @@ export function RouterFields({ sheet, change, onHighlight }: { readonly sheet: R
             <GatewayField value={sheet.gateway} change={change} />
             <SheetCheck name="rip" label={t('sheet.rip')} checked={sheet.rip} onChange={(on) => change.run(() => setRip(change.doc, change.id, on, change.origin))} />
             <SheetCheck name="ipForwarding" label={t('sheet.ipForwarding')} checked={sheet.ipForwarding} disabled onChange={() => undefined} />
+            <div className="sheet-buttons">
+              <button type="button" onClick={() => onOpen('firewall')}>
+                {t('sheet.firewall')}
+              </button>
+            </div>
           </>
         ) : card !== undefined ? (
           <InterfaceFields card={card} change={change} />
@@ -109,7 +124,7 @@ export function HomeRouterFields({
   readonly sheet: HomeRouterSheet;
   readonly change: Change;
   readonly onHighlight: (link: string | null) => void;
-  readonly onOpen: (page: 'dhcp' | 'forwarding') => void;
+  readonly onOpen: (page: 'dhcp' | 'forwarding' | 'firewall') => void;
 }) {
   const t = useTranslate();
   const [tab, setTab] = useState('general');
@@ -131,6 +146,9 @@ export function HomeRouterFields({
             <GatewayField value={sheet.gateway} change={change} />
             <SheetCheck name="ipForwarding" label={t('sheet.ipForwarding')} checked={sheet.ipForwarding} disabled onChange={() => undefined} />
             <div className="sheet-buttons">
+              <button type="button" onClick={() => onOpen('firewall')}>
+                {t('sheet.firewall')}
+              </button>
               <button type="button" onClick={() => onOpen('forwarding')}>
                 {t('sheet.portForwarding')}
               </button>
