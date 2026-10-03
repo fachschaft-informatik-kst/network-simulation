@@ -274,6 +274,21 @@ export function openProjectArchive(archive: Uint8Array, newId: () => Id): Import
   return importProject(readTopology(decodeJavaBeans(contents.configurationXml)), newId, contents.supplementalEntries);
 }
 
+const JAVA_MODEM_PAIR = /^java-modem-port-([0-9]{1,5})$/;
+export const DEFAULT_MODEM_PORT = 12_345;
+
+/** The pair of Java's modems on a port: two modems on one port belong together. */
+export function modemPair(port: number): string {
+  return `java-modem-port-${port}`;
+}
+
+/** The port a modem pair's identifier names, 12345 when it names none. */
+export function modemPort(pairIdentifier: string | undefined): number {
+  const match = JAVA_MODEM_PAIR.exec(pairIdentifier ?? '');
+  const port = match === null ? DEFAULT_MODEM_PORT : Number(match[1]);
+  return port >= 1 && port <= 65_535 ? port : DEFAULT_MODEM_PORT;
+}
+
 function hostLabelPolicy(node: FlsNode): HostLabelPolicy {
   if (node.useIpAsName && node.useMacAsName) return 'ipAndMAC';
   if (node.useIpAsName) return 'ipAddress';
@@ -568,17 +583,17 @@ function registerServiceConfigurations(
   }
   if (node.kind === 'remoteLink') {
     const modem = source.system.modem;
-    let port = modem?.port ?? 12_345;
+    let port = modem?.port ?? DEFAULT_MODEM_PORT;
     if (port < 1 || port > 65_535) {
-      warnings.push(`${where}: modem port ${port} is invalid, used 12345`);
-      port = 12_345;
+      warnings.push(`${where}: modem port ${port} is invalid, used ${DEFAULT_MODEM_PORT}`);
+      port = DEFAULT_MODEM_PORT;
     }
     if (modem !== undefined && modem.mode !== 1 && modem.mode !== 2) {
       warnings.push(`${where}: modem mode ${modem.mode} unknown, treated as client`);
     }
     // Java pairs a server and a client modem over TCP on this port.
     system.remoteLinkConfigurations.set(node.id, {
-      pairIdentifier: `java-modem-port-${port}`,
+      pairIdentifier: modemPair(port),
       latencyMilliseconds: DEFAULT_REMOTE_LINK_LATENCY_MILLISECONDS,
       isEnabled: true,
     });

@@ -18,6 +18,7 @@
 
 import * as Y from 'yjs';
 import {
+  DEFAULT_REMOTE_LINK_LATENCY_MILLISECONDS,
   defaultSwitchConfiguration,
   firewallConfiguration,
   interfaceKey,
@@ -26,7 +27,7 @@ import {
   type NodeKind,
   type TopologyNode,
 } from '@mdg-filius/core';
-import type { ImportedProject } from '@mdg-filius/fls';
+import { DEFAULT_MODEM_PORT, modemPair, type ImportedProject } from '@mdg-filius/fls';
 import { emptyProject, inOrder, nodeEntry, ROOTS } from './projectDoc.js';
 
 /** The kinds of the palette, in Java's order (GUIDesignSidebar.addComponentItemsToSidebar; the cable comes first, a tool). */
@@ -101,7 +102,7 @@ export function newDeviceProject(device: NewDevice): ImportedProject {
       project.firewallConfigurationsByNodeId.set(device.id, firewallConfiguration());
       break;
     case 'remoteLink':
-      project.remoteLinkConfigurations.set(device.id, { pairIdentifier: 'java-modem-port-12345', latencyMilliseconds: 20, isEnabled: true });
+      project.remoteLinkConfigurations.set(device.id, { pairIdentifier: modemPair(DEFAULT_MODEM_PORT), latencyMilliseconds: DEFAULT_REMOTE_LINK_LATENCY_MILLISECONDS, isEnabled: true });
       break;
   }
   return project;

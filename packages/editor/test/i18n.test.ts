@@ -39,11 +39,30 @@ const FROM_JAVA: Readonly<Record<string, string>> = {
   'cable.lan': 'guievents_msg25',
   'cable.wirelessNotPossible': 'guievents_msg26',
   'router.title': 'guicontainer_msg2',
+  'sheet.name': 'jhostkonfiguration_msg1',
+  'sheet.ipAddress': 'jhostkonfiguration_msg3',
+  'sheet.subnetMask': 'jhostkonfiguration_msg4',
+  'sheet.defaultGateway': 'jhostkonfiguration_msg5',
+  'sheet.dnsServer': 'jhostkonfiguration_msg6',
+  'sheet.dhcpClient': 'jhostkonfiguration_msg7',
+  'sheet.macAddress': 'jhostkonfiguration_msg9',
+  'sheet.ipAsName': 'jhostkonfiguration_msg10',
+  'sheet.ipForwarding': 'jhostkonfiguration_msg11',
+  'sheet.macAsName': 'jhostkonfiguration_msg12',
+  'sheet.wireless': 'jhostkonfiguration_msg13',
+  'sheet.cable': 'jhostkonfiguration_msg14',
+  'sheet.chooseNetwork': 'jhostkonfiguration_msg16',
+  'sheet.cloud': 'jswitchkonfiguration_msg3',
+  'sheet.switchSsid': 'jswitchkonfiguration_msg4',
+  'sheet.retention': 'jswitchkonfiguration_msg5',
+  'sheet.port': 'jmodemkonfiguration_msg4',
 };
 
-/** Java's words with an error of Java's mended: the prompt says "Vermittlungsrechnerns" (guicontainer_msg1). */
+/** Java's words, mended: the prompt says "Vermittlungsrechnerns" (guicontainer_msg1). */
 const FROM_JAVA_MENDED: Readonly<Record<string, readonly [string, (java: string) => string]>> = {
   'router.prompt': ['guicontainer_msg1', (java) => java.replace(' \\n ', ' ').replace('Vermittlungsrechnerns', 'Vermittlungsrechners')],
+  // A label above its list, without the colon of Java's label beside it.
+  'sheet.network': ['jhostkonfiguration_msg15', (java) => java.replace(/:$/, '')],
 };
 
 describe('the catalogs', () => {

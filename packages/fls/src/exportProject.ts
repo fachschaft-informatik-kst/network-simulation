@@ -118,7 +118,7 @@ import {
 } from '@mdg-filius/core';
 import { writeFlsArchive } from './archive.js';
 import { EMAIL_CLIENT_FILE, EMAIL_SERVER_FILE, type JavaAddressEntry, type JavaContact, type JavaEmail } from './javaEmail.js';
-import { PROGRAM_OF_CLASS } from './importProject.js';
+import { modemPort, PROGRAM_OF_CLASS } from './importProject.js';
 import type { FlsApplicationClass, FlsDhcpServer, FlsFileTree, FlsFirewall, FlsOwnApplication } from './systemSoftware.js';
 import type { FlsDocumentationItem, FlsInterface, FlsLink, FlsNodeClass } from './topology.js';
 import { writeTopologyXml, type ApplicationToWrite, type NodeToWrite, type SystemToWrite, type TopologyToWrite } from './topologyWriter.js';
@@ -243,15 +243,6 @@ function firstOfEachPair(nodes: readonly TopologyNode[], project: ProjectToExpor
     serving.add(node.id);
   }
   return serving;
-}
-
-const JAVA_MODEM_PAIR = /^java-modem-port-([0-9]{1,5})$/;
-const DEFAULT_MODEM_PORT = 12_345;
-
-function modemPort(pairIdentifier: string | undefined): number {
-  const match = JAVA_MODEM_PAIR.exec(pairIdentifier ?? '');
-  const port = match === null ? DEFAULT_MODEM_PORT : Number(match[1]);
-  return port >= 1 && port <= 65_535 ? port : DEFAULT_MODEM_PORT;
 }
 
 type Warn = (message: string) => void;

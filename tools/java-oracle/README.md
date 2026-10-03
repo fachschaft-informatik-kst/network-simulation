@@ -1095,3 +1095,37 @@ Gemessen (03.10.2026):
   `msg26` (drahtlos nicht möglich), `msg12` (bereits verbunden).
 * Ein Wettlauf im Swing-Thread wirft beim Speichern gelegentlich eine
   Ausnahme; die Datei wird trotzdem vollständig geschrieben.
+
+## Das Geräte-Blatt (F4.5a)
+
+`SheetRun` tippt die Texte aus `packages/doc/test/sheet.cases.txt` in
+Filius' eigene Einstellungsfelder (`JHostKonfiguration`,
+`JSwitchKonfiguration`, `JModemKonfiguration`, per Reflection), ruft wie
+beim Verlassen eines Felds `aenderungenAnnehmen` und hält je Fall fest, ob
+das Feld beim Tippen rot war, was das Gerät danach hält und was das Feld
+dann zeigt (`packages/doc/test/sheet.java.json`). Jeder Fall beginnt mit
+einem neuen Gerät; ein Rechner hat Gateway 192.168.0.254 und DNS
+192.168.0.253, ein Switch die SSID „Start“, damit sichtbar wird, was ein
+Fall stehen lässt. Dazu drei Abläufe der Kästchen.
+
+Gemessen (03.10.2026):
+
+* Markieren (beim Tippen: das Muster auf den Text) und Übernehmen (beim
+  Verlassen: `IP.ipCheck`, dann das Muster auf dessen Ergebnis) sind zwei
+  Urteile, die sich widersprechen. Rot, aber übernommen: „10..0.0.1“,
+  „+10.0.0.1“, „10.0.0.1.“, „١٠.0.0.1“, „-0.0.0.1“ (als 0.0.0.1),
+  „255..255.0.0“, „192.168..1.1“, Haltezeit „-5“ (−5000 ms) und „٣“.
+  Schwarz, aber verworfen: „.0.0.1“, Haltezeit „“ und
+  „99999999999999999999“.
+* Gateway und DNS: Nur Leerzeichen gelten als leer (rot, aber übernommen);
+  ein ungültiger Text lässt den alten Wert stehen.
+* Ein verworfener Text verschwindet ohne Meldung: Das Feld zeigt danach,
+  was das Gerät hält.
+* Name: jeder Text, auch leer und mit Leerzeichen. SSID: druckbares ASCII,
+  mindestens ein Zeichen, Leerzeichen eingeschlossen.
+* Modem: Der Port wird nie markiert und jede `int` übernommen (0, 65536,
+  −1, „080“ als 80); nur Text, der keine Zahl ist, bleibt ohne Wirkung.
+* „MAC-Adresse als Name verwenden“, dann ein anderes Feld übernommen: Der
+  Name wird zur MAC-Adresse und bleibt es nach dem Abschalten (bei der
+  IP-Adresse nicht).
+* „DHCP zur Konfiguration verwenden“ schaltet den eigenen DHCP-Server ab.
