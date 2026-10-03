@@ -78,6 +78,8 @@ export function Editor({ doc }: { readonly doc: Y.Doc }) {
   const [menu, setMenu] = useState<{ readonly target: Selection; readonly at: Point } | null>(null);
   const [routerAt, setRouterAt] = useState<Point | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  // The cable of the card whose tab is open in the sheet (Java's Kabel.setAktiv).
+  const [highlightedLink, setHighlightedLink] = useState<string | null>(null);
 
   // A message goes after a while.
   useEffect(() => {
@@ -203,6 +205,7 @@ export function Editor({ doc }: { readonly doc: Y.Doc }) {
             onMoveEnd={() => manager?.stopCapturing()}
             onCableStart={setCableFrom}
             onCable={onCable}
+            highlightedLink={highlightedLink}
             onMenu={(target, at) => {
               setSelection(target);
               setMenu({ target, at });
@@ -247,7 +250,16 @@ export function Editor({ doc }: { readonly doc: Y.Doc }) {
         </div>
         {/* Java shows the settings of the device that is chosen; closing them lets go of it, as a click beside it does. */}
         {selected === undefined ? null : (
-          <DeviceSheet doc={doc} id={selected.id} label={selected.label} origin={origin} onChanged={() => manager?.stopCapturing()} onMessage={setMessage} onClose={() => setSelection(null)} />
+          <DeviceSheet
+            doc={doc}
+            id={selected.id}
+            label={selected.label}
+            origin={origin}
+            onChanged={() => manager?.stopCapturing()}
+            onMessage={setMessage}
+            onHighlight={setHighlightedLink}
+            onClose={() => setSelection(null)}
+          />
         )}
       </div>
     </div>

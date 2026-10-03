@@ -78,3 +78,41 @@ modem port
 modem port 080
 modem port \u002080
 modem port 80
+router name R1
+router name 
+router ip 10.0.0.1
+router ip 010.000.000.001
+router ip 10..0.0.1
+router ip .0.0.1
+router ip +10.0.0.1
+router ip 256.0.0.1
+router ip  10.0.0.1
+router ip 10.0.0.1 
+router ip 
+router ip 10.0.0.1.
+router mask 255.255.0.0
+router mask 255.0.255.0
+router mask 256.0.0.0
+router mask 255..255.0.0
+router mask 
+router gateway 
+router gateway 10.0.0.254
+router gateway   
+router gateway abc
+router gateway 192.168..0.1
+router gateway 10.0.0.256
+homeRouter name Heim
+homeRouter gateway 
+homeRouter gateway 42.0.0.1
+homeRouter gateway 42.0.0
+homeRouter wanIp 42.1.2.3
+homeRouter wanIp .1.2.3
+homeRouter wanIp 42..1.2
+homeRouter wanIp 042.1.2.3
+homeRouter wanMask 255.255.0.0
+homeRouter wanMask 255.255
+homeRouter lanIp 192.168.1.1
+homeRouter lanIp 192.168.1.256
+homeRouter lanIp  192.168.1.1
+homeRouter lanMask 255.255.255.128
+homeRouter lanMask abc

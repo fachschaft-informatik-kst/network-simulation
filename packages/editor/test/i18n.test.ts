@@ -56,6 +56,16 @@ const FROM_JAVA: Readonly<Record<string, string>> = {
   'sheet.switchSsid': 'jswitchkonfiguration_msg4',
   'sheet.retention': 'jswitchkonfiguration_msg5',
   'sheet.port': 'jmodemkonfiguration_msg4',
+  'sheet.general': 'jvermittlungsrechnerkonfiguration_msg17',
+  'sheet.notConnected': 'jvermittlungsrechnerkonfiguration_msg16',
+  'sheet.rip': 'jvermittlungsrechnerkonfiguration_msg26',
+  'sheet.forwardingTable': 'jvermittlungsrechnerkonfiguration_msg15',
+  'sheet.showAllEntries': 'jvermittlungsrechnerkonfiguration_msg11',
+  'sheet.newEntry': 'jvermittlungsrechnerkonfiguration_msg12',
+  'route.destinationNetwork': 'jweiterleitungstabelle_msg3',
+  'route.subnetMask': 'jweiterleitungstabelle_msg4',
+  'route.gateway': 'jweiterleitungstabelle_msg5',
+  'route.interfaceIPAddress': 'jweiterleitungstabelle_msg6',
 };
 
 /** Java's words, mended: the prompt says "Vermittlungsrechnerns" (guicontainer_msg1). */
@@ -63,6 +73,11 @@ const FROM_JAVA_MENDED: Readonly<Record<string, readonly [string, (java: string)
   'router.prompt': ['guicontainer_msg1', (java) => java.replace(' \\n ', ' ').replace('Vermittlungsrechnerns', 'Vermittlungsrechners')],
   // A label above its list, without the colon of Java's label beside it.
   'sheet.network': ['jhostkonfiguration_msg15', (java) => java.replace(/:$/, '')],
+  // Java writes "Eintrag Löschen".
+  'sheet.deleteEntry': ['jvermittlungsrechnerkonfiguration_msg13', (java) => java.replace('Löschen', 'löschen')],
+  // Java's word, then what it joins or which card.
+  'sheet.connectedTo': ['jvermittlungsrechnerkonfiguration_msg6', (java) => `${java} {device}`],
+  'sheet.nic': ['jvermittlungsrechnerkonfiguration_msg10', (java) => `${java} {number}`],
 };
 
 describe('the catalogs', () => {

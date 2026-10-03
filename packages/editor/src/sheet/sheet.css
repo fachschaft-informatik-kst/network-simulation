@@ -148,3 +148,101 @@
   padding: 0;
   border: none;
 }
+
+/* Java's tabs (JTabbedPane), as chips that wrap in a narrow sheet. */
+.sheet-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+
+.sheet-tabs button,
+.sheet-buttons button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sheet-tabs button[aria-selected='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-on-soft);
+}
+
+.sheet-tabs button:disabled,
+.sheet-buttons button:disabled {
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+  cursor: default;
+}
+
+.sheet-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.sheet-connected,
+.sheet-note {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.route-table-frame {
+  overflow-x: auto;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+}
+
+.route-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-table th,
+.route-table td {
+  padding: 6px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.route-table th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-sunken);
+}
+
+/* Java greys the rows it makes and lets the manual ones be edited. */
+.route-table tbody tr:not([data-manual]):not([data-new]) {
+  color: var(--text-muted);
+}
+
+.route-table tbody tr[data-manual] {
+  cursor: pointer;
+}
+
+.route-table tbody tr[aria-selected='true'] {
+  background: var(--surface-selected);
+}
+
+.route-table td[data-invalid='true'] {
+  color: var(--danger);
+}
+
+/* A manual row is a finger's target. */
+.route-table tbody tr[data-manual] td {
+  padding-top: 13px;
+  padding-bottom: 13px;
+}

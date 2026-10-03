@@ -30,6 +30,8 @@
   --canvas-bg: #ffffff;
   --canvas-cable: rgb(64 64 64);
   --canvas-cable-wireless: rgb(192 192 192);
+  /* Java's active cable (JCablePanel.farbeBlinken): a frame on its way, or the card whose tab is open. */
+  --canvas-cable-active: rgb(0 255 64);
   --canvas-label: #000000;
 }
 
@@ -60,6 +62,7 @@
   --canvas-bg: #e9ecf1;
   --canvas-cable: rgb(64 64 64);
   --canvas-cable-wireless: rgb(150 150 150);
+  --canvas-cable-active: rgb(0 200 50);
   --canvas-label: #000000;
 }
 

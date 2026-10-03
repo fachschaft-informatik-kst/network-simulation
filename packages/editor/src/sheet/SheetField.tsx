@@ -22,16 +22,18 @@ export interface SheetFieldProps {
   /** A name for the browser tests and the label's input mode. */
   readonly name: string;
   readonly inputMode?: 'text' | 'decimal' | 'numeric';
+  /** A field still to be filled (a new row's cell): empty and untouched, it is not marked. */
+  readonly unfilled?: boolean;
 }
 
-export function SheetField({ label, value, rule, onCommit, disabled = false, readOnly = false, name, inputMode = 'text' }: SheetFieldProps) {
+export function SheetField({ label, value, rule, onCommit, disabled = false, readOnly = false, name, inputMode = 'text', unfilled = false }: SheetFieldProps) {
   const t = useTranslate();
   const id = useId();
   // What is typed and not yet taken; null shows the device's value.
   const [draft, setDraft] = useState<string | null>(null);
   const [refused, setRefused] = useState(false);
   const shown = draft ?? value;
-  const marked = !readOnly && 'invalid' in checkField(rule, shown);
+  const marked = !readOnly && !(unfilled && draft === null && shown === '') && 'invalid' in checkField(rule, shown);
 
   const commit = () => {
     if (draft === null || readOnly) return;

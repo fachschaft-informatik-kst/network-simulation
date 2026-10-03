@@ -97,3 +97,6 @@ packages/core/src/runtime/apps/gnutella.ts::welt
 packages/fls/test/classicsJava.test.ts::gmx
 # Rechner, Vermittlungsrechner …: Java FILIUS' device classes, by which the browser test reads the bounds a file saved.
 packages/editor/browser/canvas.spec.ts::rechner
+# "Eintrag Löschen": Java FILIUS' button text (jvermittlungsrechnerkonfiguration_msg13), quoted where the test mends its capital L.
+packages/editor/test/i18n.test.ts::eintrag
+packages/editor/test/i18n.test.ts::loeschen
