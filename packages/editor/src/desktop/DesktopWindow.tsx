@@ -24,6 +24,7 @@ import { useLanguage, useTranslate } from '../i18n/i18n.js';
 import type { Simulation } from '../simulation/useSimulation.js';
 import { ProgramFrame } from './ProgramFrame.js';
 import { desktopPrograms, INSTALLATION_ICON, JAVA_PROGRAMS, type DesktopProgram } from './programs.js';
+import { InstallationPanel } from './InstallationPanel.js';
 import { TerminalPanel } from './TerminalPanel.js';
 import './desktop.css';
 
@@ -39,13 +40,18 @@ export interface DesktopWindowProps {
   readonly y: number;
   /** Its place in the stack of desktops. */
   readonly z: number;
-  /** The program whose window is open on it, kept by the editor over a return to the design (Java's desktop keeps it). */
-  readonly program: DesktopProgram | null;
-  readonly onProgram: (program: DesktopProgram | null) => void;
+  /** The window open on it — a program's or the installation's —, kept by the editor over a return to the design (Java's desktop keeps it). */
+  readonly program: DesktopWindowName | null;
+  readonly onProgram: (program: DesktopWindowName | null) => void;
+  /** The person's origin, for what the installation changes in the document. */
+  readonly origin: object;
   readonly onMove: (x: number, y: number) => void;
   readonly onFront: () => void;
   readonly onClose: () => void;
 }
+
+/** What can be open on a desktop: a program's window or the software installation. */
+export type DesktopWindowName = DesktopProgram | 'installation';
 
 /** The programs whose windows are built so far. */
 const WITH_WINDOW: ReadonlySet<DesktopProgram> = new Set(['commandPrompt']);
@@ -62,7 +68,7 @@ function useDesktopView(doc: Y.Doc, id: string) {
   return view;
 }
 
-export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: open, onProgram: setOpen, onMove, onFront, onClose }: DesktopWindowProps) {
+export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: open, onProgram: setOpen, origin, onMove, onFront, onClose }: DesktopWindowProps) {
   const t = useTranslate();
   const language = useLanguage();
   const view = useDesktopView(doc, id);
@@ -75,7 +81,7 @@ export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: o
   if (view === undefined) return null;
   const programs = desktopPrograms(view.programs, language);
   // A program removed while its window was open: the desktop shows.
-  const shown = open !== null && programs.includes(open) ? open : null;
+  const shown = open === 'installation' || (open !== null && programs.includes(open)) ? open : null;
   const address = settings?.ipAddress ?? '';
   const title = view.addressAsName ? view.label : `${view.label} - ${address}`;
 
@@ -114,8 +120,7 @@ export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: o
       <div className="desktop-screen" style={{ backgroundImage: `url(${background})` }}>
         <ul className="desktop-icons">
           <li>
-            {/* The installation's window comes with F4.6c. */}
-            <button type="button" className="desktop-icon" aria-disabled="true" title={t('desktop.installation')}>
+            <button type="button" className="desktop-icon" data-program="installation" title={t('desktop.installation')} onClick={() => setOpen('installation')}>
               <img src={INSTALLATION_ICON} alt="" />
               <span>{t('desktop.installation')}</span>
             </button>
@@ -136,7 +141,11 @@ export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: o
             </li>
           ))}
         </ul>
-        {shown === null ? null : (
+        {shown === 'installation' ? (
+          <ProgramFrame icon={INSTALLATION_ICON} title={t('desktop.installation')} program="installation">
+            <InstallationPanel doc={doc} node={id} installed={view.programs} origin={origin} onDone={home} />
+          </ProgramFrame>
+        ) : shown === null ? null : (
           <ProgramFrame icon={JAVA_PROGRAMS[shown].icon} title={t(`program.${shown}`)} program={shown}>
             {shown === 'commandPrompt' ? <TerminalPanel node={id} simulation={simulation} onExit={home} /> : null}
           </ProgramFrame>

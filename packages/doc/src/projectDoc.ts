@@ -98,7 +98,7 @@ function ownApplications(text: string): FlsOwnApplication[] {
   ) as FlsOwnApplication[];
 }
 
-function fileEntry(order: number, content: VirtualFileContent): Y.Map<unknown> {
+export function fileEntry(order: number, content: VirtualFileContent): Y.Map<unknown> {
   const entry = new Y.Map<unknown>();
   entry.set('order', order);
   entry.set('kind', content.kind);

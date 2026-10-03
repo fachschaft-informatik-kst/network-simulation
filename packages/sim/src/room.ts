@@ -17,10 +17,26 @@
 // the next start goes on at the time it stopped, so that the capture's times
 // keep rising (plan §6.2). So do the command lines' windows, as Java's do
 // (TerminalWindow).
+//
+// While the simulation runs, the document's programs are watched: a program
+// installed or removed on the desktop (Java's software installation) is
+// installed or removed in the running engine at once, as Java starts or ends
+// it; any other change comes in at the next start.
 
 import * as Y from 'yjs';
-import { DEFAULT_SPEED_PERCENT, NetworkRuntimeEngine, captureRows, interfaceKey, stableGeneratedMacAddress, type CapturedFrame, type CaptureRow, type Id, type LogLine } from '@mdg-filius/core';
-import { docSnapshot } from '@mdg-filius/doc';
+import {
+  DEFAULT_SPEED_PERCENT,
+  NetworkRuntimeEngine,
+  captureRows,
+  interfaceKey,
+  stableGeneratedMacAddress,
+  type CapturedFrame,
+  type CaptureRow,
+  type Id,
+  type InstallableProgram,
+  type LogLine,
+} from '@mdg-filius/core';
+import { docSnapshot, installedSoftware, ROOTS } from '@mdg-filius/doc';
 import {
   parseClientMessage,
   SIM_PROTOCOL_VERSION,
@@ -77,12 +93,61 @@ export class SimulationRoom {
   private lastActivity: string[] = [];
   /** Each computer's command line window, kept over stops. */
   private readonly terminalWindows = new Map<Id, TerminalWindow>();
+  /** Each computer's programs as the running engine has them. */
+  private software = new Map<Id, readonly InstallableProgram[]>();
 
   constructor(
     private readonly doc: Y.Doc,
     private readonly options: RoomOptions,
   ) {
     this.engine = new NetworkRuntimeEngine(options.seed(), undefined, { wallClock: options.now });
+    doc.on('update', () => {
+      if (this.mode === 'simulation') this.guarded(() => this.syncSoftware());
+    });
+  }
+
+  /** The computers' programs in the document. */
+  private documentSoftware(): Map<Id, readonly InstallableProgram[]> {
+    const software = new Map<Id, readonly InstallableProgram[]>();
+    for (const id of this.doc.getMap(ROOTS.nodes).keys()) {
+      const programs = installedSoftware(this.doc, id);
+      if (programs !== undefined) software.set(id, programs);
+    }
+    return software;
+  }
+
+  /** Installs and removes in the running engine what the document's programs changed (Java's software installation). */
+  private syncSoftware(): void {
+    const now = this.documentSoftware();
+    const changes: { readonly node: Id; readonly installed: readonly InstallableProgram[]; readonly removed: readonly InstallableProgram[] }[] = [];
+    for (const [node, programs] of now) {
+      const before = this.software.get(node);
+      // A computer added since the start comes in at the next start.
+      if (before === undefined) continue;
+      const installed = programs.filter((program) => !before.includes(program));
+      const removed = before.filter((program) => !programs.includes(program));
+      if (installed.length > 0 || removed.length > 0) changes.push({ node, installed, removed });
+    }
+    if (changes.length === 0) return;
+    const source = docSnapshot(this.doc);
+    for (const { node, installed, removed } of changes) {
+      for (const program of removed) this.engine.removeProgram(node, program);
+      for (const program of installed) this.engine.installProgram(node, program, source);
+      this.software.set(node, now.get(node)!);
+    }
+    this.syncTerminalWindows();
+    this.flush([...this.clients.values()], false);
+  }
+
+  /** A window for each command line the engine runs, the same over stops (TerminalWindow). */
+  private syncTerminalWindows(): void {
+    for (const node of this.engine.state.topologySnapshot.nodes) {
+      const terminal = this.engine.terminal(node.id);
+      if (terminal === undefined) continue;
+      const window = this.terminalWindows.get(node.id);
+      if (window === undefined) this.terminalWindows.set(node.id, new TerminalWindow(terminal));
+      else window.attach(terminal);
+    }
   }
 
   /** A new client; it gets the room's state at once. */
@@ -168,13 +233,8 @@ export class SimulationRoom {
     this.engine.setSimulationSpeed(this.speed);
     if (!this.guarded(() => this.engine.handle({ type: 'start', snapshot, seed: this.options.seed(), initialTimeMilliseconds: this.engine.state.currentTimeMilliseconds }))) return;
     this.linkOfPort = new Map(snapshot.links.flatMap((link) => [[link.sourcePortId, link.id] as const, [link.targetPortId, link.id] as const]));
-    for (const node of snapshot.nodes) {
-      const terminal = this.engine.terminal(node.id);
-      if (terminal === undefined) continue;
-      const window = this.terminalWindows.get(node.id);
-      if (window === undefined) this.terminalWindows.set(node.id, new TerminalWindow(terminal));
-      else window.attach(terminal);
-    }
+    this.software = this.documentSoftware();
+    this.syncTerminalWindows();
     this.mode = 'simulation';
     this.lastWall = this.options.now();
     this.broadcast(this.state());

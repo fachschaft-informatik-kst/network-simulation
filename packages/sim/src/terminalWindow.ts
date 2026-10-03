@@ -32,6 +32,7 @@ export class TerminalWindow {
 
   /** The program of a start: the first time the window shows its start screen, later it goes on in the working directory it had. */
   attach(terminal: Terminal): void {
+    if (this.terminal === terminal) return;
     this.terminal = terminal;
     this.seen = 0;
     terminal.continueIn(this.directory);

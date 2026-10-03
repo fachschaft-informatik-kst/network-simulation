@@ -8,3 +8,4 @@ export * from './sheet.js';
 export * from './snapshot.js';
 export * from './values.js';
 export * from './view.js';
+export * from './software.js';

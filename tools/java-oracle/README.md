@@ -1265,3 +1265,30 @@ Gemessen (03.10.2026):
   Javas Terminal setzt den Ordner nur bei der Installation
   (`setSystemSoftware`), und das Fenster ist dasselbe Objekt.
 
+### Software-Installation (F4.6c)
+
+`InstallRun` installiert jedes Programm aus Javas Liste, wie
+`GUIInstallationsDialog.aenderungenSpeichern` es tut
+(`installAndStartAppIfAvailable`), auf einem eigenen neuen Rechner, alle auf
+einem („Alle“), jedes einmal mit anschließendem `entferneSoftware`
+(„Entfernt-…“), dazu einen DNS-Server mit Eintrag und einen E-Mail-Server
+mit Konto, die entfernt und neu installiert werden („Wieder-…“); Java
+speichert das als Projekt (`packages/doc/test/fixtures/installed-programs.fls`).
+
+Gemessen (03.10.2026):
+
+* Ein neues Programm ist aus (kein Server läuft); die Firewall eines
+  Rechners dagegen ist sofort aktiv (verwerfen, UDP filtern).
+* Es legt an, was fehlt: der Webserver `/webserver` mit Javas Startseite in
+  der Sprache, in der FILIUS läuft, und `splashscreen-mini.png` (nur, wenn
+  noch keine `index.html` da ist), Gnutella `/peer2peer`, der E-Mail-Server
+  `/mailserver/konten.txt` (leer), der DNS-Server `/dns/hosts` (leer).
+* Entfernt, verschwinden Programm und Einstellungen; die Dateien bleiben.
+  Neu installiert, liest der DNS-Server seine Einträge aus `/dns/hosts`, der
+  E-Mail-Server seine Konten aus `konten.txt`.
+* Gnutellas Teilnehmerzahl würfelt der Konstruktor (3 bis 5); die Datei
+  verweist darauf mit `idref` auf irgendeine frühere gleiche Zahl — hier den
+  Rückgabewert von `iconTextGap` (4) oder einer Thread-Priorität (5).
+  Darum misst `GetterDefaults` jetzt auch `#priority` der gespeicherten
+  Thread-Klassen (alle 5), die vorher unaufgelöst als 0 gelesen wurden.
+

@@ -19,8 +19,7 @@ import { ContextMenu, type MenuItem } from './design/ContextMenu.js';
 import { Palette, type PaletteKind } from './design/Palette.js';
 import { RouterDialog } from './design/RouterDialog.js';
 import { DeviceSheet } from './sheet/DeviceSheet.js';
-import { DesktopWindow } from './desktop/DesktopWindow.js';
-import type { DesktopProgram } from './desktop/programs.js';
+import { DesktopWindow, type DesktopWindowName } from './desktop/DesktopWindow.js';
 import { useTranslate } from './i18n/i18n.js';
 import { ModeBar } from './simulation/ModeBar.js';
 import { useSimulation, type SimHostFactory } from './simulation/useSimulation.js';
@@ -80,7 +79,7 @@ interface OpenDesktop {
   readonly x: number;
   readonly y: number;
   readonly z: number;
-  readonly program: DesktopProgram | null;
+  readonly program: DesktopWindowName | null;
 }
 
 /** Brings a desktop to the top by its stacking, not its place in the page: moved in the page, it would lose the press on it. */
@@ -310,6 +309,7 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
                   y={desktop.y}
                   z={desktop.z}
                   program={desktop.program}
+                  origin={origin}
                   onProgram={(program) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, program } : each)))}
                   onMove={(x, y) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, x, y } : each)))}
                   onFront={() => setDesktops((open) => toFront(open, desktop.id))}

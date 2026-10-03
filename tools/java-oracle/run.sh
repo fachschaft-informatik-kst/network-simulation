@@ -21,7 +21,7 @@ if [ ! -f "$upstream/target/filius.jar" ]; then
 fi
 classpath="$upstream/target/filius.jar:$upstream/target/lib/*"
 mkdir -p "$here/.build"
-javac -encoding UTF-8 -d "$here/.build" -cp "$classpath" "$here/src/FlsOracle.java" "$here/src/GetterDefaults.java" "$here/src/IpCheckCases.java" "$here/src/DnsHostsCases.java" "$here/src/EmailFileCases.java" "$here/src/BeansDump.java" "$here/src/Base64Cases.java" "$here/src/ScenarioNetwork.java" "$here/src/DhcpRun.java" "$here/src/TcpRun.java" "$here/src/DnsRun.java" "$here/src/ArpRun.java" "$here/src/RipRun.java" "$here/src/NatRun.java" "$here/src/WlanRun.java" "$here/src/ExampleRun.java" "$here/src/EchoRun.java" "$here/src/WebRun.java" "$here/src/RouterWebRun.java" "$here/src/KonfigCases.java" "$here/src/EmailRun.java" "$here/src/MailCases.java" "$here/src/EmailClientRun.java" "$here/src/TerminalCases.java" "$here/src/TerminalRun.java" "$here/src/FileCases.java" "$here/src/GnutellaRun.java" "$here/src/NewDeviceRun.java" "$here/src/SheetRun.java" "$here/src/TerminalWindowRun.java"
+javac -encoding UTF-8 -d "$here/.build" -cp "$classpath" "$here/src/FlsOracle.java" "$here/src/GetterDefaults.java" "$here/src/IpCheckCases.java" "$here/src/DnsHostsCases.java" "$here/src/EmailFileCases.java" "$here/src/BeansDump.java" "$here/src/Base64Cases.java" "$here/src/ScenarioNetwork.java" "$here/src/DhcpRun.java" "$here/src/TcpRun.java" "$here/src/DnsRun.java" "$here/src/ArpRun.java" "$here/src/RipRun.java" "$here/src/NatRun.java" "$here/src/WlanRun.java" "$here/src/ExampleRun.java" "$here/src/EchoRun.java" "$here/src/WebRun.java" "$here/src/RouterWebRun.java" "$here/src/KonfigCases.java" "$here/src/EmailRun.java" "$here/src/MailCases.java" "$here/src/EmailClientRun.java" "$here/src/TerminalCases.java" "$here/src/TerminalRun.java" "$here/src/FileCases.java" "$here/src/GnutellaRun.java" "$here/src/NewDeviceRun.java" "$here/src/SheetRun.java" "$here/src/TerminalWindowRun.java" "$here/src/InstallRun.java"
 # FILIUS writes its settings below $HOME; keep them out of the real one.
 mkdir -p "$here/.build/home"
 # Removed first: a crashed run must not leave the previous result standing.
@@ -57,6 +57,21 @@ HOME="$here/.build/home" xvfb-run -a java -cp "$classpath:$here/.build" GetterDe
     filius.software.www.WebServer#aktiv \
     filius.software.www.WebServer#useVHost \
     filius.software.dateiaustausch.PeerToPeerAnwendung#maxTeilnehmerZahl \
+    filius.software.dhcp.DHCPServer#priority \
+    filius.software.rip.RIPServer#priority \
+    filius.software.lokal.Terminal#priority \
+    filius.software.lokal.ImageViewer#priority \
+    filius.software.lokal.FileExplorer#priority \
+    filius.software.dns.DNSServer#priority \
+    filius.software.email.EmailAnwendung#priority \
+    filius.software.email.EmailServer#priority \
+    filius.software.clientserver.ServerBaustein#priority \
+    filius.software.clientserver.ClientBaustein#priority \
+    filius.software.firewall.Firewall#priority \
+    filius.software.dateiaustausch.PeerToPeerAnwendung#priority \
+    filius.software.lokal.TextEditor#priority \
+    filius.software.www.WebServer#priority \
+    filius.software.www.WebBrowser#priority \
     2>&1 | grep -v 'logback\|^$' || true
 test -s "$defaults"
 
@@ -326,6 +341,14 @@ done
 output="$root/packages/doc/test/fixtures/new-devices.fls"
 rm -f "$output"
 HOME="$here/.build/home" xvfb-run -a java -cp "$classpath:$here/.build" NewDeviceRun "$output" 2>&1 | grep -v 'logback\|^$' || true
+test -s "$output"
+
+# FILIUS' programs as its software installation installs and removes them
+# (InstallRun), saved as Java saves a project: the editor's installation
+# (packages/doc/test/install.test.ts).
+output="$root/packages/doc/test/fixtures/installed-programs.fls"
+rm -f "$output"
+HOME="$here/.build/home" xvfb-run -a java -Duser.language=de -Duser.country=DE -cp "$classpath:$here/.build" InstallRun "$output" 2>&1 | grep -v 'logback\|^$\|INFO' || true
 test -s "$output"
 
 # Text typed into FILIUS' settings panels of a host, a switch and a modem and

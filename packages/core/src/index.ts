@@ -19,6 +19,7 @@ export * from './runtime/capture.js';
 export * from './runtime/captureRows.js';
 export * from './runtime/threads.js';
 export * from './runtime/apps/program.js';
+export * from './runtime/apps/installation.js';
 export * from './runtime/apps/server.js';
 export * from './runtime/apps/echo.js';
 export * from './runtime/apps/web.js';

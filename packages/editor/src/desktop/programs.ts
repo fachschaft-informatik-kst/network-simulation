@@ -5,6 +5,7 @@
 // set up in the device sheet, as in Java.
 
 import type { InstallableProgram } from '@mdg-filius/core';
+import { SOFTWARE_ORDER } from '@mdg-filius/doc';
 import type { Language } from '../i18n/i18n.js';
 import browser from '../assets/desktop/icon_browser.png';
 import simpleClient from '../assets/desktop/icon_clientbaustein.png';
@@ -43,11 +44,8 @@ export const JAVA_PROGRAMS: Readonly<Record<DesktopProgram, { readonly javaClass
 /** The software installation's icon, always first on the desktop (GUIDesktopPanel.initInstaller). */
 export const INSTALLATION_ICON = installation;
 
-/** The order of Java's list in each language. */
-export const DESKTOP_ORDER: Readonly<Record<Language, readonly DesktopProgram[]>> = {
-  de: ['commandPrompt', 'imageViewer', 'fileExplorer', 'dnsServer', 'emailClient', 'emailServer', 'echoServer', 'simpleClient', 'firewall', 'gnutella', 'textEditor', 'webServer', 'webBrowser'],
-  en: ['commandPrompt', 'dnsServer', 'echoServer', 'emailServer', 'emailClient', 'fileExplorer', 'firewall', 'simpleClient', 'gnutella', 'imageViewer', 'textEditor', 'webBrowser', 'webServer'],
-};
+/** The order of Java's list in each language (the installation's too). */
+export const DESKTOP_ORDER: Readonly<Record<Language, readonly DesktopProgram[]>> = SOFTWARE_ORDER;
 
 /** A computer's programs as its desktop shows them, in the language's order. */
 export function desktopPrograms(installed: readonly InstallableProgram[], language: Language): DesktopProgram[] {

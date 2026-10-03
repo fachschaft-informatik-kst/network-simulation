@@ -257,6 +257,25 @@ test.describe('on a phone', () => {
     await window.locator('input[name="terminalInput"]').press('Enter');
     await expect(window.locator('.terminal-text')).toContainText('IP Adresse . . . : 141.99.1.10');
   });
+
+  test('offers the installation’s programs as targets for a finger', async ({ page }) => {
+    await openEditor(page, server.base, 'internetwork_komplett.fls');
+    await simulationButton(page).tap();
+    await expect(page.locator('svg.filius-canvas')).toHaveAttribute('data-mode', 'simulation');
+    await page.getByRole('button', { name: 'Alles zeigen' }).tap();
+    const id = await deviceNamed(page, 'Notebook 1.10');
+    const at = await onDevice(page, id);
+    await page.touchscreen.tap(at.x, at.y);
+    await desktop(page, id).locator('[data-program="installation"]').tap();
+    const panel = desktop(page, id).locator('[data-program-window="installation"]');
+    const first = (await panel.locator('[data-list="available"] [role="option"]').first().boundingBox())!;
+    expect(first.height).toBeGreaterThanOrEqual(44);
+    const arrow = (await panel.getByRole('button', { name: 'Installieren' }).boundingBox())!;
+    expect(arrow.height).toBeGreaterThanOrEqual(44);
+    await panel.locator('[data-list="available"] [role="option"]').first().tap();
+    await panel.getByRole('button', { name: 'Installieren' }).tap();
+    await expect(panel.locator('[data-list="installed"] [role="option"]')).toHaveText(['Befehlszeile', 'Bildbetrachter', 'Webbrowser']);
+  });
 });
 
 /** Opens a computer's command line on its desktop. */
@@ -341,6 +360,61 @@ test('keeps the command line over leaving it, over a return to the design, and e
   await input.press('Enter');
   await expect(text).toContainText('\n/> exit\n\n/> ls\n');
   await expect(window).toBeVisible();
+});
+
+test("installs and removes programs as Java's installation does, and a program installed runs at once", async ({ page }) => {
+  await openEditor(page, server.base, 'internetwork_komplett.fls');
+  const id = await deviceNamed(page, 'Rechner 3.10');
+  expect((await desktopOf(page, id))!.programs).toEqual([]);
+  await start(page);
+  await tap(page, id);
+  const window = desktop(page, id);
+  await window.locator('[data-program="installation"]').click();
+  const panel = window.locator('[data-program-window="installation"]');
+  await expect(panel.getByRole('heading')).toHaveText('Software-Installation');
+  const installed = panel.locator('[data-list="installed"] [role="option"]');
+  const available = panel.locator('[data-list="available"] [role="option"]');
+  await expect(installed).toHaveCount(0);
+  await expect(available).toHaveText(['Befehlszeile', 'Bildbetrachter', 'Datei-Explorer', 'DNS-Server', 'E-Mail-Programm', 'E-Mail-Server', 'Echo-Server', 'Einfacher Client', 'Firewall', 'Gnutella', 'Text-Editor', 'Webserver', 'Webbrowser']);
+  // Chosen with a tap each, moved over with the arrow; the list keeps Java's order.
+  await available.filter({ hasText: 'Webserver' }).click();
+  await available.filter({ hasText: 'Befehlszeile' }).click();
+  await expect(available.filter({ hasText: 'Webserver' })).toHaveAttribute('aria-selected', 'true');
+  // A second tap lets a program go again.
+  await available.filter({ hasText: 'Gnutella' }).click();
+  await available.filter({ hasText: 'Gnutella' }).click();
+  await expect(available.filter({ hasText: 'Gnutella' })).toHaveAttribute('aria-selected', 'false');
+  await panel.getByRole('button', { name: 'Installieren' }).click();
+  await expect(installed).toHaveText(['Befehlszeile', 'Webserver']);
+  // Nothing changes before "apply changes".
+  expect((await desktopOf(page, id))!.programs).toEqual([]);
+  await panel.getByRole('button', { name: 'Änderungen annehmen' }).click();
+  await expect(panel).toHaveCount(0);
+  await expect(window.locator('.desktop-icon span')).toHaveText(['Software-Installation', 'Befehlszeile', 'Webserver']);
+  expect([...(await desktopOf(page, id))!.programs].sort()).toEqual(['commandPrompt', 'webServer']);
+
+  // The command line runs at once, and sees the web server's files.
+  await window.locator('[data-program="commandPrompt"]').click();
+  const input = window.locator('input[name="terminalInput"]');
+  await input.fill('ls /webserver');
+  await input.press('Enter');
+  await expect(window.locator('.terminal-text')).toContainText('index.html');
+  await window.getByRole('button', { name: 'Startbildschirm' }).click();
+
+  // A double click moves a program back; applied, it is gone.
+  await window.locator('[data-program="installation"]').click();
+  await installed.filter({ hasText: 'Webserver' }).dblclick();
+  await expect(installed).toHaveText(['Befehlszeile']);
+  await panel.getByRole('button', { name: 'Änderungen annehmen' }).click();
+  await expect(window.locator('.desktop-icon span')).toHaveText(['Software-Installation', 'Befehlszeile']);
+  expect((await desktopOf(page, id))!.programs).toEqual(['commandPrompt']);
+  // Taken on and given back before applying: nothing happens.
+  await window.locator('[data-program="installation"]').click();
+  await available.filter({ hasText: 'Gnutella' }).dblclick();
+  await installed.filter({ hasText: 'Gnutella' }).click();
+  await panel.getByRole('button', { name: 'Entfernen' }).click();
+  await panel.getByRole('button', { name: 'Änderungen annehmen' }).click();
+  expect((await desktopOf(page, id))!.programs).toEqual(['commandPrompt']);
 });
 
 test('says so when the simulation fails, and goes back to the design', async ({ page }) => {

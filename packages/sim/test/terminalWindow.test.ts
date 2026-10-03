@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import * as Y from 'yjs';
-import { addDevice, emptyProject, ROOTS, writeProject } from '@mdg-filius/doc';
+import { addDevice, emptyProject, ROOTS, setSoftware, writeProject } from '@mdg-filius/doc';
 import { historyLine, historyStep, terminalScreen, type HostMessage, type TerminalLine } from '@mdg-filius/protocol';
 import { SimulationRoom, TICK_MILLISECONDS } from '../src/index.js';
 
@@ -214,3 +214,46 @@ describe("the window's history", () => {
     expect([historyLine(['a', 'b'], -1), historyLine(['a', 'b'], 0), historyLine(['a', 'b'], 1)]).toEqual(['', 'b', 'a']);
   });
 });
+
+describe('the software installation while the simulation runs', () => {
+  it("installs a program at once, as Java starts it: a command line to type into, a web server's files", () => {
+    const { doc, send, run, read, got } = setUp([]);
+    send({ kind: 'sub', topics: ['app:pc/terminal'] });
+    send({ kind: 'start' });
+    run(TICK_MILLISECONDS);
+    expect(read()).toEqual([]);
+    setSoftware(doc, 'pc', { install: ['commandPrompt', 'webServer'], remove: [] }, 'de', 'me');
+    run(TICK_MILLISECONDS);
+    expect(terminalScreen(read()).text).toContain("Verwende den Befehl 'help'");
+    send({ kind: 'input', node: 'pc', app: 'terminal', action: 'enter', args: { line: 'ls /webserver' }, reqId: 'a' });
+    run(400);
+    expect(terminalScreen(read()).text).toMatch(/index\.html[\s\S]*splashscreen-mini\.png/);
+    expect(got.filter((message) => message.kind === 'error')).toEqual([]);
+
+    // Removed: the window stays with its text, and takes no line.
+    setSoftware(doc, 'pc', { install: [], remove: ['commandPrompt'] }, 'de', 'me');
+    const shown = terminalScreen(read()).text;
+    send({ kind: 'input', node: 'pc', app: 'terminal', action: 'enter', args: { line: 'pwd' }, reqId: 'b' });
+    expect(got.filter((message) => message.kind === 'error')).toEqual([{ v: 1, kind: 'error', code: 'unknownApp', reqId: 'b' }]);
+    expect(terminalScreen(read()).text).toBe(shown);
+    // Installed again, it goes on in the same window.
+    setSoftware(doc, 'pc', { install: ['commandPrompt'], remove: [] }, 'de', 'me');
+    send({ kind: 'input', node: 'pc', app: 'terminal', action: 'enter', args: { line: 'pwd' }, reqId: 'c' });
+    run(400);
+    expect(terminalScreen(read()).text.startsWith(shown)).toBe(true);
+    expect(terminalScreen(read()).text.slice(shown.length)).toBe('\n/> pwd\n/');
+  });
+
+  it('leaves the running engine alone in the design, and starts with the programs then', () => {
+    const { doc, send, run, read } = setUp([]);
+    send({ kind: 'sub', topics: ['app:pc/terminal'] });
+    send({ kind: 'start' });
+    send({ kind: 'stop' });
+    setSoftware(doc, 'pc', { install: ['commandPrompt'], remove: [] }, 'de', 'me');
+    expect(read()).toEqual([]);
+    send({ kind: 'start' });
+    run(TICK_MILLISECONDS);
+    expect(terminalScreen(read()).text).toContain("Verwende den Befehl 'help'");
+  });
+});
+

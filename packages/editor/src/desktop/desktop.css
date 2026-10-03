@@ -295,3 +295,87 @@
   font: 14px ui-monospace, Menlo, Consolas, monospace;
   cursor: pointer;
 }
+
+/* The software installation (GUIInstallationsDialog): two lists of 170
+ * pixels in Java, the arrows between them, "apply changes" below. */
+.installation {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #eeeeee;
+  color: #000000;
+  font: 13px Dialog, sans-serif;
+}
+
+.installation-lists {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.installation-column {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.installation-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #a0a0a0;
+}
+
+.installation-list li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.installation-list li[aria-selected='true'] {
+  background: rgb(184 207 229);
+}
+
+.installation-list li:focus-visible {
+  outline: 2px solid rgb(99 130 191);
+  outline-offset: -2px;
+}
+
+.installation-arrows {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.installation-arrows button,
+.installation-apply {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #a0a0a0;
+  border-radius: 6px;
+  background: #f8f8f8;
+  color: #000000;
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.installation-apply {
+  padding: 0 16px;
+  flex: none;
+}
