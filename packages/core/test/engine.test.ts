@@ -2189,6 +2189,20 @@ describe('RIP', () => {
     expect(engine.sendIPv4Packet(routerAId, packet)).toEqual({ type: 'icmpError', packetIdentity: packet.identity, nodeId: routerAId, kind: 'destinationNetworkUnreachable' });
   });
 
+  it('keeps the route it learned first when another router tells one as long', () => {
+    // Java keeps whichever its threads handle first (classicsJava.test.ts, equalRipTies); the engine the first it hears.
+    const engine = ripTopology();
+    fromB(engine, '10.0.0.3\n10.0.0.3\n16\n75000\n203.0.113.0 255.255.255.0 1');
+    const expires = route(engine, routerAId, '203.0.113.0')!.expiresAtMilliseconds;
+    engine.handle({ type: 'advance', toMilliseconds: engine.state.currentTimeMilliseconds + 5_000 });
+    fromB(engine, '10.0.0.2\n10.0.0.2\n16\n75000\n203.0.113.0 255.255.255.0 1');
+    // Nor does that one keep it alive.
+    expect(route(engine, routerAId, '203.0.113.0')).toMatchObject({ metric: 2, nextHop: '10.0.0.3', expiresAtMilliseconds: expires });
+    // A shorter one replaces it.
+    fromB(engine, '10.0.0.2\n10.0.0.2\n16\n75000\n203.0.113.0 255.255.255.0 0');
+    expect(route(engine, routerAId, '203.0.113.0')).toMatchObject({ metric: 1, nextHop: '10.0.0.2' });
+  });
+
   it('forwards along the fewest hops, then the longest mask, and not along 16 hops', () => {
     const engine = ripTopology();
     // The /24 through a router at 10.0.0.3, which is not there.

@@ -542,6 +542,7 @@ describe('the command line on the network beyond the stories', () => {
           return [router(number), [...back, ...on]];
         }),
       ),
+      steps: [],
     };
     const engine = watchedEngine(chain, withSnapshot(snapshotOf(chain), { language: 'de', terminalNodeIds: new Set([client]) })).engine;
     engine.terminal(client)!.enter(`traceroute 10.${ROUTERS + 1}.0.10`);
@@ -563,7 +564,7 @@ describe('the command line on the network beyond the stories', () => {
     const scenario = JSON.parse(readFileSync(join(scenarioDirectory, 'terminal-net.scenario.json'), 'utf8')) as Scenario;
     // The first frame comes about 110 ms after 3 s: at a time of day with two digits of milliseconds (Java pads to three).
     const base = new Date(2026, 9, 2, 10, 37, 6, 900).getTime();
-    const engine = new NetworkRuntimeEngine(scenario.seed, undefined, { wallClock: () => base + engine.state.currentTimeMilliseconds });
+    const engine: NetworkRuntimeEngine = new NetworkRuntimeEngine(scenario.seed, undefined, { wallClock: () => base + engine.state.currentTimeMilliseconds });
     engine.handle({
       type: 'start',
       snapshot: withSnapshot(snapshotOf(scenario), { language: 'de', terminalNodeIds: new Set(HOSTS) }),

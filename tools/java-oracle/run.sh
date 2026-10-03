@@ -322,9 +322,12 @@ for run in pingLan:8000 pingRouted:13000 pingNobody:49000 pingUnreachable:45000 
 done
 
 # FILIUS' own examples as Java FILIUS runs them, opened and started as FILIUS
-# does (ExampleRun): the acceptance of F2 (packages/fls/test/examplesJava.test.ts).
+# does (ExampleRun): the acceptance of F2 (packages/fls/test/examplesJava.test.ts)
+# and the classics of F3 (web, email, gnutella; packages/fls/test/classicsJava.test.ts).
 for run in internetwork_komplett:routing:12000 einfaches_rechnernetz_komplett:dhcp:20000 dns_server:dns:12000 \
-           nat_with_mapped_port:nat:15000 Internet_Komplett_mit_eMail_Webserver_Intranet_Portforwarding_Firewall_DHCP_DE:firewall:16000; do
+           nat_with_mapped_port:nat:15000 Internet_Komplett_mit_eMail_Webserver_Intranet_Portforwarding_Firewall_DHCP_DE:firewall:16000 \
+           internetwork_komplett:web:12000 Internet_Komplett_mit_eMail_Webserver_Intranet_Portforwarding_Firewall_DHCP_DE:email:40000 \
+           zwei_rechnernetze_komplett:gnutella:26000; do
     file="${run%%:*}"; rest="${run#*:}"; story="${rest%%:*}"
     output="$root/packages/fls/test/examples/$story.java.json"
     rm -f "$output"

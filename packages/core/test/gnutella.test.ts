@@ -131,7 +131,7 @@ describe('the Gnutella program in the engine', () => {
     ping(engine, '5//0x00//0//8//0//192.168.0.20');
     engine.gnutella(ECHO)!.reset();
     expect(engine.gnutella(ECHO)!.peers).toEqual([]);
-    expect(engine.gnutella(ECHO)!.log.all.map((line) => line.peers)).toEqual([['192.168.0.20'], []]);
+    expect(engine.gnutella(ECHO)!.log.all.flatMap((line) => (line.kind === 'peers' ? [line.peers] : []))).toEqual([['192.168.0.20'], []]);
   });
 
   it('closes a connection whose text has no packet head, and leaves a packet of another kind (Java: its worker throws on the one)', () => {

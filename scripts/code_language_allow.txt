@@ -93,3 +93,5 @@ packages/core/test/filePrograms.test.ts::fileexplorer
 # "Hallo Welt": the content of the measured example file, quoted where the Gnutella program names Java's size of it.
 packages/core/src/runtime/apps/gnutella.ts::hallo
 packages/core/src/runtime/apps/gnutella.ts::welt
+# GMX: the mail provider of FILIUS' example Internet_Komplett_…_DE (mail.gmx.de, herbert@gmx.de), a proper name.
+packages/fls/test/classicsJava.test.ts::gmx

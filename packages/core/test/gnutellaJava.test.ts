@@ -319,7 +319,7 @@ describe('the Gnutella program as Java FILIUS runs it', () => {
           const expected = connections(
             (SEARCHING.has(name) ? beforeServerFins(list) : list)
               .filter((frame) => frame.time < javaUntil)
-              .map((frame) => ({ time: frame.time, raw: javaText(frame), text: masked(`${withClientPortText(javaText(frame))} ${data(frame.payload)}`) }))
+              .map((frame) => ({ time: frame.time, raw: javaText(frame), text: masked(`${withClientPortText(javaText(frame))} ${data(frame.payload ?? undefined)}`) }))
               .filter(compared),
           );
           const engineUntil = UP_TO_FIRST_HIT.has(name) ? firstEngineHit(engine, scenario) : until;
