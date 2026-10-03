@@ -75,8 +75,10 @@ export type HostMessage =
   /**
    * What a program's window shows besides its lines (plan §7.3), whole: on
    * subscribing and when it changes; null while it has nothing (its program
-   * does not run, a browser that never ran). The browser's (BrowserView) and
-   * the web server's (WebServerView) so far.
+   * does not run, a browser that never ran): the browser's (BrowserView), the
+   * web server's (WebServerView), the e-mail program's and server's
+   * (EmailClientView, EmailServerView), the echo server's and the generic
+   * client's (EchoServerView, SimpleClientView).
    */
   | { readonly v: 1; readonly kind: 'view'; readonly node: string; readonly app: AppKind; readonly view: unknown }
   /**

@@ -2799,11 +2799,21 @@ export class NetworkRuntimeEngine {
     }
   }
 
+  /**
+   * A data segment (TCPSocket's receive loop): new data goes into the
+   * message, a push ends it. An empty message is one empty segment with the
+   * push (TCPSocket.erstelleSegmente makes at least one; an empty segment
+   * comes here only with it). Java ends a message with every push, also with
+   * a repeated segment's (an ACK lost: an empty message more); here only
+   * with a new one's — but an empty segment repeated cannot be told from a
+   * new one by its number, which it does not count on, and is an empty
+   * message again (named).
+   */
   private receiveTcpPayload(socketId: Id, segment: TcpSegment): void {
     const session = this.stateValue.tcpSessionsById.get(socketId);
     if (session === undefined) return;
     const nextRemoteSequence = nextTcpSequenceNumber(segment);
-    if (nextRemoteSequence > session.remoteSequenceNumber) {
+    if (nextRemoteSequence > session.remoteSequenceNumber || segment.payload.length === 0) {
       session.remoteSequenceNumber = nextRemoteSequence;
       session.receiveAssembly = concatBytes(session.receiveAssembly, segment.payload);
       if ((segment.flags & TCP_FLAG.push) !== 0) {

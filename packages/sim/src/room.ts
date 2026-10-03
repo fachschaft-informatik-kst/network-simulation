@@ -20,8 +20,9 @@
 //
 // A program's window may show more than its lines (plan §7.3): the browser's
 // page, the web server's button and table, the e-mail program's account and
-// folders, the e-mail server's domain and accounts go to the clients as a
-// view, whole, when they change.
+// folders, the e-mail server's domain and accounts, the echo server's button
+// and port, the generic client's connection go to the clients as a view,
+// whole, when they change.
 //
 // While the simulation runs, the document's programs are watched: a program
 // installed or removed on the desktop (Java's software installation) is
@@ -70,6 +71,8 @@ import {
   type Topic,
   type EmailClientView,
   type EmailServerView,
+  type EchoServerView,
+  type SimpleClientView,
   type TraceFrame,
   type WebServerView,
 } from '@mdg-filius/protocol';
@@ -237,7 +240,12 @@ export class SimulationRoom {
         settings.emailServer = emailServerAfterRun(configured as never, mailServerSettings);
       }
       const echo = this.engine.echoServer(id);
-      if (echo !== undefined) active.echoServer = echo.isActive;
+      if (echo !== undefined) {
+        active.echoServer = echo.isActive;
+        settings.echoServer = { port: echo.port };
+      }
+      const client = this.engine.simpleClient(id);
+      if (client !== undefined) settings.simpleClient = { targetAddress: client.targetAddress, targetPort: client.targetPort };
       settings.emailClient = snapshot.emailClientsByNodeId.get(id);
       settings.firewall = snapshot.firewallConfigurationsByNodeId.get(id);
       if (snapshot.dhcpClientConfigurationsByNodeId.get(id)?.isEnabled === true) settings.device = snapshot.deviceConfigurations.get(id);
@@ -442,6 +450,49 @@ export class SimulationRoom {
         return this.actInEmailClient(input);
       case 'emailServer':
         return this.actInEmailServer(input);
+      case 'echoServer':
+        return this.actInEchoServer(input);
+      case 'simpleClient':
+        return this.actInSimpleClient(input);
+      default:
+        return 'unknownAction';
+    }
+  }
+
+  /** The start button with the port typed (Java's window sets the port before and after it starts the server). */
+  private actInEchoServer(input: Extract<ClientMessage, { kind: 'input' }>): ErrorCode | undefined {
+    const server = this.engine.echoServer(input.node);
+    if (server === undefined) return 'unknownApp';
+    const { args } = input;
+    if (input.action !== 'setActive') return 'unknownAction';
+    if (typeof args.active !== 'boolean') return 'badArgs';
+    if (!args.active) {
+      server.setActive(false);
+      return undefined;
+    }
+    if (!isPort(args.port)) return 'badArgs';
+    server.setPort(args.port);
+    server.setActive(true);
+    return undefined;
+  }
+
+  /** "Verbinden" with the address and port typed, "Trennen", "Senden". */
+  private actInSimpleClient(input: Extract<ClientMessage, { kind: 'input' }>): ErrorCode | undefined {
+    const client = this.engine.simpleClient(input.node);
+    if (client === undefined) return 'unknownApp';
+    const { args } = input;
+    switch (input.action) {
+      case 'connect':
+        if (typeof args.address !== 'string' || !isPort(args.port)) return 'badArgs';
+        client.connect(args.address, args.port);
+        return undefined;
+      case 'disconnect':
+        client.disconnect();
+        return undefined;
+      case 'send':
+        if (typeof args.text !== 'string') return 'badArgs';
+        client.send(args.text);
+        return undefined;
       default:
         return 'unknownAction';
     }
@@ -581,6 +632,18 @@ export class SimulationRoom {
         const client = this.engine.emailClient(node);
         if (client === undefined) return null;
         const view: EmailClientView = { account: client.account, inbox: client.inbox.map((entry) => entry.mail), sent: client.sent.map((entry) => entry.mail) };
+        return view;
+      }
+      case 'echoServer': {
+        const server = this.engine.echoServer(node);
+        if (server === undefined) return null;
+        const view: EchoServerView = { active: server.isActive, port: server.port };
+        return view;
+      }
+      case 'simpleClient': {
+        const client = this.engine.simpleClient(node);
+        if (client === undefined) return null;
+        const view: SimpleClientView = { connected: client.isConnected, address: client.targetAddress, port: client.targetPort };
         return view;
       }
       case 'emailServer': {
@@ -730,6 +793,11 @@ export class SimulationRoom {
     this.lastActivity = activity;
     for (const client of this.clients.values()) if (client.topics.has('activity')) client.send(message({ kind: 'activity', links: activity }));
   }
+}
+
+/** A port a socket can have. */
+function isPort(value: unknown): value is number {
+  return Number.isInteger(value) && (value as number) >= 0 && (value as number) <= 65_535;
 }
 
 /** A card's frames as the capture window shows them, both views. */

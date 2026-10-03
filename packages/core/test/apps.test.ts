@@ -225,4 +225,20 @@ describe('the echo server and the generic client', () => {
     );
     expect(received).toEqual(['zuletzt', 'notConnected']);
   });
+
+  // Measured with EchoWindowRun (packages/sim/test/echoWindow.java.json): Java's echo answers an empty message.
+  it('echoes an empty message: one empty segment with the push, once, and the next message after it', () => {
+    const engine = startedEngine(network());
+    const client = engine.simpleClient(CLIENT)!;
+    client.connect('10.0.0.1', 55555);
+    advance(engine, 6_000);
+    client.send('');
+    advance(engine, 10_000);
+    client.send('danach');
+    advance(engine, 14_000);
+    const server = engine.echoServer(SERVER)!;
+    expect(server.log.all.filter((line) => line.kind === 'received' || line.kind === 'sent').map((line) => `${line.kind}:${'text' in line ? line.text : ''}`)).toEqual(['received:', 'sent:', 'received:danach', 'sent:danach']);
+    expect(client.log.all.filter((line) => line.kind === 'received').map((line) => ('text' in line ? line.text : ''))).toEqual(['', 'danach']);
+  });
 });
+
