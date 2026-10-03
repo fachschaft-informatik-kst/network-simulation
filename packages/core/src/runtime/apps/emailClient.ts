@@ -6,6 +6,10 @@
 // program also writes how each connection went, as Java tells its
 // observers.
 //
+// The window (GUIApplicationEmailAnwendungWindow, measured with
+// tools/java-oracle's MailWindowRun) sets the account — saved to /konten.txt
+// as Java saves it — and deletes a mail of a folder.
+//
 // Departures from Java (emailClientJava.test.ts names each):
 // - a connection attempt sends three SYNs, as every TCP connection in the
 //   core (Java's client sends one, tcpJava.test.ts);
@@ -226,7 +230,61 @@ export interface MailForm {
 export type MailFormProblem = 'noAccount' | 'invalidAddress' | 'noRecipient';
 
 /** The window's mailPruefen: each address of the field, if any, as Java's pattern wants it. */
-const validField = (field: string) => javaTrim(field) === '' || javaSplit(field, ',').every((each) => isMailAddress(javaTrim(each)));
+export const validMailField = (field: string) => javaTrim(field) === '' || javaSplit(field, ',').every((each) => isMailAddress(javaTrim(each)));
+
+/** Why the window does not send a form (its checks before EmailAnwendung.versendeEmail); undefined when it does. */
+export function mailFormProblem(form: MailForm, hasAccount: boolean): MailFormProblem | undefined {
+  if (!hasAccount) return 'noAccount';
+  if (![form.to, form.cc, form.bcc].every(validMailField)) return 'invalidAddress';
+  if (addressList(form.to).length + addressList(form.cc).length + addressList(form.bcc).length === 0) return 'noRecipient';
+  return undefined;
+}
+
+/** What the window's account dialog asks (GUIApplicationEmailAnwendungWindow.kontoVerwalten), as typed. */
+export interface AccountForm {
+  readonly name: string;
+  readonly email: string;
+  readonly pop3Host: string;
+  readonly pop3Port: string;
+  readonly smtpHost: string;
+  readonly smtpPort: string;
+  readonly username: string;
+  readonly password: string;
+}
+
+/** EingabenUeberpruefung.musterPort and musterEmailBenutzername (an empty name passes, as in Java). */
+const PORT_PATTERN = /^([1-9]|[1-9][0-9]{1,3}|[1-5][0-9]{1,4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$/;
+const MAIL_USERNAME_PATTERN = /^[a-zA-Z0-9._-]*$/;
+
+/** kontoSpeichern's name: its last word the last name, the words before it the first name; one word a first name. */
+export function splitName(name: string): { readonly firstName: string; readonly lastName: string } {
+  if (javaTrim(name) === '') return { firstName: '', lastName: '' };
+  const words = javaSplit(name, ' ');
+  if (words.length === 1) return { firstName: javaTrim(name), lastName: '' };
+  return { firstName: javaTrim(words.slice(0, -1).map((word) => `${word} `).join('')), lastName: words[words.length - 1]! };
+}
+
+/**
+ * GUIApplicationEmailAnwendungWindow.kontoSpeichern: the account from the
+ * dialog — the name's last word the last name, the words before it the
+ * first name —, undefined when a port or the user name is not as Java's
+ * patterns want it (emailanwendung_msg46).
+ */
+export function accountOfForm(form: AccountForm): EmailClientAccount | undefined {
+  if (!PORT_PATTERN.test(form.pop3Port) || !PORT_PATTERN.test(form.smtpPort) || !MAIL_USERNAME_PATTERN.test(form.username)) return undefined;
+  const { firstName, lastName } = splitName(form.name);
+  return {
+    pop3Host: form.pop3Host,
+    pop3Port: Number(form.pop3Port),
+    smtpHost: form.smtpHost,
+    smtpPort: Number(form.smtpPort),
+    username: form.username,
+    password: form.password,
+    firstName,
+    lastName,
+    email: form.email,
+  };
+}
 
 /** A mail of the program's folders, as the model holds it. */
 function entryOf(message: EmailMessage): MailboxEntry {
@@ -246,8 +304,9 @@ function entryOf(message: EmailMessage): MailboxEntry {
   };
 }
 
-/** The program's folders back in the model: numbered from 1, inbox, sent, drafts. */
+/** The program's account and folders back in the model: numbered from 1, inbox, sent, drafts. */
 export interface EmailClientFolders {
+  readonly account: EmailClientAccount | null;
   readonly inbox: readonly EmailMessage[];
   readonly sent: readonly EmailMessage[];
   readonly drafts: readonly EmailMessage[];
@@ -257,7 +316,7 @@ export interface EmailClientFolders {
 /** EmailAnwendung: its account, inbox and sent mails. */
 export class EmailClient {
   readonly log: ProgramLog<EmailClientLogEntry>;
-  readonly account: EmailClientAccount | null;
+  private accountValue: EmailClientAccount | null;
   readonly inbox: MailboxEntry[];
   readonly sent: MailboxEntry[];
   private readonly drafts: readonly EmailMessage[];
@@ -270,9 +329,11 @@ export class EmailClient {
     private readonly nodeId: Id,
     configuration: { readonly account: EmailClientAccount | null; readonly inbox: readonly EmailMessage[]; readonly sent: readonly EmailMessage[]; readonly drafts: readonly EmailMessage[] },
     private readonly changed: (folders: EmailClientFolders) => void,
+    /** EmailAnwendung.speichern: the account into the program's file. */
+    private readonly saveAccount: (account: EmailClientAccount) => void = () => {},
   ) {
     this.log = new ProgramLog(engine);
-    this.account = configuration.account;
+    this.accountValue = configuration.account;
     this.inbox = configuration.inbox.map(entryOf);
     this.sent = configuration.sent.map(entryOf);
     this.drafts = configuration.drafts;
@@ -286,9 +347,9 @@ export class EmailClient {
    * connection for each recipient (EmailAnwendung.versendeEmail).
    */
   send(form: MailForm): MailFormProblem | undefined {
-    const account = this.account;
-    if (account === null) return 'noAccount';
-    if (![form.to, form.cc, form.bcc].every(validField)) return 'invalidAddress';
+    const problem = mailFormProblem(form, this.accountValue !== null);
+    if (problem !== undefined) return problem;
+    const account = this.accountValue!;
     const mail: Mail = {
       // AddressEntry trims the name: without a last name, Java's window leaves out the space.
       sender: addressEntry(`${account.firstName} ${account.lastName} <${account.email}>`),
@@ -299,19 +360,18 @@ export class EmailClient {
       text: form.text,
       dateReceived: '',
     };
-    if (mail.to.length + mail.cc.length + mail.bcc.length === 0) return 'noRecipient';
     // Java joins the addresses into a comma list and reads them back (EmailAnwendung.versendeEmail, SMTPClient.versendeEmail).
     const recipients = [...mail.to, ...mail.cc, ...mail.bcc].map((each) => each.mailAddress).filter((each): each is string => each !== null);
     const entry: MailboxEntry = { mail, isNew: true, isMarkedForDeletion: false };
     for (const recipient of recipients) {
-      this.smtp.hand(() => this.sendTo(entry, recipient));
+      this.smtp.hand(() => this.sendTo(account, entry, recipient));
     }
     this.engine.resumeThreads();
     return undefined;
   }
 
-  private *sendTo(entry: MailboxEntry, recipient: string): Steps {
-    const account = this.account!;
+  /** With the account the mail was sent from, as Java's window hands it over. */
+  private *sendTo(account: EmailClientAccount, entry: MailboxEntry, recipient: string): Steps {
     const sent = yield* sendMailSteps(this.engine, this.nodeId, (each) => this.log.write(each), account.smtpHost, account.smtpPort, entry.mail, account.email, recipient);
     if (sent && !this.sent.includes(entry)) {
       this.sent.push(entry);
@@ -321,7 +381,7 @@ export class EmailClient {
 
   /** The window's fetch button: the account's mails from its POP3 server (EmailAnwendung.emailsAbholenEmails). */
   fetch(): boolean {
-    const account = this.account;
+    const account = this.accountValue;
     if (account === null) return false;
     this.pop3.hand(() =>
       fetchMailSteps(this.engine, this.nodeId, (each) => this.log.write(each), account.pop3Host, account.pop3Port, account.username, account.password, (mail) => {
@@ -333,12 +393,31 @@ export class EmailClient {
     return true;
   }
 
-  /** The folders as the model keeps them. */
+  get account(): EmailClientAccount | null {
+    return this.accountValue;
+  }
+
+  /** The account dialog's "save" (EmailAnwendung.setzeKonto, speichern): the program's one account, into its file. */
+  setAccount(account: EmailClientAccount): void {
+    this.accountValue = account;
+    this.saveAccount(account);
+    this.changed(this.folders());
+  }
+
+  /** EmailAnwendung.removeReceivedMail, removeSentMail: a mail of a folder, by its row; nothing for a row it has not. */
+  removeMail(folder: 'inbox' | 'sent', index: number): void {
+    const mails = folder === 'inbox' ? this.inbox : this.sent;
+    if (!Number.isInteger(index) || index < 0 || index >= mails.length) return;
+    mails.splice(index, 1);
+    this.changed(this.folders());
+  }
+
+  /** The account and folders as the model keeps them. */
   folders(): EmailClientFolders {
     let id = 1;
     const inbox = this.inbox.map((entry) => emailMessage(entry, id++));
     const sent = this.sent.map((entry) => ({ ...emailMessage(entry, id++), isSent: true }));
     const drafts = this.drafts.map((message) => ({ ...message, id: id++ }));
-    return { inbox, sent, drafts, nextMessageID: id };
+    return { account: this.accountValue, inbox, sent, drafts, nextMessageID: id };
   }
 }

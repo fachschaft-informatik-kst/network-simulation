@@ -102,6 +102,11 @@ export function emailServerText(entry: EmailServerLogEntry, language: PageLangua
       return language === 'de' ? `Fehler beim Senden an ${entry.address}` : `Error while sending ${entry.address}`;
     case 'stored':
       return language === 'de' ? `E-Mail für ${entry.username} im Postfach gespeichert.` : `E-mail for ${entry.username} saved in mailbox.`;
+    case 'switched':
+      // `emailserver_msg2`, `emailserver_msg3`: the window's own line.
+      return language === 'de'
+        ? `POP3- und SMTP-Server wurden ${entry.active ? 'gestartet' : 'angehalten'}.`
+        : `POP3 and SMTP servers are ${entry.active ? 'activated' : 'stopped'}.`;
     default:
       return emailClientText(entry);
   }

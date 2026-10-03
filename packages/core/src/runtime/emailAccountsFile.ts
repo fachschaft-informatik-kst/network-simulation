@@ -7,9 +7,12 @@
 // and a character a field cannot carry in the format (a separator, a line
 // break) becomes a space, with a warning.
 
-import type { EmailAddress, EmailServerAccount } from './config.js';
+import type { EmailAddress, EmailClientAccount, EmailServerAccount } from './config.js';
 
 export const EMAIL_SERVER_ACCOUNTS_FILE = '/mailserver/konten.txt';
+
+/** The e-mail program's account file (EmailAnwendung.speichern), in the root. */
+export const EMAIL_CLIENT_ACCOUNT_FILE = '/konten.txt';
 
 /** A field's characters the format cannot carry, each a space, with a warning. */
 export function accountFileField(value: string, forbidden: RegExp, what: string, warn: (message: string) => void): string {
@@ -63,4 +66,24 @@ export function serverAccountsFileText(domain: string, accounts: readonly EmailS
       ].join(';') + '\n';
     })
     .join('');
+}
+
+/**
+ * EmailKonto.toString, as the e-mail program saves its account
+ * (EmailAnwendung.speichern) and the project export writes it: nine fields;
+ * a field may hold no ';' and no line break.
+ */
+export function clientAccountFileText(account: EmailClientAccount, warn: (message: string) => void = () => {}): string {
+  const text = (value: string, what: string) => accountFileField(value, /[;\r\n]/, `${EMAIL_CLIENT_ACCOUNT_FILE}: ${what}`, warn);
+  return [
+    text(account.pop3Host, 'POP3 server'),
+    text(account.smtpHost, 'SMTP server'),
+    String(account.pop3Port),
+    String(account.smtpPort),
+    text(account.username, 'user name'),
+    text(account.password, 'password'),
+    text(account.lastName, 'last name'),
+    text(account.firstName, 'first name'),
+    text(account.email, 'address'),
+  ].join(';');
 }

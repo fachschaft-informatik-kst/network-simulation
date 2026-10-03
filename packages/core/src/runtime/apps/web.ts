@@ -268,6 +268,11 @@ const DOMAIN_PATTERN = /^([a-zA-Z]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9]){0,1}(\.[a-zA-Z
 export const IP_ADDRESS_PATTERN =
   /^(0*([1-9]?[0-9]?|1[0-9]{1,2}|2[0-4]?[0-9]|25[0-5]))\.((0*(1?[0-9]{1,2}|2[0-4]?[0-9]|25[0-5]))\.){2}(0*(1?[0-9]{1,2}|2[0-4]?[0-9]|25[0-5]))$/;
 
+/** EingabenUeberpruefung.musterDomain: a domain name (Java's pattern also takes the empty text). */
+export function isDomainName(text: string): boolean {
+  return DOMAIN_PATTERN.test(text);
+}
+
 function isHostName(text: string): boolean {
   return DOMAIN_PATTERN.test(text) || IP_ADDRESS_PATTERN.test(text);
 }

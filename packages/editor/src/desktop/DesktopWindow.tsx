@@ -12,7 +12,8 @@
 // bar, as Java's windows do; on a phone it fills the surface. A program's
 // icon opens its window over the desktop (ProgramFrame), the home button
 // leaves it; so far the command line (F4.6b), the web browser and the web
-// server (F4.6d) have one, the others follow. The browser's window takes its
+// server (F4.6d), the e-mail program and server (F4.6e) have one, the others
+// follow. The browser's window takes its
 // title from its page, as Java's does.
 
 import { useCallback, useEffect, useState, type PointerEvent as ReactPointerEvent } from 'react';
@@ -28,6 +29,8 @@ import type { Simulation } from '../simulation/useSimulation.js';
 import { ProgramFrame } from './ProgramFrame.js';
 import { desktopPrograms, INSTALLATION_ICON, JAVA_PROGRAMS, type DesktopProgram } from './programs.js';
 import { BrowserPanel, browserView } from './BrowserPanel.js';
+import { EmailClientPanel } from './EmailClientPanel.js';
+import { EmailServerPanel } from './EmailServerPanel.js';
 import { pageTitle } from './browserPage.js';
 import { InstallationPanel } from './InstallationPanel.js';
 import { TerminalPanel } from './TerminalPanel.js';
@@ -60,7 +63,7 @@ export interface DesktopWindowProps {
 export type DesktopWindowName = DesktopProgram | 'installation';
 
 /** The programs whose windows are built so far. */
-const WITH_WINDOW: ReadonlySet<DesktopProgram> = new Set(['commandPrompt', 'webBrowser', 'webServer']);
+const WITH_WINDOW: ReadonlySet<DesktopProgram> = new Set(['commandPrompt', 'webBrowser', 'webServer', 'emailClient', 'emailServer']);
 
 /** The document's desktop of a computer, read anew after every change (a program installed, the label changed). */
 function useDesktopView(doc: Y.Doc, id: string) {
@@ -160,6 +163,8 @@ export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: o
             {shown === 'commandPrompt' ? <TerminalPanel node={id} simulation={simulation} onExit={home} /> : null}
             {shown === 'webBrowser' ? <BrowserPanel node={id} simulation={simulation} /> : null}
             {shown === 'webServer' ? <WebServerPanel node={id} simulation={simulation} /> : null}
+            {shown === 'emailClient' ? <EmailClientPanel node={id} simulation={simulation} /> : null}
+            {shown === 'emailServer' ? <EmailServerPanel node={id} simulation={simulation} /> : null}
           </ProgramFrame>
         )}
         {info ? (

@@ -3,6 +3,16 @@
 // SMTP on port 25 takes mails and stores those for its accounts, POP3 on
 // port 110 hands an account its mails. Switched on and off together. The
 // window shows each connection's messages both ways and each mail stored.
+// From the window (GUIApplicationEmailServerWindow, measured with
+// tools/java-oracle's MailWindowRun) the server is switched — the window
+// writing a line of its own —, its domain set while it is off, an account
+// made or removed.
+//
+// Departures from Java's window: an account it makes has the name typed (Java
+// asks for it and has no field: every account is "Vorname Nachname"; still
+// so without a name, as Java's server takes no new account while one has an
+// empty name); a user name the server has already is refused (Java's window
+// says it made it); an empty domain is none (Java's pattern takes it).
 //
 // Departures from Java (emailServer.test.ts names each):
 // SMTP
@@ -38,6 +48,7 @@ import { pause, type Steps } from '../threads.js';
 import { sendMailSteps, SMTP_SERVER_PORT, type SmtpClientLogEntry } from './emailClient.js';
 import { CommandThread, ProgramLog } from './program.js';
 import type { PageLanguage } from './routerPages.js';
+import { isDomainName } from './web.js';
 import type { EmailServerSnapshot } from '../snapshot.js';
 import { TcpServerProgram } from './server.js';
 
@@ -56,6 +67,8 @@ export type EmailServerLogEntry =
   | { readonly kind: 'sendFailed'; readonly address: string }
   /** sw_smtpmitarbeiter_msg12, msg13: a mail stored in the account's mailbox. */
   | { readonly kind: 'stored'; readonly username: string }
+  /** emailserver_msg2, msg3: the window's own line when its button switched the server. */
+  | { readonly kind: 'switched'; readonly active: boolean }
   /** What the SMTP client tells the server when it sends a mail on. */
   | SmtpClientLogEntry;
 
@@ -126,7 +139,7 @@ export interface MailOutbox {
 /** What the server's sessions share: its domain, accounts and window. */
 export class MailServerState {
   constructor(
-    readonly domain: string,
+    public domain: string,
     readonly accounts: MailAccount[],
     readonly language: PageLanguage,
     readonly log: (entry: EmailServerLogEntry) => void,
@@ -499,7 +512,7 @@ export class EmailServer {
     private readonly engine: NetworkRuntimeEngine,
     private readonly nodeId: Id,
     configuration: EmailServerSnapshot,
-    changed: (accounts: readonly EmailServerAccount[]) => void,
+    changed: (accounts: readonly EmailServerAccount[], domain: string) => void,
     ipAddress: () => string,
     now: () => number,
   ) {
@@ -516,7 +529,7 @@ export class EmailServer {
       accounts,
       engine.state.topologySnapshot.language,
       (entry) => this.log.write(entry),
-      () => changed(this.accounts()),
+      () => changed(this.accounts(), this.state.domain),
       ipAddress,
       now,
       {
@@ -537,9 +550,40 @@ export class EmailServer {
     return this.smtp.isActive;
   }
 
-  setActive(active: boolean): void {
+  /** Both servers on or off; from the window's button, with its line (emailserver_msg2, msg3). */
+  setActive(active: boolean, fromWindow = false): void {
     this.pop3.setActive(active);
     this.smtp.setActive(active);
+    if (fromWindow) this.log.write({ kind: 'switched', active });
+  }
+
+  get domain(): string {
+    return this.state.domain;
+  }
+
+  /** EmailServer.setMailDomain: a domain name as Java's pattern takes it, not empty; false for none. The window takes it only while the server is off. */
+  setDomain(domain: string): boolean {
+    if (domain === '' || !isDomainName(domain)) return false;
+    this.state.domain = domain;
+    this.state.changed();
+    return true;
+  }
+
+  /** EmailServer.benutzerHinzufuegen: a new account, empty; false when the server has the user name already, in any case. */
+  addAccount(account: { readonly username: string; readonly password: string; readonly firstName: string; readonly lastName: string }): boolean {
+    if (this.state.account(account.username) !== undefined) return false;
+    this.state.accounts.push({ ...account, mailbox: [] });
+    this.state.changed();
+    return true;
+  }
+
+  /** EmailServer.kontoLoeschen: the account of the user name, as written; false when there is none. */
+  removeAccount(username: string): boolean {
+    const index = this.state.accounts.findIndex((account) => account.username === username);
+    if (index < 0) return false;
+    this.state.accounts.splice(index, 1);
+    this.state.changed();
+    return true;
   }
 
   /**
