@@ -7,7 +7,7 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as Y from 'yjs';
-import { desktopView, deviceSheet, emptyProject, topologyView, writeProject } from '@mdg-filius/doc';
+import { desktopView, deviceSheet, emptyProject, fileText, topologyView, writeProject } from '@mdg-filius/doc';
 import { openProjectArchive } from '@mdg-filius/fls';
 import { startBridge } from './bridge/dashboardBridge.js';
 import { Editor } from './Editor.js';
@@ -60,9 +60,17 @@ function App() {
       .then((buffer) => setDoc(docOf(new Uint8Array(buffer))));
   }, [example]);
 
-  // The development page lets its browser tests read the document's drawing (never the editor embedded in the dashboard).
+  // The development page lets its browser tests read the document's drawing and write into a file as another would (never the editor embedded in the dashboard).
   useEffect(() => {
-    (window as unknown as { filiusDev?: unknown }).filiusDev = doc === null ? undefined : { view: () => topologyView(doc), sheet: (id: string) => deviceSheet(doc, id), desktop: (id: string) => desktopView(doc, id) };
+    (window as unknown as { filiusDev?: unknown }).filiusDev =
+      doc === null
+        ? undefined
+        : {
+            view: () => topologyView(doc),
+            sheet: (id: string) => deviceSheet(doc, id),
+            desktop: (id: string) => desktopView(doc, id),
+            insertText: (id: string, path: string, index: number, text: string) => doc.transact(() => fileText(doc, id, path)?.insert(index, text), 'other'),
+          };
   }, [doc]);
 
   const t = (key: string) => translate(language, key);

@@ -809,3 +809,99 @@
 .mail-question button + button {
   margin-left: 8px;
 }
+
+/* The text editor (GUIApplicationTextEditorWindow): Java's four buttons
+ * above, the text below in Courier; 16 pixels, as Safari on the iPad zooms
+ * into smaller fields. */
+.text-editor {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  background: #eeeeee;
+}
+
+.text-editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  flex: none;
+}
+
+.text-editor-bar button,
+.file-dialog-folder button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #a0a0a0;
+  border-radius: 6px;
+  background: #f8f8f8;
+  color: #000000;
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.text-editor-bar button:disabled,
+.file-dialog-folder button:disabled {
+  color: #a0a0a0;
+  cursor: default;
+}
+
+.text-editor-text {
+  flex: 1;
+  min-height: 0;
+  resize: none;
+  padding: 4px;
+  border: 1px solid #a0a0a0;
+  background: #ffffff;
+  color: #000000;
+  font: 16px 'Courier New', Courier, monospace;
+}
+
+/* Java's file dialog (DMTNFileChooser) over the program. */
+.file-dialog-folder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.file-dialog-folder span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.file-dialog-entries {
+  flex: 1;
+  min-height: 96px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #a0a0a0;
+  background: #ffffff;
+  list-style: none;
+}
+
+.file-dialog-entries button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: #000000;
+  font: 13px Dialog, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.file-dialog-entries button[aria-pressed='true'] {
+  background: #b8cfe5;
+}

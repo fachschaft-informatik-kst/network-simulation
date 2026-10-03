@@ -23,6 +23,7 @@ import {
   renameEntry,
   saveText,
   saveTextAs,
+  openText,
   VirtualFileSystem,
   type Clipboard,
   type PageLanguage,
@@ -237,5 +238,31 @@ describe('the file programs beyond the cases', () => {
     expect(imageFile(files, '/BILD.png')).toEqual({ data: new Uint8Array([1, 2]), mediaType: 'image/png' });
     expect(imageFile(files, '/text.txt')).toBeUndefined();
     expect(imageFile(files, '/fehlt.png')).toBeUndefined();
+  });
+
+  // Measured with TextEditorWindowRun (packages/sim/test/textEditorWindow.java.json).
+  it("opens a text file by the dialog's folder and name, in any case, and neither an image nor what is not there", () => {
+    const files = new VirtualFileSystem();
+    files.writeTextFile('/notiz.txt', 'Hallo');
+    files.createDirectory('/ordner');
+    files.writeTextFile('/ordner/b.txt', '');
+    files.writeImageFile('/bild.png', new Uint8Array([1]), 'image/png');
+    expect(openText(files, '/', 'NOTIZ.TXT')).toEqual({ path: '/notiz.txt', text: 'Hallo' });
+    expect(openText(files, '/', 'ordner/b.txt')).toEqual({ path: '/ordner/b.txt', text: '' });
+    expect(openText(files, '/ordner', '../notiz.txt')).toEqual({ path: '/notiz.txt', text: 'Hallo' });
+    expect(openText(files, '/ordner', '/notiz.txt')).toEqual({ path: '/notiz.txt', text: 'Hallo' });
+    expect(['fehlt.txt', '', 'ordner'].map((name) => openText(files, '/', name))).toEqual(['notFound', 'notFound', 'notFound']);
+    expect(openText(files, '/', 'bild.png')).toBe('notText');
+  });
+
+  it('saves as a name leading into a folder, and not as an empty name, one with blanks at its ends or one whose folder is missing', () => {
+    const files = new VirtualFileSystem();
+    files.createDirectory('/ordner');
+    expect(saveTextAs(files, '/', 'ordner/d.txt', 'd')).toBe('saved');
+    expect(files.textFile('/ordner/d.txt')).toBe('d');
+    expect(['', ' x.txt', 'x.txt ', 'ordner/ e.txt', '..'].map((name) => saveTextAs(files, '/ordner', name, 'x'))).toEqual(['invalidName', 'invalidName', 'invalidName', 'invalidName', 'invalidName']);
+    expect(saveTextAs(files, '/', 'fehlt/e.txt', 'e')).toBe('folderMissing');
+    expect(saveTextAs(files, '/', 'ORDNER', 'e')).toBe('isFolder');
+    expect(files.allEntries().map((entry) => entry.path)).toEqual(['/', '/ordner', '/ordner/d.txt']);
   });
 });

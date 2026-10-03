@@ -23,6 +23,18 @@ function properties(file: string): Map<string, string> {
 /** The editor's keys whose words are Java's, and the key of each in Java's bundle. */
 const FROM_JAVA: Readonly<Record<string, string>> = {
   'device.pc': 'hw_rechner_msg1',
+  'textEditor.new': 'texteditor_msg3',
+  'textEditor.open': 'texteditor_msg4',
+  'textEditor.save': 'texteditor_msg5',
+  'textEditor.saveAs': 'texteditor_msg6',
+  'fileDialog.up': 'dmtnfilechooser_msg1',
+  'fileDialog.name': 'dmtnfilechooser_msg2',
+  'fileDialog.cancel': 'dmtnfilechooser_msg4',
+  'fileDialog.saveTitle': 'dmtnfilechooser_msg5',
+  'fileDialog.save': 'dmtnfilechooser_msg6',
+  'fileDialog.openTitle': 'dmtnfilechooser_msg7',
+  'fileDialog.open': 'dmtnfilechooser_msg8',
+  'fileDialog.folder': 'dmtnfilechooser_msg11',
   'device.notebook': 'hw_notebook_msg1',
   'device.networkSwitch': 'hw_switch_msg1',
   'device.router': 'hw_vermittlungsrechner_msg1',

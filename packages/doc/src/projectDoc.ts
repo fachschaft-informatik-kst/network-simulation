@@ -224,7 +224,7 @@ export function inOrder(map: Y.Map<Y.Map<unknown>>): [string, Y.Map<unknown>][] 
  * system refuses (its folder missing before the janitor ran, or a name two
  * people gave at once in different case) is left out, not the project.
  */
-function fileSystemOf(files: Y.Map<Y.Map<unknown>>): VirtualFileSystem {
+export function fileSystemOf(files: Y.Map<Y.Map<unknown>>): VirtualFileSystem {
   const fileSystem = new VirtualFileSystem();
   for (const [path, entry] of inOrder(files)) {
     const kind = entry.get('kind') as VirtualFileContent['kind'];
