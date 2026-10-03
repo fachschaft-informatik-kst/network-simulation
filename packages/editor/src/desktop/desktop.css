@@ -1083,3 +1083,60 @@
   padding: 4px 6px;
   resize: vertical;
 }
+
+/* The DNS server (GUIApplicationDNSServerWindow): button and box, three tabs
+ * of two fields, two buttons and a table whose cells are written in place. */
+.dns-server-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dns-server input:not([type='checkbox']) {
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid #a0a0a0;
+  background: #ffffff;
+  color: #000000;
+  font: 16px Dialog, sans-serif;
+}
+
+.dns-server [aria-invalid='true'] {
+  border-color: #ff0000;
+  color: #ff0000;
+}
+
+.dns-server-notice {
+  white-space: pre-line;
+}
+
+.dns-server-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.dns-server-table th {
+  padding: 4px 6px;
+  border-bottom: 1px solid #a0a0a0;
+  text-align: left;
+  font-weight: normal;
+}
+
+.dns-server-table td {
+  padding: 2px;
+  border-bottom: 1px solid #dddddd;
+}
+
+.dns-server-table td input {
+  width: 100%;
+  box-sizing: border-box;
+  border-color: transparent;
+}
+
+.dns-server-table tr[aria-selected='true'] td,
+.dns-server-table tr[aria-selected='true'] input {
+  background: #b8cfe5;
+}

@@ -1,0 +1,1290 @@
+{
+  "steps": [
+    {
+      "step": "open",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "192.168.0.10",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "www.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ]
+      ],
+      "ns": [],
+      "file": "www.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.30\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\n",
+      "dialogs": [],
+      "resolved": {
+        "www.filius.de": "192.168.0.30",
+        "web.filius.de": "null",
+        "neu.schule.de": "null",
+        "extern.schule.de": "null"
+      }
+    },
+    {
+      "step": "A: add an invalid name",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "kein name!",
+        "aIpField": "192.168.0.30",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "www.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ]
+      ],
+      "ns": [],
+      "file": "www.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.30\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\n",
+      "dialogs": [
+        "Eingaben sind ungültig! Valides Beispiel: \n> IP-Adresse: 192.168.0.10\n> Domainname: www.filius.de"
+      ]
+    },
+    {
+      "step": "A: add an invalid address",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "neu.schule.de",
+        "aIpField": "192.168.0.300",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "www.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ]
+      ],
+      "ns": [],
+      "file": "www.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.30\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\n",
+      "dialogs": [
+        "Eingaben sind ungültig! Valides Beispiel: \n> IP-Adresse: 192.168.0.10\n> Domainname: www.filius.de"
+      ]
+    },
+    {
+      "step": "A: add neu.schule.de",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "www.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ]
+      ],
+      "ns": [],
+      "file": "www.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.30\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\nneu.schule.de. A 3600 10.0.0.1\n",
+      "dialogs": [],
+      "resolved": {
+        "www.filius.de": "192.168.0.30",
+        "web.filius.de": "null",
+        "neu.schule.de": "10.0.0.1",
+        "extern.schule.de": "null"
+      }
+    },
+    {
+      "step": "A: add neu.schule.de again",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "www.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ]
+      ],
+      "ns": [],
+      "file": "www.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.30\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\n",
+      "dialogs": []
+    },
+    {
+      "step": "MX: add schule.de",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "www.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ]
+      ],
+      "ns": [],
+      "file": "www.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.30\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n",
+      "dialogs": []
+    },
+    {
+      "step": "MX: add with no domain",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "www.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [],
+      "file": "www.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.30\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\n",
+      "dialogs": []
+    },
+    {
+      "step": "NS: add schule.de",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "www.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "www.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.30\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\n",
+      "dialogs": []
+    },
+    {
+      "step": "A: edit row 0's name to web.filius.de",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "web.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "web.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.30\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\n",
+      "dialogs": [],
+      "resolved": {
+        "www.filius.de": "null",
+        "web.filius.de": "192.168.0.30",
+        "neu.schule.de": "10.0.0.1",
+        "extern.schule.de": "null"
+      }
+    },
+    {
+      "step": "A: edit row 1's address to 999.1.1.1",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "web.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "web.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.30\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\n",
+      "dialogs": []
+    },
+    {
+      "step": "A: edit row 2's address",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "web.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.99"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "mail.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "web.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.99\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\n",
+      "dialogs": []
+    },
+    {
+      "step": "MX: edit row 0's server",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "web.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.99"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "mail.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "mail.andere.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "post.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "web.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.99\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 post.filius.de.\nmail.filius.de. A 3600 post.filius.de\nandere.de. MX 3600 mail.andere.de.\nmail.andere.de. A 3600 192.168.0.31\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\n",
+      "dialogs": []
+    },
+    {
+      "step": "A: remove row 5",
+      "button": "Beenden",
+      "recursive": false,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "web.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.99"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "post.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "web.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.99\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 post.filius.de.\nandere.de. MX 3600 mail.andere.de.\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\n",
+      "dialogs": [],
+      "resolved": {
+        "www.filius.de": "null",
+        "web.filius.de": "192.168.0.30",
+        "neu.schule.de": "10.0.0.1",
+        "extern.schule.de": "null"
+      }
+    },
+    {
+      "step": "recursive on",
+      "button": "Beenden",
+      "recursive": true,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "web.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.99"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "post.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "web.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.99\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 post.filius.de.\nandere.de. MX 3600 mail.andere.de.\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\n",
+      "dialogs": []
+    },
+    {
+      "step": "button once",
+      "button": "Starten",
+      "recursive": true,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "web.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.99"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "post.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "web.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.99\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 post.filius.de.\nandere.de. MX 3600 mail.andere.de.\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\n",
+      "dialogs": [],
+      "resolved": {
+        "www.filius.de": "TimeOutException",
+        "web.filius.de": "TimeOutException",
+        "neu.schule.de": "TimeOutException",
+        "extern.schule.de": "TimeOutException"
+      }
+    },
+    {
+      "step": "button twice",
+      "button": "Beenden",
+      "recursive": true,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "web.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.99"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "post.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "web.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.99\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 post.filius.de.\nandere.de. MX 3600 mail.andere.de.\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\n",
+      "dialogs": [],
+      "resolved": {
+        "www.filius.de": "null",
+        "web.filius.de": "192.168.0.30",
+        "neu.schule.de": "10.0.0.1",
+        "extern.schule.de": "null"
+      }
+    },
+    {
+      "step": "file changed by another program",
+      "button": "Beenden",
+      "recursive": true,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "web.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.99"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "post.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "web.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.99\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 post.filius.de.\nandere.de. MX 3600 mail.andere.de.\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\nextern.schule.de. A 3600 10.0.0.9\n",
+      "dialogs": [],
+      "resolved": {
+        "www.filius.de": "null",
+        "web.filius.de": "192.168.0.30",
+        "neu.schule.de": "10.0.0.1",
+        "extern.schule.de": "10.0.0.9"
+      }
+    },
+    {
+      "step": "A: add after the file changed",
+      "button": "Beenden",
+      "recursive": true,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "web.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.99"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ],
+        [
+          "danach.schule.de.",
+          "10.0.0.3"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "post.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "web.filius.de. A 3600 192.168.0.30\nseite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.99\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 post.filius.de.\nandere.de. MX 3600 mail.andere.de.\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\ndanach.schule.de. A 3600 10.0.0.3\n",
+      "dialogs": [],
+      "resolved": {
+        "www.filius.de": "null",
+        "web.filius.de": "192.168.0.30",
+        "neu.schule.de": "10.0.0.1",
+        "extern.schule.de": "null"
+      }
+    },
+    {
+      "step": "A: remove row 0 after the file changed",
+      "button": "Beenden",
+      "recursive": true,
+      "fields": {
+        "aDomainField": "",
+        "aIpField": "",
+        "mxMaildomainField": "",
+        "mxURLField": "",
+        "nsDomainField": "",
+        "nsDomainServerField": ""
+      },
+      "a": [
+        [
+          "seite.filius.de.",
+          "192.168.0.30"
+        ],
+        [
+          "andere.filius.de.",
+          "192.168.0.99"
+        ],
+        [
+          "leer.filius.de.",
+          "192.168.0.31"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.1"
+        ],
+        [
+          "neu.schule.de.",
+          "10.0.0.2"
+        ],
+        [
+          "danach.schule.de.",
+          "10.0.0.3"
+        ]
+      ],
+      "mx": [
+        [
+          "filius.de.",
+          "post.filius.de."
+        ],
+        [
+          "andere.de.",
+          "mail.andere.de."
+        ],
+        [
+          "schule.de.",
+          "mail.schule.de."
+        ],
+        [
+          ".",
+          "x."
+        ]
+      ],
+      "ns": [
+        [
+          "schule.de.",
+          "ns.schule.de."
+        ]
+      ],
+      "file": "seite.filius.de. A 3600 192.168.0.30\nandere.filius.de. A 3600 192.168.0.99\nleer.filius.de. A 3600 192.168.0.31\nfilius.de. MX 3600 post.filius.de.\nandere.de. MX 3600 mail.andere.de.\nneu.schule.de. A 3600 10.0.0.1\nneu.schule.de. A 3600 10.0.0.2\nschule.de. MX 3600 mail.schule.de.\n. MX 3600 x.\nschule.de. NS 3600 ns.schule.de.\ndanach.schule.de. A 3600 10.0.0.3\n",
+      "dialogs": [],
+      "resolved": {
+        "www.filius.de": "null",
+        "web.filius.de": "null",
+        "neu.schule.de": "10.0.0.1",
+        "extern.schule.de": "null"
+      }
+    }
+  ]
+}

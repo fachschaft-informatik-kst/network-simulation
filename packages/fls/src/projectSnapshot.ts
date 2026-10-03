@@ -17,13 +17,13 @@
 // /mailserver/konten.txt at once), and an e-mail program's inbox and sent
 // mails.
 
-import { portSnapshot, topologySnapshot, type DnsServerConfiguration, type EchoServerSnapshot, type EmailServerConfiguration, type EmailServerSnapshot, type Id, type WebServerSnapshot, type TopologySnapshot } from '@mdg-filius/core';
+import { portSnapshot, topologySnapshot, type DnsServerSnapshot, type EchoServerSnapshot, type EmailServerConfiguration, type EmailServerSnapshot, type Id, type WebServerSnapshot, type TopologySnapshot } from '@mdg-filius/core';
 import type { ImportedProject } from './importProject.js';
 
 export function projectSnapshot(project: ImportedProject): TopologySnapshot {
-  const dnsServers = new Map<Id, DnsServerConfiguration>();
+  const dnsServers = new Map<Id, DnsServerSnapshot>();
   for (const [nodeId, configuration] of project.dnsServerConfigurations) {
-    if (project.activePrograms.get(nodeId)?.has('dnsServer') === true) dnsServers.set(nodeId, configuration);
+    dnsServers.set(nodeId, { ...configuration, isActive: project.activePrograms.get(nodeId)?.has('dnsServer') === true });
   }
   const echoServers = new Map<Id, EchoServerSnapshot>();
   for (const [nodeId, configuration] of project.echoServerConfigurations) {

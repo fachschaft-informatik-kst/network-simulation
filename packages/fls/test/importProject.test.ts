@@ -714,7 +714,7 @@ describe('importProject rules', () => {
     expect(project.hostWirelessConfigurations.get(withoutNetwork!)).toEqual({ isEnabled: true, ssid: '' });
   });
 
-  it('runs only the DNS servers that are switched on (projectSnapshot)', () => {
+  it('runs every DNS server, switched on or off, and says which is on (projectSnapshot)', () => {
     const dnsServer = (isActive: boolean): FlsApplication => ({ key: 'dns', javaClass: 'filius.software.dns.DNSServer', source: flsNode('Rechner').source, isActive });
     const project = importProject(
       topology({
@@ -728,7 +728,10 @@ describe('importProject rules', () => {
     const [on, off] = project.graph.nodes.map((node) => node.id);
 
     expect([...project.dnsServerConfigurations.keys()]).toEqual([on, off]);
-    expect([...projectSnapshot(project).dnsServerConfigurationsByNodeId.keys()]).toEqual([on]);
+    expect([...projectSnapshot(project).dnsServerConfigurationsByNodeId].map(([id, server]) => [id, server.isActive])).toEqual([
+      [on, true],
+      [off, false],
+    ]);
   });
 
   it('runs every echo server, switched on or off, and every generic client (projectSnapshot)', () => {

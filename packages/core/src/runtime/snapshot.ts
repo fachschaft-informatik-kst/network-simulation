@@ -75,6 +75,9 @@ export interface LinkSnapshot {
   readonly targetPortId: Id;
 }
 
+/** A DNS server as the simulation starts it: its settings, and whether it runs (when not said, it does). */
+export type DnsServerSnapshot = DnsServerConfiguration & { readonly isActive?: boolean };
+
 export interface TopologySnapshot {
   /** Sorted by id (Swift `uuidString` order). */
   readonly nodes: readonly NodeSnapshot[];
@@ -87,7 +90,7 @@ export interface TopologySnapshot {
   readonly dhcpClientConfigurationsByNodeId: ReadonlyMap<Id, DhcpClientConfiguration>;
   readonly dhcpServerConfigurationsByNodeId: ReadonlyMap<Id, DhcpServerConfiguration>;
   /** The DNS servers switched on (Java: aktiv), by node. */
-  readonly dnsServerConfigurationsByNodeId: ReadonlyMap<Id, DnsServerConfiguration>;
+  readonly dnsServerConfigurationsByNodeId: ReadonlyMap<Id, DnsServerSnapshot>;
   readonly firewallConfigurationsByNodeId: ReadonlyMap<Id, FirewallConfiguration>;
   /** A home router's port forwarding (Java GatewayFirmware.staticNAT), by node. */
   readonly portForwardingRowsByNodeId: ReadonlyMap<Id, readonly GatewayPortForwardingRow[]>;
@@ -125,7 +128,7 @@ export interface TopologySnapshotInput {
   ripEnabledByNodeId?: ReadonlyMap<Id, boolean>;
   dhcpClientConfigurationsByNodeId?: ReadonlyMap<Id, DhcpClientConfiguration>;
   dhcpServerConfigurationsByNodeId?: ReadonlyMap<Id, DhcpServerConfiguration>;
-  dnsServerConfigurationsByNodeId?: ReadonlyMap<Id, DnsServerConfiguration>;
+  dnsServerConfigurationsByNodeId?: ReadonlyMap<Id, DnsServerSnapshot>;
   firewallConfigurationsByNodeId?: ReadonlyMap<Id, FirewallConfiguration>;
   portForwardingRowsByNodeId?: ReadonlyMap<Id, readonly GatewayPortForwardingRow[]>;
   switchConfigurationsByNodeId?: ReadonlyMap<Id, SwitchConfiguration>;

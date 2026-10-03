@@ -17,15 +17,37 @@ const NO_LINES: readonly LogLine<ServerLogEntry>[] = [];
 /** A cell of the table, written to the server when it is left or Enter is pressed and it changed. */
 function HostCell({ value, label, onCommit }: { readonly value: string; readonly label: string; readonly onCommit: (value: string) => void }) {
   const [draft, setDraft] = useState(value);
-  useEffect(() => setDraft(value), [value]);
+  const [editing, setEditing] = useState(false);
+  // The server's value, but not over what is being typed since the last Enter, Escape or leaving (it may come just after a cell written).
+  useEffect(() => {
+    if (!editing) setDraft(value);
+  }, [value, editing]);
   const commit = () => {
+    setEditing(false);
     if (draft !== value) onCommit(draft);
   };
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') commit();
-    if (event.key === 'Escape') setDraft(value);
+    if (event.key === 'Escape') {
+      setEditing(false);
+      setDraft(value);
+    }
   };
-  return <input value={draft} aria-label={label} autoCapitalize="off" autoCorrect="off" spellCheck={false} onChange={(event) => setDraft(event.target.value)} onBlur={commit} onKeyDown={onKeyDown} />;
+  return (
+    <input
+      value={draft}
+      aria-label={label}
+      autoCapitalize="off"
+      autoCorrect="off"
+      spellCheck={false}
+      onChange={(event) => {
+        setDraft(event.target.value);
+        setEditing(true);
+      }}
+      onBlur={commit}
+      onKeyDown={onKeyDown}
+    />
+  );
 }
 
 export function WebServerPanel({ node, simulation }: { readonly node: string; readonly simulation: Simulation }) {

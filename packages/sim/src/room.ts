@@ -71,6 +71,7 @@ import {
   type Topic,
   type EmailClientView,
   type EmailServerView,
+  type DnsServerView,
   type EchoServerView,
   type SimpleClientView,
   type TraceFrame,
@@ -243,6 +244,12 @@ export class SimulationRoom {
       if (echo !== undefined) {
         active.echoServer = echo.isActive;
         settings.echoServer = { port: echo.port };
+      }
+      const dns = this.engine.dnsServer(id);
+      const dnsSettings = setting('dnsServer');
+      if (dns !== undefined && dnsSettings !== undefined) {
+        active.dnsServer = dns.isActive;
+        settings.dnsServer = { ...(dnsSettings as object), recursiveResolutionEnabled: dns.recursiveResolutionEnabled, records: dns.answering };
       }
       const client = this.engine.simpleClient(id);
       if (client !== undefined) settings.simpleClient = { targetAddress: client.targetAddress, targetPort: client.targetPort };
@@ -454,6 +461,38 @@ export class SimulationRoom {
         return this.actInEchoServer(input);
       case 'simpleClient':
         return this.actInSimpleClient(input);
+      case 'dnsServer':
+        return this.actInDnsServer(input);
+      default:
+        return 'unknownAction';
+    }
+  }
+
+  /** The start button, the box for recursive resolution, a table's "Hinzufügen", "Auswahl entfernen" and a cell written. */
+  private actInDnsServer(input: Extract<ClientMessage, { kind: 'input' }>): ErrorCode | undefined {
+    const server = this.engine.dnsServer(input.node);
+    if (server === undefined) return 'unknownApp';
+    const { args } = input;
+    const type = args.type === 'A' || args.type === 'MX' || args.type === 'NS' ? args.type : undefined;
+    const row = Number.isInteger(args.row) ? (args.row as number) : undefined;
+    switch (input.action) {
+      case 'setActive':
+        if (typeof args.active !== 'boolean') return 'badArgs';
+        server.setActive(args.active);
+        return undefined;
+      case 'setRecursive':
+        if (typeof args.enabled !== 'boolean') return 'badArgs';
+        server.setRecursiveResolutionEnabled(args.enabled);
+        return undefined;
+      case 'addRecord':
+        if (type === undefined || typeof args.name !== 'string' || typeof args.data !== 'string') return 'badArgs';
+        return server.addRecord(type, args.name, args.data) ? undefined : 'badArgs';
+      case 'removeRecord':
+        if (type === undefined || row === undefined) return 'badArgs';
+        return server.removeRecord(type, row) ? undefined : 'badArgs';
+      case 'changeRecord':
+        if (type === undefined || row === undefined || (args.column !== 0 && args.column !== 1) || typeof args.value !== 'string') return 'badArgs';
+        return server.changeRecord(type, row, args.column, args.value) ? undefined : 'badArgs';
       default:
         return 'unknownAction';
     }
@@ -634,6 +673,13 @@ export class SimulationRoom {
         const view: EmailClientView = { account: client.account, inbox: client.inbox.map((entry) => entry.mail), sent: client.sent.map((entry) => entry.mail) };
         return view;
       }
+      case 'dnsServer': {
+        const server = this.engine.dnsServer(node);
+        if (server === undefined) return null;
+        const rows = (type: 'A' | 'MX' | 'NS') => server.rows(type).map(({ record }) => [record.domainName, record.rdata] as const);
+        const view: DnsServerView = { active: server.isActive, recursive: server.recursiveResolutionEnabled, rows: { A: rows('A'), MX: rows('MX'), NS: rows('NS') } };
+        return view;
+      }
       case 'echoServer': {
         const server = this.engine.echoServer(node);
         if (server === undefined) return null;
@@ -725,8 +771,8 @@ export class SimulationRoom {
               client.viewSent.set(topic, key);
               client.send(message({ kind: 'view', node: node!, app: app as AppKind, view }));
             }
-            // The browser's lines are its view.
-            if (app === 'webBrowser') continue;
+            // The browser's lines are its view; the DNS server's window has none.
+            if (app === 'webBrowser' || app === 'dnsServer') continue;
           }
           const sent = client.appSent.get(topic);
           if (app === 'terminal') {

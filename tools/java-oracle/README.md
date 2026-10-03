@@ -1493,3 +1493,37 @@ Gemessen (03.10.2026):
   konnte nicht bestimmt werden!“.
 * Nach dem Lauf speichert Java den Port des Servers, dass er läuft, und
   Adresse und Port, die der Client zuletzt nahm.
+
+### DNS-Server (F4.6g2)
+
+`DnsWindowRun` öffnet Javas `GUIApplicationDNSServerWindow` auf dem
+DNS-Server von mail-lan (Einträge A, MX gemischt) und benutzt es wie eine
+Person: Startknopf, Kästchen „Aktiviere rekursive Domain-Auflösung“, je
+Reiter (A, MX, NS) die zwei Felder und „Hinzufügen“ (auch mit dem, was Java
+nicht nimmt), eine Tabellenzelle bearbeitet (wie Javas Tabelle sie beim Ende
+der Bearbeitung schreibt), eine Zeile gewählt und „Auswahl entfernen“;
+daneben schreibt ein anderes Programm in `/dns/hosts`. Je Schritt: Knopf,
+Kästchen, Felder, die drei Tabellen, die Datei, Javas Dialoge und was der
+Resolver des ersten Rechners für einige Namen bekommt
+(`packages/core/test/dnsWindow.java.json`).
+
+Gemessen (03.10.2026):
+
+* Javas DNS-Server liest `/dns/hosts` bei jeder Anfrage: Ein von außen
+  eingetragener Name wird sofort beantwortet. Angehalten laufen Anfragen in
+  die Zeitüberschreitung.
+* Das Adressfeld zeigt anfangs die eigene Adresse; nach „Hinzufügen“ sind
+  beide Felder leer. Was Javas Muster nicht nehmen, meldet ein Dialog mit
+  einem gültigen Beispiel; eine ungültige Zelle geht still zurück.
+  Doppelte Einträge sind erlaubt. Ein neuer Eintrag bekommt seinen Punkt am
+  Namen (MX und NS auch am Ziel) und TTL 3600.
+* Javas Fehler:
+  * Eine bearbeitete Zelle zählt nur die Einträge ihrer Art und schreibt
+    nach dem Treffer in jeden Eintrag anderer Art bis zum nächsten eigenen:
+    Der Mailserver eines MX-Eintrags landete als „Adresse“ im folgenden
+    A-Eintrag, der dann ungültig ist und beim nächsten Schreiben verschwand.
+  * „Hinzufügen“ schreibt die Liste zurück, die Java vorher gelesen hat:
+    Was ein anderes Programm inzwischen in die Datei schrieb, ist weg.
+  * Eine leere Maildomain wird genommen (`. MX 3600 x.`).
+  * „Auswahl entfernen“ entfernt den ersten Eintrag des Namens, bei zwei
+    gleichen Namen also womöglich den anderen.

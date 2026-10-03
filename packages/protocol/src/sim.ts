@@ -9,7 +9,7 @@ import type { CaptureRow, PageLanguage } from '@mdg-filius/core';
 export const SIM_PROTOCOL_VERSION = 1;
 
 /** The programs whose windows a client can watch and act in. */
-export const APP_KINDS = ['terminal', 'webBrowser', 'webServer', 'emailClient', 'emailServer', 'echoServer', 'simpleClient', 'gnutella'] as const;
+export const APP_KINDS = ['terminal', 'webBrowser', 'webServer', 'emailClient', 'emailServer', 'echoServer', 'simpleClient', 'gnutella', 'dnsServer'] as const;
 export type AppKind = (typeof APP_KINDS)[number];
 
 /**
@@ -78,7 +78,8 @@ export type HostMessage =
    * does not run, a browser that never ran): the browser's (BrowserView), the
    * web server's (WebServerView), the e-mail program's and server's
    * (EmailClientView, EmailServerView), the echo server's and the generic
-   * client's (EchoServerView, SimpleClientView).
+   * client's (EchoServerView, SimpleClientView), the DNS server's
+   * (DnsServerView).
    */
   | { readonly v: 1; readonly kind: 'view'; readonly node: string; readonly app: AppKind; readonly view: unknown }
   /**
