@@ -246,3 +246,9 @@
   padding-top: 13px;
   padding-bottom: 13px;
 }
+
+.sheet-group .sheet-hint {
+  margin: 4px 0;
+  font-size: 13px;
+  color: var(--danger);
+}

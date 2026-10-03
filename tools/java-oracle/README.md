@@ -1157,3 +1157,31 @@ Gemessen (03.10.2026):
 * Tabelle bearbeiten: Eine Zelle, die das Muster nicht besteht („abc“, „“,
   „10..0.0“), wird als `null` gespeichert; eine neue Zeile erst, wenn alle
   vier Zellen gültig sind; „Neuer Eintrag“ zweimal ergibt eine offene Zeile.
+
+### DHCP-Server und Portweiterleitung (F4.5c)
+
+`SheetRun` tippt auch in `JDHCPKonfiguration` (eines Rechners mit Gateway
+und DNS oder eines Heimrouters; der Server mit Grenzen 100–200 und eigenem
+Gateway 10.0.0.1, DNS 10.0.0.2) und übernimmt mit dem Knopf (`speichern`).
+Dazu, was der Dialog ohne eigene Einstellungen zeigt, feste Zuordnungen aus
+seiner Tabelle (`dhcp`) und Zeilen des Portweiterleitungs-Dialogs
+(`forwarding`).
+
+Gemessen (03.10.2026):
+
+* Grenzen, Gateway, DNS: Muster `musterIpAdresse`, also nie leer. Der Server
+  speichert den Text wie getippt: „010.000.000.001“ bleibt so, „.0.0.1“
+  wird unmarkiert gespeichert.
+* Ohne eigene Einstellungen zeigt der Dialog Gateway und DNS des Rechners
+  (gesperrt), ohne solche 0.0.0.0. Beim Heimrouter ist das Gateway immer
+  seine LAN-Adresse (gesperrt), der DNS-Server immer frei; das Kästchen
+  „Manuelle Einstellungen“ bewirkt dort nichts. Die Netzmaske ist die der
+  ersten Karte (beim Heimrouter LAN), gesperrt.
+* Feste Zuordnungen: Javas Hinzufügen-Knopf prüft MAC (`musterMacAddress`,
+  dessen Klasse `[0-9a-fA-f]` auch „_“ durchlässt) und Adresse; beim
+  Speichern verwirft der Server eine zweite Zuordnung derselben MAC (ohne
+  Rücksicht auf Groß-/Kleinschreibung) und ungültige Zeilen still. Die MAC
+  bleibt, wie getippt.
+* Portweiterleitung: Der Dialog speichert jede Zeile roh, auch Port „0“,
+  „abc“, „05353“; die Firmware leitet nur gültige weiter
+  (`validateData`: `musterProtocol`, `musterPort`, `musterIpAdresse`).

@@ -116,3 +116,22 @@ homeRouter lanIp 192.168.1.256
 homeRouter lanIp  192.168.1.1
 homeRouter lanMask 255.255.255.128
 homeRouter lanMask abc
+dhcpHost lower 192.168.0.110
+dhcpHost lower 010.000.000.001
+dhcpHost lower .0.0.1
+dhcpHost lower 10..0.0.1
+dhcpHost lower 256.0.0.1
+dhcpHost lower 
+dhcpHost lower  192.168.0.110
+dhcpHost upper 192.168.0.250
+dhcpHost upper abc
+dhcpHost gateway 10.0.0.9
+dhcpHost gateway 
+dhcpHost gateway 10.0.0
+dhcpHost dns 10.0.0.8
+dhcpHost dns 
+dhcpHost dns 10.0.0.256
+dhcpHome dns 42.0.0.53
+dhcpHome dns 42.0.0
+dhcpHome lower 192.168.0.110
+dhcpHome gateway 10.0.0.9

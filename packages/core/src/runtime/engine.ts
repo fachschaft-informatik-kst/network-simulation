@@ -547,7 +547,7 @@ export interface NatEntry {
  * TCP or UDP in any case, or 6 or 17; ports 1…65535 without leading zeros;
  * an IPv4 address (EingabenUeberpruefung).
  */
-function parsePortForwardingRow(
+export function parsePortForwardingRow(
   row: GatewayPortForwardingRow,
 ): { protocol: 'tcp' | 'udp'; publicPort: number; lanIPAddress: string; lanPort: number } | undefined {
   const protocolValue = row.protocolValue.toUpperCase();

@@ -100,3 +100,7 @@ packages/editor/browser/canvas.spec.ts::rechner
 # "Eintrag Löschen": Java FILIUS' button text (jvermittlungsrechnerkonfiguration_msg13), quoted where the test mends its capital L.
 packages/editor/test/i18n.test.ts::eintrag
 packages/editor/test/i18n.test.ts::loeschen
+# tfUntergrenze, tfObergrenze, tfNetzmaske: the fields of Java FILIUS' DHCP dialog (JDHCPKonfiguration), by which SheetRun reports what it shows.
+packages/doc/test/sheet.test.ts::untergrenze
+packages/doc/test/sheet.test.ts::obergrenze
+packages/doc/test/sheet.test.ts::netzmaske

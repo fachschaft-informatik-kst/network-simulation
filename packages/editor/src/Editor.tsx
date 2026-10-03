@@ -251,6 +251,7 @@ export function Editor({ doc }: { readonly doc: Y.Doc }) {
         {/* Java shows the settings of the device that is chosen; closing them lets go of it, as a click beside it does. */}
         {selected === undefined ? null : (
           <DeviceSheet
+            key={selected.id}
             doc={doc}
             id={selected.id}
             label={selected.label}

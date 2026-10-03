@@ -9,7 +9,6 @@
 import { useEffect, useState } from 'react';
 import {
   addRoute,
-  checkField,
   ROUTE_COLUMNS,
   removeRoute,
   setDhcpClient,
@@ -17,7 +16,6 @@ import {
   setRip,
   setRouteCell,
   setRouterGateway,
-  type CheckedField,
   type HomeRouterSheet,
   type InterfaceSheet,
   type RouteColumn,
@@ -25,25 +23,9 @@ import {
 } from '@mdg-filius/doc';
 import { useTranslate } from '../i18n/i18n.js';
 import { NameField, type Change } from './NameField.js';
+import { RowsEditor } from './RowsEditor.js';
+import { SheetTabs, type Tab } from './SheetTabs.js';
 import { SheetCheck, SheetField } from './SheetField.js';
-
-interface Tab {
-  readonly key: string;
-  readonly label: string;
-  readonly disabled?: boolean;
-}
-
-function SheetTabs({ tabs, selected, onSelect }: { readonly tabs: readonly Tab[]; readonly selected: string; readonly onSelect: (key: string) => void }) {
-  return (
-    <div role="tablist" className="sheet-tabs">
-      {tabs.map((tab) => (
-        <button key={tab.key} type="button" role="tab" data-tab={tab.key} aria-selected={tab.key === selected} disabled={tab.disabled === true} onClick={() => onSelect(tab.key)}>
-          {tab.label}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 /** Reports the cable of the card whose tab is open, and none once the sheet goes. */
 function useHighlight(link: string | null, onHighlight: (link: string | null) => void): void {
@@ -118,7 +100,17 @@ export function RouterFields({ sheet, change, onHighlight }: { readonly sheet: R
   );
 }
 
-export function HomeRouterFields({ sheet, change, onHighlight }: { readonly sheet: HomeRouterSheet; readonly change: Change; readonly onHighlight: (link: string | null) => void }) {
+export function HomeRouterFields({
+  sheet,
+  change,
+  onHighlight,
+  onOpen,
+}: {
+  readonly sheet: HomeRouterSheet;
+  readonly change: Change;
+  readonly onHighlight: (link: string | null) => void;
+  readonly onOpen: (page: 'dhcp' | 'forwarding') => void;
+}) {
   const t = useTranslate();
   const [tab, setTab] = useState('general');
   const card = tab === 'lan' ? sheet.lan : tab === 'wan' ? sheet.wan : undefined;
@@ -138,9 +130,21 @@ export function HomeRouterFields({ sheet, change, onHighlight }: { readonly shee
             <NameField name={sheet.name} change={change} />
             <GatewayField value={sheet.gateway} change={change} />
             <SheetCheck name="ipForwarding" label={t('sheet.ipForwarding')} checked={sheet.ipForwarding} disabled onChange={() => undefined} />
+            <div className="sheet-buttons">
+              <button type="button" onClick={() => onOpen('forwarding')}>
+                {t('sheet.portForwarding')}
+              </button>
+            </div>
           </>
         ) : tab === 'lan' ? (
-          <InterfaceFields card={sheet.lan} change={change} />
+          <>
+            <InterfaceFields card={sheet.lan} change={change} />
+            <div className="sheet-buttons">
+              <button type="button" onClick={() => onOpen('dhcp')}>
+                {t('sheet.dhcpServer')}
+              </button>
+            </div>
+          </>
         ) : (
           <>
             {/* DHCP configures the WAN card; its address and mask are closed meanwhile, as in Java. */}
@@ -158,109 +162,35 @@ const EMPTY_ROW: Readonly<Record<RouteColumn, string>> = { destinationNetwork: '
 
 /**
  * The forwarding table: all rows or the manual ones only (Java's "show all
- * entries", on at first), a manual row chosen to edit its cells or remove
- * it, one new row at a time, taken once all four cells pass (as Java keeps
- * its new row until Weiterleitungstabelle.validate takes it).
+ * entries", on at first); the manual rows are kept with RowsEditor (a new
+ * row once all four cells pass, as Java keeps its new row until
+ * Weiterleitungstabelle.validate takes it).
  */
 function RouteTable({ sheet, change }: { readonly sheet: RouterSheet; readonly change: Change }) {
   const t = useTranslate();
   const [showAll, setShowAll] = useState(true);
-  const [chosen, setChosen] = useState<number | 'new' | null>(null);
-  const [draft, setDraft] = useState<Record<RouteColumn, string>>(EMPTY_ROW);
   let manual = -1;
-  const rows = sheet.table.map((row) => ({ row, manual: row.isEditable ? ++manual : null })).filter((each) => showAll || each.manual !== null);
-  const editing = typeof chosen === 'number' ? sheet.routes[chosen] : undefined;
-
-  const draftCell =
-    (column: RouteColumn) =>
-    (text: string): CheckedField => {
-      const checked = checkField(routeRule(column), text);
-      if ('invalid' in checked) return checked;
-      const next = { ...draft, [column]: checked.value };
-      setDraft(next);
-      if (ROUTE_COLUMNS.every((each) => 'value' in checkField(routeRule(each), next[each]))) {
-        const added = change.run(() => addRoute(change.doc, change.id, next, change.origin));
-        if ('route' in added) {
-          setDraft(EMPTY_ROW);
-          setChosen(sheet.routes.length);
-        }
-      }
-      return checked;
-    };
-
+  const rows = sheet.table
+    .map((row) => ({
+      cells: { destinationNetwork: row.destinationNetwork, subnetMask: row.subnetMask, gateway: row.nextHop, interfaceIPAddress: row.interfaceIPAddress },
+      index: row.isEditable ? ++manual : null,
+    }))
+    .filter((row) => showAll || row.index !== null);
   return (
     <>
       <SheetCheck name="showAll" label={t('sheet.showAllEntries')} checked={showAll} onChange={setShowAll} />
-      <div className="route-table-frame">
-        <table className="route-table">
-          <thead>
-            <tr>
-              {ROUTE_COLUMNS.map((column) => (
-                <th key={column} scope="col">
-                  {t(`route.${column}`)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ row, manual: index }, place) => (
-              <tr key={place} data-manual={index === null ? undefined : String(index)} aria-selected={index !== null && chosen === index} onClick={index === null ? undefined : () => setChosen(index)}>
-                {[row.destinationNetwork, row.subnetMask, row.nextHop, row.interfaceIPAddress].map((cell, column) => (
-                  // A manual cell the rule refuses (from a file) is marked, not mended.
-                  <td key={column} data-invalid={index !== null && 'invalid' in checkField(routeRule(ROUTE_COLUMNS[column]!), cell) ? 'true' : undefined}>
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-            {chosen === 'new' ? (
-              <tr aria-selected data-new>
-                {ROUTE_COLUMNS.map((column) => (
-                  <td key={column}>{draft[column]}</td>
-                ))}
-              </tr>
-            ) : null}
-          </tbody>
-        </table>
-      </div>
-      <div className="sheet-buttons">
-        <button type="button" onClick={() => setChosen('new')}>
-          {t('sheet.newEntry')}
-        </button>
-        <button
-          type="button"
-          disabled={chosen === null}
-          onClick={() => {
-            if (chosen === 'new') setDraft(EMPTY_ROW);
-            else if (chosen !== null) change.run(() => removeRoute(change.doc, change.id, chosen, change.origin));
-            setChosen(null);
-          }}
-        >
-          {t('sheet.deleteEntry')}
-        </button>
-      </div>
-      {chosen === 'new' ? (
-        <fieldset className="sheet-group" key="new">
-          <p className="sheet-note">{t('sheet.newEntryHint')}</p>
-          {ROUTE_COLUMNS.map((column) => (
-            <SheetField key={column} name={`route-${column}`} label={t(`route.${column}`)} value={draft[column]} rule={routeRule(column)} inputMode="decimal" unfilled onCommit={draftCell(column)} />
-          ))}
-        </fieldset>
-      ) : editing !== undefined ? (
-        <fieldset className="sheet-group" key={`row-${String(chosen)}`}>
-          {ROUTE_COLUMNS.map((column) => (
-            <SheetField
-              key={column}
-              name={`route-${column}`}
-              label={t(`route.${column}`)}
-              value={editing[column]}
-              rule={routeRule(column)}
-              inputMode="decimal"
-              onCommit={(text) => change.run(() => setRouteCell(change.doc, change.id, chosen as number, column, text, change.origin))}
-            />
-          ))}
-        </fieldset>
-      ) : null}
+      <RowsEditor
+        name="route"
+        columns={ROUTE_COLUMNS.map((column) => ({ key: column, label: t(`route.${column}`), rule: routeRule(column) }))}
+        rows={rows}
+        blank={EMPTY_ROW}
+        keptCount={sheet.routes.length}
+        newLabel={t('sheet.newEntry')}
+        removeLabel={t('sheet.deleteEntry')}
+        onAdd={(cells) => ({ taken: 'route' in change.run(() => addRoute(change.doc, change.id, cells, change.origin)) })}
+        onSetCell={(index, column, text) => change.run(() => setRouteCell(change.doc, change.id, index, column, text, change.origin))}
+        onRemove={(index) => change.run(() => removeRoute(change.doc, change.id, index, change.origin))}
+      />
     </>
   );
 }

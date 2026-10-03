@@ -1035,10 +1035,181 @@
       "marked": true,
       "stored": "255.255.255.0",
       "shown": "255.255.255.0"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "lower",
+      "input": "192.168.0.110",
+      "start": "192.168.0.100",
+      "marked": false,
+      "stored": "192.168.0.110",
+      "shown": "192.168.0.110"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "lower",
+      "input": "010.000.000.001",
+      "start": "192.168.0.100",
+      "marked": false,
+      "stored": "010.000.000.001",
+      "shown": "010.000.000.001"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "lower",
+      "input": ".0.0.1",
+      "start": "192.168.0.100",
+      "marked": false,
+      "stored": ".0.0.1",
+      "shown": ".0.0.1"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "lower",
+      "input": "10..0.0.1",
+      "start": "192.168.0.100",
+      "marked": true,
+      "stored": "192.168.0.100",
+      "shown": "192.168.0.100"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "lower",
+      "input": "256.0.0.1",
+      "start": "192.168.0.100",
+      "marked": true,
+      "stored": "192.168.0.100",
+      "shown": "192.168.0.100"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "lower",
+      "input": "",
+      "start": "192.168.0.100",
+      "marked": true,
+      "stored": "192.168.0.100",
+      "shown": "192.168.0.100"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "lower",
+      "input": " 192.168.0.110",
+      "start": "192.168.0.100",
+      "marked": true,
+      "stored": "192.168.0.100",
+      "shown": "192.168.0.100"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "upper",
+      "input": "192.168.0.250",
+      "start": "192.168.0.200",
+      "marked": false,
+      "stored": "192.168.0.250",
+      "shown": "192.168.0.250"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "upper",
+      "input": "abc",
+      "start": "192.168.0.200",
+      "marked": true,
+      "stored": "192.168.0.200",
+      "shown": "192.168.0.200"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "gateway",
+      "input": "10.0.0.9",
+      "start": "10.0.0.1",
+      "marked": false,
+      "stored": "10.0.0.9",
+      "shown": "10.0.0.9"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "gateway",
+      "input": "",
+      "start": "10.0.0.1",
+      "marked": true,
+      "stored": "10.0.0.1",
+      "shown": "10.0.0.1"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "gateway",
+      "input": "10.0.0",
+      "start": "10.0.0.1",
+      "marked": true,
+      "stored": "10.0.0.1",
+      "shown": "10.0.0.1"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "dns",
+      "input": "10.0.0.8",
+      "start": "10.0.0.2",
+      "marked": false,
+      "stored": "10.0.0.8",
+      "shown": "10.0.0.8"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "dns",
+      "input": "",
+      "start": "10.0.0.2",
+      "marked": true,
+      "stored": "10.0.0.2",
+      "shown": "10.0.0.2"
+    },
+    {
+      "device": "dhcpHost",
+      "field": "dns",
+      "input": "10.0.0.256",
+      "start": "10.0.0.2",
+      "marked": true,
+      "stored": "10.0.0.2",
+      "shown": "10.0.0.2"
+    },
+    {
+      "device": "dhcpHome",
+      "field": "dns",
+      "input": "42.0.0.53",
+      "start": "10.0.0.2",
+      "marked": false,
+      "stored": "42.0.0.53",
+      "shown": "42.0.0.53"
+    },
+    {
+      "device": "dhcpHome",
+      "field": "dns",
+      "input": "42.0.0",
+      "start": "10.0.0.2",
+      "marked": true,
+      "stored": "10.0.0.2",
+      "shown": "10.0.0.2"
+    },
+    {
+      "device": "dhcpHome",
+      "field": "lower",
+      "input": "192.168.0.110",
+      "start": "192.168.0.100",
+      "marked": false,
+      "stored": "192.168.0.110",
+      "shown": "192.168.0.110"
+    },
+    {
+      "device": "dhcpHome",
+      "field": "gateway",
+      "input": "10.0.0.9",
+      "start": "10.0.0.1",
+      "marked": false,
+      "stored": "10.0.0.1",
+      "shown": "10.0.0.1"
     }
   ],
   "flows": {
-    "useMacAsNameThenOff": "CE:0D:5A:24:8A:C6",
+    "useMacAsNameThenOff": "26:0A:1B:EE:FE:4B",
     "useIpAsNameThenOff": "PC-A",
     "dhcpClientStopsServer": true,
     "dhcpClient": true,
@@ -1388,6 +1559,119 @@
         ],
         "manual": false
       }
+    ]
+  },
+  "dhcp": {
+    "dhcpHostShown": {
+      "tfUntergrenze": [
+        "192.168.0.100",
+        true
+      ],
+      "tfObergrenze": [
+        "192.168.0.200",
+        true
+      ],
+      "tfNetzmaske": [
+        "255.255.255.0",
+        false
+      ],
+      "tfGateway": [
+        "192.168.0.254",
+        false
+      ],
+      "tfDNSServer": [
+        "192.168.0.253",
+        false
+      ]
+    },
+    "dhcpHomeShown": {
+      "tfUntergrenze": [
+        "192.168.0.100",
+        true
+      ],
+      "tfObergrenze": [
+        "192.168.0.200",
+        true
+      ],
+      "tfNetzmaske": [
+        "255.255.255.0",
+        false
+      ],
+      "tfGateway": [
+        "192.168.0.10",
+        false
+      ],
+      "tfDNSServer": [
+        "10.0.0.2",
+        true
+      ]
+    },
+    "hostWithoutGatewayShown": [
+      "0.0.0.0",
+      "0.0.0.0"
+    ],
+    "staticAssignments": [
+      [
+        "aa:bb:cc:dd:ee:01",
+        "192.168.0.50"
+      ],
+      [
+        "AA:BB:CC:DD:EE:_F",
+        "192.168.0.52"
+      ],
+      [
+        "AA:BB:CC:DD:EE:03",
+        "010.0.0.1"
+      ]
+    ],
+    "addable": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  "forwarding": {
+    "rows": [
+      [
+        "TCP",
+        "80",
+        "192.168.0.20",
+        "8080"
+      ],
+      [
+        "UDP",
+        "0",
+        "192.168.0.21",
+        "53"
+      ],
+      [
+        "TCP",
+        "abc",
+        "192.168.0.22",
+        "80"
+      ],
+      [
+        "tcp",
+        "443",
+        "192.168.0.300",
+        "443"
+      ],
+      [
+        "17",
+        "5353",
+        "192.168.0.23",
+        "05353"
+      ]
+    ],
+    "valid": [
+      true,
+      false,
+      false,
+      false,
+      false
     ]
   },
   "edits": {
