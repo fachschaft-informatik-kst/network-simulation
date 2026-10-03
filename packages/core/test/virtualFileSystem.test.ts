@@ -164,3 +164,24 @@ describe('virtual file system', () => {
     expect(fileSystem.upgradeLegacyDefaultImages()).toBe(0);
   });
 });
+
+describe("a file system's revision", () => {
+  it('changes with every change, a removal too, and not with a reading', () => {
+    const files = new VirtualFileSystem();
+    const seen = [files.revision];
+    files.createDirectory('/a');
+    seen.push(files.revision);
+    files.writeTextFile('/a/b.txt', 'x');
+    seen.push(files.revision);
+    files.renameInPlace('/a/b.txt', 'c.txt');
+    seen.push(files.revision);
+    files.deleteItem('/a/c.txt');
+    seen.push(files.revision);
+    files.allEntries();
+    files.contains('/a');
+    seen.push(files.revision);
+    expect(new Set(seen.slice(0, 5)).size).toBe(5);
+    expect(seen[5]).toBe(seen[4]);
+  });
+});
+

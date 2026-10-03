@@ -362,6 +362,37 @@ test('keeps the command line over leaving it, over a return to the design, and e
   await expect(window).toBeVisible();
 });
 
+test('keeps what a run made in the files over a return to the design, as Java\'s project keeps it', async ({ page }) => {
+  await openEditor(page, server.base, 'internetwork_komplett.fls');
+  await start(page);
+  const { input, text } = await commandLine(page, 'Notebook 1.10');
+  await input.fill('mkdir ordner');
+  await input.press('Enter');
+  await input.fill('ls');
+  await input.press('Enter');
+  await expect(text).toContainText('ordner');
+  await designButton(page).click();
+  await expect(page.locator('svg.filius-canvas')).toHaveAttribute('data-mode', 'design');
+  await start(page);
+  await input.fill('cls');
+  await input.press('Enter');
+  await input.fill('ls');
+  await input.press('Enter');
+  await expect(text).toContainText('\n/> ls\n');
+  await expect(text).toContainText('ordner');
+  // Removed in the run, it is gone from the project too.
+  await input.fill('rm ordner');
+  await input.press('Enter');
+  await designButton(page).click();
+  await start(page);
+  await input.fill('cls');
+  await input.press('Enter');
+  await input.fill('ls');
+  await input.press('Enter');
+  await expect(text).toContainText('\n/> ls\n');
+  await expect(text).not.toContainText('ordner');
+});
+
 test("installs and removes programs as Java's installation does, and a program installed runs at once", async ({ page }) => {
   await openEditor(page, server.base, 'internetwork_komplett.fls');
   const id = await deviceNamed(page, 'Rechner 3.10');

@@ -213,9 +213,15 @@ export function fileContentOfJavaType(rawType: string, content: string, path: st
 
 export class VirtualFileSystem {
   private store: Store;
+  private revisionValue = 0;
 
   constructor() {
     this.store = new Map([[keyOf('/'), { path: '/', content: { kind: 'directory' } }]]);
+  }
+
+  /** Counts the changes: different after each one (the simulation room writes a file system back when it changed). */
+  get revision(): number {
+    return this.revisionValue;
   }
 
   /** `init(entries:)`: shallow entries first; each parent must exist. */
@@ -460,10 +466,12 @@ export class VirtualFileSystem {
     const key = keyOf(path);
     const existing = this.store.get(key);
     this.store.set(key, { path: existing?.path ?? path, content });
+    this.revisionValue += 1;
   }
 
   private delete(path: string): void {
     this.store.delete(keyOf(path));
+    this.revisionValue += 1;
   }
 
   private transaction(change: (candidate: VirtualFileSystem) => void): void {
@@ -471,6 +479,7 @@ export class VirtualFileSystem {
     change(candidate);
     candidate.validateQuotas();
     this.store = candidate.store;
+    this.revisionValue += 1;
   }
 
   private persistedEntryCount(): number {
@@ -538,6 +547,7 @@ export class VirtualFileSystem {
     candidate.set(destination, content);
     candidate.validateQuotas();
     this.store = candidate.store;
+    this.revisionValue += 1;
   }
 
   /** The subtree at `sourcePath`, shallow first. */

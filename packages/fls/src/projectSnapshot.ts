@@ -17,7 +17,7 @@
 // /mailserver/konten.txt at once), and an e-mail program's inbox and sent
 // mails.
 
-import { portSnapshot, topologySnapshot, type DnsServerConfiguration, type EchoServerSnapshot, type EmailServerSnapshot, type Id, type WebServerSnapshot, type TopologySnapshot } from '@mdg-filius/core';
+import { portSnapshot, topologySnapshot, type DnsServerConfiguration, type EchoServerSnapshot, type EmailServerConfiguration, type EmailServerSnapshot, type Id, type WebServerSnapshot, type TopologySnapshot } from '@mdg-filius/core';
 import type { ImportedProject } from './importProject.js';
 
 export function projectSnapshot(project: ImportedProject): TopologySnapshot {
@@ -72,18 +72,23 @@ export function projectSnapshot(project: ImportedProject): TopologySnapshot {
   });
 }
 
+/** An e-mail server's settings as a run left them: its domain and accounts, the next message's number after their mails. */
+export function emailServerAfterRun(configuration: EmailServerConfiguration, server: EmailServerSnapshot): EmailServerConfiguration {
+  const messages = server.accounts.reduce((count, account) => count + account.mailbox.length, 0);
+  return { ...configuration, domain: server.domain, accounts: server.accounts, nextMessageID: messages + 1 };
+}
+
 /**
  * The project with what the simulation changed that Java keeps, as the run's
- * snapshot holds it: the firewalls, the e-mail servers' mailboxes, and the
- * e-mail programs' inboxes and sent mails.
+ * snapshot holds it: the firewalls, the e-mail servers' domains and
+ * mailboxes, and the e-mail programs' accounts, inboxes and sent mails.
  */
 export function projectWithSimulationChanges(project: ImportedProject, snapshot: TopologySnapshot): ImportedProject {
   const emailServers = new Map(project.emailServerConfigurations);
   for (const [nodeId, server] of snapshot.emailServersByNodeId) {
     const configuration = emailServers.get(nodeId);
     if (configuration === undefined) continue;
-    const messages = server.accounts.reduce((count, account) => count + account.mailbox.length, 0);
-    emailServers.set(nodeId, { ...configuration, accounts: server.accounts, nextMessageID: messages + 1 });
+    emailServers.set(nodeId, emailServerAfterRun(configuration, server));
   }
   const emailClients = new Map(project.emailClientConfigurations);
   for (const [nodeId, client] of snapshot.emailClientsByNodeId) {
