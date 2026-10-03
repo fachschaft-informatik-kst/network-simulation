@@ -2,3 +2,4 @@
 export * from './host.js';
 export * from './sim.js';
 export * from './terminal.js';
+export * from './web.js';

@@ -4,7 +4,7 @@
 // 6.1). The room runs on F (RemoteSimHost, F5) or in a web worker
 // (LocalSimHost); the messages are the same.
 
-import type { CaptureRow } from '@mdg-filius/core';
+import type { CaptureRow, PageLanguage } from '@mdg-filius/core';
 
 export const SIM_PROTOCOL_VERSION = 1;
 
@@ -26,8 +26,13 @@ export type ClientMessageKind = (typeof CLIENT_MESSAGE_KINDS)[number];
 export type ClientMessage =
   | { readonly v: 1; readonly kind: 'sub'; readonly topics: readonly Topic[] }
   | { readonly v: 1; readonly kind: 'unsub'; readonly topics: readonly Topic[] }
-  /** Starts the simulation with the document as it is now. */
-  | { readonly v: 1; readonly kind: 'start' }
+  /**
+   * Starts the simulation with the document as it is now; the pages the
+   * devices write themselves (a router's) come in the language FILIUS runs in
+   * for the person who starts it, as Java's come in its locale (German
+   * without one).
+   */
+  | { readonly v: 1; readonly kind: 'start'; readonly language?: PageLanguage }
   | { readonly v: 1; readonly kind: 'stop' }
   /** Java's speed slider, 1 to 100 per cent: how long a frame takes over a cable. */
   | { readonly v: 1; readonly kind: 'speed'; readonly value: number }
@@ -42,7 +47,7 @@ export type ClientMessage =
       readonly reqId: string;
     };
 
-export const HOST_MESSAGE_KINDS = ['state', 'activity', 'trace', 'app', 'node', 'ack', 'error'] as const;
+export const HOST_MESSAGE_KINDS = ['state', 'activity', 'trace', 'app', 'view', 'node', 'ack', 'error'] as const;
 export type HostMessageKind = (typeof HOST_MESSAGE_KINDS)[number];
 
 export type SimMode = 'design' | 'simulation';
@@ -67,6 +72,13 @@ export type HostMessage =
   | { readonly v: 1; readonly kind: 'trace'; readonly portId: string; readonly frames: readonly TraceFrame[]; readonly reset: boolean }
   /** A program's new window lines from line `from` on; on subscribing, all (from 0). */
   | { readonly v: 1; readonly kind: 'app'; readonly node: string; readonly app: AppKind; readonly from: number; readonly lines: readonly unknown[] }
+  /**
+   * What a program's window shows besides its lines (plan §7.3), whole: on
+   * subscribing and when it changes; null while it has nothing (its program
+   * does not run, a browser that never ran). The browser's (BrowserView) and
+   * the web server's (WebServerView) so far.
+   */
+  | { readonly v: 1; readonly kind: 'view'; readonly node: string; readonly app: AppKind; readonly view: unknown }
   /**
    * A computer's first card as the simulation runs it (DHCP may change it):
    * on subscribing, when it changes, and none while the simulation never ran.
@@ -115,8 +127,11 @@ export function parseClientMessage(value: unknown): Parsed<ClientMessage> {
       return { message: { v: 1, kind: kind as 'sub' | 'unsub', topics: topics as Topic[] } };
     }
     case 'start':
+      if (value.language === undefined) return { message: { v: 1, kind: 'start' } };
+      if (value.language !== 'de' && value.language !== 'en') return bad('badMessage', `language ${String(value.language)}`);
+      return { message: { v: 1, kind: 'start', language: value.language } };
     case 'stop':
-      return { message: { v: 1, kind: kind as 'start' | 'stop' } };
+      return { message: { v: 1, kind: 'stop' } };
     case 'speed':
       if (typeof value.value !== 'number' || !Number.isFinite(value.value)) return bad('badMessage', 'speed is no number');
       return { message: { v: 1, kind: 'speed', value: value.value } };

@@ -1,6 +1,6 @@
 // The editor's side of the simulation room (plan §6): its mode and speed,
 // the cables that carry frames, a computer's network as it runs, the lines
-// of the programs' windows and the actions taken in them. The room
+// and views of the programs' windows and the actions taken in them. The room
 // runs behind a SimHost — in a worker of this page (LocalSimHost) until F
 // holds it (RemoteSimHost, F5); the editor keeps no simulation of its own.
 
@@ -9,6 +9,7 @@ import type * as Y from 'yjs';
 import type { AppKind, NodeSettings, SimHost, SimMode, Topic } from '@mdg-filius/protocol';
 import { LocalSimHost } from '@mdg-filius/sim';
 import SimWorker from '@mdg-filius/sim/worker?worker';
+import type { Language } from '../i18n/i18n.js';
 
 /** Makes the room of a document. */
 export type SimHostFactory = (doc: Y.Doc) => SimHost;
@@ -35,9 +36,12 @@ export interface Simulation {
   readonly nodes: ReadonlyMap<string, NodeSettings>;
   /** Each watched program window's lines, by its topic. */
   readonly apps: ReadonlyMap<string, AppLines>;
+  /** Each watched program window's view (a browser's page, a server's button and table), by its topic; null while it has none. */
+  readonly views: ReadonlyMap<string, unknown>;
   /** Whether the core failed and the room went back to design mode, since the last start. */
   readonly failed: boolean;
-  start(): void;
+  /** Starts in the language the person runs FILIUS in: the routers' pages come in it, as Java's in its locale. */
+  start(language?: Language): void;
   stop(): void;
   setSpeed(value: number): void;
   /** Watches these topics until the returned function is called; a topic two parts watch is sent for once. */
@@ -57,6 +61,7 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
   const [nodes, setNodes] = useState<ReadonlyMap<string, NodeSettings>>(new Map());
   const [failed, setFailed] = useState(false);
   const [apps, setApps] = useState<ReadonlyMap<string, AppLines>>(new Map());
+  const [views, setViews] = useState<ReadonlyMap<string, unknown>>(new Map());
 
   useEffect(() => {
     const made = createHost(doc);
@@ -83,6 +88,9 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
             return new Map(before).set(topic, { lines, live: message.from === 0 ? lines.length : (before.get(topic)?.live ?? 0) });
           });
           return;
+        case 'view':
+          setViews((before) => new Map(before).set(`app:${message.node}/${message.app}`, message.view));
+          return;
         case 'error':
           if (message.code === 'engineFailed') setFailed(true);
           return;
@@ -98,9 +106,9 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     };
   }, [doc, createHost]);
 
-  const start = useCallback(() => {
+  const start = useCallback((language?: Language) => {
     setFailed(false);
-    host.current?.send({ v: 1, kind: 'start' });
+    host.current?.send(language === undefined ? { v: 1, kind: 'start' } : { v: 1, kind: 'start', language });
   }, []);
   const stop = useCallback(() => host.current?.send({ v: 1, kind: 'stop' }), []);
   const setSpeed = useCallback((value: number) => host.current?.send({ v: 1, kind: 'speed', value }), []);
@@ -126,5 +134,5 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     host.current?.send({ v: 1, kind: 'input', node, app, action, args, reqId: crypto.randomUUID() });
   }, []);
 
-  return { mode, speed, activeLinks, nodes, apps, failed, start, stop, setSpeed, watch, act };
+  return { mode, speed, activeLinks, nodes, apps, views, failed, start, stop, setSpeed, watch, act };
 }
