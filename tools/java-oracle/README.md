@@ -1239,3 +1239,29 @@ Gemessen (03.10.2026):
   Karte; ohne Karte behält der Router kein Gateway (`setStandardGateway`
   schreibt es in die Karten, `getStandardGateway` liest `null`).
 
+### Das Fenster der Befehlszeile (F4.6b)
+
+`TerminalWindowRun` öffnet Javas `GUIApplicationTerminalWindow` auf einem
+`GUIDesktopPanel` eines Rechners ohne Netz, gibt Tasten direkt an den
+Tastenhörer des Eingabefelds (Enter, Pfeil hoch/runter), stoppt und startet
+das System einmal (`beenden`, `starten`, wie ein Moduswechsel) und schreibt
+nach jeder Taste Text, Prompt, ob er sichtbar ist, und die Eingabezeile
+(`packages/sim/test/terminalWindow.java.json`).
+
+Gemessen (03.10.2026):
+
+* Eine leere Zeile, auch nur aus Leerzeichen (`StringUtils.isBlank`), gibt
+  „␣␣\n“; jede andere Zeile steht danach als „\n“ + Prompt + Zeile + „\n“
+  im Fenster, auch `cls`, `reset` und `exit`, bevor das Fenster sie selbst
+  erledigt.
+* `cls`/`reset` zeigen wieder den Startbildschirm; `exit` schließt das
+  Fenster, sein Text bleibt.
+* Pfeil hoch geht durch alle eingegebenen Zeilen zurück (leere nicht),
+  runter vor, unter der neuesten steht eine leere Zeile; über die Enden
+  hinaus bleibt es stehen.
+* Der Prompt folgt dem Arbeitsverzeichnis, nachgeführt, wenn ein Befehl
+  fertig ist (`cd dir` → „/dir> “).
+* Nach Stopp und Start bleiben Text, Verlauf **und** Arbeitsverzeichnis:
+  Javas Terminal setzt den Ordner nur bei der Installation
+  (`setSystemSoftware`), und das Fenster ist dasselbe Objekt.
+

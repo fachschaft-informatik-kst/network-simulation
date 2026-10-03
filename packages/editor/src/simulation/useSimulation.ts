@@ -1,11 +1,12 @@
 // The editor's side of the simulation room (plan §6): its mode and speed,
-// the cables that carry frames, a computer's network as it runs. The room
+// the cables that carry frames, a computer's network as it runs, the lines
+// of the programs' windows and the actions taken in them. The room
 // runs behind a SimHost — in a worker of this page (LocalSimHost) until F
 // holds it (RemoteSimHost, F5); the editor keeps no simulation of its own.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type * as Y from 'yjs';
-import type { NodeSettings, SimHost, SimMode, Topic } from '@mdg-filius/protocol';
+import type { AppKind, NodeSettings, SimHost, SimMode, Topic } from '@mdg-filius/protocol';
 import { LocalSimHost } from '@mdg-filius/sim';
 import SimWorker from '@mdg-filius/sim/worker?worker';
 
@@ -18,6 +19,12 @@ export const localSimHost: SimHostFactory = (doc) => {
   return new LocalSimHost(doc, worker, () => worker.terminate());
 };
 
+/** A program window's lines as the room sent them; those before `live` came with the subscription, the rest as they happened. */
+export interface AppLines {
+  readonly lines: readonly unknown[];
+  readonly live: number;
+}
+
 export interface Simulation {
   readonly mode: SimMode;
   /** Java's slider, 1 to 100 per cent. */
@@ -26,6 +33,8 @@ export interface Simulation {
   readonly activeLinks: ReadonlySet<string>;
   /** Each watched computer's network as the simulation runs it. */
   readonly nodes: ReadonlyMap<string, NodeSettings>;
+  /** Each watched program window's lines, by its topic. */
+  readonly apps: ReadonlyMap<string, AppLines>;
   /** Whether the core failed and the room went back to design mode, since the last start. */
   readonly failed: boolean;
   start(): void;
@@ -33,6 +42,8 @@ export interface Simulation {
   setSpeed(value: number): void;
   /** Watches these topics until the returned function is called; a topic two parts watch is sent for once. */
   watch(topics: readonly Topic[]): () => void;
+  /** An action in a program's window (the room answers with its new lines). */
+  act(node: string, app: AppKind, action: string, args?: Readonly<Record<string, unknown>>): void;
 }
 
 const NO_LINKS: ReadonlySet<string> = new Set();
@@ -45,6 +56,7 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
   const [activeLinks, setActiveLinks] = useState<ReadonlySet<string>>(NO_LINKS);
   const [nodes, setNodes] = useState<ReadonlyMap<string, NodeSettings>>(new Map());
   const [failed, setFailed] = useState(false);
+  const [apps, setApps] = useState<ReadonlyMap<string, AppLines>>(new Map());
 
   useEffect(() => {
     const made = createHost(doc);
@@ -61,6 +73,15 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
           return;
         case 'node':
           setNodes((before) => new Map(before).set(message.node, message.settings));
+          return;
+        case 'app':
+          setApps((before) => {
+            const topic = `app:${message.node}/${message.app}`;
+            const known = before.get(topic)?.lines ?? [];
+            // From 0 the room sends a window anew (a subscription): all of it is what was before.
+            const lines = message.from === 0 ? message.lines : [...known.slice(0, message.from), ...message.lines];
+            return new Map(before).set(topic, { lines, live: message.from === 0 ? lines.length : (before.get(topic)?.live ?? 0) });
+          });
           return;
         case 'error':
           if (message.code === 'engineFailed') setFailed(true);
@@ -101,5 +122,9 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     };
   }, []);
 
-  return { mode, speed, activeLinks, nodes, failed, start, stop, setSpeed, watch };
+  const act = useCallback((node: string, app: AppKind, action: string, args: Readonly<Record<string, unknown>> = {}) => {
+    host.current?.send({ v: 1, kind: 'input', node, app, action, args, reqId: crypto.randomUUID() });
+  }, []);
+
+  return { mode, speed, activeLinks, nodes, apps, failed, start, stop, setSpeed, watch, act };
 }

@@ -1031,7 +1031,7 @@ export class NetworkRuntimeEngine {
         this.stateValue = initialState(seed);
         this.packetCapture.beginRun();
         this.stateValue.phase = 'running';
-        this.stateValue.currentTimeMilliseconds = input.initialTimeMilliseconds;
+        this.stateValue.currentTimeMilliseconds = Math.floor(input.initialTimeMilliseconds);
         this.stateValue.simulationSpeedPercent = this.runtimeSpeed.percent;
         this.stateValue.topologySnapshot = input.snapshot;
         this.random = new JavaCompatibleRandom(seed);
@@ -1097,7 +1097,8 @@ export class NetworkRuntimeEngine {
       }
 
       case 'advance':
-        return this.advance(input.toMilliseconds);
+        // Whole milliseconds, as Java's clock counts (System.currentTimeMillis): a wall clock's fraction waits for the next step.
+        return this.advance(Math.floor(input.toMilliseconds));
 
       case 'schedule': {
         if (this.stateValue.phase !== 'running') return [this.output({ type: 'advanceIgnoredWhileStopped' })];

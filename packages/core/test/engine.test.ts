@@ -141,6 +141,17 @@ describe('event queue and virtual clock', () => {
     expect(engine.state.pendingEvents).toEqual([]);
   });
 
+  it("counts whole milliseconds, as Java's clock does: a time's fraction waits for the next step", () => {
+    const engine = new NetworkRuntimeEngine(9);
+    engine.handle({ type: 'start', snapshot: EMPTY_TOPOLOGY_SNAPSHOT, seed: 9, initialTimeMilliseconds: 10.6 });
+    expect(engine.state.currentTimeMilliseconds).toBe(10);
+    engine.handle({ type: 'schedule', deadlineMilliseconds: 100, kind: marker('at-100') });
+    expect(firedKinds(engine.handle({ type: 'advance', toMilliseconds: 99.9 }))).toEqual([]);
+    expect(engine.state.currentTimeMilliseconds).toBe(99);
+    expect(firedKinds(engine.handle({ type: 'advance', toMilliseconds: 100.2 }))).toEqual([marker('at-100')]);
+    expect(engine.state.currentTimeMilliseconds).toBe(100);
+  });
+
   it('rejects a past time without changing the clock', () => {
     const engine = new NetworkRuntimeEngine(7);
     engine.handle({ type: 'start', snapshot: EMPTY_TOPOLOGY_SNAPSHOT, seed: 7, initialTimeMilliseconds: 10 });

@@ -199,6 +199,16 @@ export class Terminal {
     return this.directoryValue;
   }
 
+  /**
+   * Goes on in the working directory of a run before, where it is still a
+   * folder: Java's command line keeps it over a stop and a start
+   * (TerminalWindowRun), and the room's window holds it meanwhile.
+   */
+  continueIn(directory: string): void {
+    const found = this.content(directory);
+    if (found !== undefined && found.content.kind === 'directory') this.directoryValue = found.path;
+  }
+
   /** The window's prompt. */
   get prompt(): string {
     return `${this.directoryValue}> `;
