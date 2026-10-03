@@ -9,6 +9,12 @@
     },
     {
       "path": "packages/doc"
+    },
+    {
+      "path": "packages/protocol"
+    },
+    {
+      "path": "packages/sim"
     }
   ]
 }

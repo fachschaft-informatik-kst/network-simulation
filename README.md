@@ -28,6 +28,8 @@ die Herkunft je Paket. Lizenz dieses Repos: **GPL-3.0** (`LICENSE`).
 | `packages/core` | Simulationskern: Modell, Ereignis-Warteschlange, Protokolle, Anwendungen — ohne DOM, ohne Node |
 | `packages/fls` | `.fls` lesen, schreiben, Unbekanntes bewahren |
 | `packages/doc` | gemeinsames Dokument (Yjs): Projekt ⇄ Dokument, Schnappschuss des Kerns, Hausmeister |
+| `packages/protocol` | die eine Nachrichtenliste zwischen Editor und Simulationsraum (`/sim`) |
+| `packages/sim` | Simulationsraum (für Server F und den Web Worker) und `LocalSimHost` |
 | `packages/editor` | Oberfläche im Iframe des Dashboards *(folgt)* |
 | `server` | Filius-Dienst auf Server F *(folgt)* |
 
@@ -39,6 +41,7 @@ Plan und Entscheidungen: `knowledge/plans/FILIUS_WEB_PLAN.md` im Dashboard.
 npm install
 npm run hooks      # Sprachprüfung vor jedem Commit (braucht das Dashboard drumherum)
 npm run check      # Typprüfung + Tests
+npm run test:browser  # Tests im echten Browser (Playwright, Chromium aus dem Cache)
 ```
 
 Code, Kommentare und Testnamen sind englisch; sichtbare Texte stehen hinter

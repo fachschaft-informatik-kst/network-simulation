@@ -1,0 +1,17 @@
+{
+  "name": "@mdg-filius/sim",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "dependencies": {
+    "@mdg-filius/core": "0.0.0",
+    "@mdg-filius/doc": "0.0.0",
+    "@mdg-filius/protocol": "0.0.0",
+    "yjs": "^13.6.33"
+  }
+}
