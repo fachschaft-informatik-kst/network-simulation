@@ -28,6 +28,22 @@ const FROM_JAVA: Readonly<Record<string, string>> = {
   'device.router': 'hw_vermittlungsrechner_msg1',
   'device.gateway': 'hw_gateway_msg1',
   'device.cable': 'hw_kabel_msg1',
+  'menu.removeCable': 'guievents_msg5',
+  'menu.removeAllCables': 'guievents_msg6',
+  'menu.delete': 'guievents_msg7',
+  'cable.noFreePort': 'guievents_msg1',
+  'cable.alreadyConnected': 'guievents_msg12',
+  'cable.wanOccupied': 'guievents_msg22',
+  'cable.lanOccupied': 'guievents_msg23',
+  'cable.wan': 'guievents_msg24',
+  'cable.lan': 'guievents_msg25',
+  'cable.wirelessNotPossible': 'guievents_msg26',
+  'router.title': 'guicontainer_msg2',
+};
+
+/** Java's words with an error of Java's mended: the prompt says "Vermittlungsrechnerns" (guicontainer_msg1). */
+const FROM_JAVA_MENDED: Readonly<Record<string, readonly [string, (java: string) => string]>> = {
+  'router.prompt': ['guicontainer_msg1', (java) => java.replace(' \\n ', ' ').replace('Vermittlungsrechnerns', 'Vermittlungsrechners')],
 };
 
 describe('the catalogs', () => {
@@ -53,6 +69,10 @@ describe('the catalogs', () => {
     for (const [key, javaKey] of Object.entries(FROM_JAVA)) {
       expect(CATALOGS.de[key], key).toBe(de.get(javaKey));
       expect(CATALOGS.en[key], key).toBe(en.get(javaKey));
+    }
+    for (const [key, [javaKey, mend]] of Object.entries(FROM_JAVA_MENDED)) {
+      expect(CATALOGS.de[key], key).toBe(mend(de.get(javaKey)!));
+      expect(CATALOGS.en[key], key).toBe(mend(en.get(javaKey)!));
     }
   });
 });

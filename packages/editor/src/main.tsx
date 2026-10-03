@@ -1,12 +1,13 @@
 // The editor's page. Embedded in the dashboard (F6) it gets its document and
 // language over the bridge; on its own — for development and the browser
-// tests — it opens one of FILIUS' examples or a file (`?example=<name>`
-// opens that example at once, `?lang=en` and `?theme=dark` set the rest).
+// tests — it opens one of FILIUS' examples, an empty project or a file
+// (`?example=<name>` opens that example at once, `?example=new` an empty
+// project, `?lang=en` and `?theme=dark` set the rest).
 
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as Y from 'yjs';
-import { writeProject } from '@mdg-filius/doc';
+import { emptyProject, topologyView, writeProject } from '@mdg-filius/doc';
 import { openProjectArchive } from '@mdg-filius/fls';
 import { startBridge } from './bridge/dashboardBridge.js';
 import { Editor } from './Editor.js';
@@ -14,6 +15,8 @@ import { LanguageProvider, translate, type Language } from './i18n/i18n.js';
 import './theme/tokens.css';
 
 const EXAMPLES = import.meta.glob('../../../corpus/java-examples/*.fls', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
+/** `?example=new`: an empty project. */
+const NEW_PROJECT = 'new';
 const exampleUrl = (name: string) => Object.entries(EXAMPLES).find(([path]) => path.endsWith(`/${name}`))?.[1];
 
 function docOf(bytes: Uint8Array): Y.Doc {
@@ -44,12 +47,23 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (example === NEW_PROJECT) {
+      const doc = new Y.Doc();
+      writeProject(doc, emptyProject());
+      setDoc(doc);
+      return;
+    }
     const url = exampleUrl(example);
     if (url === undefined) return;
     void fetch(url)
       .then((response) => response.arrayBuffer())
       .then((buffer) => setDoc(docOf(new Uint8Array(buffer))));
   }, [example]);
+
+  // The development page lets its browser tests read the document's drawing (never the editor embedded in the dashboard).
+  useEffect(() => {
+    (window as unknown as { filiusDev?: unknown }).filiusDev = doc === null ? undefined : { view: () => topologyView(doc) };
+  }, [doc]);
 
   const t = (key: string) => translate(language, key);
   return (
@@ -61,6 +75,7 @@ function App() {
             {t('dev.example')}{' '}
             <select value={example} onChange={(event) => setExample(event.target.value)}>
               <option value="" />
+              <option value={NEW_PROJECT}>{t('dev.newProject')}</option>
               {Object.keys(EXAMPLES)
                 .map((path) => path.slice(path.lastIndexOf('/') + 1))
                 .sort()

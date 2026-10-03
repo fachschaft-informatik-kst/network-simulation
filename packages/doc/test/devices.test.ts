@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import * as Y from 'yjs';
 import { interfaceKey, NetworkRuntimeEngine, type Id } from '@mdg-filius/core';
 import { openProjectArchive, projectSnapshot, type ImportedProject } from '@mdg-filius/fls';
-import { addDevice, connect, createUndoManager, docSnapshot, moveDevice, newDeviceProject, readProject, removeDevice, removeLink, repair, ROOTS, topologyView, type NewDevice } from '../src/index.js';
+import { addDevice, connect, createUndoManager, docSnapshot, moveDevice, newDeviceProject, PALETTE, readProject, removeDevice, removeLink, removeLinksOf, repair, ROOTS, topologyView, type NewDevice } from '../src/index.js';
 
 const fixture = join(dirname(fileURLToPath(import.meta.url)), 'fixtures/new-devices.fls');
 
@@ -73,6 +73,10 @@ describe('a new device', () => {
       const ours = newDeviceProject({ kind: node.kind as NewDevice['kind'], id: node.id, name: node.displayName, x: node.position.x, y: node.position.y, interfaces: node.ports.length, newId });
       expect(entriesOf(ours, node.id), `${node.kind} ${node.ports.length}`).toEqual(entriesOf(java, node.id));
     }
+  });
+
+  it("comes from a palette in Java's order", () => {
+    expect(PALETTE).toEqual(['pc', 'notebook', 'networkSwitch', 'gateway', 'router', 'remoteLink']);
   });
 
   it('keeps a router between 2 and 8 interfaces, 2 when not asked', () => {
@@ -154,6 +158,16 @@ describe('a cable', () => {
     expect(connect(doc, { node: router.id }, { node: notebook.id }, 'link-1', 'me')).toEqual({ error: 'wirelessNotPossible' });
     expect(connect(doc, { node: notebook.id }, { node: hub.id }, 'link-1', 'me')).toEqual({ link: 'link-1' });
     expect(topologyView(doc).links[0]!.wireless).toBe(true);
+  });
+
+  it('is pulled with all of a device\'s cables, the device staying', () => {
+    const { doc, pcA, pcB, hub, router, home } = network();
+    connect(doc, { node: pcA.id }, { node: hub.id }, 'link-1', 'me');
+    connect(doc, { node: pcB.id }, { node: hub.id }, 'link-2', 'me');
+    expect(connect(doc, { node: router.id }, { node: home.id }, 'link-3', 'me')).toEqual({ link: 'link-3' });
+    removeLinksOf(doc, hub.id, 'me');
+    expect(readProject(doc).graph.links.map((link) => link.id)).toEqual(['link-3']);
+    expect(readProject(doc).graph.nodes.some((node) => node.id === hub.id)).toBe(true);
   });
 
   it('is pulled alone, and with the device it is plugged into', () => {

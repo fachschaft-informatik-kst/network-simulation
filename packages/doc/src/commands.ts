@@ -29,8 +29,8 @@ import {
 import type { ImportedProject } from '@mdg-filius/fls';
 import { emptyProject, inOrder, nodeEntry, ROOTS } from './projectDoc.js';
 
-/** The kinds of the palette, in Java's order (GUIDesignSidebar). */
-export const PALETTE: readonly Exclude<NodeKind, 'unsupported'>[] = ['pc', 'notebook', 'networkSwitch', 'router', 'gateway', 'remoteLink'];
+/** The kinds of the palette, in Java's order (GUIDesignSidebar.addComponentItemsToSidebar; the cable comes first, a tool). */
+export const PALETTE: readonly Exclude<NodeKind, 'unsupported'>[] = ['pc', 'notebook', 'networkSwitch', 'gateway', 'router', 'remoteLink'];
 
 /** A router's interfaces, as Java's dialog offers them (2 to 8, 2 when it is closed). */
 export const ROUTER_INTERFACES = { minimum: 2, maximum: 8, standard: 2 } as const;
@@ -139,6 +139,13 @@ export function removeDevice(doc: Y.Doc, id: Id, origin: unknown): void {
 
 export function removeLink(doc: Y.Doc, id: Id, origin: unknown): void {
   doc.transact(() => links(doc).delete(id), origin);
+}
+
+/** Java's "remove all cables" of a device (its context menu). */
+export function removeLinksOf(doc: Y.Doc, id: Id, origin: unknown): void {
+  doc.transact(() => {
+    for (const [linkId, link] of [...links(doc).entries()]) if (link.get('sourceNode') === id || link.get('targetNode') === id) links(doc).delete(linkId);
+  }, origin);
 }
 
 /** A cable's end: a device, and the port when one was asked for. */

@@ -14,25 +14,23 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { build, preview, type PreviewServer } from 'vite';
 import { decodeJavaBeans, isJavaObject, listItems, readFlsArchive } from '@mdg-filius/fls';
 import { ICONS, iconOf } from '../src/canvas/layout.js';
+import { serveEditor } from './editorPage.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const config = join(here, '../vite.config.ts');
 const examples = join(here, '../../../corpus/java-examples');
 
-let server: PreviewServer;
+let server: { readonly base: string; readonly close: () => Promise<void> };
 let base: string;
 
 test.beforeAll(async () => {
-  await build({ configFile: config, logLevel: 'silent' });
-  server = await preview({ configFile: config, preview: { port: 0 }, logLevel: 'silent' });
-  base = server.resolvedUrls!.local[0]!;
+  server = await serveEditor();
+  base = server.base;
 });
 
 test.afterAll(async () => {
-  await new Promise<void>((resolve) => server.httpServer.close(() => resolve()));
+  await server.close();
 });
 
 /** The width and height Java gave each device's button when it saved the file, in the file's order. */
