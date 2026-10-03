@@ -1,0 +1,185 @@
+/* A computer's desktop after Java's GUIDesktopPanel: 640 × 460 pixels below
+ * the title bar, a grey taskbar at the bottom (180, 180, 180; 44 pixels high
+ * for a finger, Java's has 30), icons of 120 × 96 with white names on Java's
+ * background. On a phone it fills the surface. Java's colours stay in both
+ * themes: the screen is the simulated computer's, not the editor's. */
+.desktop-window {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  width: 640px;
+  max-width: 100%;
+  height: calc(460px + 14px + 36px);
+  max-height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-card);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--shadow-color) 25%, transparent);
+}
+
+/* Below the mode buttons, which stay in reach. */
+@media (max-width: 639px) {
+  .desktop-window {
+    inset: 72px 0 0 0 !important;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+  }
+}
+
+.desktop-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 0 0 8px;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border-default);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.desktop-titlebar img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.desktop-titlebar h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+
+.desktop-close {
+  min-width: 44px;
+  min-height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.desktop-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background-size: cover;
+  background-position: top left;
+}
+
+.desktop-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 5px;
+  margin: 0;
+  padding: 10px 5px;
+  list-style: none;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 120px;
+  height: 96px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.desktop-icon[aria-disabled='true'] {
+  cursor: default;
+}
+
+.desktop-icon:focus-visible {
+  outline: 2px solid #ffffff;
+}
+
+.desktop-icon img {
+  width: 64px;
+  height: 64px;
+}
+
+.desktop-info-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.desktop-network {
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px inset #c0c0c0;
+  background: #eeeeee;
+  color: #000000;
+  font: 13px Dialog, sans-serif;
+}
+
+.desktop-network div {
+  display: grid;
+  grid-template-columns: 110px 140px;
+  align-items: center;
+  min-height: 26px;
+}
+
+.desktop-network dt,
+.desktop-network dd {
+  margin: 0;
+}
+
+.desktop-network dd {
+  padding: 2px 6px;
+  background: #ffffff;
+  border: 1px solid #b0b0b0;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.desktop-taskbar {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: stretch;
+  height: 44px;
+  flex: none;
+  background: rgb(180 180 180);
+}
+
+.desktop-home,
+.desktop-network-icon {
+  border: none;
+  background: transparent;
+  color: #000000;
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.desktop-home {
+  justify-self: center;
+  padding: 0 12px;
+}
+
+.desktop-network-icon img {
+  width: 18px;
+  height: 18px;
+}

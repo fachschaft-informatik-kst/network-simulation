@@ -117,8 +117,8 @@ describe('the simulation in a worker of the page', () => {
     const host = new LocalSimHost(doc, channel.port1 as unknown as Port, () => channel.port1.close());
     const got: HostMessage[] = [];
     host.onMessage((message) => got.push(message));
-    channel.port2.postMessage({ type: 'host', message: { v: 1, kind: 'node', id: 'x' } });
-    expect(await until(() => got[0])).toEqual({ v: 1, kind: 'error', code: 'unknownKind', detail: 'kind node' });
+    channel.port2.postMessage({ type: 'host', message: { v: 1, kind: 'nodes', id: 'x' } });
+    expect(await until(() => got[0])).toEqual({ v: 1, kind: 'error', code: 'unknownKind', detail: 'kind nodes' });
     host.close();
     channel.port2.close();
   });

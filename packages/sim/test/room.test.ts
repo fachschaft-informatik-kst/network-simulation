@@ -306,4 +306,28 @@ describe('a simulation room', () => {
     expect(ofKind(got, 'error')).toHaveLength(1);
     expect(ofKind(got, 'state').at(-1)).toMatchObject({ mode: 'simulation' });
   });
+
+  it("sends a computer's network as it runs, anew when DHCP changes it, and nothing before a start", () => {
+    const { got, send, run, node } = setUp(exampleDoc('java-examples/einfaches_rechnernetz_komplett.fls'));
+    const notebook = node('Notebook 1');
+    const server = node('Server');
+    send({ kind: 'sub', topics: [`node:${notebook.id}`, `node:${server.id}`] });
+    expect(ofKind(got, 'node')).toEqual([]);
+    send({ kind: 'start' });
+    run(20_000);
+    const sent = ofKind(got, 'node').filter((each) => each.node === notebook.id);
+    expect(sent.length).toBeGreaterThanOrEqual(2);
+    expect(sent.at(-1)!.settings).toMatchObject({ subnetMask: '255.255.255.0', dnsServer: '192.168.0.100', macAddress: expect.stringMatching(/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/) });
+    expect(sent.at(-1)!.settings.ipAddress).toMatch(/^192\.168\.0\.\d+$/);
+    // Sent when it changes, not every tick.
+    expect(new Set(sent.map((each) => JSON.stringify(each.settings))).size).toBe(sent.length);
+    expect(ofKind(got, 'node').filter((each) => each.node === server.id).map((each) => each.settings)).toEqual([
+      { ipAddress: '192.168.0.100', subnetMask: '255.255.255.0', defaultGateway: '', dnsServer: '192.168.0.100', macAddress: expect.any(String) },
+    ]);
+    // A client that subscribes again gets it again.
+    const before = got.length;
+    send({ kind: 'sub', topics: [`node:${server.id}`] });
+    expect(ofKind(got.slice(before), 'node')).toHaveLength(1);
+  });
 });
+

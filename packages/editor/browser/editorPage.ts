@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { build, preview, type PreviewServer } from 'vite';
-import type { DeviceSheet, TopologyView } from '@mdg-filius/doc';
+import type { DesktopView, DeviceSheet, TopologyView } from '@mdg-filius/doc';
 
 const config = join(dirname(fileURLToPath(import.meta.url)), '../vite.config.ts');
 
@@ -33,6 +33,11 @@ export function drawing(page: Page): Promise<TopologyView> {
 /** What the device sheet reads of a device. */
 export function sheetOf(page: Page, id: string): Promise<DeviceSheet | undefined> {
   return page.evaluate((each) => (window as unknown as { filiusDev: { sheet: (id: string) => DeviceSheet | undefined } }).filiusDev.sheet(each), id);
+}
+
+/** What a computer's desktop reads of the document. */
+export function desktopOf(page: Page, id: string): Promise<DesktopView | undefined> {
+  return page.evaluate((each) => (window as unknown as { filiusDev: { desktop: (id: string) => DesktopView | undefined } }).filiusDev.desktop(each), id);
 }
 
 /** A device's button as data-box says it (surface pixels). */

@@ -24,6 +24,10 @@ export function LanguageProvider({ language, children }: { readonly language: La
   return <LanguageContext.Provider value={language}>{children}</LanguageContext.Provider>;
 }
 
+export function useLanguage(): Language {
+  return useContext(LanguageContext);
+}
+
 export function useTranslate(): Translate {
   const language = useContext(LanguageContext);
   return (key, values) => translate(language, key, values);

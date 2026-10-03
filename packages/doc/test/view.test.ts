@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import * as Y from 'yjs';
 import { stableGeneratedMacAddress } from '@mdg-filius/core';
 import { exportProject, openProjectArchive, type ImportedProject } from '@mdg-filius/fls';
-import { readProject, topologyView, writeProject } from '../src/index.js';
+import { addDevice, desktopView, readProject, setHostLabels, topologyView, writeProject } from '../src/index.js';
 
 const corpus = join(dirname(fileURLToPath(import.meta.url)), '../../../corpus');
 const files = ['java-examples', 'java-tests', 'ipad-fixtures'].flatMap((folder) =>
@@ -70,3 +70,38 @@ describe('the drawing of a document', () => {
     expect(switchLabel).toBe('Switch 1');
   });
 });
+
+describe("a computer's desktop", () => {
+  it('names its programs and its label, and whether the label is its address, for computers only', () => {
+    for (const file of files) {
+      const doc = docOf(file);
+      const project = readProject(doc);
+      for (const node of project.graph.nodes) {
+        const desktop = desktopView(doc, node.id);
+        if (node.kind !== 'pc' && node.kind !== 'notebook') {
+          expect(desktop, `${file} ${node.displayName}`).toBeUndefined();
+          continue;
+        }
+        expect(new Set(desktop!.programs), `${file} ${node.displayName}`).toEqual(project.installedPrograms.get(node.id) ?? new Set());
+        expect(desktop!.kind).toBe(node.kind);
+        expect(desktop!.label).toBe(topologyView(doc).nodes.find((each) => each.id === node.id)!.label);
+        expect(desktop!.addressAsName).toBe(node.hostLabelPolicy === 'ipAddress' || node.hostLabelPolicy === 'ipAndMAC');
+      }
+    }
+    expect(desktopView(docOf(files[0]!), 'nobody')).toBeUndefined();
+  });
+
+  it("takes a label of address and MAC address for the address, as Java's title does (isUseIPAsName), the MAC address alone not", () => {
+    const doc = new Y.Doc();
+    let counter = 0;
+    addDevice(doc, { kind: 'pc', id: 'pc', name: 'PC', x: 0, y: 0, newId: () => `port-${++counter}` }, 'me');
+    expect(desktopView(doc, 'pc')).toMatchObject({ kind: 'pc', label: 'PC', addressAsName: false, programs: [] });
+    setHostLabels(doc, 'pc', { ipAddress: true, macAddress: true }, 'me');
+    expect(desktopView(doc, 'pc')!.addressAsName).toBe(true);
+    setHostLabels(doc, 'pc', { ipAddress: false, macAddress: true }, 'me');
+    expect(desktopView(doc, 'pc')!.addressAsName).toBe(false);
+    setHostLabels(doc, 'pc', { ipAddress: true, macAddress: false }, 'me');
+    expect(desktopView(doc, 'pc')).toMatchObject({ label: '192.168.0.10', addressAsName: true });
+  });
+});
+

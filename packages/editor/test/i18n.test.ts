@@ -109,6 +109,16 @@ const FROM_JAVA: Readonly<Record<string, string>> = {
   'connections.local': 'jvermittlungsrechnerkonfiguration_msg22',
   'connections.add': 'jvermittlungsrechnerkonfiguration_msg24',
   'connections.most': 'jvermittlungsrechnerkonfiguration_msg25',
+  'mode.speed': 'guimainmemu_msg16',
+  'mode.currentSpeed': 'guimainmemu_msg15',
+  'menu.showDesktop': 'guievents_msg3',
+  'desktop.home': 'desktoppanel_application',
+  'desktop.installation': 'desktoppanel_msg1',
+  'network.ipAddress': 'network_msg1',
+  'network.subnetMask': 'network_msg4',
+  'network.dnsServer': 'network_msg2',
+  'network.gateway': 'network_msg3',
+  'network.macAddress': 'network_msg9',
 };
 
 /** Java's words, mended: the prompt says "Vermittlungsrechnerns" (guicontainer_msg1). */
@@ -128,6 +138,9 @@ const FROM_JAVA_MENDED: Readonly<Record<string, readonly [string, (java: string)
   // Java's "\n" as line breaks; the last sentence of the German starts with a small letter there.
   'firewall.intro': ['jfirewalldialog_msg37', (java) => java.replaceAll('\\n', '\n').replace('\nüber', '\nÜber')],
   'firewall.filterSynHint': ['jfirewalldialog_msg43', (java) => java.replaceAll('\\n', '\n')],
+  // Without Java's key (Strg+D, Strg+R): in a browser they bookmark and reload the page.
+  'mode.design': ['guimainmemu_msg3', (java) => java.replace(/ \((Strg|Ctrl)\+D\)$/, '')],
+  'mode.simulation': ['guimainmemu_msg4', (java) => java.replace(/ \((Strg|Ctrl)\+R\)$/, '')],
   // Java's lines without their leading space and the empty one; a step starts with a capital letter.
   'connections.hint': [
     'jvermittlungsrechnerkonfiguration_msg19',
