@@ -26,8 +26,8 @@ die Herkunft je Paket. Lizenz dieses Repos: **GPL-3.0** (`LICENSE`).
 | Pfad | Inhalt |
 | --- | --- |
 | `packages/core` | Simulationskern: Modell, Ereignis-Warteschlange, Protokolle, Anwendungen — ohne DOM, ohne Node |
-| `packages/fls` | `.fls` lesen, schreiben, Unbekanntes bewahren *(folgt)* |
-| `packages/doc` | gemeinsames Dokument (Yjs) *(folgt)* |
+| `packages/fls` | `.fls` lesen, schreiben, Unbekanntes bewahren |
+| `packages/doc` | gemeinsames Dokument (Yjs): Projekt ⇄ Dokument, Schnappschuss des Kerns, Hausmeister |
 | `packages/editor` | Oberfläche im Iframe des Dashboards *(folgt)* |
 | `server` | Filius-Dienst auf Server F *(folgt)* |
 

@@ -6,6 +6,9 @@
     },
     {
       "path": "packages/fls"
+    },
+    {
+      "path": "packages/doc"
     }
   ]
 }
