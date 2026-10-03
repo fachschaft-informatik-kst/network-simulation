@@ -11,7 +11,7 @@
 import * as Y from 'yjs';
 import type { Id, VirtualFileContent, VirtualFileSystem } from '@mdg-filius/core';
 import { VirtualFileSystem as FileSystem } from '@mdg-filius/core';
-import { fileEntry, fileSystemOf, ROOTS } from './projectDoc.js';
+import { fileEntry, fileSystemOf, inOrder, ROOTS } from './projectDoc.js';
 
 export function sameBytes(left: Uint8Array, right: Uint8Array): boolean {
   return left.length === right.length && left.every((byte, index) => byte === right[index]);
@@ -36,7 +36,11 @@ function holds(entry: Y.Map<unknown>, content: VirtualFileContent): boolean {
   return sameBytes(entry.get('data') as Uint8Array, content.data) && entry.get('mediaType') === content.mediaType;
 }
 
-/** A node's files as the file system has them: new ones after the others, changed ones in their place, gone ones removed. */
+/**
+ * A node's files as the file system has them: new ones after the others,
+ * changed ones in their place, gone ones removed; when the order is no
+ * longer the file system's (a renamed entry), numbered anew.
+ */
 export function writeFiles(node: Y.Map<unknown>, fileSystem: VirtualFileSystem): void {
   let files = node.get('files') as Y.Map<Y.Map<unknown>> | undefined;
   const wanted: [string, VirtualFileContent][] = [];
@@ -64,6 +68,10 @@ export function writeFiles(node: Y.Map<unknown>, fileSystem: VirtualFileSystem):
     } else if (content.kind === 'text') {
       replaceText(entry.get('text') as Y.Text, content.text);
     }
+  }
+  // An entry renamed is new to the document: the order is the file system's again (a rename keeps the entry's place).
+  if (inOrder(files).some(([path], index) => path !== wanted[index]![0])) {
+    for (const [index, [path]] of wanted.entries()) if (files.get(path)!.get('order') !== index) files.get(path)!.set('order', index);
   }
 }
 

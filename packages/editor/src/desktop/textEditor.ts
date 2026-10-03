@@ -26,20 +26,19 @@
 import * as Y from 'yjs';
 import { entryName, openText, saveTextAs, type Id } from '@mdg-filius/core';
 import { changeFiles, fileText, nodeFiles, replaceText } from '@mdg-filius/doc';
+import { WindowState, windowOf } from './windowState.js';
 
 export type OpenResult = 'opened' | 'notFound' | 'notText';
 export type SaveResult = 'saved' | 'askName';
 export type SaveAsResult = 'saved' | 'folderMissing' | 'isFolder' | 'invalidName';
 
-export class TextEditorWindow {
+export class TextEditorWindow extends WindowState {
   private pathValue: string | null = null;
   private draft = '';
   private goneValue: string | null = null;
   private bound: Y.Text | undefined;
   private lastText = '';
   private undoManager: Y.UndoManager | undefined;
-  private readonly listeners = new Set<() => void>();
-  private versionValue = 0;
   /** The window's origin: what it writes into the document, its own undo takes back. */
   readonly origin: object = {};
 
@@ -47,6 +46,7 @@ export class TextEditorWindow {
     private readonly doc: Y.Doc,
     private readonly node: Id,
   ) {
+    super();
     doc.on('update', () => this.refresh());
   }
 
@@ -67,21 +67,6 @@ export class TextEditorWindow {
 
   get text(): string {
     return this.bound === undefined ? this.draft : this.bound.toString();
-  }
-
-  /** Changes with each change of what the window shows (for React). */
-  get version(): number {
-    return this.versionValue;
-  }
-
-  subscribe(listener: () => void): () => void {
-    this.listeners.add(listener);
-    return () => this.listeners.delete(listener);
-  }
-
-  private changed(): void {
-    this.versionValue += 1;
-    for (const listener of this.listeners) listener();
   }
 
   /** GUIApplicationWindow.setTitle: the program's name, " - " and the open file's name. */
@@ -179,13 +164,7 @@ export class TextEditorWindow {
   }
 }
 
-const windows = new WeakMap<Y.Doc, Map<Id, TextEditorWindow>>();
-
 /** A computer's text editor window, the same while the editor runs (Java's desktop keeps its windows). */
 export function textEditorWindow(doc: Y.Doc, node: Id): TextEditorWindow {
-  let ofDoc = windows.get(doc);
-  if (ofDoc === undefined) windows.set(doc, (ofDoc = new Map()));
-  let window = ofDoc.get(node);
-  if (window === undefined) ofDoc.set(node, (window = new TextEditorWindow(doc, node)));
-  return window;
+  return windowOf(doc, node, 'textEditor', () => new TextEditorWindow(doc, node));
 }

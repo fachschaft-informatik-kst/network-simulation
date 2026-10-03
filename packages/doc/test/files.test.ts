@@ -116,19 +116,17 @@ describe("a device's files in the document", () => {
     const order = (fileSystem: VirtualFileSystem) => fileSystem.entriesInCreationOrder('/').map((entry) => entry.path);
     expect(order(engine)).toEqual(order(nodeFiles(doc, 'pc')!));
     expect(order(engine).indexOf('/Gross.txt')).toBeLessThan(order(engine).indexOf('/NEU.txt'));
-    // So also in a folder.
+    // So also in a folder: a file renamed there keeps its place, in the document and in the engine.
     changeFiles(doc, 'pc', 'me', (fileSystem) => {
       fileSystem.createDirectory('/tief');
       fileSystem.writeTextFile('/tief/x', 'x');
       fileSystem.writeTextFile('/tief/y.txt', 'y');
     });
     readFilesInto(doc, 'pc', engine);
-    changeFiles(doc, 'pc', 'me', (fileSystem) => {
-      fileSystem.deleteItem('/tief/x');
-      fileSystem.createDirectory('/tief/x');
-    });
+    changeFiles(doc, 'pc', 'me', (fileSystem) => fileSystem.renameInPlace('/tief/x', 'x.txt'));
+    expect(nodeFiles(doc, 'pc')!.entriesInCreationOrder('/tief').map((entry) => entry.path)).toEqual(['/tief/x.txt', '/tief/y.txt']);
     readFilesInto(doc, 'pc', engine);
-    expect(engine.entriesInCreationOrder('/tief').map((entry) => entry.path)).toEqual(['/tief/x', '/tief/y.txt']);
+    expect(engine.entriesInCreationOrder('/tief').map((entry) => entry.path)).toEqual(['/tief/x.txt', '/tief/y.txt']);
   });
 
   it('leave out what the file system refuses, as the editor draws it', () => {

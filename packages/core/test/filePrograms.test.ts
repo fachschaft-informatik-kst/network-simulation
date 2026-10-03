@@ -24,6 +24,7 @@ import {
   saveText,
   saveTextAs,
   openText,
+  openImage,
   VirtualFileSystem,
   type Clipboard,
   type PageLanguage,
@@ -264,5 +265,19 @@ describe('the file programs beyond the cases', () => {
     expect(saveTextAs(files, '/', 'fehlt/e.txt', 'e')).toBe('folderMissing');
     expect(saveTextAs(files, '/', 'ORDNER', 'e')).toBe('isFolder');
     expect(files.allEntries().map((entry) => entry.path)).toEqual(['/', '/ordner', '/ordner/d.txt']);
+  });
+
+  // Measured with FileExplorerWindowRun (packages/sim/test/fileExplorerWindow.java.json).
+  it("opens an image by the dialog's folder and name, in any case, and neither another file nor what is not there", () => {
+    const files = new VirtualFileSystem();
+    files.createDirectory('/webserver');
+    files.writeImageFile('/webserver/Bild.png', new Uint8Array([1, 2]), 'image/png');
+    files.writeTextFile('/text.txt', 'x');
+    expect(openImage(files, '/webserver', 'bild.PNG')).toEqual({ path: '/webserver/Bild.png', data: new Uint8Array([1, 2]), mediaType: 'image/png' });
+    expect(openImage(files, '/', 'webserver/Bild.png')).toEqual(openImage(files, '/text', '/webserver/Bild.png'));
+    expect(['fehlt.png', '', 'webserver'].map((name) => openImage(files, '/', name))).toEqual(['notFound', 'notFound', 'notFound']);
+    expect(openImage(files, '/', 'text.txt')).toBe('notImage');
+    files.writeBinaryFile('/daten.bin', new Uint8Array([3]));
+    expect(openImage(files, '/', 'daten.bin')).toBe('notImage');
   });
 });

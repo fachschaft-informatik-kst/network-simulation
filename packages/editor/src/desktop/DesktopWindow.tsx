@@ -13,8 +13,10 @@
 // icon opens its window over the desktop (ProgramFrame), the home button
 // leaves it; so far the command line (F4.6b), the web browser and the web
 // server (F4.6d), the e-mail program and server (F4.6e), the text editor
-// (F4.6f2) have one, the others follow. The browser's window takes its title
-// from its page, the text editor's from its open file, as Java's do.
+// (F4.6f2), the file explorer and the image viewer (F4.6f3) have one, the
+// others follow. The browser's window takes its title from its page, the
+// text editor's from its open file, the image viewer's from its picture, as
+// Java's do.
 
 import { useCallback, useEffect, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import type * as Y from 'yjs';
@@ -35,6 +37,8 @@ import { pageTitle } from './browserPage.js';
 import { InstallationPanel } from './InstallationPanel.js';
 import { TerminalPanel } from './TerminalPanel.js';
 import { TextEditorPanel, useTextEditorWindow } from './TextEditorPanel.js';
+import { FileExplorerPanel } from './FileExplorerPanel.js';
+import { ImageViewerPanel, useImageViewer } from './ImageViewerPanel.js';
 import { WebServerPanel } from './WebServerPanel.js';
 import './desktop.css';
 
@@ -64,7 +68,7 @@ export interface DesktopWindowProps {
 export type DesktopWindowName = DesktopProgram | 'installation';
 
 /** The programs whose windows are built so far. */
-const WITH_WINDOW: ReadonlySet<DesktopProgram> = new Set(['commandPrompt', 'webBrowser', 'webServer', 'emailClient', 'emailServer', 'textEditor']);
+const WITH_WINDOW: ReadonlySet<DesktopProgram> = new Set(['commandPrompt', 'webBrowser', 'webServer', 'emailClient', 'emailServer', 'textEditor', 'fileExplorer', 'imageViewer']);
 
 /** The document's desktop of a computer, read anew after every change (a program installed, the label changed). */
 function useDesktopView(doc: Y.Doc, id: string) {
@@ -83,6 +87,7 @@ export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: o
   const language = useLanguage();
   const view = useDesktopView(doc, id);
   const textEditor = useTextEditorWindow(doc, id);
+  const imageViewer = useImageViewer(doc, id);
   const { watch } = simulation;
   useEffect(() => watch([`node:${id}`]), [watch, id]);
   const settings = simulation.nodes.get(id);
@@ -164,7 +169,9 @@ export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: o
                 ? browserTitle(browserView(simulation, id), t('program.webBrowser'), (page) => pageTitle(page, t))
                 : shown === 'textEditor'
                   ? textEditor.title(t('program.textEditor'))
-                  : t(`program.${shown}`)
+                  : shown === 'imageViewer'
+                    ? imageViewer.title(t('program.imageViewer'))
+                    : t(`program.${shown}`)
             }
             program={shown}
           >
@@ -174,6 +181,8 @@ export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: o
             {shown === 'emailClient' ? <EmailClientPanel node={id} simulation={simulation} /> : null}
             {shown === 'emailServer' ? <EmailServerPanel node={id} simulation={simulation} /> : null}
             {shown === 'textEditor' ? <TextEditorPanel doc={doc} node={id} /> : null}
+            {shown === 'fileExplorer' ? <FileExplorerPanel doc={doc} node={id} /> : null}
+            {shown === 'imageViewer' ? <ImageViewerPanel doc={doc} node={id} /> : null}
           </ProgramFrame>
         )}
         {info ? (
