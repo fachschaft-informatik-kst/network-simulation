@@ -201,6 +201,8 @@ public class FlsOracle {
                 json.put("useIpAsName", host.isUseIPAsName());
                 json.put("useMacAsName", host.isUseMACAsName());
             }
+            // Drawn as a cloud (the Internet in the examples): JSwitchKonfiguration's check box.
+            if (node instanceof filius.hardware.knoten.Switch networkSwitch) json.put("cloud", networkSwitch.isCloud());
             List<Object> ports = new ArrayList<>();
             if (node instanceof InternetKnoten internet) {
                 List<NetzwerkInterface> nics = internet.getNetzwerkInterfaces();

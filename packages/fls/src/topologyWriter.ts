@@ -70,7 +70,7 @@ export type SystemToWrite = Omit<FlsSystemSoftware, 'applications'> & {
 export type NodeToWrite = Pick<
   FlsNode,
   'javaClass' | 'name' | 'x' | 'y' | 'useIpAsName' | 'useMacAsName' | 'interfaces' | 'portCount'
-> & { readonly system: SystemToWrite };
+> & { readonly system: SystemToWrite; readonly cloud?: boolean };
 
 export interface TopologyToWrite {
   readonly nodes: readonly NodeToWrite[];
@@ -133,7 +133,8 @@ function nodeItem(node: NodeToWrite, ports: BeanValue[]): BeanObject {
 
 function device(node: NodeToWrite, ports: BeanValue[]): BeanObject {
   const constructed = CONSTRUCTED[node.javaClass];
-  const statements: BeanStatement[] = [{ set: 'name', value: node.name }];
+  // A switch drawn as a cloud: written only when true, before the name, as XMLEncoder orders Switch's properties.
+  const statements: BeanStatement[] = [...(node.cloud === true ? [{ set: 'cloud', value: true }] : []), { set: 'name', value: node.name }];
   if (constructed.host) {
     statements.push({ set: 'useIPAsName', value: node.useIpAsName }, { set: 'useMACAsName', value: node.useMacAsName });
   }

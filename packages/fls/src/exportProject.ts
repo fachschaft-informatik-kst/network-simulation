@@ -226,6 +226,7 @@ function exportNode(node: TopologyNode, project: ProjectToExport, servingModems:
     useMacAsName: showsMac(node.hostLabelPolicy),
     interfaces,
     portCount: javaClass === 'Switch' || javaClass === 'Modem' ? node.ports.length : interfaces.length,
+    ...(node.kind === 'networkSwitch' && project.switchConfigurations.get(node.id)?.showsAsCloud === true ? { cloud: true } : {}),
     system: exportSystem(node, project, servingModems, (message) => warnings.push(`node '${node.displayName}': ${message}`)),
   };
 }

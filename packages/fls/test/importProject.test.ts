@@ -536,6 +536,7 @@ function flsNode(javaClass: FlsNode['javaClass'], fields: Partial<FlsNode> = {})
     y: 0,
     useIpAsName: false,
     useMacAsName: false,
+    cloud: false,
     interfaces: [],
     portCount: 0,
     system: {},

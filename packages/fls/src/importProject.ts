@@ -602,6 +602,7 @@ function registerSystemConfigurations(
     system.switchConfigurations.set(node.id, {
       ssid: ssid === '' ? defaultSwitchConfiguration(node.id).ssid : ssid,
       retentionTimeMilliseconds: source.system.retentionTime ?? 300_000,
+      ...(source.cloud ? { showsAsCloud: true } : {}),
     });
   }
   // Java joins a wireless network when the card is wireless and an SSID is set

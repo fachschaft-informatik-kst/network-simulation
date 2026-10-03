@@ -95,3 +95,5 @@ packages/core/src/runtime/apps/gnutella.ts::hallo
 packages/core/src/runtime/apps/gnutella.ts::welt
 # GMX: the mail provider of FILIUS' example Internet_Komplett_…_DE (mail.gmx.de, herbert@gmx.de), a proper name.
 packages/fls/test/classicsJava.test.ts::gmx
+# Rechner, Vermittlungsrechner …: Java FILIUS' device classes, by which the browser test reads the bounds a file saved.
+packages/editor/browser/canvas.spec.ts::rechner

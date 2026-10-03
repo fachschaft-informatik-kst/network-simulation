@@ -171,6 +171,7 @@ function asJavaView(topology: FlsTopology, javaBounds: (number[] | null)[]) {
       ...(node.javaClass === 'Rechner' || node.javaClass === 'Notebook'
         ? { useIpAsName: node.useIpAsName, useMacAsName: node.useMacAsName }
         : {}),
+      ...(node.javaClass === 'Switch' ? { cloud: node.cloud } : {}),
       ports:
         node.javaClass === 'Switch' || node.javaClass === 'Modem'
           ? Array.from({ length: node.portCount }, () => ({}))

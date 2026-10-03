@@ -43,6 +43,8 @@ export interface FlsNode {
   /** Hosts only (Rechner, Notebook); false for the others. */
   useIpAsName: boolean;
   useMacAsName: boolean;
+  /** A Switch drawn as a cloud (Switch.cloud, the Internet in the examples); false for the others. */
+  cloud: boolean;
   /** The interfaces of a Rechner, Notebook, Vermittlungsrechner or Gateway; empty for the others. */
   interfaces: FlsInterface[];
   /** Interfaces, or the ports of a Switch or Modem. */
@@ -204,6 +206,7 @@ class Reader {
       y,
       useIpAsName: info.host && this.booleanProperty(device, 'useIPAsName', `node ${itemIndex + 1}`),
       useMacAsName: info.host && this.booleanProperty(device, 'useMACAsName', `node ${itemIndex + 1}`),
+      cloud: simpleName === 'Switch' && this.booleanProperty(device, 'cloud', `node ${itemIndex + 1}`),
       interfaces: [],
       portCount: 0,
       system: readSystemSoftware(device, simpleName, (message) =>

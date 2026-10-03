@@ -66,6 +66,8 @@ export function bestMatchingManualRoute(
 export interface SwitchConfiguration {
   readonly ssid: string;
   readonly retentionTimeMilliseconds: number;
+  /** Drawn as a cloud (Java's Switch.cloud, the Internet in the examples); only set when true. The simulation ignores it. */
+  readonly showsAsCloud?: boolean;
 }
 
 /** Java SwitchFirmware keeps a learned MAC address for five minutes. */

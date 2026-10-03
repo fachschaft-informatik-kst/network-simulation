@@ -1,0 +1,18 @@
+{
+  "canvas.label": "Network",
+  "device.cable": "Connection",
+  "device.gateway": "Home Router",
+  "device.networkSwitch": "Switch / Wi-Fi",
+  "device.notebook": "Notebook",
+  "device.pc": "Computer",
+  "device.remoteLink": "Modem",
+  "device.router": "Router",
+  "device.unsupported": "Unknown device",
+  "dev.example": "Example",
+  "dev.openFile": "Open file …",
+  "dev.title": "Filius editor (development)",
+  "zoom.fit": "Show all",
+  "zoom.in": "Zoom in",
+  "zoom.level": "{percent} %",
+  "zoom.out": "Zoom out"
+}

@@ -1,0 +1,74 @@
+/* The editor's colours: the dashboard's semantic tokens under the same names
+ * (frontend/src/index.css), light by default and dark when the dashboard says
+ * so over the bridge (data-theme on <html>) — never by the system's setting,
+ * which the dashboard has already resolved. The bridge may set any of them
+ * to the dashboard's own values. */
+:root {
+  --surface-page: #f5f6f8;
+  --surface-card: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f1f3f5;
+  --surface-hover: #eff1f4;
+  --surface-selected: #e8f0f6;
+  --text-primary: #1d2939;
+  --text-secondary: #667085;
+  --text-muted: #78839a;
+  --border-default: #dee2e6;
+  --border-subtle: #e9ebef;
+  --border-strong: #c7ced8;
+  --border-focus: #2c9c32;
+  --accent: #1a5984;
+  --accent-hover: #2980b9;
+  --accent-soft: #e8f0f6;
+  --accent-on-soft: #1a5984;
+  --text-on-accent: #ffffff;
+  --shadow-color: #101828;
+  --danger: #e74c3c;
+  --danger-soft: #f8d7da;
+  --danger-on-soft: #721c24;
+  /* The surface itself: Java's white design area and its dark grey cables (JCablePanel). */
+  --canvas-bg: #ffffff;
+  --canvas-cable: rgb(64 64 64);
+  --canvas-cable-wireless: rgb(192 192 192);
+  --canvas-label: #000000;
+}
+
+:root[data-theme='dark'] {
+  --surface-page: #14171c;
+  --surface-card: #1b1f26;
+  --surface-raised: #232830;
+  --surface-sunken: #101318;
+  --surface-hover: #262c35;
+  --surface-selected: #1e3448;
+  --text-primary: #e6e9ef;
+  --text-secondary: #a7b0bf;
+  --text-muted: #7d8797;
+  --border-default: #333a45;
+  --border-subtle: #272d36;
+  --border-strong: #4a5361;
+  --border-focus: #3ecf4a;
+  --accent: #4a9fd5;
+  --accent-hover: #6cb6e4;
+  --accent-soft: #16344b;
+  --accent-on-soft: #8ec5e8;
+  --text-on-accent: #0d1b26;
+  --shadow-color: #000000;
+  --danger: #f2695a;
+  --danger-soft: #3a1a17;
+  --danger-on-soft: #ffa79b;
+  /* Java's icons are drawn for a light ground: the surface stays light, a shade darker. */
+  --canvas-bg: #e9ecf1;
+  --canvas-cable: rgb(64 64 64);
+  --canvas-cable-wireless: rgb(150 150 150);
+  --canvas-label: #000000;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
