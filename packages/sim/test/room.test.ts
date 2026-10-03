@@ -29,7 +29,7 @@ function exampleDoc(file = 'java-examples/internetwork_komplett.fls'): Y.Doc {
 /** A room on a clock the test moves, and a client that keeps what it gets. */
 function setUp(doc = exampleDoc()) {
   let now = 1_000_000;
-  const room = new SimulationRoom(doc, { now: () => now, seed: () => SEED });
+  const room = new SimulationRoom(doc, { now: () => now, seed: () => SEED, epoch: () => 1_700_000_000_000 + now });
   const got: HostMessage[] = [];
   const client = room.connect((message) => got.push(message));
   const project = readProject(doc);
@@ -58,13 +58,17 @@ const ofKind = <K extends HostMessage['kind']>(got: readonly HostMessage[], kind
 
 describe('a simulation room', () => {
   it('tells a new client its state, and every client a change', () => {
-    const { room, got, send } = setUp();
+    const { room, got, send, run } = setUp();
     const other: HostMessage[] = [];
     room.connect((message) => other.push(message));
-    expect(got).toEqual([{ v: 1, kind: 'state', mode: 'design', speed: 90, t: 0 }]);
+    // The simulation's time 0 stands for the time of day then (the epoch here follows the room's clock).
+    expect(got).toEqual([{ v: 1, kind: 'state', mode: 'design', speed: 90, t: 0, clock: 1_700_001_000_000 }]);
     send({ kind: 'start' });
+    run(3_000);
     send({ kind: 'speed', value: 250 });
     send({ kind: 'stop' });
+    // The time of day of the simulation's time 0 stays while it runs.
+    expect(new Set(ofKind(got, 'state').map((state) => state.clock))).toEqual(new Set([1_700_001_000_000]));
     for (const each of [got, other]) {
       expect(ofKind(each, 'state').map(({ mode, speed }) => [mode, speed])).toEqual([
         ['design', 90],

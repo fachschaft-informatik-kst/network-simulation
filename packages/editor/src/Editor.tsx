@@ -22,6 +22,8 @@ import { DeviceSheet } from './sheet/DeviceSheet.js';
 import { DesktopWindow, type DesktopWindowName } from './desktop/DesktopWindow.js';
 import { useLanguage, useTranslate } from './i18n/i18n.js';
 import { ModeBar } from './simulation/ModeBar.js';
+import { DropControl } from './simulation/DropControl.js';
+import { ViewerWindow, type ViewerKind } from './simulation/ViewerWindow.js';
 import { useSimulation, type SimHostFactory } from './simulation/useSimulation.js';
 
 /** The document's drawing, read anew after every change. */
@@ -73,9 +75,10 @@ const toolButton: CSSProperties = {
 /** Whether a key press belongs to a field being typed in. */
 const typing = (target: EventTarget | null) => target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
-/** A desktop open on the surface: whose, where its window lies, and how far up (the last one touched on top). */
+/** A desktop open on the surface — or a switch's or home router's viewer (`viewer`) —: whose, where its window lies, and how far up (the last one touched on top). */
 interface OpenDesktop {
   readonly id: string;
+  readonly viewer?: ViewerKind;
   readonly x: number;
   readonly y: number;
   readonly z: number;
@@ -130,18 +133,22 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [simulation.failed]);
 
-  // A desktop whose computer is gone, or is no computer any more, closes (Java: reopenDialogs).
+  // A desktop whose computer is gone, or is no computer any more, closes (Java: reopenDialogs); so does a viewer whose switch or home router is.
   useEffect(() => {
-    const computers = new Set(view.nodes.filter((node) => node.kind === 'pc' || node.kind === 'notebook').map((node) => node.id));
-    setDesktops((open) => (open.every((each) => computers.has(each.id)) ? open : open.filter((each) => computers.has(each.id))));
+    const kinds = new Map(view.nodes.map((node) => [node.id, node.kind]));
+    const fits = (each: OpenDesktop) => {
+      const kind = kinds.get(each.id);
+      return each.viewer === 'sat' ? kind === 'networkSwitch' : each.viewer === 'nat' ? kind === 'gateway' : kind === 'pc' || kind === 'notebook';
+    };
+    setDesktops((open) => (open.every(fits) ? open : open.filter(fits)));
   }, [view]);
 
-  /** Opens a computer's desktop, or brings it to the front. */
-  const openDesktop = useCallback((id: string) => {
+  /** Opens a computer's desktop, or a switch's or home router's viewer, or brings it to the front. */
+  const openDesktop = useCallback((id: string, viewer?: ViewerKind) => {
     setDesktops((open) => {
       if (open.some((each) => each.id === id)) return toFront(open, id);
       // Java stacks a desktop that does not fit beside the others a little further on.
-      return [...open, { id, x: 24 + 24 * open.length, y: 76 + 24 * open.length, z: Math.max(0, ...open.map((each) => each.z)) + 1, program: null }];
+      return [...open, { id, ...(viewer === undefined ? {} : { viewer }), x: 24 + 24 * open.length, y: 76 + 24 * open.length, z: Math.max(0, ...open.map((each) => each.z)) + 1, program: null }];
     });
   }, []);
 
@@ -275,6 +282,9 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
             onActivate={(id) => {
               const kind = view.nodes.find((node) => node.id === id)?.kind;
               if (kind === 'pc' || kind === 'notebook') openDesktop(id);
+              // Java's click on a switch shows its table, on a home router its NAT table.
+              else if (kind === 'networkSwitch') openDesktop(id, 'sat');
+              else if (kind === 'gateway') openDesktop(id, 'nat');
             }}
             onMenu={(target, at) => {
               if (simulating) {
@@ -285,9 +295,9 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
               setMenu({ target, at });
             }}
           />
-          <div role="toolbar" style={{ position: 'absolute', left: 12, top: 12, zIndex: 50, display: 'flex', gap: 6, alignItems: 'center' }}>
+          <div role="toolbar" className="editor-toolbar">
             <ModeBar mode={simulation.mode} speed={simulation.speed} onMode={(mode) => (mode === 'simulation' ? simulation.start(language) : simulation.stop())} onSpeed={simulation.setSpeed} />
-            {simulating ? null : (
+            {simulating ? <DropControl simulation={simulation} /> : (
               <>
                 <button type="button" style={toolButton} disabled={!canUndo} onClick={() => manager?.undo()} aria-label={t('design.undo')} title={t('design.undo')}>
                   ↶
@@ -299,7 +309,22 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
             )}
           </div>
           {simulating
-            ? desktops.map((desktop) => (
+            ? desktops.map((desktop) =>
+                desktop.viewer !== undefined ? (
+                  <ViewerWindow
+                    key={desktop.id}
+                    kind={desktop.viewer}
+                    id={desktop.id}
+                    label={view.nodes.find((node) => node.id === desktop.id)?.label ?? ''}
+                    simulation={simulation}
+                    x={desktop.x}
+                    y={desktop.y}
+                    z={desktop.z}
+                    onMove={(x, y) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, x, y } : each)))}
+                    onFront={() => setDesktops((open) => toFront(open, desktop.id))}
+                    onClose={() => setDesktops((open) => open.filter((each) => each.id !== desktop.id))}
+                  />
+                ) : (
                 <DesktopWindow
                   key={desktop.id}
                   simulation={simulation}
@@ -316,7 +341,8 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
                   onFront={() => setDesktops((open) => toFront(open, desktop.id))}
                   onClose={() => setDesktops((open) => open.filter((each) => each.id !== desktop.id))}
                 />
-              ))
+                ),
+              )
             : null}
           {menu === null ? null : <ContextMenu at={menu.at} items={menuItems(menu.target)} onClose={() => setMenu(null)} />}
           {routerAt === null ? null : (

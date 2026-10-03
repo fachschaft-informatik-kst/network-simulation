@@ -276,6 +276,8 @@ export interface SwitchSatEntry {
   readonly macAddress: string;
   readonly portId: Id;
   readonly portLabel: string;
+  /** The port's place among the switch's, from 1 (SwitchFirmware.holeSAT: "Port <n>"). */
+  readonly portNumber: number;
   readonly updatedAtMilliseconds: number;
 }
 
@@ -4060,6 +4062,12 @@ export class NetworkRuntimeEngine {
     }
   }
 
+  /** GatewayFirmware.loescheNAT (the NAT viewer's "reset"): the dynamic entries go, the port forwarding's stay. */
+  clearDynamicNatEntries(nodeId: Id): void {
+    const table = this.stateValue.natTablesByNodeId.get(nodeId);
+    if (table !== undefined) this.stateValue.natTablesByNodeId.set(nodeId, table.filter((entry) => entry.type === 'static'));
+  }
+
   /** The home router's NAT table as it stands: static entries, then the dynamic ones that have not expired. */
   natEntries(nodeId: Id): readonly NatEntry[] {
     this.expireNatEntries(nodeId);
@@ -4729,6 +4737,7 @@ export class NetworkRuntimeEngine {
     const node = this.nodeSnapshot(nodeId);
     if (node === undefined || node.kind !== 'networkSwitch') return [];
     const labelsByPortId = new Map(node.ports.map((port) => [port.id, port.label]));
+    const numbersByPortId = new Map(node.ports.map((port, index) => [port.id, index + 1]));
     const updatedAtByMac = this.stateValue.switchForwardingUpdatedAtMillisecondsByNodeId.get(nodeId) ?? new Map();
     const table = this.stateValue.switchForwardingTablesByNodeId.get(nodeId) ?? new Map<string, Id>();
     return [...table]
@@ -4736,6 +4745,7 @@ export class NetworkRuntimeEngine {
         macAddress,
         portId,
         portLabel: labelsByPortId.get(portId) ?? '?',
+        portNumber: numbersByPortId.get(portId) ?? 0,
         updatedAtMilliseconds: updatedAtByMac.get(macAddress) ?? 0,
       }))
       .sort((lhs, rhs) =>

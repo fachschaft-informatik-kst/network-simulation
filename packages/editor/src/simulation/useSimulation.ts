@@ -6,7 +6,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type * as Y from 'yjs';
-import type { AppKind, NodeSettings, SimHost, SimMode, Topic } from '@mdg-filius/protocol';
+import type { AppKind, DroppedUnit, NodeSettings, SimHost, SimMode, Topic } from '@mdg-filius/protocol';
 import { LocalSimHost } from '@mdg-filius/sim';
 import SimWorker from '@mdg-filius/sim/worker?worker';
 import type { Language } from '../i18n/i18n.js';
@@ -40,10 +40,16 @@ export interface Simulation {
   readonly views: ReadonlyMap<string, unknown>;
   /** Whether the core failed and the room went back to design mode, since the last start. */
   readonly failed: boolean;
+  /** The time of day (milliseconds since 1970) the simulation's time 0 stands for: a viewer's times of day are written from it. */
+  readonly clock: number;
+  /** The frames "Pakete verwerfen" dropped in this simulation, while `dropped` is watched. */
+  readonly dropped: readonly DroppedUnit[];
   /** Starts in the language the person runs FILIUS in: the routers' pages come in it, as Java's in its locale. */
   start(language?: Language): void;
   stop(): void;
   setSpeed(value: number): void;
+  /** Java's "Pakete verwerfen": held (true) or let go (false). */
+  drop(on: boolean): void;
   /** Watches these topics until the returned function is called; a topic two parts watch is sent for once. */
   watch(topics: readonly Topic[]): () => void;
   /** An action in a program's window (the room answers with its new lines). */
@@ -62,6 +68,8 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
   const [failed, setFailed] = useState(false);
   const [apps, setApps] = useState<ReadonlyMap<string, AppLines>>(new Map());
   const [views, setViews] = useState<ReadonlyMap<string, unknown>>(new Map());
+  const [clock, setClock] = useState(0);
+  const [dropped, setDropped] = useState<readonly DroppedUnit[]>([]);
 
   useEffect(() => {
     const made = createHost(doc);
@@ -71,6 +79,7 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
         case 'state':
           setMode(message.mode);
           setSpeedState(message.speed);
+          setClock(message.clock);
           if (message.mode === 'design') setActiveLinks(NO_LINKS);
           return;
         case 'activity':
@@ -87,6 +96,9 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
             const lines = message.from === 0 ? message.lines : [...known.slice(0, message.from), ...message.lines];
             return new Map(before).set(topic, { lines, live: message.from === 0 ? lines.length : (before.get(topic)?.live ?? 0) });
           });
+          return;
+        case 'dropped':
+          setDropped((before) => (message.reset ? message.units : [...before, ...message.units]));
           return;
         case 'view':
           setViews((before) => new Map(before).set(`app:${message.node}/${message.app}`, message.view));
@@ -112,6 +124,7 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
   }, []);
   const stop = useCallback(() => host.current?.send({ v: 1, kind: 'stop' }), []);
   const setSpeed = useCallback((value: number) => host.current?.send({ v: 1, kind: 'speed', value }), []);
+  const drop = useCallback((on: boolean) => host.current?.send({ v: 1, kind: 'drop', on }), []);
   const watch = useCallback((topics: readonly Topic[]) => {
     const fresh = topics.filter((topic) => {
       const count = watched.current.get(topic) ?? 0;
@@ -134,5 +147,5 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     host.current?.send({ v: 1, kind: 'input', node, app, action, args, reqId: crypto.randomUUID() });
   }, []);
 
-  return { mode, speed, activeLinks, nodes, apps, views, failed, start, stop, setSpeed, watch, act };
+  return { mode, speed, activeLinks, nodes, apps, views, failed, clock, dropped, start, stop, setSpeed, drop, watch, act };
 }

@@ -1,0 +1,90 @@
+{
+  "startEpoch": 1791063953143,
+  "steps": [
+    {
+      "step": "after pings",
+      "at": 1632,
+      "rows": [
+        [
+          "02:00:00:00:01:11",
+          "Port 1",
+          "21:45:54"
+        ],
+        [
+          "02:00:00:00:01:13",
+          "Port 3",
+          "21:45:54"
+        ],
+        [
+          "02:00:00:00:01:12",
+          "Port 2",
+          "21:45:54"
+        ]
+      ],
+      "updated": {
+        "02:00:00:00:01:11": 1464,
+        "02:00:00:00:01:13": 1575,
+        "02:00:00:00:01:12": 1129
+      },
+      "ports": 24,
+      "answers": {
+        "ping .20": "ICMP 0/0",
+        "ping .30": "ICMP 0/0"
+      }
+    },
+    {
+      "step": "reset",
+      "at": 1632,
+      "rows": [],
+      "updated": {},
+      "ports": 24
+    },
+    {
+      "step": "ping .20 again",
+      "at": 1855,
+      "rows": [
+        [
+          "02:00:00:00:01:11",
+          "Port 1",
+          "21:45:54"
+        ],
+        [
+          "02:00:00:00:01:12",
+          "Port 2",
+          "21:45:54"
+        ]
+      ],
+      "updated": {
+        "02:00:00:00:01:11": 1688,
+        "02:00:00:00:01:12": 1799
+      },
+      "ports": 24,
+      "answers": {
+        "ping .20": "ICMP 0/0"
+      }
+    },
+    {
+      "step": "after the retention",
+      "at": 7855,
+      "rows": [],
+      "updated": {},
+      "ports": 24
+    },
+    {
+      "step": "dropped while held",
+      "at": 10606,
+      "answer": "null",
+      "dropped": [
+        "21:46:01.054 : [src=02:00:00:00:01:11, dest=02:00:00:00:01:13, type=0x800 | [id=7; ttl=64; protocol=1; sender=192.168.0.10; target=192.168.0.30; icmpType=8; icmpCode=0; identifier=1; seqNr=4]]"
+      ]
+    },
+    {
+      "step": "released",
+      "at": 10829,
+      "answer": "ICMP 0/0",
+      "dropped": [
+        "21:46:01.054 : [src=02:00:00:00:01:11, dest=02:00:00:00:01:13, type=0x800 | [id=7; ttl=64; protocol=1; sender=192.168.0.10; target=192.168.0.30; icmpType=8; icmpCode=0; identifier=1; seqNr=4]]"
+      ]
+    }
+  ]
+}

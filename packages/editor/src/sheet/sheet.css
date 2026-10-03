@@ -7,6 +7,26 @@
   display: flex;
 }
 
+/* The mode buttons (and the design's undo and redo, the simulation's
+ * "Pakete verwerfen") over the surface: they wrap on a narrow screen; the
+ * space between them lets taps through to the surface. */
+.editor-toolbar {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  right: 12px;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.editor-toolbar > * {
+  pointer-events: auto;
+}
+
 .editor-area {
   position: relative;
   flex: 1;

@@ -68,6 +68,11 @@ class CaptureList {
   forgetIdentities(): void {
     this.identities.clear();
   }
+
+  /** Every frame forgotten, the numbers going on (the dropped frames' list, which keeps no identities). */
+  clear(): void {
+    this.frames.length = 0;
+  }
 }
 
 export class PacketCapture {
@@ -105,6 +110,11 @@ export class PacketCapture {
 
   droppedFrames(): readonly CapturedFrame[] {
     return this.dropped.frames;
+  }
+
+  /** The dropped frames forgotten (SimulationControl begins its list anew), their numbers going on. */
+  clearDropped(): void {
+    this.dropped.clear();
   }
 
   /** The simulation starts again: the lists stay, frames of the new run are new. */

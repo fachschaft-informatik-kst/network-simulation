@@ -15,7 +15,7 @@
 // for an unknown transport protocol (all empty) does not occur.
 
 import type { CapturedFrame } from './capture.js';
-import { IPV4_PROTOCOL, TCP_FLAG, type ArpPacket, type IcmpMessage, type IPv4Packet } from './packets.js';
+import { IPV4_PROTOCOL, TCP_FLAG, type ArpPacket, type EthernetFrame, type IcmpMessage, type IPv4Packet } from './packets.js';
 
 /** Java's four layers (Lauscher.PROTOKOLL_SCHICHTEN): network access, internet, transport, application. */
 export type CaptureLayer = 'networkAccess' | 'internet' | 'transport' | 'application';
@@ -180,6 +180,17 @@ function packetText(packet: IPv4Packet): string {
     `[id=${packet.identity}; ttl=${packet.timeToLive}; protocol=1; sender=${packet.senderIPAddress}; target=${packet.receiverIPAddress}; ` +
     `icmpType=${type}; icmpCode=${code}; identifier=${message.identifier}; seqNr=${message.sequenceNumber}${carried}]`
   );
+}
+
+/**
+ * EthernetFrame.toString: addresses, Java's type (0x800 for IP, 0x806 for
+ * ARP) and what the frame carries — an IP packet without its segment, an
+ * ICMP packet whole, an ARP packet. SimulationControl lists dropped frames so.
+ */
+export function javaFrameText(frame: EthernetFrame): string {
+  const payload = frame.payload;
+  const data = payload.kind === 'arp' ? arpText(payload.packet) : packetText(payload.packet);
+  return `[src=${frame.sourceMacAddress}, dest=${frame.destinationMacAddress}, type=${payload.kind === 'arp' ? '0x806' : '0x800'} | ${data}]`;
 }
 
 /** Java's String.trim: cuts characters up to U+0020 at both ends. */

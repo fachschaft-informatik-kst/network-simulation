@@ -1251,3 +1251,93 @@
 .gnutella-table tbody tr[tabindex] {
   cursor: pointer;
 }
+
+/* A switch's or home router's viewer (SatViewer, NatViewer): a table and its
+ * reset, in a window as small as Java's dialog allows the NAT table's six columns. */
+.viewer-window {
+  width: 600px;
+  height: 320px;
+}
+
+.viewer-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  overflow: auto;
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.viewer-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.viewer-table th,
+.viewer-table td {
+  padding: 6px;
+  border-bottom: 1px solid var(--border-default);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.viewer-table th {
+  font-weight: 600;
+}
+
+.viewer-bar button,
+.drop-control button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* "Pakete verwerfen" (SimulationControl): held, then the list of dropped frames below. */
+.drop-control {
+  position: relative;
+}
+
+.drop-control-bar {
+  display: flex;
+  gap: 6px;
+}
+
+.drop-control-hold {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.drop-control button[aria-pressed='true'] {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger-on-soft);
+}
+
+.drop-control-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(720px, calc(100vw - 32px));
+  max-height: 240px;
+  margin: 0;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: 12px ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

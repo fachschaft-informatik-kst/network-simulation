@@ -12,6 +12,7 @@ describe("a client's messages", () => {
       { v: 1, kind: 'start' },
       { v: 1, kind: 'stop' },
       { v: 1, kind: 'speed', value: 50 },
+      { v: 1, kind: 'drop', on: true },
       { v: 1, kind: 'input', node: 'node-1', app: 'terminal', action: 'enter', args: { line: 'ping 1.2.3.4' }, reqId: 'r1' },
     ];
     expect(messages.map((each) => each.kind)).toEqual([...CLIENT_MESSAGE_KINDS]);
@@ -31,6 +32,8 @@ describe("a client's messages", () => {
     expect(code({ v: 1, kind: 'sub', topics: ['activity', 'trace:'] })).toBe('badTopic');
     expect(code({ v: 1, kind: 'unsub', topics: ['app:node/paint'] })).toBe('badTopic');
     expect(code({ v: 1, kind: 'start', language: 'fr' })).toBe('badMessage');
+    expect(code({ v: 1, kind: 'drop', on: 'yes' })).toBe('badMessage');
+    expect(code({ v: 1, kind: 'sub', topics: ['dropped', 'app:node/sat', 'app:node/nat'] })).toBe('ok');
     expect(code({ v: 1, kind: 'start', language: null })).toBe('badMessage');
     expect(code({ v: 1, kind: 'speed', value: '50' })).toBe('badMessage');
     expect(code({ v: 1, kind: 'speed', value: Number.NaN })).toBe('badMessage');
