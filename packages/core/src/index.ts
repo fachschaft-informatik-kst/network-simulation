@@ -26,6 +26,7 @@ export * from './runtime/apps/dnsServer.js';
 export * from './runtime/apps/web.js';
 export * from './runtime/apps/routerPages.js';
 export * from './runtime/apps/firewallSettings.js';
+export * from './runtime/apps/personalFirewall.js';
 export * from './runtime/apps/emailServer.js';
 export * from './runtime/apps/emailClient.js';
 export * from './runtime/apps/filePrograms.js';

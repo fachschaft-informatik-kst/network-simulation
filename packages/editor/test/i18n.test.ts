@@ -175,6 +175,20 @@ const FROM_JAVA: Readonly<Record<string, string>> = {
   'firewall.dropIcmp': 'jfirewalldialog_msg40',
   'firewall.dropIcmpHint': 'jfirewalldialog_msg41',
   'firewall.filterSyn': 'jfirewalldialog_msg42',
+  'personalFirewall.hint': 'firewall_msg2',
+  'personalFirewall.port': 'firewall_msg3',
+  'personalFirewall.allSenders': 'firewall_msg4',
+  'personalFirewall.sameNetwork': 'firewall_msg5',
+  'personalFirewall.add': 'firewall_msg6',
+  'personalFirewall.delete': 'firewall_msg7',
+  'personalFirewall.portColumn': 'firewall_msg8',
+  'personalFirewall.sender': 'firewall_msg9',
+  'personalFirewall.setup': 'firewall_msg10',
+  'personalFirewall.log': 'firewall_msg11',
+  'personalFirewall.localNetwork': 'firewall_msg12',
+  'personalFirewall.allowIcmp': 'firewall_msg13',
+  'personalFirewall.filterUdp': 'firewall_msg14',
+  'personalFirewall.portRuleRemoved': 'sw_firewall_msg7',
   'sheet.connections': 'jvermittlungsrechnerkonfiguration_msg23',
   'connections.local': 'jvermittlungsrechnerkonfiguration_msg22',
   'connections.add': 'jvermittlungsrechnerkonfiguration_msg24',
@@ -319,6 +333,9 @@ const FROM_JAVA_JOINED: Readonly<Record<string, readonly [string, string, string
 
 /** Java's words before a value, joined as its programs join them (SMTPMitarbeiter, SMTPClient, the server window's question). */
 const FROM_JAVA_BEFORE: Readonly<Record<string, readonly [string, string, string?]>> = {
+  'personalFirewall.ruleMatched': ['sw_firewall_msg8', ' #{number} ({rule})  -> {action}'],
+  'personalFirewall.icmpDropped': ['firewallthread_msg1', ' {sender} -> {receiver} (code: {code}, type: {type})'],
+  'personalFirewall.portRuleAdded': ['sw_firewall_msg5', ' {port}/{protocol}'],
   'mail.sendFailed': ['sw_smtpmitarbeiter_msg14', ' {address}'],
   'mail.mailSent': ['sw_smtpclient_msg4', ' {recipients}'],
   // "'" + name + "'", the question's two halves written against it.

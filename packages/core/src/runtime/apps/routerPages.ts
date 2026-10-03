@@ -11,6 +11,7 @@
 
 import type { FirewallRule } from '../config.js';
 import type { FirewallLogEntry } from '../engine.js';
+import type { PortRuleProtocol } from './personalFirewall.js';
 import { formatIPv4, maskAddress, parseIPv4 } from '../ipv4.js';
 import type { RouteRow } from '../routeTable.js';
 import { DIRECTLY_CONNECTED_SOURCE_MARKER } from '../config.js';
@@ -40,6 +41,8 @@ interface PageTexts {
   readonly logBody: string;
   readonly ruleMatched: string;
   readonly icmpDropped: string;
+  readonly portRuleAdded: string;
+  readonly portRuleRemoved: string;
   readonly accept: string;
   readonly drop: string;
   readonly ripHint: string;
@@ -57,6 +60,9 @@ const TEXTS: Record<PageLanguage, PageTexts> = {
     /** sw_firewall_msg8, firewallthread_msg1, jfirewalldialog_msg33, msg34. */
     ruleMatched: 'Firewall-Regel hat gegriffen:',
     icmpDropped: 'ICMP-Paket verworfen:',
+    /** sw_firewall_msg5, msg7: a computer's window writes them (no router has one). */
+    portRuleAdded: 'Portregel wurde hinzugefügt:',
+    portRuleRemoved: 'Portregel wurde entfernt.',
     accept: 'akzeptieren',
     drop: 'verwerfen',
     /** sw_vermittlungweb_msg1, msg3, msg4, msg5, msg6. */
@@ -71,6 +77,8 @@ const TEXTS: Record<PageLanguage, PageTexts> = {
     logBody: '\n\t</head>\n\t<body>\n\t\t<h2>Log-data set entry of the firewall</h2>',
     ruleMatched: 'Firewall rule matched:',
     icmpDropped: 'Dropped ICMP packet:',
+    portRuleAdded: 'Port rule is added:',
+    portRuleRemoved: 'Delete port rule.',
     accept: 'accept',
     drop: 'drop',
     ripHint: 'This table is generated and updated by the Routing Information Protocol (RIP).',
@@ -113,11 +121,19 @@ export function firewallRuleText(rule: FirewallRule, firstInterface: { readonly 
   return text + (rule.action === 'accept' ? 'ACCEPT' : 'DROP');
 }
 
-/** A line of the firewall's log, as Firewall tells its observers. */
+/** The window's protocol list (GUIApplicationFirewallWindow): its items name a port rule in the log. */
+export const PORT_RULE_PROTOCOL_NAMES: Readonly<Record<PortRuleProtocol, string>> = { tcp: 'TCP', udp: 'UDP', all: '*' };
+
+/** A line of the firewall's log, as Firewall tells its observers (and a computer's window writes). */
 export function firewallLogText(entry: FirewallLogEntry, language: PageLanguage): string {
   const texts = TEXTS[language];
-  if (entry.kind === 'icmpDropped') {
-    return `${texts.icmpDropped} ${entry.senderIPAddress} -> ${entry.receiverIPAddress} (code: ${entry.code}, type: ${entry.type})`;
+  switch (entry.kind) {
+    case 'icmpDropped':
+      return `${texts.icmpDropped} ${entry.senderIPAddress} -> ${entry.receiverIPAddress} (code: ${entry.code}, type: ${entry.type})`;
+    case 'portRuleAdded':
+      return `${texts.portRuleAdded} ${entry.port}/${PORT_RULE_PROTOCOL_NAMES[entry.protocol]}`;
+    case 'portRuleRemoved':
+      return texts.portRuleRemoved;
   }
   return `${texts.ruleMatched} #${entry.ruleNumber} (${firewallRuleText(entry.rule, entry.firstInterface)})  -> ${firewallActionText(entry.accepted ? 'accept' : 'drop', language)}`;
 }

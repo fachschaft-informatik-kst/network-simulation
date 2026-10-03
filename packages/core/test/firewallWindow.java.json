@@ -1,0 +1,620 @@
+{
+  "steps": [
+    {
+      "step": "open",
+      "traffic": {
+        "local": {
+          "ping": "ICMP 0/0 from 10.0.0.10",
+          "tcp": "TimeOutException: Zeitüberschreitung beim Verbindungsaufbau",
+          "dns": "TimeOutException"
+        },
+        "remote": {
+          "ping": "ICMP 0/0 from 10.0.0.10",
+          "tcp": "TimeOutException: Zeitüberschreitung beim Verbindungsaufbau",
+          "dns": "TimeOutException"
+        }
+      },
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": true,
+        "enabled": true
+      },
+      "udp": {
+        "selected": true,
+        "enabled": true
+      },
+      "port": "",
+      "protocol": "TCP",
+      "sender": "Alle Absender",
+      "rows": [],
+      "log": "",
+      "logEditable": true
+    },
+    {
+      "step": "add port abc",
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": true,
+        "enabled": true
+      },
+      "udp": {
+        "selected": true,
+        "enabled": true
+      },
+      "port": "abc",
+      "protocol": "TCP",
+      "sender": "Alle Absender",
+      "rows": [],
+      "log": "",
+      "logEditable": true
+    },
+    {
+      "step": "add an empty port",
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": true,
+        "enabled": true
+      },
+      "udp": {
+        "selected": true,
+        "enabled": true
+      },
+      "port": "",
+      "protocol": "TCP",
+      "sender": "Alle Absender",
+      "rows": [],
+      "log": "",
+      "logEditable": true
+    },
+    {
+      "step": "add 55555 TCP for all senders",
+      "traffic": {
+        "local": {
+          "ping": "ICMP 0/0 from 10.0.0.10",
+          "tcp": "connected",
+          "dns": "TimeOutException"
+        },
+        "remote": {
+          "ping": "ICMP 0/0 from 10.0.0.10",
+          "tcp": "connected",
+          "dns": "TimeOutException"
+        }
+      },
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": true,
+        "enabled": true
+      },
+      "udp": {
+        "selected": true,
+        "enabled": true
+      },
+      "port": "",
+      "protocol": "TCP",
+      "sender": "Alle Absender",
+      "rows": [
+        [
+          "TCP",
+          "55555",
+          "Alle Absender"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\n",
+      "logEditable": true
+    },
+    {
+      "step": "add 53 UDP for the same network",
+      "traffic": {
+        "local": {
+          "ping": "ICMP 0/0 from 10.0.0.10",
+          "tcp": "connected",
+          "dns": "10.0.0.10"
+        },
+        "remote": {
+          "ping": "ICMP 0/0 from 10.0.0.10",
+          "tcp": "connected",
+          "dns": "TimeOutException"
+        }
+      },
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": true,
+        "enabled": true
+      },
+      "udp": {
+        "selected": true,
+        "enabled": true
+      },
+      "port": "",
+      "protocol": "UDP",
+      "sender": "Absender im gleichen Rechnernetz",
+      "rows": [
+        [
+          "TCP",
+          "55555",
+          "Alle Absender"
+        ],
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\n",
+      "logEditable": true
+    },
+    {
+      "step": "ICMP no longer allowed",
+      "traffic": {
+        "local": {
+          "ping": "null",
+          "tcp": "connected",
+          "dns": "10.0.0.10"
+        },
+        "remote": {
+          "ping": "null",
+          "tcp": "connected",
+          "dns": "TimeOutException"
+        }
+      },
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": false,
+        "enabled": true
+      },
+      "udp": {
+        "selected": true,
+        "enabled": true
+      },
+      "port": "",
+      "protocol": "UDP",
+      "sender": "Absender im gleichen Rechnernetz",
+      "rows": [
+        [
+          "TCP",
+          "55555",
+          "Alle Absender"
+        ],
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\n",
+      "logEditable": true
+    },
+    {
+      "step": "UDP filter off",
+      "traffic": {
+        "local": {
+          "ping": "null",
+          "tcp": "connected",
+          "dns": "10.0.0.10"
+        },
+        "remote": {
+          "ping": "null",
+          "tcp": "connected",
+          "dns": "10.0.0.10"
+        }
+      },
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": false,
+        "enabled": true
+      },
+      "udp": {
+        "selected": false,
+        "enabled": true
+      },
+      "port": "",
+      "protocol": "UDP",
+      "sender": "Absender im gleichen Rechnernetz",
+      "rows": [
+        [
+          "TCP",
+          "55555",
+          "Alle Absender"
+        ],
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\n",
+      "logEditable": true
+    },
+    {
+      "step": "add -1 for all protocols",
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": false,
+        "enabled": true
+      },
+      "udp": {
+        "selected": false,
+        "enabled": true
+      },
+      "port": "",
+      "protocol": "*",
+      "sender": "Alle Absender",
+      "rows": [
+        [
+          "TCP",
+          "55555",
+          "Alle Absender"
+        ],
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ],
+        [
+          "*",
+          "",
+          "Alle Absender"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: -1/*\n",
+      "logEditable": true
+    },
+    {
+      "step": "add 0 TCP",
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": false,
+        "enabled": true
+      },
+      "udp": {
+        "selected": false,
+        "enabled": true
+      },
+      "port": "",
+      "protocol": "TCP",
+      "sender": "Alle Absender",
+      "rows": [
+        [
+          "TCP",
+          "55555",
+          "Alle Absender"
+        ],
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ],
+        [
+          "*",
+          "",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "0",
+          "Alle Absender"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: -1/*\nPortregel wurde hinzugefügt: 0/TCP\n",
+      "logEditable": true
+    },
+    {
+      "step": "add 70000 TCP for the same network",
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": false,
+        "enabled": true
+      },
+      "udp": {
+        "selected": false,
+        "enabled": true
+      },
+      "port": "",
+      "protocol": "TCP",
+      "sender": "Absender im gleichen Rechnernetz",
+      "rows": [
+        [
+          "TCP",
+          "55555",
+          "Alle Absender"
+        ],
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ],
+        [
+          "*",
+          "",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "0",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "70000",
+          "Nur lokales Rechnernetz"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: -1/*\nPortregel wurde hinzugefügt: 0/TCP\nPortregel wurde hinzugefügt: 70000/TCP\n",
+      "logEditable": true
+    },
+    {
+      "step": "add a port after a space",
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": false,
+        "enabled": true
+      },
+      "udp": {
+        "selected": false,
+        "enabled": true
+      },
+      "port": " 80",
+      "protocol": "TCP",
+      "sender": "Alle Absender",
+      "rows": [
+        [
+          "TCP",
+          "55555",
+          "Alle Absender"
+        ],
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ],
+        [
+          "*",
+          "",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "0",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "70000",
+          "Nur lokales Rechnernetz"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: -1/*\nPortregel wurde hinzugefügt: 0/TCP\nPortregel wurde hinzugefügt: 70000/TCP\n",
+      "logEditable": true
+    },
+    {
+      "step": "delete with no row chosen",
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": false,
+        "enabled": true
+      },
+      "udp": {
+        "selected": false,
+        "enabled": true
+      },
+      "port": " 80",
+      "protocol": "TCP",
+      "sender": "Alle Absender",
+      "rows": [
+        [
+          "TCP",
+          "55555",
+          "Alle Absender"
+        ],
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ],
+        [
+          "*",
+          "",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "0",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "70000",
+          "Nur lokales Rechnernetz"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: -1/*\nPortregel wurde hinzugefügt: 0/TCP\nPortregel wurde hinzugefügt: 70000/TCP\n",
+      "logEditable": true
+    },
+    {
+      "step": "delete row 0",
+      "traffic": {
+        "local": {
+          "ping": "null",
+          "tcp": "connected",
+          "dns": "10.0.0.10"
+        },
+        "remote": {
+          "ping": "null",
+          "tcp": "connected",
+          "dns": "10.0.0.10"
+        }
+      },
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": false,
+        "enabled": true
+      },
+      "udp": {
+        "selected": false,
+        "enabled": true
+      },
+      "port": " 80",
+      "protocol": "TCP",
+      "sender": "Alle Absender",
+      "rows": [
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ],
+        [
+          "*",
+          "",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "0",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "70000",
+          "Nur lokales Rechnernetz"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: -1/*\nPortregel wurde hinzugefügt: 0/TCP\nPortregel wurde hinzugefügt: 70000/TCP\nPortregel wurde entfernt.\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #2 (*/* -> */*; *:*  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #2 (*/* -> */*; *:*  => ACCEPT)  -> akzeptieren\n",
+      "logEditable": true
+    },
+    {
+      "step": "firewall off",
+      "traffic": {
+        "local": {
+          "ping": "ICMP 0/0 from 10.0.0.10",
+          "tcp": "connected",
+          "dns": "10.0.0.10"
+        },
+        "remote": {
+          "ping": "ICMP 0/0 from 10.0.0.10",
+          "tcp": "connected",
+          "dns": "10.0.0.10"
+        }
+      },
+      "active": {
+        "selected": false,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": false,
+        "enabled": false
+      },
+      "udp": {
+        "selected": false,
+        "enabled": false
+      },
+      "port": " 80",
+      "protocol": "TCP",
+      "sender": "Alle Absender",
+      "rows": [
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ],
+        [
+          "*",
+          "",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "0",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "70000",
+          "Nur lokales Rechnernetz"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: -1/*\nPortregel wurde hinzugefügt: 0/TCP\nPortregel wurde hinzugefügt: 70000/TCP\nPortregel wurde entfernt.\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #2 (*/* -> */*; *:*  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #2 (*/* -> */*; *:*  => ACCEPT)  -> akzeptieren\n",
+      "logEditable": true
+    },
+    {
+      "step": "firewall on again",
+      "active": {
+        "selected": true,
+        "enabled": true
+      },
+      "icmp": {
+        "selected": false,
+        "enabled": true
+      },
+      "udp": {
+        "selected": false,
+        "enabled": true
+      },
+      "port": " 80",
+      "protocol": "TCP",
+      "sender": "Alle Absender",
+      "rows": [
+        [
+          "UDP",
+          "53",
+          "Nur lokales Rechnernetz"
+        ],
+        [
+          "*",
+          "",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "0",
+          "Alle Absender"
+        ],
+        [
+          "TCP",
+          "70000",
+          "Nur lokales Rechnernetz"
+        ]
+      ],
+      "log": "Portregel wurde hinzugefügt: 55555/TCP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: 53/UDP\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nFirewall-Regel hat gegriffen: #2 (10.0.0.0/255.255.255.0 -> */*; UDP:53  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #1 (*/* -> */*; TCP:55555  => ACCEPT)  -> akzeptieren\nPortregel wurde hinzugefügt: -1/*\nPortregel wurde hinzugefügt: 0/TCP\nPortregel wurde hinzugefügt: 70000/TCP\nPortregel wurde entfernt.\nICMP-Paket verworfen: 10.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #2 (*/* -> */*; *:*  => ACCEPT)  -> akzeptieren\nICMP-Paket verworfen: 20.0.0.2 -> 10.0.0.10 (code: 0, type: 8)\nFirewall-Regel hat gegriffen: #2 (*/* -> */*; *:*  => ACCEPT)  -> akzeptieren\n",
+      "logEditable": true
+    }
+  ]
+}
