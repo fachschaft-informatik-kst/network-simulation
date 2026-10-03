@@ -33,8 +33,12 @@ import { emptyProject, inOrder, nodeEntry, ROOTS } from './projectDoc.js';
 /** The kinds of the palette, in Java's order (GUIDesignSidebar.addComponentItemsToSidebar; the cable comes first, a tool). */
 export const PALETTE: readonly Exclude<NodeKind, 'unsupported'>[] = ['pc', 'notebook', 'networkSwitch', 'gateway', 'router', 'remoteLink'];
 
-/** A router's interfaces, as Java's dialog offers them (2 to 8, 2 when it is closed). */
-export const ROUTER_INTERFACES = { minimum: 2, maximum: 8, standard: 2 } as const;
+/**
+ * A router's interfaces, as Java's dialog offers them (2 to 8, 2 when it is
+ * closed); its connections dialog removes them down to `fewest` here (Java:
+ * none — see settings.ts).
+ */
+export const ROUTER_INTERFACES = { minimum: 2, maximum: 8, standard: 2, fewest: 1 } as const;
 
 export interface NewDevice {
   readonly kind: Exclude<NodeKind, 'unsupported'>;

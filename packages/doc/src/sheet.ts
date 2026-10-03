@@ -88,8 +88,13 @@ export interface InterfaceSheet {
   readonly ipAddress: string;
   readonly subnetMask: string;
   readonly macAddress: string;
-  /** The device at the other end of its cable (its label, as Java names it) and the cable; null without one. */
-  readonly connected: { readonly device: string; readonly link: string } | null;
+  /**
+   * The device at the other end of its cable (its label, as Java names it),
+   * the address of the card the cable plugs into there (a computer's, a
+   * router's; null for a switch or a modem, which have none) and the cable;
+   * null without one.
+   */
+  readonly connected: { readonly device: string; readonly address: string | null; readonly link: string } | null;
 }
 
 /** A router's or home router's firewall as Java's dialog shows it (JFirewallDialog). */
@@ -142,6 +147,22 @@ const setting = (node: Y.Map<unknown>, key: string) => settingsOf(node).get(key)
 
 const text = (map: Y.Map<unknown> | undefined, key: string) => (map?.get(key) as string | undefined) ?? '';
 
+/** The address of a device's card at a port, as Java's NetzwerkInterface holds it; null for a device without cards (InternetKnoten). */
+function cardAddress(node: Y.Map<unknown>, portId: string): string | null {
+  switch (node.get('kind') as NodeKind) {
+    case 'pc':
+    case 'notebook':
+      return text(setting(node, 'device'), 'ipAddress');
+    case 'router':
+    case 'gateway': {
+      const port = (node.get('ports') as Y.Array<Y.Map<unknown>>).toArray().find((each) => each.get('id') === portId);
+      return text(port?.get('config') as Y.Map<unknown> | undefined, 'ipAddress');
+    }
+    default:
+      return null;
+  }
+}
+
 /** A router's or home router's cards, each with what its cable joins. */
 function interfacesOf(doc: Y.Doc, id: string, node: Y.Map<unknown>): InterfaceSheet[] {
   const all = doc.getMap<Y.Map<unknown>>(ROOTS.nodes);
@@ -150,14 +171,14 @@ function interfacesOf(doc: Y.Doc, id: string, node: Y.Map<unknown>): InterfaceSh
     const portId = port.get('id') as string;
     const config = port.get('config') as Y.Map<unknown> | undefined;
     const cable = links.find(([, link]) => (link.get('sourceNode') === id && link.get('sourcePort') === portId) || (link.get('targetNode') === id && link.get('targetPort') === portId));
-    const other =
-      cable === undefined ? undefined : all.get((cable[1].get('sourceNode') === id && cable[1].get('sourcePort') === portId ? cable[1].get('targetNode') : cable[1].get('sourceNode')) as string);
+    const near = cable !== undefined && cable[1].get('sourceNode') === id && cable[1].get('sourcePort') === portId;
+    const other = cable === undefined ? undefined : all.get(cable[1].get(near ? 'targetNode' : 'sourceNode') as string);
     return {
       portId,
       ipAddress: text(config, 'ipAddress'),
       subnetMask: text(config, 'subnetMask'),
       macAddress: (port.get('mac') as string | undefined) ?? stableGeneratedMacAddress(portId),
-      connected: cable === undefined || other === undefined ? null : { device: nodeLabel(other), link: cable[0] },
+      connected: cable === undefined || other === undefined ? null : { device: nodeLabel(other), address: cardAddress(other, cable[1].get(near ? 'targetPort' : 'sourcePort') as string), link: cable[0] },
     };
   });
 }

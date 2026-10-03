@@ -33,6 +33,10 @@
   /* Java's active cable (JCablePanel.farbeBlinken): a frame on its way, or the card whose tab is open. */
   --canvas-cable-active: rgb(0 255 64);
   --canvas-label: #000000;
+  /* Java's buttons of a router's connections (JConnectionsDialog): a card plugged, free, marked. */
+  --connection-plugged: rgb(0 255 0);
+  --connection-free: rgb(255 0 0);
+  --connection-marked: rgb(255 255 0);
 }
 
 :root[data-theme='dark'] {
@@ -64,6 +68,9 @@
   --canvas-cable-wireless: rgb(150 150 150);
   --canvas-cable-active: rgb(0 200 50);
   --canvas-label: #000000;
+  --connection-plugged: rgb(0 190 0);
+  --connection-free: rgb(210 40 40);
+  --connection-marked: rgb(235 215 0);
 }
 
 html,

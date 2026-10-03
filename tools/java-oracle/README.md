@@ -1211,3 +1211,31 @@ Gemessen (03.10.2026):
   Ports“; „080“ wird 80.
 * rauf/runter: Die erste Regel geht nicht höher, die letzte nicht tiefer
   (`moveUp`/`moveDown` antworten `false`).
+
+### Verbindungen verwalten (F4.5e)
+
+`SheetRun` bedient auch `JConnectionsDialog` eines Vermittlungsrechners
+(`connections`): drei Karten (10.0.0.1, 10.1.0.1, 10.2.0.1), Rechner A an
+der ersten, Switch S an der zweiten, beide Kabel wie `GUIEvents`
+(`createConnection`) sie in den `GUIContainer` legt; dann Klicks auf die
+Knöpfe der Karten, „+“ und „-“, nach jedem Klick, was der Dialog zeigt
+(Beschriftungen, Knopffarben, ob „+“/„-“ frei sind) und woran die Karten
+hängen; bei einer und keiner Karte, ob das Router-Panel noch zeichnet und ob
+der Router ein Gateway behält.
+
+Gemessen (03.10.2026):
+
+* Ein Klick markiert eine Karte gelb, ein zweiter auf dieselbe hebt das auf,
+  ein Klick auf eine andere tauscht die Kabel (beide belegt) oder steckt das
+  eine um (eine frei, auch eine markierte freie Karte); zwei freie: nichts.
+  Danach ist keine Karte markiert, ebenso nach „+“ und „-“.
+* Beschriftungen: lokal „NIC n: Adresse“, Gegenstelle „Name (Adresse)“ bei
+  einem Rechner oder Router (die Adresse seiner Karte am Kabel), beim Switch
+  nur der Name.
+* „+“: eine Karte mit 192.168.0.10/255.255.255.0 und neuer MAC, auch
+  mehrfach dieselbe Adresse; bei acht Karten gesperrt.
+* „-“: die letzte Karte samt Kabel; der Port am anderen Ende wird frei.
+  Gesperrt erst bei null Karten. Das Panel zeichnet mit einer und mit keiner
+  Karte; ohne Karte behält der Router kein Gateway (`setStandardGateway`
+  schreibt es in die Karten, `getStandardGateway` liest `null`).
+

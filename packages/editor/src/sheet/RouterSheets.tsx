@@ -3,8 +3,9 @@
 // general settings, each card and — on a router — the forwarding table
 // (JWeiterleitungsTabelle), greyed out while automatic routing (RIP) runs.
 // The card whose tab is open has its cable drawn active, as Java draws it.
-// The firewall, the port forwarding, the DHCP server and the change of the
-// cards follow with their dialogs (F4.5c).
+// The firewall, the port forwarding, the DHCP server and the router's
+// connections open as pages of the sheet (ServicePanels, FirewallPanel,
+// ConnectionsPanel).
 
 import { useEffect, useState } from 'react';
 import {
@@ -74,12 +75,13 @@ export function RouterFields({
   readonly sheet: RouterSheet;
   readonly change: Change;
   readonly onHighlight: (link: string | null) => void;
-  readonly onOpen: (page: 'firewall') => void;
+  readonly onOpen: (page: 'firewall' | 'connections') => void;
 }) {
   const t = useTranslate();
   const [tab, setTab] = useState('general');
-  // Java greys the table out while RIP runs; an open table goes back to the general tab.
-  const shown = tab === 'table' && sheet.rip ? 'general' : tab;
+  // Java greys the table out while RIP runs; an open table goes back to the general tab, as does the tab of a card removed.
+  const gone = tab.startsWith('card-') && Number(tab.slice(5)) >= sheet.interfaces.length;
+  const shown = (tab === 'table' && sheet.rip) || gone ? 'general' : tab;
   const card = shown.startsWith('card-') ? sheet.interfaces[Number(shown.slice(5))] : undefined;
   useHighlight(card?.connected?.link ?? null, onHighlight);
   const tabs: Tab[] = [
@@ -102,6 +104,9 @@ export function RouterFields({
             <div className="sheet-buttons">
               <button type="button" onClick={() => onOpen('firewall')}>
                 {t('sheet.firewall')}
+              </button>
+              <button type="button" onClick={() => onOpen('connections')}>
+                {t('sheet.connections')}
               </button>
             </div>
           </>

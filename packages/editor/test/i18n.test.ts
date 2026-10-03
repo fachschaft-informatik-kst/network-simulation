@@ -9,9 +9,9 @@ import { CATALOGS, translate } from '../src/i18n/i18n.js';
 
 const bundles = join(dirname(fileURLToPath(import.meta.url)), '../../../tools/java-oracle/.upstream/src/main/resources/filius/messages');
 
-/** A Java .properties file: ISO-8859-1, \uXXXX escapes, `key = value`. */
+/** A Java .properties file: ISO-8859-1, \uXXXX escapes, `key = value`, a backslash at a line's end going on in the next without its indent. */
 function properties(file: string): Map<string, string> {
-  const text = new TextDecoder('latin1').decode(readFileSync(join(bundles, file)));
+  const text = new TextDecoder('latin1').decode(readFileSync(join(bundles, file))).replace(/\\\r?\n[ \t]*/g, '');
   const entries = new Map<string, string>();
   for (const line of text.split(/\r?\n/)) {
     const match = /^([\w.]+)\s*=\s*(.*)$/.exec(line);
@@ -105,6 +105,10 @@ const FROM_JAVA: Readonly<Record<string, string>> = {
   'firewall.dropIcmp': 'jfirewalldialog_msg40',
   'firewall.dropIcmpHint': 'jfirewalldialog_msg41',
   'firewall.filterSyn': 'jfirewalldialog_msg42',
+  'sheet.connections': 'jvermittlungsrechnerkonfiguration_msg23',
+  'connections.local': 'jvermittlungsrechnerkonfiguration_msg22',
+  'connections.add': 'jvermittlungsrechnerkonfiguration_msg24',
+  'connections.most': 'jvermittlungsrechnerkonfiguration_msg25',
 };
 
 /** Java's words, mended: the prompt says "Vermittlungsrechnerns" (guicontainer_msg1). */
@@ -124,6 +128,16 @@ const FROM_JAVA_MENDED: Readonly<Record<string, readonly [string, (java: string)
   // Java's "\n" as line breaks; the last sentence of the German starts with a small letter there.
   'firewall.intro': ['jfirewalldialog_msg37', (java) => java.replaceAll('\\n', '\n').replace('\nüber', '\nÜber')],
   'firewall.filterSynHint': ['jfirewalldialog_msg43', (java) => java.replaceAll('\\n', '\n')],
+  // Java's lines without their leading space and the empty one; a step starts with a capital letter.
+  'connections.hint': [
+    'jvermittlungsrechnerkonfiguration_msg19',
+    (java) =>
+      java
+        .split('\\n')
+        .map((line) => line.trim().replace(/^(\d\. )(\p{Ll})/u, (_, step: string, letter: string) => step + letter.toUpperCase()))
+        .filter((line) => line !== '')
+        .join('\n'),
+  ],
 };
 
 describe('the catalogs', () => {
