@@ -4,7 +4,7 @@
 // so that it can run on every change while someone drags a device.
 
 import * as Y from 'yjs';
-import { compareIds, stableGeneratedMacAddress, type DocumentationItemKind, type HostLabelPolicy, type InstallableProgram, type NodeKind } from '@mdg-filius/core';
+import { inJavaDrawingOrder, stableGeneratedMacAddress, type DocumentationItemKind, type HostLabelPolicy, type InstallableProgram, type NodeKind } from '@mdg-filius/core';
 import { inOrder, ROOTS } from './projectDoc.js';
 
 export interface NodeView {
@@ -44,6 +44,7 @@ export interface DocumentationView {
   readonly font: string;
   readonly size: number;
   readonly bold: boolean;
+  readonly italic: boolean;
   readonly order: number;
 }
 
@@ -153,12 +154,11 @@ export function topologyView(doc: Y.Doc): TopologyView {
     font: item.get('font') as string,
     size: item.get('size') as number,
     bold: item.get('bold') as boolean,
+    italic: item.get('italic') === true,
     order: item.get('order') as number,
   }));
-  // The model's render order (inDeterministicRenderOrder): rectangles below texts, then by order, then by id.
-  const layer = (item: DocumentationView) => (item.kind === 'rectangle' ? 0 : 1);
-  docs.sort((left, right) => layer(left) - layer(right) || left.order - right.order || compareIds(left.id, right.id));
-  return { nodes, links, docs };
+  // In Java's drawing order, the last on top: texts over rectangles, of one kind the earlier over the later.
+  return { nodes, links, docs: inJavaDrawingOrder(docs) };
 }
 
 /** What a computer's desktop needs of the document (Java's GUIDesktopWindow, GUIDesktopPanel). */

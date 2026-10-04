@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import * as Y from 'yjs';
-import { stableGeneratedMacAddress } from '@mdg-filius/core';
+import { inJavaDrawingOrder, stableGeneratedMacAddress } from '@mdg-filius/core';
 import { exportProject, openProjectArchive, type ImportedProject } from '@mdg-filius/fls';
 import { addDevice, captureCards, desktopView, readProject, renameDevice, setHostAddress, setHostLabels, setInterfaceAddress, topologyView, writeProject } from '../src/index.js';
 
@@ -42,7 +42,21 @@ describe('the drawing of a document', () => {
         project.graph.links.map((link) => [link.id, link.sourceNodeId, link.sourcePortId, link.targetNodeId, link.targetPortId]),
       );
       expect(view.links.map((link) => link.wireless)).toEqual(exportProject(project).topology.links.map((link) => link.wireless));
-      expect(view.docs.map(({ id, kind, x, y, width, height, text, color, font, size, bold, order }) => ({ id, kind, frame: { x, y, width, height }, text, color, fontName: font, fontSize: size, isBold: bold, order }))).toEqual(project.documentationItems);
+      // In Java's drawing order, the last on top.
+      expect(
+        view.docs.map(({ id, kind, x, y, width, height, text, color, font, size, bold, italic, order }) => ({
+          id,
+          kind,
+          frame: { x, y, width, height },
+          text,
+          color,
+          fontName: font,
+          fontSize: size,
+          isBold: bold,
+          isItalic: italic,
+          order,
+        })),
+      ).toEqual(inJavaDrawingOrder(project.documentationItems));
     });
   }
 

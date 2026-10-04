@@ -1282,18 +1282,28 @@ describe('importProject rules', () => {
           { ...item, type: 2, color: null },
           { ...item, type: 1, width: 0, color: [1, 2, 3, 255] },
           { ...item, type: 3, color: [1, 2, 3, 255] },
+          { ...item, type: 1, text: null, color: null },
+          { ...item, type: 2, width: 15, height: 10, color: [1, 2, 3, 255], font: { name: 'Serif', style: 3, size: 6 } },
+          { ...item, type: 2, color: [1, 2, 3, 255], font: { name: 'Dialog', style: 2, size: 18 } },
         ],
       }),
       counter(),
     );
 
-    expect(project.documentationItems.map((doc) => [doc.kind, doc.text, doc.color, doc.fontName, doc.fontSize])).toEqual([
-      ['text', 'Hallo', { red: 0, green: 0, blue: 0, alpha: 1 }, 'Dialog', 12],
+    // Without a colour, light grey, as Java shows it (JDocuElement.setColor(null)), either kind; italic kept; a small size and font size kept.
+    const grey = { red: 192 / 255, green: 192 / 255, blue: 192 / 255, alpha: 1 };
+    const rgb = { red: 1 / 255, green: 2 / 255, blue: 3 / 255, alpha: 1 };
+    expect(project.documentationItems.map((doc) => [doc.kind, doc.text, doc.color, doc.fontName, doc.fontSize, doc.isBold, doc.isItalic, doc.frame.width, doc.frame.height])).toEqual([
+      ['rectangle', '', grey, 'Dialog', 12, false, false, 100, 30],
+      ['text', 'Hallo', grey, 'Dialog', 12, false, false, 100, 30],
+      ['text', 'Hallo', rgb, 'Serif', 6, true, true, 15, 10],
+      ['text', 'Hallo', rgb, 'Dialog', 18, false, true, 100, 30],
     ]);
     expect(project.warnings).toEqual([
       'documentation item 1 without a color, given the default',
       'documentation item without size, left out',
       'documentation item of type 3, left out (known: RECT = 1, TEXT = 2)',
+      'documentation item 2 without a color, given the default',
     ]);
   });
 });

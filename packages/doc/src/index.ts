@@ -1,5 +1,6 @@
 // Public surface of the shared document.
 export * from './commands.js';
+export * from './documentation.js';
 export * from './fields.js';
 export * from './files.js';
 export * from './janitor.js';

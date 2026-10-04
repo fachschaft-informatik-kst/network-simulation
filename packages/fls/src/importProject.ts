@@ -65,8 +65,7 @@ import {
   VirtualFileSystem,
   VirtualFileSystemError,
   topologyNode,
-  DOCUMENTATION_BLACK,
-  DOCUMENTATION_PALE_YELLOW,
+  DOCUMENTATION_LIGHT_GRAY,
   type DeviceConfiguration,
   type DhcpClientConfiguration,
   type DhcpServerConfiguration,
@@ -770,7 +769,8 @@ function importDocumentationItem(
   const seed = `java-doc|${order}|${item.type}|${item.x}|${item.y}|${item.width}|${item.height}|${text}`;
   let color;
   if (item.color === null) {
-    color = kind === 'text' ? DOCUMENTATION_BLACK : DOCUMENTATION_PALE_YELLOW;
+    // Java shows it light grey, either kind (JDocuElement.setColor(null)).
+    color = DOCUMENTATION_LIGHT_GRAY;
     warnings.push(`documentation item ${order + 1} without a color, given the default`);
   } else {
     const [red, green, blue, alpha] = item.color;
@@ -785,6 +785,7 @@ function importDocumentationItem(
     fontName: item.font?.name ?? 'Dialog',
     fontSize: item.font?.size ?? 12,
     isBold: ((item.font?.style ?? 0) & 1) === 1,
+    isItalic: ((item.font?.style ?? 0) & 2) === 2,
     order,
   });
 }

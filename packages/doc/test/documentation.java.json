@@ -1,0 +1,894 @@
+{
+  "new": {
+    "text": {
+      "bounds": [
+        100,
+        100,
+        100,
+        50
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 0,
+        "size": 12
+      },
+      "text": ""
+    },
+    "rectangle": {
+      "bounds": [
+        300,
+        100,
+        100,
+        50
+      ],
+      "color": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "font": null,
+      "text": null
+    }
+  },
+  "dropped": {
+    "text": {
+      "bounds": [
+        94,
+        94,
+        112,
+        78
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 0,
+        "size": 12
+      },
+      "text": ""
+    },
+    "textUnfocused": {
+      "bounds": [
+        100,
+        100,
+        100,
+        50
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 0,
+        "size": 12
+      },
+      "text": ""
+    }
+  },
+  "fonts": [
+    {
+      "name": "Dialog",
+      "style": 0,
+      "size": 18
+    },
+    {
+      "name": "Dialog",
+      "style": 2,
+      "size": 18
+    },
+    {
+      "name": "Dialog",
+      "style": 1,
+      "size": 18
+    },
+    {
+      "name": "Dialog",
+      "style": 1,
+      "size": 12
+    },
+    {
+      "name": "Dialog",
+      "style": 1,
+      "size": 24
+    }
+  ],
+  "textColor": [
+    79,
+    130,
+    189,
+    255
+  ],
+  "rectangleColor": [
+    255,
+    201,
+    201,
+    255
+  ],
+  "menus": {
+    "text": [
+      {
+        "menu": "Schriftgröße",
+        "items": [
+          "Normal *",
+          "Groß",
+          "Sehr Groß"
+        ]
+      },
+      {
+        "menu": "Schriftstil",
+        "items": [
+          "Normal *",
+          "Kursiv",
+          "Fett"
+        ]
+      },
+      {
+        "colors": "Farbe",
+        "list": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            102,
+            102,
+            102,
+            255
+          ],
+          [
+            153,
+            153,
+            153,
+            255
+          ],
+          [
+            179,
+            179,
+            179,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            0,
+            0,
+            255
+          ],
+          [
+            179,
+            163,
+            199,
+            255
+          ],
+          [
+            79,
+            130,
+            189,
+            255
+          ],
+          [
+            156,
+            186,
+            89,
+            255
+          ],
+          [
+            148,
+            138,
+            84,
+            255
+          ],
+          [
+            148,
+            56,
+            54,
+            255
+          ],
+          [
+            94,
+            74,
+            122,
+            255
+          ],
+          [
+            31,
+            74,
+            125,
+            255
+          ],
+          [
+            110,
+            135,
+            56,
+            255
+          ],
+          [
+            89,
+            84,
+            48,
+            255
+          ]
+        ],
+        "chosen": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rows": 3
+      },
+      {
+        "separator": true
+      },
+      {
+        "item": "Löschen"
+      }
+    ],
+    "textAfterLarge": [
+      {
+        "menu": "Schriftgröße",
+        "items": [
+          "Normal",
+          "Groß *",
+          "Sehr Groß"
+        ]
+      },
+      {
+        "menu": "Schriftstil",
+        "items": [
+          "Normal *",
+          "Kursiv",
+          "Fett"
+        ]
+      },
+      {
+        "colors": "Farbe",
+        "list": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            102,
+            102,
+            102,
+            255
+          ],
+          [
+            153,
+            153,
+            153,
+            255
+          ],
+          [
+            179,
+            179,
+            179,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            0,
+            0,
+            255
+          ],
+          [
+            179,
+            163,
+            199,
+            255
+          ],
+          [
+            79,
+            130,
+            189,
+            255
+          ],
+          [
+            156,
+            186,
+            89,
+            255
+          ],
+          [
+            148,
+            138,
+            84,
+            255
+          ],
+          [
+            148,
+            56,
+            54,
+            255
+          ],
+          [
+            94,
+            74,
+            122,
+            255
+          ],
+          [
+            31,
+            74,
+            125,
+            255
+          ],
+          [
+            110,
+            135,
+            56,
+            255
+          ],
+          [
+            89,
+            84,
+            48,
+            255
+          ]
+        ],
+        "chosen": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rows": 3
+      },
+      {
+        "separator": true
+      },
+      {
+        "item": "Löschen"
+      }
+    ],
+    "rectangle": [
+      {
+        "colors": "Farbe",
+        "list": [
+          [
+            0,
+            0,
+            0,
+            255
+          ],
+          [
+            204,
+            204,
+            204,
+            255
+          ],
+          [
+            235,
+            235,
+            235,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            201,
+            201,
+            255
+          ],
+          [
+            252,
+            201,
+            163,
+            255
+          ],
+          [
+            255,
+            255,
+            227,
+            255
+          ],
+          [
+            212,
+            207,
+            181,
+            255
+          ],
+          [
+            222,
+            212,
+            255,
+            255
+          ],
+          [
+            209,
+            232,
+            255,
+            255
+          ],
+          [
+            191,
+            255,
+            219,
+            255
+          ],
+          [
+            204,
+            222,
+            173,
+            255
+          ]
+        ],
+        "chosen": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rows": 3
+      },
+      {
+        "separator": true
+      },
+      {
+        "item": "Löschen"
+      }
+    ]
+  },
+  "smallest": {
+    "rectangle": {
+      "bounds": [
+        300,
+        100,
+        20,
+        20
+      ],
+      "color": [
+        255,
+        201,
+        201,
+        255
+      ],
+      "font": null,
+      "text": null
+    },
+    "rectangleByItsTopLeft": {
+      "bounds": [
+        300,
+        100,
+        20,
+        20
+      ],
+      "color": [
+        255,
+        201,
+        201,
+        255
+      ],
+      "font": null,
+      "text": null
+    },
+    "textFocused": {
+      "bounds": [
+        94,
+        94,
+        112,
+        78
+      ],
+      "color": [
+        79,
+        130,
+        189,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 1,
+        "size": 12
+      },
+      "text": ""
+    },
+    "textFocusedSmallest": {
+      "bounds": [
+        94,
+        94,
+        100,
+        48
+      ],
+      "color": [
+        79,
+        130,
+        189,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 1,
+        "size": 12
+      },
+      "text": ""
+    },
+    "textSmallest": {
+      "bounds": [
+        100,
+        100,
+        88,
+        20
+      ],
+      "color": [
+        79,
+        130,
+        189,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 1,
+        "size": 12
+      },
+      "text": ""
+    },
+    "textDraggedUnfocused": {
+      "bounds": [
+        100,
+        100,
+        88,
+        20
+      ],
+      "color": [
+        79,
+        130,
+        189,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 1,
+        "size": 12
+      },
+      "text": ""
+    }
+  },
+  "painted": {
+    "rectangleEnabled": {
+      "50,25": [
+        255,
+        201,
+        201,
+        200
+      ],
+      "1,25": [
+        204,
+        160,
+        160,
+        255
+      ],
+      "2,25": [
+        255,
+        201,
+        201,
+        200
+      ],
+      "0,25": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rectangleFocused": {
+      "50,25": [
+        255,
+        201,
+        201,
+        200
+      ],
+      "3,25": [
+        56,
+        152,
+        248,
+        77
+      ],
+      "1,25": [
+        122,
+        186,
+        250,
+        255
+      ]
+    },
+    "rectangleDisabled": {
+      "50,25": [
+        255,
+        212,
+        212,
+        255
+      ],
+      "1,25": [
+        204,
+        160,
+        160,
+        255
+      ],
+      "2,25": [
+        255,
+        212,
+        212,
+        255
+      ],
+      "0,25": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "textEnabled": {
+      "0,25": [
+        179,
+        179,
+        179,
+        255
+      ],
+      "1,25": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "50,0": [
+        179,
+        179,
+        179,
+        255
+      ],
+      "99,25": [
+        179,
+        179,
+        179,
+        255
+      ]
+    },
+    "textDisabled": {
+      "0,25": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "1,25": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "50,0": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "stacking": [
+    "text 1",
+    "text 2",
+    "rectangle 1",
+    "rectangle 2"
+  ],
+  "topAt": "text 1",
+  "saved": [
+    {
+      "type": 2,
+      "text": "Kursiv und mittel\nzweite Zeile",
+      "bounds": [
+        40,
+        40,
+        160,
+        60
+      ],
+      "color": [
+        79,
+        130,
+        189,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 2,
+        "size": 18
+      }
+    },
+    {
+      "type": 2,
+      "text": "Fett",
+      "bounds": [
+        40,
+        140,
+        120,
+        50
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 1,
+        "size": 24
+      }
+    },
+    {
+      "type": 1,
+      "text": null,
+      "bounds": [
+        20,
+        20,
+        300,
+        200
+      ],
+      "color": [
+        255,
+        201,
+        201,
+        255
+      ],
+      "font": null
+    },
+    {
+      "type": 1,
+      "text": null,
+      "bounds": [
+        400,
+        20,
+        100,
+        50
+      ],
+      "color": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "font": null
+    }
+  ],
+  "loaded": [
+    {
+      "type": 2,
+      "text": "Kursiv und mittel\nzweite Zeile",
+      "bounds": [
+        40,
+        40,
+        160,
+        60
+      ],
+      "color": [
+        79,
+        130,
+        189,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 2,
+        "size": 18
+      }
+    },
+    {
+      "type": 2,
+      "text": "Fett",
+      "bounds": [
+        40,
+        140,
+        120,
+        50
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "font": {
+        "name": "Dialog",
+        "style": 1,
+        "size": 24
+      }
+    },
+    {
+      "type": 1,
+      "text": null,
+      "bounds": [
+        20,
+        20,
+        300,
+        200
+      ],
+      "color": [
+        255,
+        201,
+        201,
+        255
+      ],
+      "font": null
+    },
+    {
+      "type": 1,
+      "text": null,
+      "bounds": [
+        400,
+        20,
+        100,
+        50
+      ],
+      "color": [
+        204,
+        204,
+        204,
+        255
+      ],
+      "font": null
+    }
+  ]
+}

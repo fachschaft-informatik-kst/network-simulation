@@ -57,8 +57,8 @@
 //    interface, as Java's own setters (setStandardGateway, setDNSServer) do:
 //    Java reads them from the first interface only (getStandardGateway,
 //    getDNSServer), and the model keeps no others;
-//  - a documentation item always has a text and a font, bold or plain: where
-//    Java has none, the empty text and Dialog 12 the model gives it;
+//  - a documentation item always has a text, a font and a colour: where
+//    Java has none, the empty text, Dialog 12 and the light grey Java shows;
 //  - a switch's SSID the file lacked (Java rolls one) is the one the model
 //    derives from the node's id;
 //  - files in the model's order (directories first, then by name) and of the
@@ -105,6 +105,7 @@ import {
   type ManualRoute,
   type RemoteLinkConfiguration,
   type SwitchConfiguration,
+  documentationFontStyle,
   type DocumentationItem,
   type HostLabelPolicy,
   type HostWirelessConfiguration,
@@ -554,6 +555,6 @@ function exportDocumentationItem(item: DocumentationItem): FlsDocumentationItem 
     width: Math.round(item.frame.width),
     height: Math.round(item.frame.height),
     color: [channel(item.color.red), channel(item.color.green), channel(item.color.blue), channel(item.color.alpha)],
-    font: { name: item.fontName, style: item.isBold ? 1 : 0, size: item.fontSize },
+    font: { name: item.fontName, style: documentationFontStyle(item), size: item.fontSize },
   };
 }

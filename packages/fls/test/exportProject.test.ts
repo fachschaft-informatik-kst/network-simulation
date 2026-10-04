@@ -14,7 +14,6 @@ import { fileURLToPath } from 'node:url';
 import {
   defaultSwitchConfiguration,
   dhcpServerConfiguration,
-  DOCUMENTATION_MINIMUM_SIZE,
   firewallConfiguration,
   firewallRule,
   stableGeneratedMacAddress,
@@ -104,8 +103,8 @@ function topologyOf(view: JavaFile) {
  *  - generatedMac: a card whose MAC the file lacked (Java rolls a new one at
  *    each load) has the one the simulation uses, derived from its port id;
  *  - documentation: the items in the model's render order (rectangles below
- *    text), a missing text empty, a missing font Dialog 12, and at least the
- *    editor's smallest size (DOCUMENTATION_MINIMUM_SIZE);
+ *    text), a missing text empty, a missing font Dialog 12, a missing colour
+ *    the light grey Java shows for it;
  *  - switchSsid: a switch's SSID the file lacked (Java rolls one) is the one
  *    the model derives from the node's id;
  *  - modemRoles: the model keeps a pair of modems, not which one serves: the
@@ -212,8 +211,9 @@ const DEPARTURES = {
       return {
         ...item,
         text: item.text ?? '',
-        bounds: [x, y, Math.max(width!, DOCUMENTATION_MINIMUM_SIZE.width), Math.max(height!, DOCUMENTATION_MINIMUM_SIZE.height)],
+        bounds: [x, y, width, height],
         font: item.font ?? ['Dialog', 12, 0],
+        color: item.color ?? [192, 192, 192, 255],
       };
     });
     return { ...view, documentation: sortedDocumentation(items) };
@@ -677,6 +677,7 @@ const SYNTHETIC: ProjectToExport = {
       fontName: 'Dialog',
       fontSize: 12,
       isBold: false,
+      isItalic: false,
       order: 0,
     },
     {
@@ -688,7 +689,33 @@ const SYNTHETIC: ProjectToExport = {
       fontName: 'SansSerif',
       fontSize: 16,
       isBold: true,
+      isItalic: false,
       order: 1,
+    },
+    // Italic, bold and italic, smaller than Swift's smallest size: kept as they are.
+    {
+      id: 'd3',
+      kind: 'text',
+      frame: { x: 400, y: 10, width: 15, height: 10 },
+      text: 'kursiv',
+      color: { red: 0.31, green: 0.51, blue: 0.74, alpha: 1 },
+      fontName: 'Dialog',
+      fontSize: 6,
+      isBold: false,
+      isItalic: true,
+      order: 2,
+    },
+    {
+      id: 'd4',
+      kind: 'text',
+      frame: { x: 400, y: 40, width: 88, height: 20 },
+      text: 'beides',
+      color: { red: 0, green: 0, blue: 0, alpha: 1 },
+      fontName: 'Serif',
+      fontSize: 24,
+      isBold: true,
+      isItalic: true,
+      order: 3,
     },
   ],
 };
@@ -933,6 +960,9 @@ describe('a model beyond the corpus, as Java loads it', () => {
       documentation: [
         { type: 1, text: '', bounds: [5, 6, 300, 200], color: [255, 128, 0, 128], font: ['Dialog', 12, 0] },
         { type: 2, text: 'Netz A\nzweite Zeile', bounds: [40, 51, 120, 30], color: [0, 0, 255, 255], font: ['SansSerif', 16, 1] },
+        // Java's italic (2) and bold italic (3), and sizes below Swift's smallest, as the model keeps them.
+        { type: 2, text: 'kursiv', bounds: [400, 10, 15, 10], color: [79, 130, 189, 255], font: ['Dialog', 6, 2] },
+        { type: 2, text: 'beides', bounds: [400, 40, 88, 20], color: [0, 0, 0, 255], font: ['Serif', 24, 3] },
       ],
     });
   });

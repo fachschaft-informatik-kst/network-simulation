@@ -13,7 +13,7 @@
 //                    own? }
 //   links     id → { order, sourceNode, sourcePort, targetNode, targetPort }
 //   docs      id → { kind, x, y, width, height, text, red, green, blue, alpha,
-//                    font, size, bold, order }
+//                    font, size, bold, italic, order }
 //   archive   name → bytes (the project's own Java applications)
 //
 // Departures from §5.2, to keep the model whole: a port's settings are the
@@ -190,6 +190,7 @@ function documentationMap(item: DocumentationItem): Y.Map<unknown> {
   map.set('font', item.fontName);
   map.set('size', item.fontSize);
   map.set('bold', item.isBold);
+  map.set('italic', item.isItalic);
   map.set('order', item.order);
   return map;
 }
@@ -336,6 +337,8 @@ export function readProject(doc: Y.Doc): ImportedProject {
       fontName: map.get('font') as string,
       fontSize: map.get('size') as number,
       isBold: map.get('bold') as boolean,
+      // A document made before F4.8a has no italic.
+      isItalic: map.get('italic') === true,
       order: map.get('order') as number,
     })),
   );
