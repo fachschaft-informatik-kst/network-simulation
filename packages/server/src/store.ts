@@ -2,7 +2,8 @@
 // filius_doc, the updates since then in filius_doc_update, in the order they
 // came. A project's row is written when the project is made, so that the
 // compaction's FOR UPDATE has a row to lock (a lock on a missing row locks
-// nothing; Scratch's lesson 6.13).
+// nothing; Scratch's lesson 6.13). A frozen project (its deadline passed,
+// plan §10.3) is read by everyone and written by no one.
 
 import pg from 'pg';
 
@@ -25,9 +26,12 @@ export interface DocStore {
   append(project: string, update: Uint8Array): Promise<string>;
   /** A new state, which holds every update up to `upToSeq`: those go. */
   compact(project: string, state: Uint8Array, upToSeq: string): Promise<void>;
+  /** A project frozen or thawed; false without the project. */
+  freeze(project: string, frozen: boolean): Promise<boolean>;
   /** How many updates wait for the next compaction. */
   pending(project: string): Promise<number>;
-  remove(project: string): Promise<void>;
+  /** A project gone, its updates with it; false without the project. */
+  remove(project: string): Promise<boolean>;
   close(): Promise<void>;
 }
 
@@ -44,12 +48,13 @@ CREATE TABLE IF NOT EXISTS filius_doc_update (
   update bytea NOT NULL,
   PRIMARY KEY (project_uuid, seq)
 );
+ALTER TABLE filius_doc ADD COLUMN IF NOT EXISTS frozen boolean NOT NULL DEFAULT false;
 `;
 
 const bytes = (buffer: Buffer) => new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
 
 export class PostgresStore implements DocStore {
-  constructor(private readonly pool: pg.Pool) {}
+  constructor(readonly pool: pg.Pool) {}
 
   static connect(url: string): PostgresStore {
     return new PostgresStore(new pg.Pool({ connectionString: url }));
@@ -94,13 +99,19 @@ export class PostgresStore implements DocStore {
     }
   }
 
+  async freeze(project: string, frozen: boolean): Promise<boolean> {
+    const result = await this.pool.query('UPDATE filius_doc SET frozen = $2 WHERE project_uuid = $1', [project, frozen]);
+    return result.rowCount === 1;
+  }
+
   async pending(project: string): Promise<number> {
     const result = await this.pool.query<{ count: string }>('SELECT count(*) FROM filius_doc_update WHERE project_uuid = $1', [project]);
     return Number(result.rows[0]!.count);
   }
 
-  async remove(project: string): Promise<void> {
-    await this.pool.query('DELETE FROM filius_doc WHERE project_uuid = $1', [project]);
+  async remove(project: string): Promise<boolean> {
+    const result = await this.pool.query('DELETE FROM filius_doc WHERE project_uuid = $1', [project]);
+    return result.rowCount === 1;
   }
 
   async close(): Promise<void> {

@@ -4,7 +4,8 @@
 // service asks (a minute after the last change, and when the last person
 // leaves; plan §5.4). A compaction stores the document as it is and drops
 // the updates stored before it; one stored after it stays, and applying it
-// again on loading changes nothing (Yjs).
+// again on loading changes nothing (Yjs). A project being deleted is
+// discarded: what is still asked for is not stored any more.
 
 import * as Y from 'yjs';
 import { errorText, type Log } from './log.js';
@@ -21,6 +22,7 @@ export class DocumentPersistence {
   private sinceCompaction = 0;
   /** Updates queued since the last compaction was queued: what decides the next one. */
   private queued = 0;
+  private discarded = false;
 
   constructor(
     private readonly store: DocStore,
@@ -47,7 +49,7 @@ export class DocumentPersistence {
   }
 
   private enqueue(work: () => Promise<void>): Promise<void> {
-    this.queue = this.queue.then(work).catch((error: unknown) => this.log.error('store.failed', { project: this.project, error: errorText(error) }));
+    this.queue = this.queue.then(() => (this.discarded ? undefined : work())).catch((error: unknown) => this.log.error('store.failed', { project: this.project, error: errorText(error) }));
     return this.queue;
   }
 
@@ -71,6 +73,12 @@ export class DocumentPersistence {
       this.sinceCompaction = 0;
       this.log.info('doc.compacted', { project: this.project, updates });
     });
+  }
+
+  /** Nothing stored any more; done once what is being stored now is. */
+  discard(): Promise<void> {
+    this.discarded = true;
+    return this.flush();
   }
 
   /** Everything stored that was asked for. */

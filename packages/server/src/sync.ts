@@ -1,19 +1,24 @@
 // The shared documents (/sync, plan §5): Hocuspocus, a project a document.
-// A project is loaded from the store when its first person comes (a project
-// the store has not got is refused, with its reason: projects are made
-// through the service, F5.2), every
+// Who comes in is decided by the session the browser's cookie names (plan
+// §8.5): its grant to the project, read or write; a frozen project is read
+// by everyone; a refusal says why (SYNC_REFUSALS). A project is loaded from
+// the store when its first person comes (projects are made through the
+// service), every
 // update stored as it comes, compacted a minute after the last change, when
 // the last person leaves and after COMPACT_AFTER_UPDATES updates. The
 // janitor (plan §5.3) runs only here, as a client of its own: once when the
 // document is loaded, then 250 ms after the last update that was not its
 // own; its repair goes to everyone like any update.
 
-import { Hocuspocus, type onAuthenticatePayload } from '@hocuspocus/server';
+import { Hocuspocus, type Connection } from '@hocuspocus/server';
 import type * as Y from 'yjs';
 import { JANITOR_ORIGIN, repair } from '@mdg-filius/doc';
+import type { AccessMessage, SyncRefusal } from '@mdg-filius/protocol';
 import { errorText, type Log } from './log.js';
 import { DocumentPersistence } from './persistence.js';
+import type { SessionPerson, SessionStore } from './sessions.js';
 import type { DocStore } from './store.js';
+import { isUuid, type Level } from './ticket.js';
 
 /** How long after the last change a document is compacted (Hocuspocus' debounce of onStoreDocument). */
 export const COMPACT_AFTER_IDLE_MILLISECONDS = 60_000;
@@ -22,27 +27,49 @@ export const COMPACT_AT_LATEST_MILLISECONDS = 600_000;
 /** The janitor's wait after an update (entprellt). */
 export const JANITOR_DELAY_MILLISECONDS = 250;
 
-/** What a connection may do; thrown, it is refused. */
-export interface Access {
-  readonly readOnly: boolean;
-  /** Who, for the log. */
-  readonly user?: string;
+/** The cookie that names a browser's session at F. */
+export const SESSION_COOKIE = 'filius_session';
+
+/** Who is behind a connection, and with which grant (Hocuspocus' context of the connection). */
+export interface ConnectionContext {
+  readonly person: SessionPerson;
+  readonly level: Level;
 }
 
 export interface SyncOptions {
   readonly store: DocStore;
+  readonly sessions: SessionStore;
   readonly log: Log;
-  readonly authenticate: (payload: onAuthenticatePayload) => Promise<Access>;
   readonly compactAfterIdleMilliseconds?: number;
 }
 
+export interface Sync {
+  readonly hocuspocus: Hocuspocus;
+  /** The connections to a project, or to every project. */
+  connections(project?: string): Connection[];
+  /** A project's document not stored any more, while it is open (it is being deleted). */
+  discard(project: string): Promise<void>;
+}
+
 /** A refusal of a connection, with the reason the person's editor is told (Hocuspocus sends an error's `reason`). */
-export function refusal(reason: string): Error & { readonly reason: string } {
+export function refusal(reason: SyncRefusal): Error & { readonly reason: SyncRefusal } {
   return Object.assign(new Error(reason), { reason });
 }
 
-/** A project's id: a UUID, as the dashboard makes them. */
-export const isProjectId = (name: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(name);
+/** A cookie's value from a Cookie header. */
+export function cookieValue(header: string | undefined, name: string): string | undefined {
+  for (const part of (header ?? '').split(';')) {
+    const cut = part.indexOf('=');
+    if (cut > 0 && part.slice(0, cut).trim() === name) return part.slice(cut + 1).trim();
+  }
+  return undefined;
+}
+
+/** What a connection is told when its access changes. */
+export function accessMessage(readOnly: boolean, frozen: boolean): string {
+  const message: AccessMessage = { v: 1, kind: 'access', readOnly, frozen };
+  return JSON.stringify(message);
+}
 
 /** The janitor on a document; the function that ends it. */
 function startJanitor(doc: Y.Doc, project: string, log: Log): () => void {
@@ -66,17 +93,23 @@ function startJanitor(doc: Y.Doc, project: string, log: Log): () => void {
   };
 }
 
-export function createSync({ store, log, authenticate, compactAfterIdleMilliseconds = COMPACT_AFTER_IDLE_MILLISECONDS }: SyncOptions): Hocuspocus {
+export function createSync({ store, sessions, log, compactAfterIdleMilliseconds = COMPACT_AFTER_IDLE_MILLISECONDS }: SyncOptions): Sync {
   const open = new Map<string, { readonly persistence: DocumentPersistence; stopJanitor?: () => void }>();
-  return new Hocuspocus({
+  const hocuspocus = new Hocuspocus({
     quiet: true,
     debounce: compactAfterIdleMilliseconds,
     maxDebounce: COMPACT_AT_LATEST_MILLISECONDS,
-    async onAuthenticate(payload) {
-      if (!isProjectId(payload.documentName)) throw refusal('notAProject');
-      const access = await authenticate(payload);
-      payload.connectionConfig.readOnly = access.readOnly;
-      return access;
+    async onAuthenticate({ documentName: project, requestHeaders, connectionConfig }): Promise<ConnectionContext> {
+      if (!isUuid(project)) throw refusal('notAProject');
+      const key = cookieValue(requestHeaders.cookie, SESSION_COOKIE);
+      const access = key === undefined ? ({ kind: 'notSignedIn' } as const) : await sessions.access(key, project);
+      if (access.kind !== 'granted') {
+        log.info('sync.refused', { project, reason: access.kind, ...(access.kind === 'notSignedIn' ? {} : { user: access.person.login }) });
+        throw refusal(access.kind);
+      }
+      connectionConfig.readOnly = access.level === 'read' || access.frozen;
+      log.info('sync.joined', { project, user: access.person.login, readOnly: connectionConfig.readOnly });
+      return { person: access.person, level: access.level };
     },
     async onLoadDocument({ documentName, document }) {
       const persistence = new DocumentPersistence(store, documentName, log);
@@ -110,4 +143,11 @@ export function createSync({ store, log, authenticate, compactAfterIdleMilliseco
       log.info('doc.unloaded', { project: documentName });
     },
   });
+  return {
+    hocuspocus,
+    connections: (project) => (project === undefined ? [...hocuspocus.documents.values()] : [hocuspocus.documents.get(project)].filter((doc) => doc !== undefined)).flatMap((doc) => doc.getConnections()),
+    discard: async (project) => {
+      await open.get(project)?.persistence.discard();
+    },
+  };
 }

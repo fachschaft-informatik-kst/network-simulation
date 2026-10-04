@@ -1,6 +1,7 @@
 // Public surface of the wire protocol.
 export * from './host.js';
 export * from './sim.js';
+export * from './sync.js';
 export * from './terminal.js';
 export * from './dns.js';
 export * from './echo.js';

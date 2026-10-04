@@ -1,29 +1,38 @@
-// Server F started from its environment: FILIUS_PORT (8080), DATABASE_URL.
-// Until the sign-in comes (F5.2) every connection is refused, unless
-// FILIUS_INSECURE_DEV=1 lets everyone write — on a developer's machine only.
+// Server F started from its environment: FILIUS_PORT (8080), DATABASE_URL,
+// FILIUS_TICKET_SECRET (shared with the dashboard, which signs the tickets),
+// FILIUS_SERVICE_KEY (the dashboard's key to /svc/*), FILIUS_ORIGINS (the
+// origins the editor is served from, separated by commas). Without one of
+// them F does not start: an empty secret would let anyone sign. The cookie
+// goes over HTTPS only, unless FILIUS_INSECURE_COOKIE=1 (a developer's
+// machine without HTTPS).
 
 import { jsonLog } from './log.js';
 import { startServer } from './server.js';
+import { PostgresSessions } from './sessions.js';
 import { PostgresStore } from './store.js';
 
 const log = jsonLog();
-const url = process.env.DATABASE_URL;
-if (url === undefined) {
-  log.error('config.missing', { variable: 'DATABASE_URL' });
+const config = Object.fromEntries(['DATABASE_URL', 'FILIUS_TICKET_SECRET', 'FILIUS_SERVICE_KEY', 'FILIUS_ORIGINS'].map((name) => [name, process.env[name] ?? '']));
+const missing = Object.keys(config).filter((name) => config[name] === '');
+if (missing.length > 0) {
+  log.error('config.missing', { variables: missing });
   process.exit(1);
 }
-const insecure = process.env.FILIUS_INSECURE_DEV === '1';
-if (insecure) log.warn('auth.insecureDev', { note: 'every connection may write' });
-const store = PostgresStore.connect(url);
+const secureCookie = process.env.FILIUS_INSECURE_COOKIE !== '1';
+if (!secureCookie) log.warn('auth.insecureCookie', { note: 'the session cookie goes over plain HTTP' });
+const store = PostgresStore.connect(config.DATABASE_URL!);
+const sessions = new PostgresSessions(store.pool);
 await store.migrate();
+await sessions.migrate();
 const server = await startServer({
   port: Number(process.env.FILIUS_PORT ?? 8080),
   store,
+  sessions,
   log,
-  authenticate: async () => {
-    if (insecure) return { readOnly: false };
-    throw new Error('no sign-in yet');
-  },
+  ticketSecret: config.FILIUS_TICKET_SECRET!,
+  serviceKey: config.FILIUS_SERVICE_KEY!,
+  origins: config.FILIUS_ORIGINS!.split(',').map((origin) => origin.trim()),
+  secureCookie,
 });
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {
   process.once(signal, () => {
