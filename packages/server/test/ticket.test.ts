@@ -2,7 +2,8 @@
 // (tools/ticket-oracle → tickets.python.json): every ticket the oracle made
 // reads the same — the same payload, or refused where Python refuses it, for
 // the same reason (a signature that does not match, an age beyond 60 s or
-// below 0) —; tickets signed in Node carry the same JSON and the same moment
+// more than 5 s ahead) —, except a ticket signed up to 5 s ahead of F's
+// clock, which Python refuses and F takes (two machines' clocks); tickets signed in Node carry the same JSON and the same moment
 // as Python's (packed by Node's zlib, Chromium's, the bytes differ; an
 // unpacked one is the same to the byte); and
 // the claims the server takes from a ticket: a person, a login, a project
@@ -11,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { readSigned, signature, TICKET_SALT, TICKET_SECONDS, TicketError, verifyTicket } from '../src/ticket.js';
+import { readSigned, signature, TICKET_AHEAD_SECONDS, TICKET_SALT, TICKET_SECONDS, TicketError, verifyTicket } from '../src/ticket.js';
 import { signTicket } from './tickets.js';
 
 interface OracleCase {
@@ -36,6 +37,8 @@ const unpacked = (ticket: string) => {
   return (ticket.startsWith('.') ? inflateSync(bytes) : bytes).toString('utf8');
 };
 const byName = (name: string) => oracle.cases.find((each) => each.name === name)!;
+/** Python refuses these, F takes them: signed ahead of F's clock, within TICKET_AHEAD_SECONDS. */
+const AHEAD = ['fromTheFuture', 'fiveSecondsAhead'];
 
 function outcome(ticket: string, now: number): { payload: unknown } | { error: string } {
   try {
@@ -52,7 +55,7 @@ describe('the ticket as itsdangerous signs it', () => {
     expect([TICKET_SALT, TICKET_SECONDS]).toEqual([oracle.salt, oracle.ttl]);
   });
 
-  it.each(oracle.cases.map((each) => [each.name, each] as const))('reads „%s“ as Python does', (_name, each) => {
+  it.each(oracle.cases.filter((each) => !AHEAD.includes(each.name)).map((each) => [each.name, each] as const))('reads „%s“ as Python does', (_name, each) => {
     expect(outcome(each.ticket, each.now)).toEqual(each.error === undefined ? { payload: each.payload } : { error: each.error });
   });
 
@@ -64,6 +67,13 @@ describe('the ticket as itsdangerous signs it', () => {
     expect([ours.startsWith('.'), stamp]).toEqual([each.ticket.startsWith('.'), theirStamp]);
     if (!ours.startsWith('.')) expect(body).toBe(theirBody);
     expect(readSigned(ours, oracle.secret, oracle.signedAt)).toEqual(each.payload);
+  });
+
+  it.each(AHEAD)('takes „%s“, which Python refuses: a ticket from up to 5 s ahead of F\'s clock', (name) => {
+    const each = byName(name);
+    expect(each.error).toBe('expired');
+    expect(outcome(each.ticket, each.now)).toEqual({ payload: byName('plain').payload });
+    expect(oracle.signedAt - each.now).toBeLessThanOrEqual(TICKET_AHEAD_SECONDS);
   });
 
   it('covers a packed and an unpacked payload', () => {

@@ -78,6 +78,16 @@ Braucht Docker Compose v2. Gesichert werden muss nur das Volume
 `conf.d`); vorher die Adresse von F für `filius-lxc.invalid` einsetzen.
 `FILIUS_ORIGINS` ist jeweils der eigene Name mit `https://`.
 
+**Die Uhr von F muss per NTP laufen** (beim LXC: die des Proxmox-Hosts).
+Eine Eintrittskarte trägt ganze Sekunden; F nimmt sie bis 5 s vor seiner
+Uhr. Ging F 886 ms nach, scheiterte fast jede Anmeldung.
+`node tools/live/clock.mjs <adresse> <port>` misst den Versatz.
+
+Messen und Abnehmen an einem laufenden F: `tools/live/` (`m3.ts` Last,
+`m4.ts` Dokumentgröße, `m5.ts` Dauerverbindung, `acceptance.ts` zwei
+Browser in einem Projekt) mit den Geheimnissen der Umgebung in
+`/root/.filius-test.env`; jeder Lauf legt frische Projekte an und löscht sie.
+
 Das Image liefert auch den Editor aus: F nimmt den Ordner `editor/` neben
 `main.mjs` (anderswo `FILIUS_EDITOR_DIR`). Es läuft auf Node 24, die
 Entwicklung auf Node 20; vor einem Update einmal mit

@@ -64,6 +64,8 @@ def main(out):
         ("sixtySecondsOld", plain, SIGNED_AT + 60),
         ("sixtyOneSecondsOld", plain, SIGNED_AT + 61),
         ("fromTheFuture", plain, SIGNED_AT - 1),
+        ("fiveSecondsAhead", plain, SIGNED_AT - 5),
+        ("sixSecondsAhead", plain, SIGNED_AT - 6),
         ("otherSecret", sign(claims(), secret="another-secret"), SIGNED_AT),
         ("scratchSalt", sign(claims(), salt="mdg-scratch-ticket"), SIGNED_AT),
         ("tamperedPayload", tampered(plain), SIGNED_AT),
