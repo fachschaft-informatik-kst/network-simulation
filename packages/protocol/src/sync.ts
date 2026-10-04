@@ -43,4 +43,6 @@ export interface AccessMessage {
   readonly readOnly: boolean;
   /** The project is frozen (its deadline passed): no one writes, whatever their level. */
   readonly frozen: boolean;
+  /** Who this is (from the dashboard's ticket), told when the connection comes: the editor shows it to the others (plan §7.4). */
+  readonly you?: { readonly user: string; readonly name: string; readonly color: string };
 }

@@ -10,6 +10,7 @@ import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
 import { addDevice } from '@mdg-filius/doc';
+import { peersOf } from '../../editor/src/remote/presence.js';
 import { connectSharedDoc, type SharedDocState } from '../../editor/src/remote/sharedDoc.js';
 import { PostgresSessions, PostgresStore } from '../src/index.js';
 import { testDatabase, type TestDatabase } from './database.js';
@@ -65,6 +66,29 @@ describe("the editor's shared document", () => {
     await until(() => (reader.last() as Extract<SharedDocState, { kind: 'ready' }>).doc.getMap('nodes').size === 1);
     writer.close();
     reader.close();
+    await server.close();
+  });
+
+  it('knows who it is, from F, and sees the others through the awareness', async () => {
+    const server = await startTestServer(store, sessions);
+    const project = await newProject(store);
+    const [miaId, benId] = [randomUUID(), randomUUID()];
+    const mia = connectEditor(server, project, await signIn(server, project, { user: miaId, name: 'Mia' }));
+    const ben = connectEditor(server, project, await signIn(server, project, { user: benId, name: 'Ben', level: 'read' }));
+    await mia.ready();
+    await ben.ready();
+    const miaReady = mia.last() as Extract<SharedDocState, { kind: 'ready' }>;
+    const benReady = ben.last() as Extract<SharedDocState, { kind: 'ready' }>;
+    expect(miaReady.you).toEqual({ id: miaId, name: 'Mia', color: '#3366cc' });
+    expect(benReady.you).toMatchObject({ id: benId, name: 'Ben' });
+    // A reader is seen too: the awareness is not the document.
+    benReady.awareness.setLocalState({ v: 1, user: benReady.you, selection: 'router', windows: [] });
+    await until(() => peersOf(miaReady.awareness.getStates(), miaReady.awareness.clientID).length === 1);
+    expect(peersOf(miaReady.awareness.getStates(), miaReady.awareness.clientID)[0]!.state).toEqual({ v: 1, user: benReady.you, selection: 'router', windows: [] });
+    // Gone, he is gone for her too.
+    ben.close();
+    await until(() => peersOf(miaReady.awareness.getStates(), miaReady.awareness.clientID).length === 0);
+    mia.close();
     await server.close();
   });
 

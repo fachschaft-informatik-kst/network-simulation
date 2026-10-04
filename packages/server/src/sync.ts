@@ -73,9 +73,9 @@ export function cookieValue(header: string | undefined, name: string): string | 
   return undefined;
 }
 
-/** What a connection is told when its access changes. */
-export function accessMessage(readOnly: boolean, frozen: boolean): string {
-  const message: AccessMessage = { v: 1, kind: 'access', readOnly, frozen };
+/** What a connection is told when it comes (with who it is) and when its access changes. */
+export function accessMessage(readOnly: boolean, frozen: boolean, person?: SessionPerson): string {
+  const message: AccessMessage = { v: 1, kind: 'access', readOnly, frozen, ...(person === undefined ? {} : { you: { user: person.user, name: person.name, color: person.color } }) };
   return JSON.stringify(message);
 }
 
@@ -121,7 +121,8 @@ export function createSync({ store, sessions, log, compactAfterIdleMilliseconds 
     },
     // Told at once, so that the editor knows from the start whether it reads, and why.
     async connected({ connection, context }) {
-      connection.sendStateless(accessMessage(connection.readOnly, (context as ConnectionContext).frozen));
+      const { frozen, person } = context as ConnectionContext;
+      connection.sendStateless(accessMessage(connection.readOnly, frozen, person));
     },
     async onLoadDocument({ documentName, document }) {
       const persistence = new DocumentPersistence(store, documentName, log);

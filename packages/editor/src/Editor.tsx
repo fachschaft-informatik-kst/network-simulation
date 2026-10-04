@@ -19,6 +19,11 @@
 // sheet's fields are disabled, the simulation is neither started nor
 // stopped by them; desktops and the data exchange window open to watch. The
 // room's simulation names who started it.
+//
+// On F the others are shown (plan §7.4, presence.ts): a frame in their
+// colour around a device they have chosen, a dot on a window they have open
+// too, a circle each beside the mode buttons; this editor tells them its own
+// choice and windows, and nothing more.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type * as Y from 'yjs';
@@ -63,6 +68,9 @@ import { ModeBar, type EditorMode } from './simulation/ModeBar.js';
 import { DropControl } from './simulation/DropControl.js';
 import { ViewerWindow, type ViewerKind } from './simulation/ViewerWindow.js';
 import { useSimulation, type SimHostFactory } from './simulation/useSimulation.js';
+import { PeopleRow } from './remote/PresenceMarks.js';
+import { peopleOf, selectionsOf, watchersOf, windowKey } from './remote/presence.js';
+import type { Presence } from './remote/usePresence.js';
 
 /** The document's drawing, read anew after every change. */
 export function useTopologyView(doc: Y.Doc): TopologyView {
@@ -153,9 +161,11 @@ export interface EditorProps {
   readonly readOnly?: boolean;
   /** …because the project is frozen (its deadline passed). */
   readonly frozen?: boolean;
+  /** The others in the project and how to tell them this editor's state (on F). */
+  readonly presence?: Presence;
 }
 
-export function Editor({ doc, createSimHost, projectName, readOnly = false, frozen = false }: EditorProps) {
+export function Editor({ doc, createSimHost, projectName, readOnly = false, frozen = false, presence }: EditorProps) {
   const t = useTranslate();
   const language = useLanguage();
   const view = useTopologyView(doc);
@@ -364,6 +374,19 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
 
   const selected = selection?.kind === 'device' ? view.nodes.find((node) => node.id === selection.id) : undefined;
 
+  // The others: told this editor's chosen device and open windows (a window is open only while the simulation runs).
+  const windows = simulating ? desktops.map((desktop) => (desktop.viewer === 'capture' ? windowKey('capture') : windowKey(desktop.viewer ?? 'desktop', desktop.id))) : [];
+  const told = JSON.stringify([selected?.id ?? null, windows]);
+  const publish = presence?.publish;
+  useEffect(() => {
+    const [device, open] = JSON.parse(told) as [string | null, string[]];
+    publish?.(device, open);
+  }, [told, publish]);
+  const peers = presence?.peers;
+  const chosenBy = useMemo(() => selectionsOf(peers ?? []), [peers]);
+  const watchers = useMemo(() => watchersOf(peers ?? []), [peers]);
+  const people = useMemo(() => peopleOf(peers ?? [], presence?.you.id), [peers, presence?.you.id]);
+
   // The keyboard: undo and redo, delete what is selected, Escape lets go.
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
@@ -418,6 +441,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
             highlightedLink={highlightedLink}
             mode={editorMode}
             locked={readOnly}
+            chosenBy={chosenBy}
             onDocFrame={(id, frame) => setDocumentationFrame(doc, id, frame, origin)}
             renderDocText={(item, frame) => {
               const text = documentationText(doc, item.id);
@@ -464,6 +488,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
                 {t('access.startedBy', { name: simulation.startedBy })}
               </span>
             ) : null}
+            <PeopleRow people={people} />
             {readOnly ? (
               <span className="editor-note" data-note="readOnly">
                 {t(frozen ? 'access.frozen' : 'access.readOnly')}
@@ -509,6 +534,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
                       onMove={(x, y) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, x, y } : each)))}
                       onFront={() => setDesktops((open) => toFront(open, desktop.id))}
                       onClose={() => setDesktops((open) => open.filter((each) => each.id !== desktop.id))}
+                      watchers={watchers.get(windowKey('capture'))}
                     />
                   )
                 ) : desktop.viewer !== undefined ? (
@@ -524,6 +550,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
                     onMove={(x, y) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, x, y } : each)))}
                     onFront={() => setDesktops((open) => toFront(open, desktop.id))}
                     onClose={() => setDesktops((open) => open.filter((each) => each.id !== desktop.id))}
+                    watchers={watchers.get(windowKey(desktop.viewer, desktop.id))}
                   />
                 ) : (
                 <DesktopWindow
@@ -541,6 +568,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
                   onMove={(x, y) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, x, y } : each)))}
                   onFront={() => setDesktops((open) => toFront(open, desktop.id))}
                   onClose={() => setDesktops((open) => open.filter((each) => each.id !== desktop.id))}
+                  watchers={watchers.get(windowKey('desktop', desktop.id))}
                 />
                 ),
               )

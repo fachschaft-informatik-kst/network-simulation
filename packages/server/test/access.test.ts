@@ -319,11 +319,15 @@ describe("the dashboard's service", () => {
   it('freezes a project: whoever writes in it reads from then on and is told, and writes again when it is thawed', async () => {
     const server = await start();
     const project = await newProject();
-    const writer = await enter(server, project, { level: 'write' });
-    const reader = await enter(server, project, { level: 'read' });
-    // Each is told its access as it comes in.
+    const [writerId, readerId] = [randomUUID(), randomUUID()];
+    const writer = await enter(server, project, { level: 'write', user: writerId, name: 'Mia' });
+    const reader = await enter(server, project, { level: 'read', user: readerId, name: 'Rita' });
+    // Each is told its access as it comes in, and who it is (with the colour of the ticket).
     await until(() => writer.messages.length === 1 && reader.messages.length === 1);
-    expect([writer.messages, reader.messages]).toEqual([[{ v: 1, kind: 'access', readOnly: false, frozen: false }], [{ v: 1, kind: 'access', readOnly: true, frozen: false }]]);
+    expect([writer.messages, reader.messages]).toEqual([
+      [{ v: 1, kind: 'access', readOnly: false, frozen: false, you: { user: writerId, name: 'Mia', color: '#3366cc' } }],
+      [{ v: 1, kind: 'access', readOnly: true, frozen: false, you: { user: readerId, name: 'Rita', color: '#3366cc' } }],
+    ]);
     expect(await answer(await service(server, 'POST', `/svc/projects/${project}/freeze`, { frozen: true }))).toEqual([200, { frozen: true }]);
     await until(() => writer.messages.length === 2);
     expect(writer.messages[1]).toEqual({ v: 1, kind: 'access', readOnly: true, frozen: true });
@@ -331,7 +335,7 @@ describe("the dashboard's service", () => {
     const late = await enter(server, project, { level: 'write' });
     expect(late.provider.authorizedScope).toBe('readonly');
     await until(() => late.messages.length === 1);
-    expect(late.messages).toEqual([{ v: 1, kind: 'access', readOnly: true, frozen: true }]);
+    expect(late.messages).toEqual([{ v: 1, kind: 'access', readOnly: true, frozen: true, you: expect.objectContaining({ name: 'Ada Beispiel' }) }]);
     place(late.doc, 'a');
     await sleep(300);
     expect(await store.pending(project)).toBe(0);

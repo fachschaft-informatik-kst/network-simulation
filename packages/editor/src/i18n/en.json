@@ -344,6 +344,8 @@
   "personalFirewall.sameNetwork": "Local sender",
   "personalFirewall.sender": "Sender",
   "personalFirewall.setup": "Setup",
+  "presence.alsoHere": "Also in the project: {names}",
+  "presence.watching": "Also open for: {names}",
   "program.commandPrompt": "Command Line",
   "program.dnsServer": "DNS server",
   "program.echoServer": "Echo server",

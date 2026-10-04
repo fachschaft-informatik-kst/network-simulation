@@ -18,6 +18,8 @@ import { saveFile } from '../download.js';
 import { useLanguage, useTranslate } from '../i18n/i18n.js';
 import { captureWords, exportText, frameCells, frameDetails, type CaptureWords } from './captureCells.js';
 import type { Simulation } from './useSimulation.js';
+import { WindowWatchers } from '../remote/PresenceMarks.js';
+import type { PresenceUser } from '../remote/presence.js';
 
 /** A card's tab: its title, the frame chosen in it and whether it scrolls along — each table's own, as in Java, kept while the window is closed. */
 export interface CaptureTab {
@@ -28,6 +30,8 @@ export interface CaptureTab {
 }
 
 export interface CaptureWindowProps {
+  /** Who else in the project has this window open (plan §7.4). */
+  readonly watchers?: readonly PresenceUser[] | undefined;
   readonly tabs: readonly CaptureTab[];
   readonly selected: string;
   readonly simulation: Simulation;
@@ -76,7 +80,7 @@ const FrameRow = memo(function FrameRow({
   );
 });
 
-export function CaptureWindow({ tabs, selected, simulation, x, y, z, onSelect, onCloseTab, onChoose, onAutoscroll, onClear, onMove, onFront, onClose }: CaptureWindowProps) {
+export function CaptureWindow({ tabs, selected, simulation, x, y, z, onSelect, onCloseTab, onChoose, onAutoscroll, onClear, onMove, onFront, onClose, watchers }: CaptureWindowProps) {
   const t = useTranslate();
   const language = useLanguage();
   const words = useMemo(() => captureWords(t, language), [t, language]);
@@ -118,6 +122,7 @@ export function CaptureWindow({ tabs, selected, simulation, x, y, z, onSelect, o
     <section className="desktop-window capture-window" role="dialog" aria-label={title} data-capture="" style={{ left: x, top: y, zIndex: 5 + z }} onPointerDownCapture={onFront}>
       <header className="desktop-titlebar" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
         <h2>{title}</h2>
+        <WindowWatchers watchers={watchers} />
         <button type="button" className="desktop-close" aria-label={t('sheet.close')} title={t('sheet.close')} onClick={onClose}>
           ×
         </button>

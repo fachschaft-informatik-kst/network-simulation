@@ -15,10 +15,14 @@ import { ICON_URLS } from '../canvas/icons.js';
 import { useTranslate } from '../i18n/i18n.js';
 import { timeOfDay } from './timeOfDay.js';
 import type { Simulation } from './useSimulation.js';
+import { WindowWatchers } from '../remote/PresenceMarks.js';
+import type { PresenceUser } from '../remote/presence.js';
 
 export type ViewerKind = 'sat' | 'nat';
 
 export interface ViewerWindowProps {
+  /** Who else in the project has this window open (plan §7.4). */
+  readonly watchers?: readonly PresenceUser[] | undefined;
   readonly kind: ViewerKind;
   readonly id: string;
   readonly label: string;
@@ -31,7 +35,7 @@ export interface ViewerWindowProps {
   readonly onClose: () => void;
 }
 
-export function ViewerWindow({ kind, id, label, simulation, x, y, z, onMove, onFront, onClose }: ViewerWindowProps) {
+export function ViewerWindow({ kind, id, label, simulation, x, y, z, onMove, onFront, onClose, watchers }: ViewerWindowProps) {
   const t = useTranslate();
   const topic = `app:${id}/${kind}` as const;
   const { watch, act, clock } = simulation;
@@ -69,6 +73,7 @@ export function ViewerWindow({ kind, id, label, simulation, x, y, z, onMove, onF
       <header className="desktop-titlebar" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
         <img src={ICON_URLS[kind === 'sat' ? 'switch' : 'router']} alt="" />
         <h2>{title}</h2>
+        <WindowWatchers watchers={watchers} />
         <button type="button" className="desktop-close" aria-label={t('sheet.close')} title={t('sheet.close')} onClick={onClose}>
           ×
         </button>

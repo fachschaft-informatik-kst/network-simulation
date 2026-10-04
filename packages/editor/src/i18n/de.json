@@ -344,6 +344,8 @@
   "personalFirewall.sameNetwork": "Absender im gleichen Rechnernetz",
   "personalFirewall.sender": "Absender",
   "personalFirewall.setup": "Konfiguration",
+  "presence.alsoHere": "Auch im Projekt: {names}",
+  "presence.watching": "Auch geöffnet bei: {names}",
   "program.commandPrompt": "Befehlszeile",
   "program.dnsServer": "DNS-Server",
   "program.echoServer": "Echo-Server",

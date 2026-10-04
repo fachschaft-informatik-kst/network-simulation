@@ -3,21 +3,37 @@
 // /__auth. Until the document is there, a word that it is coming; when F
 // refuses or lets go — of the document or the room — a word why, instead of
 // the editor. Who only reads gets the editor locked (Editor's readOnly).
+// The others in the project are shown in the editor and told to whoever
+// embeds it (`onPeople`: the dashboard's header, over the bridge).
 
 import { useEffect, useMemo, useState } from 'react';
+import { peopleOf, type PresenceUser } from './presence.js';
+import { usePresence } from './usePresence.js';
 import { Editor } from '../Editor.js';
 import { CATALOGS, useLanguage, useTranslate } from '../i18n/i18n.js';
 import type { SimHostFactory } from '../simulation/useSimulation.js';
 import { RemoteSimHost, simUrl } from './remoteSimHost.js';
 import { connectSharedDoc, type SharedDocState } from './sharedDoc.js';
 
+type Ready = Extract<SharedDocState, { kind: 'ready' }>;
+
+/** The editor on the ready document, with the others in the project. */
+function ReadyEditor({ state, createSimHost, onPeople }: { readonly state: Ready; readonly createSimHost: SimHostFactory; readonly onPeople: ((people: readonly PresenceUser[]) => void) | undefined }) {
+  const presence = usePresence(state.awareness, state.you);
+  const key = JSON.stringify(peopleOf(presence.peers, state.you.id));
+  useEffect(() => onPeople?.(JSON.parse(key) as PresenceUser[]), [key, onPeople]);
+  return <Editor doc={state.doc} createSimHost={createSimHost} readOnly={state.readOnly} frozen={state.frozen} presence={presence} />;
+}
+
 export interface SharedProjectProps {
   /** F's address. */
   readonly server: string;
   readonly project: string;
+  /** The others in the project, each time they change. */
+  readonly onPeople?: (people: readonly PresenceUser[]) => void;
 }
 
-export function SharedProject({ server, project }: SharedProjectProps) {
+export function SharedProject({ server, project, onPeople }: SharedProjectProps) {
   const t = useTranslate();
   const language = useLanguage();
   const [state, setState] = useState<SharedDocState>({ kind: 'connecting' });
@@ -47,5 +63,5 @@ export function SharedProject({ server, project }: SharedProjectProps) {
         {t('remote.connecting')}
       </p>
     );
-  return <Editor key={state.doc.guid} doc={state.doc} createSimHost={createSimHost} readOnly={state.readOnly} frozen={state.frozen} />;
+  return <ReadyEditor key={state.doc.guid} state={state} createSimHost={createSimHost} onPeople={onPeople} />;
 }

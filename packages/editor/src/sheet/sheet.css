@@ -363,3 +363,36 @@
   padding: 24px;
   color: var(--text-primary);
 }
+
+/* The others in the project (plan §7.4): a circle each beside the mode buttons, a dot each on a window they have open too. */
+.people-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+
+.person-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  border: 2px solid var(--surface-raised);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.window-watchers {
+  display: flex;
+  gap: 3px;
+  margin-left: 6px;
+}
+
+.watcher-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+}

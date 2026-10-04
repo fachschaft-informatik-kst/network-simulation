@@ -12,9 +12,10 @@ import { createRoot } from 'react-dom/client';
 import * as Y from 'yjs';
 import { changeFiles, desktopView, deviceSheet, emptyProject, fileText, topologyView, writeProject } from '@mdg-filius/doc';
 import { openProjectArchive } from '@mdg-filius/fls';
-import { startBridge } from './bridge/dashboardBridge.js';
+import { EVENTS, startBridge, tellDashboard } from './bridge/dashboardBridge.js';
 import { Editor } from './Editor.js';
 import { SharedProject } from './remote/SharedProject.js';
+import type { PresenceUser } from './remote/presence.js';
 import { LanguageProvider, translate, type Language } from './i18n/i18n.js';
 import './theme/tokens.css';
 
@@ -37,10 +38,10 @@ function App() {
   const [fileName, setFileName] = useState<string | undefined>(undefined);
   const [example, setExample] = useState(params.get('example') ?? '');
   const project = params.get('project');
+  const parent = params.get('parent');
 
   useEffect(() => {
     if (params.get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    const parent = params.get('parent');
     if (parent === null) return undefined;
     return startBridge(window, parent, {
       onLocale: (locale) => setLanguage(locale.startsWith('en') ? 'en' : 'de'),
@@ -90,7 +91,11 @@ function App() {
     return (
       <LanguageProvider language={language}>
         <main style={{ height: '100%' }}>
-          <SharedProject server={params.get('server') ?? window.location.origin} project={project} />
+          <SharedProject
+            server={params.get('server') ?? window.location.origin}
+            project={project}
+            {...(parent === null ? {} : { onPeople: (people: readonly PresenceUser[]) => tellDashboard(window, parent, EVENTS.PEOPLE, { people }) })}
+          />
         </main>
       </LanguageProvider>
     );

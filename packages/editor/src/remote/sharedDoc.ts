@@ -1,7 +1,8 @@
 // The project's shared document on server F (plan §5): Hocuspocus' client
 // on /sync, signed in by the cookie F set at /__auth. What it says is the
 // editor's state: still connecting; ready — with the document, whether this
-// person only reads, and whether because the project is frozen; refused
+// person only reads, and whether because the project is frozen, who it is
+// and the awareness the editors tell each other through (plan §7.4); refused
 // (no session, no grant, no such project); or let go (revoked, deleted).
 //
 // A person who read and may write again (a frozen project thawed) gets the
@@ -13,10 +14,14 @@
 import { HocuspocusProvider, HocuspocusProviderWebsocket } from '@hocuspocus/provider';
 import * as Y from 'yjs';
 import { SYNC_CLOSINGS, type AccessMessage } from '@mdg-filius/protocol';
+import type { PresenceUser } from './presence.js';
+
+/** Hocuspocus' awareness of a document (y-protocols'). */
+export type Awareness = NonNullable<HocuspocusProvider['awareness']>;
 
 export type SharedDocState =
   | { readonly kind: 'connecting' }
-  | { readonly kind: 'ready'; readonly doc: Y.Doc; readonly readOnly: boolean; readonly frozen: boolean }
+  | { readonly kind: 'ready'; readonly doc: Y.Doc; readonly readOnly: boolean; readonly frozen: boolean; readonly awareness: Awareness; readonly you: PresenceUser }
   /** F refused the connection; the reason is one of SYNC_REFUSALS (or Hocuspocus' own word). */
   | { readonly kind: 'refused'; readonly reason: string }
   /** F let the connection go; the reason is one of SYNC_CLOSINGS. */
@@ -56,10 +61,10 @@ export function connectSharedDoc({ server, project, onState, WebSocketPolyfill }
     let readOnly = false;
     let frozen = false;
     let synced = false;
-    /** F tells the access at once (`access`): ready only with it, so that a reader never sees a writable editor. */
-    let told = false;
+    /** F tells the access at once (`access`, with who this is): ready only with it, so that a reader never sees a writable editor. */
+    let you: PresenceUser | undefined;
     const tell = () => {
-      if (synced && told) onState({ kind: 'ready', doc, readOnly, frozen });
+      if (synced && you !== undefined) onState({ kind: 'ready', doc, readOnly, frozen, awareness: provider.awareness!, you });
     };
     const provider = new HocuspocusProvider({
       websocketProvider: socket,
@@ -89,7 +94,7 @@ export function connectSharedDoc({ server, project, onState, WebSocketPolyfill }
         }
         readOnly = message.readOnly;
         frozen = message.frozen === true;
-        told = true;
+        if (message.you !== undefined) you = { id: message.you.user, name: message.you.name, color: message.you.color };
         tell();
       },
       onClose: ({ event }) => {

@@ -19,6 +19,8 @@ export const COMMANDS = {
 export const EVENTS = {
   /** The editor listens. */
   READY: 'ready',
+  /** `{ people: [{ id, name, color }] }`: the others in the project, each time they change (plan §7.4: the dashboard's header shows them). */
+  PEOPLE: 'people',
 } as const;
 
 export interface BridgeHandlers {
@@ -45,6 +47,11 @@ export function startBridge(window: Window, parentOrigin: string, handlers: Brid
     }
   };
   window.addEventListener('message', listener);
-  window.parent.postMessage({ v: BRIDGE_VERSION, type: EVENTS.READY }, parentOrigin);
+  tellDashboard(window, parentOrigin, EVENTS.READY);
   return () => window.removeEventListener('message', listener);
+}
+
+/** Tells the dashboard at `parentOrigin` something the editor says (EVENTS). */
+export function tellDashboard(window: Pick<Window, 'parent'>, parentOrigin: string, type: (typeof EVENTS)[keyof typeof EVENTS], fields: Readonly<Record<string, unknown>> = {}): void {
+  window.parent.postMessage({ v: BRIDGE_VERSION, type, ...fields }, parentOrigin);
 }
