@@ -4,7 +4,8 @@
 // origins the editor is served from, separated by commas). Without one of
 // them F does not start: an empty secret would let anyone sign. The cookie
 // goes over HTTPS only, unless FILIUS_INSECURE_COOKIE=1 (a developer's
-// machine without HTTPS).
+// machine without HTTPS). The rooms' thread is the bundle beside this one
+// (dist/simWorker.mjs).
 
 import { jsonLog } from './log.js';
 import { startServer } from './server.js';
@@ -33,6 +34,7 @@ const server = await startServer({
   serviceKey: config.FILIUS_SERVICE_KEY!,
   origins: config.FILIUS_ORIGINS!.split(',').map((origin) => origin.trim()),
   secureCookie,
+  workerUrl: new URL('./simWorker.mjs', import.meta.url),
 });
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {
   process.once(signal, () => {

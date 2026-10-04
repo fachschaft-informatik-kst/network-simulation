@@ -71,8 +71,16 @@ export interface DroppedUnit {
   readonly text: string;
 }
 
-/** engineFailed: the core threw (a part it has not got yet, such as remote links); the room is back in design mode. */
-export const ERROR_CODES = ['badMessage', 'badVersion', 'unknownKind', 'badTopic', 'notRunning', 'unknownNode', 'unknownApp', 'unknownAction', 'badArgs', 'engineFailed'] as const;
+/**
+ * engineFailed: the core threw (a part it has not got yet, such as remote
+ * links); the room is back in design mode. readOnly: the person may only
+ * watch (a read grant on F). frozen: the project is frozen (its deadline
+ * passed); its simulation does not start.
+ */
+export const ERROR_CODES = ['badMessage', 'badVersion', 'unknownKind', 'badTopic', 'notRunning', 'unknownNode', 'unknownApp', 'unknownAction', 'badArgs', 'engineFailed', 'readOnly', 'frozen'] as const;
+
+/** What a client sends that changes the room: only with a write grant (plan §6.4); a reader subscribes. */
+export const WRITING_KINDS: readonly ClientMessageKind[] = ['start', 'stop', 'speed', 'drop', 'clearCapture', 'input'];
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
 export type HostMessage =
@@ -80,9 +88,11 @@ export type HostMessage =
    * The room's mode, speed and time; sent to every client on a change and
    * when it connects. `clock`: the time of day, in milliseconds since 1970,
    * that the simulation's time 0 stands for (a viewer writes its times of day
-   * from it, as Java's write the wall clock's).
+   * from it, as Java's write the wall clock's). `startedBy`: who started the
+   * simulation that runs, by name, on F (plan §6.2: „Simulation gestartet von
+   * Mia“); a room of one's own page names no one.
    */
-  | { readonly v: 1; readonly kind: 'state'; readonly mode: SimMode; readonly speed: number; readonly t: number; readonly clock: number }
+  | { readonly v: 1; readonly kind: 'state'; readonly mode: SimMode; readonly speed: number; readonly t: number; readonly clock: number; readonly startedBy?: string }
   /** The cables that carried a frame since the last tick. */
   | { readonly v: 1; readonly kind: 'activity'; readonly links: readonly string[] }
   /** A card's new frames; on subscribing, all it holds (`reset`). */

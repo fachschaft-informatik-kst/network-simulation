@@ -1,10 +1,12 @@
 // The dashboard's way into F (plan §8.5): /svc/*, with the service key and
 // without a person — the dashboard has decided who may, F does it. Make a
-// project (an empty FILIUS project), delete one (whoever is in it is let
-// go), freeze or thaw one (whoever is in it reads from then on, or writes
-// again with a write grant), end a person's grant to a project or all their
-// sessions (whoever is connected is let go), and list who is signed in to
-// what (the dashboard checks it against its shares). Snapshots, restoring,
+// project (an empty FILIUS project), delete one (whoever is in it or in its
+// room is let go, the room ends without writing back), freeze or thaw one
+// (whoever is in it reads from then on, or writes again with a write grant;
+// a running simulation stops, what it left written back), end a person's
+// grant to a project or all their sessions (whoever is connected, to the
+// document or the room, is let go), and list who is signed in to what (the
+// dashboard checks it against its shares). Snapshots, restoring,
 // copying and the .fls come with the commits (F6).
 
 import { createHash, timingSafeEqual } from 'node:crypto';
@@ -14,6 +16,7 @@ import { emptyProject, writeProject } from '@mdg-filius/doc';
 import type { SyncClosing } from '@mdg-filius/protocol';
 import type { Log } from './log.js';
 import type { SessionStore } from './sessions.js';
+import type { SimRooms } from './simRooms.js';
 import type { DocStore } from './store.js';
 import { accessMessage, type ConnectionContext, type Sync } from './sync.js';
 import { isUuid } from './ticket.js';
@@ -28,6 +31,7 @@ export interface ServiceOptions {
   readonly store: DocStore;
   readonly sessions: SessionStore;
   readonly sync: Sync;
+  readonly sims: SimRooms;
   readonly log: Log;
   readonly serviceKey: string;
 }
@@ -92,7 +96,7 @@ export async function handleService(request: IncomingMessage, response: ServerRe
   }
 }
 
-async function route(request: IncomingMessage, path: string, { store, sessions, sync, log }: ServiceOptions): Promise<[number, object]> {
+async function route(request: IncomingMessage, path: string, { store, sessions, sync, sims, log }: ServiceOptions): Promise<[number, object]> {
   const close = (connections: ReturnType<Sync['connections']>, reason: SyncClosing) => {
     for (const connection of connections) connection.close({ code: FORBIDDEN, reason });
     return connections.length;
@@ -111,7 +115,7 @@ async function route(request: IncomingMessage, path: string, { store, sessions, 
     // Not stored any more, then gone (the grants with it), then everyone let go: coming back, they find no project.
     await sync.discard(id);
     if (!(await store.remove(id))) throw new HttpError(404, 'unknownProject');
-    const disconnected = close(sync.connections(id), 'deleted');
+    const disconnected = (await sims.drop(id)) + close(sync.connections(id), 'deleted');
     log.info('svc.deleted', { project: id, disconnected });
     return [200, { deleted: true, disconnected }];
   }
@@ -120,6 +124,7 @@ async function route(request: IncomingMessage, path: string, { store, sessions, 
     const frozen = (await body(request)).frozen;
     if (typeof frozen !== 'boolean') throw new HttpError(400, 'frozenNotABoolean');
     if (!(await store.freeze(id, frozen))) throw new HttpError(404, 'unknownProject');
+    await sims.freeze(id, frozen);
     for (const connection of sync.connections(id)) {
       const readOnly = frozen || contextOf(connection).level === 'read';
       if (connection.readOnly === readOnly) continue;
@@ -135,10 +140,12 @@ async function route(request: IncomingMessage, path: string, { store, sessions, 
     const only = given.project === undefined ? undefined : uuid(given.project, 'notAProject');
     // The grant first: whoever is let go and comes back at once is refused.
     const revoked = await sessions.revoke(user, only);
-    const disconnected = close(
-      sync.connections(only).filter((connection) => contextOf(connection).person.user === user),
-      'revoked',
-    );
+    const disconnected =
+      sims.disconnect(user, only) +
+      close(
+        sync.connections(only).filter((connection) => contextOf(connection).person.user === user),
+        'revoked',
+      );
     log.info('svc.revoked', { user, ...(only === undefined ? {} : { project: only }), revoked, disconnected });
     return [200, { revoked, disconnected }];
   }

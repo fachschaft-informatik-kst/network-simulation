@@ -1,7 +1,9 @@
 // What F tells an editor about its place in a shared document (/sync, plan
-// §5, §8.5) besides the document itself — the one list both sides import:
-// why a connection is refused, why F lets it go, and the message that its
-// access changed while it is connected (a project frozen or thawed).
+// §5, §8.5) and in its simulation room (/sim, §6.4) besides what they carry
+// — the one list both sides import: why a connection is refused, why F lets
+// it go, and the message that its access changed while it is connected (a
+// project frozen or thawed). /sim says both as a WebSocket's closing: the
+// code tells which, the reason is the word.
 
 /** Why F refuses a connection to a project (Hocuspocus' permission-denied, with this as its reason). */
 export const SYNC_REFUSALS = [
@@ -24,6 +26,13 @@ export const SYNC_CLOSINGS = [
   'deleted',
 ] as const;
 export type SyncClosing = (typeof SYNC_CLOSINGS)[number];
+
+/** /sim closed with one of SYNC_REFUSALS as its reason. */
+export const SIM_REFUSED_CODE = 4403;
+/** /sim closed with one of SYNC_CLOSINGS as its reason. */
+export const SIM_CLOSED_CODE = 4410;
+/** /sim closed because the room's thread failed: whoever comes back finds a new room, in design mode. */
+export const SIM_ROOM_FAILED_CODE = 4500;
 
 export const SYNC_PROTOCOL_VERSION = 1;
 

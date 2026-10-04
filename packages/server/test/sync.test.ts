@@ -280,7 +280,7 @@ describe('server F keeps the shared documents', () => {
   it('answers /healthz, refuses other ways in, and logs JSON', async () => {
     const server = await start();
     const health = await fetch(`http://127.0.0.1:${server.port}/healthz`);
-    expect([health.status, await health.json()]).toEqual([200, { status: 'ok', documents: 0, connections: 0 }]);
+    expect([health.status, await health.json()]).toEqual([200, { status: 'ok', documents: 0, connections: 0, rooms: 0 }]);
     expect((await fetch(`http://127.0.0.1:${server.port}/nothing`)).status).toBe(404);
     const refused = await new Promise<number>((resolve) => {
       const socket = new WebSocket(`ws://127.0.0.1:${server.port}/elsewhere`);
