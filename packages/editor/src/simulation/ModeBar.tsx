@@ -1,14 +1,15 @@
-// Java's mode buttons (GUIMainMenu: design and simulation mode, with Java's
-// icons) and, while the simulation runs, its speed slider with the per cent
+// Java's mode buttons (GUIMainMenu: documentation, design and simulation
+// mode, in Java's order, with Java's icons) and, while the simulation runs, its speed slider with the per cent
 // beside it. Java's keys for the modes (Ctrl+D, Ctrl+R) are not offered: in
 // a browser they bookmark and reload the page.
 
 import type { CSSProperties } from 'react';
-import type { SimMode } from '@mdg-filius/protocol';
 import simulation from '../assets/modes/aktionsmodus.png';
 import simulationOn from '../assets/modes/aktionsmodus_aktiv.png';
 import design from '../assets/modes/entwurfsmodus.png';
 import designOn from '../assets/modes/entwurfsmodus_aktiv.png';
+import documentation from '../assets/modes/dokumodus.png';
+import documentationOn from '../assets/modes/dokumodus_aktiv.png';
 import { useTranslate } from '../i18n/i18n.js';
 
 const modeButton: CSSProperties = {
@@ -21,10 +22,24 @@ const modeButton: CSSProperties = {
   cursor: 'pointer',
 };
 
-export function ModeBar({ mode, speed, onMode, onSpeed }: { readonly mode: SimMode; readonly speed: number; readonly onMode: (mode: SimMode) => void; readonly onSpeed: (value: number) => void }) {
+/** The editor's modes: the room's two, and the documentation mode, which is the design's for the room. */
+export type EditorMode = 'documentation' | 'design' | 'simulation';
+
+export function ModeBar({ mode, speed, onMode, onSpeed }: { readonly mode: EditorMode; readonly speed: number; readonly onMode: (mode: EditorMode) => void; readonly onSpeed: (value: number) => void }) {
   const t = useTranslate();
   return (
     <>
+      <button
+        type="button"
+        name="documentationMode"
+        style={modeButton}
+        aria-pressed={mode === 'documentation'}
+        aria-label={t('mode.documentation')}
+        title={t('mode.documentation')}
+        onClick={() => onMode('documentation')}
+      >
+        <img src={mode === 'documentation' ? documentationOn : documentation} alt="" width={50} height={50} />
+      </button>
       <button type="button" name="designMode" style={modeButton} aria-pressed={mode === 'design'} aria-label={t('mode.design')} title={t('mode.design')} onClick={() => onMode('design')}>
         <img src={mode === 'design' ? designOn : design} alt="" width={50} height={50} />
       </button>

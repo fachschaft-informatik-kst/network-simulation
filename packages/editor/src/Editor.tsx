@@ -2,7 +2,10 @@
 // mode (F4.4b), the device sheet of the selected device (F4.5), Java's mode
 // buttons and the simulation (F4.6): while it runs, the design is locked as
 // in Java — no palette, no sheet, nothing moves — the cables that carry a
-// frame light up, and a tap on a computer opens its desktop. Desktops left
+// frame light up, and a tap on a computer opens its desktop. In the
+// documentation mode (F4.8b) the sidebar makes texts and rectangles, which
+// lie over the network and are moved, resized, typed into and coloured
+// there; for the room it is the design (Java stops a simulation for it). Desktops left
 // open stay over a return to the design and show again at the next start,
 // as Java's do (GUIContainer.closeDialogs, reopenDialogs); so does the data
 // exchange window with its tabs (F4.7).
@@ -13,17 +16,38 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type * as Y from 'yjs';
-import { addDevice, captureCards, connect, createUndoManager, moveDevice, removeDevice, removeLink, removeLinksOf, topologyView, type TopologyView } from '@mdg-filius/doc';
+import {
+  addDevice,
+  addDocumentation,
+  captureCards,
+  connect,
+  createUndoManager,
+  documentationText,
+  moveDevice,
+  removeDevice,
+  removeDocumentation,
+  removeLink,
+  removeLinksOf,
+  setDocumentationColor,
+  setDocumentationFont,
+  setDocumentationFrame,
+  topologyView,
+  type TopologyView,
+} from '@mdg-filius/doc';
+import { DOCUMENTATION_NEW_SIZE, type DocumentationItemKind } from '@mdg-filius/core';
 import { Canvas, type CanvasHandle, type Selection, type Side } from './canvas/Canvas.js';
 import type { Point } from './canvas/viewport.js';
 import { ContextMenu, type MenuItem } from './design/ContextMenu.js';
+import { DocumentationMenu } from './design/DocumentationMenu.js';
+import { DocumentationSidebar } from './design/DocumentationSidebar.js';
+import { DocumentationText } from './design/DocumentationText.js';
 import { Palette, type PaletteKind } from './design/Palette.js';
 import { RouterDialog } from './design/RouterDialog.js';
 import { DeviceSheet } from './sheet/DeviceSheet.js';
 import { DesktopWindow, type DesktopWindowName } from './desktop/DesktopWindow.js';
 import { useLanguage, useTranslate } from './i18n/i18n.js';
 import { CaptureWindow } from './simulation/CaptureWindow.js';
-import { ModeBar } from './simulation/ModeBar.js';
+import { ModeBar, type EditorMode } from './simulation/ModeBar.js';
 import { DropControl } from './simulation/DropControl.js';
 import { ViewerWindow, type ViewerKind } from './simulation/ViewerWindow.js';
 import { useSimulation, type SimHostFactory } from './simulation/useSimulation.js';
@@ -114,6 +138,9 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
   const view = useTopologyView(doc);
   const simulation = useSimulation(doc, createSimHost);
   const simulating = simulation.mode === 'simulation';
+  const [documenting, setDocumenting] = useState(false);
+  // The simulation comes first: started, it ends the documentation mode (changeMode).
+  const editorMode: EditorMode = simulating ? 'simulation' : documenting ? 'documentation' : 'design';
   const [desktops, setDesktops] = useState<readonly OpenDesktop[]>([]);
   const origin = useMemo(() => ({ editor: crypto.randomUUID() }), []);
   const { manager, canUndo, canRedo } = useUndo(doc, origin);
@@ -134,15 +161,14 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
     return () => clearTimeout(timer);
   }, [message]);
 
-  // The simulation locks the design: what was chosen or begun is let go.
+  // The simulation locks the design, the documentation mode takes the surface: what was chosen or begun is let go.
   useEffect(() => {
-    if (!simulating) return;
     setSelection(null);
     setCableTool(false);
     setCableFrom(null);
     setMenu(null);
     setRouterAt(null);
-  }, [simulating]);
+  }, [editorMode]);
 
   useEffect(() => {
     if (simulation.failed) setMessage(t('sim.failed'));
@@ -190,6 +216,7 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
   useEffect(() => {
     if (selection?.kind === 'device' && !view.nodes.some((node) => node.id === selection.id)) setSelection(null);
     if (selection?.kind === 'link' && !view.links.some((link) => link.id === selection.id)) setSelection(null);
+    if (selection?.kind === 'doc' && !view.docs.some((item) => item.id === selection.id)) setSelection(null);
     if (cableFrom !== null && !view.nodes.some((node) => node.id === cableFrom.id)) setCableFrom(null);
   }, [view, selection, cableFrom]);
 
@@ -227,6 +254,7 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
   const remove = useCallback(
     (target: Selection) => {
       if (target.kind === 'device') removeDevice(doc, target.id, origin);
+      else if (target.kind === 'doc') removeDocumentation(doc, target.id, origin);
       else removeLink(doc, target.id, origin);
       manager?.stopCapturing();
       setSelection(null);
@@ -243,7 +271,24 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
     [openDesktop],
   );
 
+  /** A text or rectangle from the sidebar: its middle where it was dropped (Java), or in the middle of the view; it has the focus. */
+  const onDocumentationItem = (kind: DocumentationItemKind, at: { readonly clientX: number; readonly clientY: number } | null) => {
+    const point = at === null ? (canvas.current?.surfaceCentre() ?? null) : (canvas.current?.surfacePointAt(at.clientX, at.clientY) ?? null);
+    if (point === null) return;
+    const id = crypto.randomUUID();
+    addDocumentation(doc, { id, kind, x: point.x - DOCUMENTATION_NEW_SIZE.width / 2, y: point.y - DOCUMENTATION_NEW_SIZE.height / 2 }, origin);
+    manager?.stopCapturing();
+    setSelection({ kind: 'doc', id });
+  };
+
+  const changeMode = (mode: EditorMode) => {
+    setDocumenting(mode === 'documentation');
+    if (mode === 'simulation') simulation.start(language);
+    else if (simulating) simulation.stop();
+  };
+
   const menuItems = (target: Selection): MenuItem[] => {
+    if (target.kind === 'doc') return [];
     if (simulating) {
       // Java's menu in the simulation: a computer's desktop, then each card's data exchange with its address.
       if (target.kind !== 'device') return [];
@@ -301,7 +346,9 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
 
   return (
     <div style={{ display: 'flex', height: '100%' }}>
-      {simulating ? null : (
+      {simulating ? null : documenting ? (
+        <DocumentationSidebar onItem={onDocumentationItem} />
+      ) : (
         <Palette
           cableTool={cableTool}
           onCableTool={(on) => {
@@ -325,7 +372,22 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
             onCableStart={setCableFrom}
             onCable={onCable}
             highlightedLink={highlightedLink}
-            mode={simulation.mode}
+            mode={editorMode}
+            onDocFrame={(id, frame) => setDocumentationFrame(doc, id, frame, origin)}
+            renderDocText={(item, frame) => {
+              const text = documentationText(doc, item.id);
+              return text === undefined ? null : (
+                <DocumentationText
+                  key={item.id}
+                  item={item}
+                  frame={frame}
+                  text={text}
+                  origin={origin}
+                  onDone={() => setSelection(null)}
+                  onRemove={() => remove({ kind: 'doc', id: item.id })}
+                />
+              );
+            }}
             activeLinks={simulation.activeLinks}
             onActivate={(id) => {
               const kind = view.nodes.find((node) => node.id === id)?.kind;
@@ -335,6 +397,12 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
               else if (kind === 'gateway') openDesktop(id, 'nat');
             }}
             onMenu={(target, at) => {
+              if (editorMode === 'documentation') {
+                if (target.kind !== 'doc') return;
+                setSelection(target);
+                setMenu({ target, at });
+                return;
+              }
               if (simulating) {
                 if (menuItems(target).length > 0) setMenu({ target, at });
                 return;
@@ -344,7 +412,7 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
             }}
           />
           <div role="toolbar" className="editor-toolbar">
-            <ModeBar mode={simulation.mode} speed={simulation.speed} onMode={(mode) => (mode === 'simulation' ? simulation.start(language) : simulation.stop())} onSpeed={simulation.setSpeed} />
+            <ModeBar mode={editorMode} speed={simulation.speed} onMode={changeMode} onSpeed={simulation.setSpeed} />
             {simulating ? <DropControl simulation={simulation} /> : (
               <>
                 <button type="button" style={toolButton} disabled={!canUndo} onClick={() => manager?.undo()} aria-label={t('design.undo')} title={t('design.undo')}>
@@ -421,7 +489,25 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
                 ),
               )
             : null}
-          {menu === null ? null : <ContextMenu at={menu.at} items={menuItems(menu.target)} onClose={() => setMenu(null)} />}
+          {menu === null ? null : menu.target.kind === 'doc' ? (
+            (() => {
+              const item = view.docs.find((each) => each.id === menu.target.id);
+              const id = menu.target.id;
+              return item === undefined ? null : (
+                <DocumentationMenu
+                  item={item}
+                  at={menu.at}
+                  onSize={(size) => setDocumentationFont(doc, id, { size }, origin)}
+                  onStyle={(style) => setDocumentationFont(doc, id, { style }, origin)}
+                  onColor={(color) => setDocumentationColor(doc, id, color, origin)}
+                  onDelete={() => remove({ kind: 'doc', id })}
+                  onClose={() => setMenu(null)}
+                />
+              );
+            })()
+          ) : (
+            <ContextMenu at={menu.at} items={menuItems(menu.target)} onClose={() => setMenu(null)} />
+          )}
           {routerAt === null ? null : (
             <RouterDialog
               onChoose={(interfaces) => {
