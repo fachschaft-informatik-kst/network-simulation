@@ -19,7 +19,7 @@
     "oracle:java": "tools/java-oracle/run.sh"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "1.62.1",
     "@types/node": "^20.19.0",
     "esbuild": "^0.28.2",
     "typescript": "^5.9.0",

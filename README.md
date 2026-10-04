@@ -41,7 +41,7 @@ Plan und Entscheidungen: `knowledge/plans/FILIUS_WEB_PLAN.md` im Dashboard.
 npm install
 npm run hooks      # Sprachprüfung vor jedem Commit (braucht das Dashboard drumherum)
 npm run check      # Typprüfung + Tests
-npm run test:browser  # Tests im echten Browser (Playwright, Chromium aus dem Cache)
+npm run test:browser  # Tests im echten Browser (Playwright: Chromium; der Touch-Test auch in WebKit als iPad hoch und quer)
 ```
 
 Code, Kommentare und Testnamen sind englisch; sichtbare Texte stehen hinter
