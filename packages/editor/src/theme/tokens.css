@@ -37,6 +37,14 @@
   --connection-plugged: rgb(0 255 0);
   --connection-free: rgb(255 0 0);
   --connection-marked: rgb(255 255 0);
+  /* Java's layer colours of the data exchange window (LayerColorVar), black text; a chosen row white on black. */
+  --capture-network-access: #c9c9c9;
+  --capture-internet: #8faadc;
+  --capture-transport: #f4b183;
+  --capture-application: #ffd966;
+  --capture-on-layer: #000000;
+  --capture-chosen: #000000;
+  --capture-on-chosen: #ffffff;
 }
 
 :root[data-theme='dark'] {
@@ -71,6 +79,13 @@
   --connection-plugged: rgb(0 190 0);
   --connection-free: rgb(210 40 40);
   --connection-marked: rgb(235 215 0);
+  --capture-network-access: #3a3f47;
+  --capture-internet: #2c4369;
+  --capture-transport: #6b4128;
+  --capture-application: #5f4f17;
+  --capture-on-layer: #e6e9ef;
+  --capture-chosen: #e6e9ef;
+  --capture-on-chosen: #14171c;
 }
 
 html,

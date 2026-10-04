@@ -69,6 +69,51 @@ export function nodeLabel(node: Y.Map<unknown>): string {
   return `${ip} (${mac})`;
 }
 
+/** The address of a device's card at a port, as Java's NetzwerkInterface holds it; null for a device without cards (InternetKnoten). */
+export function cardAddress(node: Y.Map<unknown>, portId: string): string | null {
+  const text = (map: Y.Map<unknown> | undefined) => (map?.get('ipAddress') as string | undefined) ?? '';
+  switch (node.get('kind') as NodeKind) {
+    case 'pc':
+    case 'notebook':
+      return text(settingsOf(node)?.get('device'));
+    case 'router':
+    case 'gateway': {
+      const port = (node.get('ports') as Y.Array<Y.Map<unknown>>).toArray().find((each) => each.get('id') === portId);
+      return text(port?.get('config') as Y.Map<unknown> | undefined);
+    }
+    default:
+      return null;
+  }
+}
+
+/** A card whose frames the data exchange window shows: its port, address and the title of its tab. */
+export interface CaptureCard {
+  readonly portId: string;
+  readonly ipAddress: string;
+  readonly title: string;
+}
+
+/**
+ * A device's cards in the order of its ports, as Java's menu offers their
+ * data exchange (GUIEvents.kontextMenueAktionsmodus); empty for a device
+ * without cards. A tab's title is the card's address where the label is the
+ * address (Host.isUseIPAsName), else the label, " - " and the address
+ * (AggregatedExchangePanel.updateTabTitle).
+ */
+export function captureCards(doc: Y.Doc, id: string): CaptureCard[] {
+  const node = doc.getMap<Y.Map<unknown>>(ROOTS.nodes).get(id);
+  if (node === undefined) return [];
+  const policy = node.get('labelPolicy') as HostLabelPolicy;
+  const kind = node.get('kind') as NodeKind;
+  const addressAsName = (kind === 'pc' || kind === 'notebook') && (policy === 'ipAddress' || policy === 'ipAndMAC');
+  return (node.get('ports') as Y.Array<Y.Map<unknown>>).toArray().flatMap((port) => {
+    const portId = port.get('id') as string;
+    const ipAddress = cardAddress(node, portId);
+    if (ipAddress === null) return [];
+    return [{ portId, ipAddress, title: addressAsName ? ipAddress : `${nodeLabel(node)} - ${ipAddress}` }];
+  });
+}
+
 /** The drawing of the document, in the order of its devices and cables. */
 export function topologyView(doc: Y.Doc): TopologyView {
   const kinds = new Map<string, NodeKind>();

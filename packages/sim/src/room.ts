@@ -389,6 +389,21 @@ export class SimulationRoom {
         else this.dropping.delete(client);
         this.engine.setGlobalPacketLossEnabled(this.dropping.size > 0);
         return;
+      case 'clearCapture':
+        // Java's data exchange window is there only while the simulation runs.
+        if (this.mode !== 'simulation') {
+          client.send(message({ kind: 'error', code: 'notRunning' }));
+          return;
+        }
+        // Lauscher.reset: every card's list and the dropped frames; each watcher gets its lists anew, numbered from 1.
+        this.engine.clearCapture();
+        this.framesSeen.clear();
+        for (const each of this.clients.values()) {
+          each.traceSent.clear();
+          each.droppedSent = undefined;
+        }
+        this.flush([...this.clients.values()], false);
+        return;
       case 'speed':
         this.speed = Math.min(100, Math.max(1, Math.trunc(input.value)));
         this.engine.setSimulationSpeed(this.speed);

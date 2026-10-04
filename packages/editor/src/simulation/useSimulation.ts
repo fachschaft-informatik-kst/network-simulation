@@ -1,12 +1,13 @@
 // The editor's side of the simulation room (plan §6): its mode and speed,
 // the cables that carry frames, a computer's network as it runs, the lines
-// and views of the programs' windows and the actions taken in them. The room
+// and views of the programs' windows and the actions taken in them, the
+// cards' frames for the data exchange window. The room
 // runs behind a SimHost — in a worker of this page (LocalSimHost) until F
 // holds it (RemoteSimHost, F5); the editor keeps no simulation of its own.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type * as Y from 'yjs';
-import type { AppKind, DroppedUnit, NodeSettings, SimHost, SimMode, Topic } from '@mdg-filius/protocol';
+import type { AppKind, DroppedUnit, NodeSettings, SimHost, SimMode, Topic, TraceFrame } from '@mdg-filius/protocol';
 import { LocalSimHost } from '@mdg-filius/sim';
 import SimWorker from '@mdg-filius/sim/worker?worker';
 import type { Language } from '../i18n/i18n.js';
@@ -44,12 +45,16 @@ export interface Simulation {
   readonly clock: number;
   /** The frames "Pakete verwerfen" dropped in this simulation, while `dropped` is watched. */
   readonly dropped: readonly DroppedUnit[];
+  /** Each watched card's frames as the data exchange window shows them, by its port. */
+  readonly traces: ReadonlyMap<string, readonly TraceFrame[]>;
   /** Starts in the language the person runs FILIUS in: the routers' pages come in it, as Java's in its locale. */
   start(language?: Language): void;
   stop(): void;
   setSpeed(value: number): void;
   /** Java's "Pakete verwerfen": held (true) or let go (false). */
   drop(on: boolean): void;
+  /** Java's "Tabellen löschen": every card's frames and the dropped ones are forgotten. */
+  clearCapture(): void;
   /** Watches these topics until the returned function is called; a topic two parts watch is sent for once. */
   watch(topics: readonly Topic[]): () => void;
   /** An action in a program's window (the room answers with its new lines). */
@@ -70,6 +75,7 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
   const [views, setViews] = useState<ReadonlyMap<string, unknown>>(new Map());
   const [clock, setClock] = useState(0);
   const [dropped, setDropped] = useState<readonly DroppedUnit[]>([]);
+  const [traces, setTraces] = useState<ReadonlyMap<string, readonly TraceFrame[]>>(new Map());
 
   useEffect(() => {
     const made = createHost(doc);
@@ -96,6 +102,9 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
             const lines = message.from === 0 ? message.lines : [...known.slice(0, message.from), ...message.lines];
             return new Map(before).set(topic, { lines, live: message.from === 0 ? lines.length : (before.get(topic)?.live ?? 0) });
           });
+          return;
+        case 'trace':
+          setTraces((before) => new Map(before).set(message.portId, message.reset ? message.frames : (before.get(message.portId) ?? []).concat(message.frames)));
           return;
         case 'dropped':
           setDropped((before) => (message.reset ? message.units : [...before, ...message.units]));
@@ -125,6 +134,7 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
   const stop = useCallback(() => host.current?.send({ v: 1, kind: 'stop' }), []);
   const setSpeed = useCallback((value: number) => host.current?.send({ v: 1, kind: 'speed', value }), []);
   const drop = useCallback((on: boolean) => host.current?.send({ v: 1, kind: 'drop', on }), []);
+  const clearCapture = useCallback(() => host.current?.send({ v: 1, kind: 'clearCapture' }), []);
   const watch = useCallback((topics: readonly Topic[]) => {
     const fresh = topics.filter((topic) => {
       const count = watched.current.get(topic) ?? 0;
@@ -147,5 +157,5 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     host.current?.send({ v: 1, kind: 'input', node, app, action, args, reqId: crypto.randomUUID() });
   }, []);
 
-  return { mode, speed, activeLinks, nodes, apps, views, failed, clock, dropped, start, stop, setSpeed, drop, watch, act };
+  return { mode, speed, activeLinks, nodes, apps, views, failed, clock, dropped, traces, start, stop, setSpeed, drop, clearCapture, watch, act };
 }

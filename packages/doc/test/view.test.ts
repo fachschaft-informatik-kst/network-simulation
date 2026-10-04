@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import * as Y from 'yjs';
 import { stableGeneratedMacAddress } from '@mdg-filius/core';
 import { exportProject, openProjectArchive, type ImportedProject } from '@mdg-filius/fls';
-import { addDevice, desktopView, readProject, setHostLabels, topologyView, writeProject } from '../src/index.js';
+import { addDevice, captureCards, desktopView, readProject, renameDevice, setHostAddress, setHostLabels, setInterfaceAddress, topologyView, writeProject } from '../src/index.js';
 
 const corpus = join(dirname(fileURLToPath(import.meta.url)), '../../../corpus');
 const files = ['java-examples', 'java-tests', 'ipad-fixtures'].flatMap((folder) =>
@@ -103,5 +103,40 @@ describe("a computer's desktop", () => {
     setHostLabels(doc, 'pc', { ipAddress: true, macAddress: false }, 'me');
     expect(desktopView(doc, 'pc')).toMatchObject({ label: '192.168.0.10', addressAsName: true });
   });
-});
 
+  it("offers each card's data exchange with the title of Java's tab: the address where the label is it, else the label and the address", () => {
+    // Java's titles (packages/core/test/exchangeWindow.java.json): "Anna - 192.168.0.20", a computer named so; "192.168.0.30", one labelled by its address.
+    const java = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../core/test/exchangeWindow.java.json'), 'utf8')) as { steps: { step: string; titles: string[] }[] };
+    const doc = new Y.Doc();
+    let counter = 0;
+    const newId = () => `port-${++counter}`;
+    addDevice(doc, { kind: 'pc', id: 'anna', name: 'Anna', x: 0, y: 0, newId }, 'me');
+    setHostAddress(doc, 'anna', 'ipAddress', '192.168.0.20', 'me');
+    addDevice(doc, { kind: 'notebook', id: 'server', name: 'Server', x: 0, y: 0, newId }, 'me');
+    setHostAddress(doc, 'server', 'ipAddress', '192.168.0.30', 'me');
+    setHostLabels(doc, 'server', { ipAddress: true, macAddress: false }, 'me');
+    expect([...captureCards(doc, 'anna'), ...captureCards(doc, 'server')].map((card) => card.title)).toEqual(java.steps.find((step) => step.step === 'the server\'s card beside it')!.titles);
+    expect(captureCards(doc, 'anna')).toEqual([{ portId: 'port-1', ipAddress: '192.168.0.20', title: 'Anna - 192.168.0.20' }]);
+    // Address and MAC address: the address; the MAC address alone: the label, which is it.
+    setHostLabels(doc, 'server', { ipAddress: true, macAddress: true }, 'me');
+    expect(captureCards(doc, 'server')[0]!.title).toBe('192.168.0.30');
+    setHostLabels(doc, 'server', { ipAddress: false, macAddress: true }, 'me');
+    expect(captureCards(doc, 'server')[0]!.title).toBe(`${stableGeneratedMacAddress('port-2')} - 192.168.0.30`);
+
+    // A router's cards in the order of its ports, each with its own address; a home router's WAN card first.
+    addDevice(doc, { kind: 'router', id: 'router', name: 'Vermittlungsrechner', x: 0, y: 0, interfaces: 2, newId }, 'me');
+    const [first, second] = topologyView(doc).nodes.find((node) => node.id === 'router')!.ports;
+    setInterfaceAddress(doc, 'router', second!.id, 'ipAddress', '10.0.0.1', 'me');
+    renameDevice(doc, 'router', 'R1', 'me');
+    expect(captureCards(doc, 'router').map((card) => [card.portId, card.title])).toEqual([
+      [first!.id, `R1 - ${captureCards(doc, 'router')[0]!.ipAddress}`],
+      [second!.id, 'R1 - 10.0.0.1'],
+    ]);
+    addDevice(doc, { kind: 'gateway', id: 'gateway', name: 'Heimrouter', x: 0, y: 0, newId }, 'me');
+    expect(captureCards(doc, 'gateway').map((card) => card.portId)).toEqual(topologyView(doc).nodes.find((node) => node.id === 'gateway')!.ports.map((port) => port.id));
+    // No cards: a switch, a modem; no device.
+    addDevice(doc, { kind: 'networkSwitch', id: 'switch', name: 'Switch', x: 0, y: 0, newId }, 'me');
+    addDevice(doc, { kind: 'remoteLink', id: 'modem', name: 'Modem', x: 0, y: 0, newId }, 'me');
+    expect([captureCards(doc, 'switch'), captureCards(doc, 'modem'), captureCards(doc, 'nobody')]).toEqual([[], [], []]);
+  });
+});

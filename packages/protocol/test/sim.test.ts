@@ -13,6 +13,7 @@ describe("a client's messages", () => {
       { v: 1, kind: 'stop' },
       { v: 1, kind: 'speed', value: 50 },
       { v: 1, kind: 'drop', on: true },
+      { v: 1, kind: 'clearCapture' },
       { v: 1, kind: 'input', node: 'node-1', app: 'terminal', action: 'enter', args: { line: 'ping 1.2.3.4' }, reqId: 'r1' },
     ];
     expect(messages.map((each) => each.kind)).toEqual([...CLIENT_MESSAGE_KINDS]);
@@ -20,6 +21,7 @@ describe("a client's messages", () => {
     // A start in a language, and the language dropped where it is none.
     for (const language of ['de', 'en']) expect(parseClientMessage({ v: 1, kind: 'start', language })).toEqual({ message: { v: 1, kind: 'start', language } });
     expect(parseClientMessage({ v: 1, kind: 'stop', language: 'en' })).toEqual({ message: { v: 1, kind: 'stop' } });
+    expect(parseClientMessage({ v: 1, kind: 'clearCapture', port: 'p' })).toEqual({ message: { v: 1, kind: 'clearCapture' } });
   });
 
   it('names what is wrong', () => {

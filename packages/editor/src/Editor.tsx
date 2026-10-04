@@ -4,7 +4,8 @@
 // in Java — no palette, no sheet, nothing moves — the cables that carry a
 // frame light up, and a tap on a computer opens its desktop. Desktops left
 // open stay over a return to the design and show again at the next start,
-// as Java's do (GUIContainer.closeDialogs, reopenDialogs).
+// as Java's do (GUIContainer.closeDialogs, reopenDialogs); so does the data
+// exchange window with its tabs (F4.7).
 //
 // Every change goes through packages/doc's commands with this editor's own
 // origin, so that its undo takes back what this person did and nothing of
@@ -12,7 +13,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type * as Y from 'yjs';
-import { addDevice, connect, createUndoManager, moveDevice, removeDevice, removeLink, removeLinksOf, topologyView, type TopologyView } from '@mdg-filius/doc';
+import { addDevice, captureCards, connect, createUndoManager, moveDevice, removeDevice, removeLink, removeLinksOf, topologyView, type TopologyView } from '@mdg-filius/doc';
 import { Canvas, type CanvasHandle, type Selection, type Side } from './canvas/Canvas.js';
 import type { Point } from './canvas/viewport.js';
 import { ContextMenu, type MenuItem } from './design/ContextMenu.js';
@@ -21,6 +22,7 @@ import { RouterDialog } from './design/RouterDialog.js';
 import { DeviceSheet } from './sheet/DeviceSheet.js';
 import { DesktopWindow, type DesktopWindowName } from './desktop/DesktopWindow.js';
 import { useLanguage, useTranslate } from './i18n/i18n.js';
+import { CaptureWindow } from './simulation/CaptureWindow.js';
 import { ModeBar } from './simulation/ModeBar.js';
 import { DropControl } from './simulation/DropControl.js';
 import { ViewerWindow, type ViewerKind } from './simulation/ViewerWindow.js';
@@ -75,14 +77,29 @@ const toolButton: CSSProperties = {
 /** Whether a key press belongs to a field being typed in. */
 const typing = (target: EventTarget | null) => target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
-/** A desktop open on the surface — or a switch's or home router's viewer (`viewer`) —: whose, where its window lies, and how far up (the last one touched on top). */
+/** The data exchange window's place among the desktops (it is one window, with a tab per card). */
+const CAPTURE_WINDOW = 'capture';
+
+/**
+ * A desktop open on the surface — or a switch's or home router's viewer
+ * (`viewer`), or the data exchange window (`capture`) —: whose, where its
+ * window lies, and how far up (the last one touched on top).
+ */
 interface OpenDesktop {
   readonly id: string;
-  readonly viewer?: ViewerKind;
+  readonly viewer?: ViewerKind | 'capture';
   readonly x: number;
   readonly y: number;
   readonly z: number;
   readonly program: DesktopWindowName | null;
+}
+
+/** A card's tab in the data exchange window: whose card, the frame chosen in it, whether it scrolls along (AggregatedMessageTable's own). */
+interface OpenCaptureTab {
+  readonly node: string;
+  readonly port: string;
+  readonly chosen: number | undefined;
+  readonly autoscroll: boolean;
 }
 
 /** Brings a desktop to the top by its stacking, not its place in the page: moved in the page, it would lose the press on it. */
@@ -138,13 +155,30 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
     const kinds = new Map(view.nodes.map((node) => [node.id, node.kind]));
     const fits = (each: OpenDesktop) => {
       const kind = kinds.get(each.id);
+      if (each.viewer === 'capture') return true;
       return each.viewer === 'sat' ? kind === 'networkSwitch' : each.viewer === 'nat' ? kind === 'gateway' : kind === 'pc' || kind === 'notebook';
     };
     setDesktops((open) => (open.every(fits) ? open : open.filter(fits)));
   }, [view]);
 
-  /** Opens a computer's desktop, or a switch's or home router's viewer, or brings it to the front. */
-  const openDesktop = useCallback((id: string, viewer?: ViewerKind) => {
+  // The data exchange window's tabs (Java keeps them when the window is closed); a card that is gone loses its tab
+  // (Java: clearUnavailableComponents). Without a tab the window shows nothing; it keeps its place, as Java's dialog does.
+  const [captureTabs, setCaptureTabs] = useState<{ readonly tabs: readonly OpenCaptureTab[]; readonly selected: string | null }>({ tabs: [], selected: null });
+  const changeCaptureTab = useCallback(
+    (port: string, change: Partial<OpenCaptureTab>) => setCaptureTabs((before) => ({ ...before, tabs: before.tabs.map((tab) => (tab.port === port ? { ...tab, ...change } : tab)) })),
+    [],
+  );
+  useEffect(() => {
+    const cards = new Set(view.nodes.flatMap((node) => captureCards(doc, node.id).map((card) => `${node.id}/${card.portId}`)));
+    setCaptureTabs((before) => {
+      const tabs = before.tabs.filter((tab) => cards.has(`${tab.node}/${tab.port}`));
+      if (tabs.length === before.tabs.length) return before;
+      return { tabs, selected: tabs.some((tab) => tab.port === before.selected) ? before.selected : (tabs.at(-1)?.port ?? null) };
+    });
+  }, [view, doc]);
+
+  /** Opens a computer's desktop, or a switch's or home router's viewer, or the data exchange window, or brings it to the front. */
+  const openDesktop = useCallback((id: string, viewer?: ViewerKind | 'capture') => {
     setDesktops((open) => {
       if (open.some((each) => each.id === id)) return toFront(open, id);
       // Java stacks a desktop that does not fit beside the others a little further on.
@@ -200,11 +234,25 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
     [doc, origin, manager],
   );
 
+  /** Shows a card's frames in the data exchange window: its tab chosen, added where it has none (AggregatedExchangePanel.addTable). */
+  const openCapture = useCallback(
+    (node: string, port: string) => {
+      setCaptureTabs((before) => ({ tabs: before.tabs.some((tab) => tab.port === port) ? before.tabs : [...before.tabs, { node, port, chosen: undefined, autoscroll: true }], selected: port }));
+      openDesktop(CAPTURE_WINDOW, 'capture');
+    },
+    [openDesktop],
+  );
+
   const menuItems = (target: Selection): MenuItem[] => {
     if (simulating) {
-      // Java's menu in the simulation: a computer's desktop (its data exchange follows with the capture, F4.7).
+      // Java's menu in the simulation: a computer's desktop, then each card's data exchange with its address.
+      if (target.kind !== 'device') return [];
       const node = view.nodes.find((each) => each.id === target.id);
-      return target.kind === 'device' && (node?.kind === 'pc' || node?.kind === 'notebook') ? [{ key: 'showDesktop', label: t('menu.showDesktop'), onChoose: () => openDesktop(target.id) }] : [];
+      const items: MenuItem[] = node?.kind === 'pc' || node?.kind === 'notebook' ? [{ key: 'showDesktop', label: t('menu.showDesktop'), onChoose: () => openDesktop(target.id) }] : [];
+      for (const card of captureCards(doc, target.id)) {
+        items.push({ key: `showCapture-${card.portId}`, label: `${t('menu.showCapture')} (${card.ipAddress})`, onChoose: () => openCapture(target.id, card.portId) });
+      }
+      return items;
     }
     if (target.kind === 'link') return [{ key: 'removeCable', label: t('menu.removeCable'), onChoose: () => remove(target) }];
     const node = view.nodes.find((each) => each.id === target.id);
@@ -310,7 +358,36 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
           </div>
           {simulating
             ? desktops.map((desktop) =>
-                desktop.viewer !== undefined ? (
+                desktop.viewer === 'capture' ? (
+                  captureTabs.selected === null ? null : (
+                    <CaptureWindow
+                      key={desktop.id}
+                      tabs={captureTabs.tabs.map((tab) => ({ ...tab, title: captureCards(doc, tab.node).find((card) => card.portId === tab.port)?.title ?? '' }))}
+                      selected={captureTabs.selected}
+                      simulation={simulation}
+                      x={desktop.x}
+                      y={desktop.y}
+                      z={desktop.z}
+                      onSelect={(port) => setCaptureTabs((before) => ({ ...before, selected: port }))}
+                      onCloseTab={(port) =>
+                        setCaptureTabs((before) => {
+                          const tabs = before.tabs.filter((tab) => tab.port !== port);
+                          return { tabs, selected: before.selected === port ? (tabs.at(-1)?.port ?? null) : before.selected };
+                        })
+                      }
+                      onChoose={(port, number) => changeCaptureTab(port, { chosen: number })}
+                      onAutoscroll={(port, autoscroll) => changeCaptureTab(port, { autoscroll })}
+                      onClear={() => {
+                        // Java's tables begin anew, with nothing chosen.
+                        setCaptureTabs((before) => ({ ...before, tabs: before.tabs.map((tab) => ({ ...tab, chosen: undefined })) }));
+                        simulation.clearCapture();
+                      }}
+                      onMove={(x, y) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, x, y } : each)))}
+                      onFront={() => setDesktops((open) => toFront(open, desktop.id))}
+                      onClose={() => setDesktops((open) => open.filter((each) => each.id !== desktop.id))}
+                    />
+                  )
+                ) : desktop.viewer !== undefined ? (
                   <ViewerWindow
                     key={desktop.id}
                     kind={desktop.viewer}

@@ -24,7 +24,7 @@ import {
 import { modemPort } from '@mdg-filius/fls';
 import { inOrder, ROOTS } from './projectDoc.js';
 import { fromY } from './values.js';
-import { nodeLabel } from './view.js';
+import { cardAddress, nodeLabel } from './view.js';
 
 /** A device's DHCP server as Java's dialog shows it (JDHCPKonfiguration). */
 export interface DhcpServerSheet {
@@ -146,22 +146,6 @@ const settingsOf = (node: Y.Map<unknown>) => node.get('settings') as Y.Map<unkno
 const setting = (node: Y.Map<unknown>, key: string) => settingsOf(node).get(key) as Y.Map<unknown> | undefined;
 
 const text = (map: Y.Map<unknown> | undefined, key: string) => (map?.get(key) as string | undefined) ?? '';
-
-/** The address of a device's card at a port, as Java's NetzwerkInterface holds it; null for a device without cards (InternetKnoten). */
-function cardAddress(node: Y.Map<unknown>, portId: string): string | null {
-  switch (node.get('kind') as NodeKind) {
-    case 'pc':
-    case 'notebook':
-      return text(setting(node, 'device'), 'ipAddress');
-    case 'router':
-    case 'gateway': {
-      const port = (node.get('ports') as Y.Array<Y.Map<unknown>>).toArray().find((each) => each.get('id') === portId);
-      return text(port?.get('config') as Y.Map<unknown> | undefined, 'ipAddress');
-    }
-    default:
-      return null;
-  }
-}
 
 /** A router's or home router's cards, each with what its cable joins. */
 function interfacesOf(doc: Y.Doc, id: string, node: Y.Map<unknown>): InterfaceSheet[] {
