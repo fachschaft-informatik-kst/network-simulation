@@ -2,8 +2,9 @@
 // the cables that carry frames, a computer's network as it runs, the lines
 // and views of the programs' windows and the actions taken in them, the
 // cards' frames for the data exchange window. The room
-// runs behind a SimHost — in a worker of this page (LocalSimHost) until F
-// holds it (RemoteSimHost, F5); the editor keeps no simulation of its own.
+// runs behind a SimHost — on F for everyone in the project (RemoteSimHost),
+// or in a worker of this page (LocalSimHost) on the development page; the
+// editor keeps no simulation of its own.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type * as Y from 'yjs';
@@ -41,6 +42,10 @@ export interface Simulation {
   readonly views: ReadonlyMap<string, unknown>;
   /** Whether the core failed and the room went back to design mode, since the last start. */
   readonly failed: boolean;
+  /** Who started the simulation that runs, on F. */
+  readonly startedBy: string | undefined;
+  /** The room's last no to this person — it only reads, the project is frozen — counted, so that each is told. */
+  readonly refusal: { readonly code: 'readOnly' | 'frozen'; readonly count: number } | null;
   /** The time of day (milliseconds since 1970) the simulation's time 0 stands for: a viewer's times of day are written from it. */
   readonly clock: number;
   /** The frames "Pakete verwerfen" dropped in this simulation, while `dropped` is watched. */
@@ -75,6 +80,8 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
   const [activeLinks, setActiveLinks] = useState<ReadonlySet<string>>(NO_LINKS);
   const [nodes, setNodes] = useState<ReadonlyMap<string, NodeSettings>>(new Map());
   const [failed, setFailed] = useState(false);
+  const [startedBy, setStartedBy] = useState<string | undefined>(undefined);
+  const [refusal, setRefusal] = useState<Simulation['refusal']>(null);
   const [apps, setApps] = useState<ReadonlyMap<string, AppLines>>(new Map());
   const [views, setViews] = useState<ReadonlyMap<string, unknown>>(new Map());
   const [clock, setClock] = useState(0);
@@ -90,6 +97,7 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
           setMode(message.mode);
           setSpeedState(message.speed);
           setClock(message.clock);
+          setStartedBy(message.startedBy);
           if (message.mode === 'design') setActiveLinks(NO_LINKS);
           return;
         case 'activity':
@@ -125,6 +133,10 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
           return;
         case 'error':
           if (message.code === 'engineFailed') setFailed(true);
+          if (message.code === 'readOnly' || message.code === 'frozen') {
+            const code = message.code;
+            setRefusal((before) => ({ code, count: (before?.count ?? 0) + 1 }));
+          }
           return;
         default:
           return;
@@ -199,5 +211,5 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     host.current?.send({ v: 1, kind: 'input', node, app, action, args, reqId: crypto.randomUUID() });
   }, []);
 
-  return { mode, speed, activeLinks, nodes, apps, views, failed, clock, dropped, traces, start, stop, setSpeed, drop, clearCapture, watch, captures, act };
+  return { mode, speed, activeLinks, nodes, apps, views, failed, startedBy, refusal, clock, dropped, traces, start, stop, setSpeed, drop, clearCapture, watch, captures, act };
 }

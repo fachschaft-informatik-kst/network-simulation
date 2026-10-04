@@ -220,7 +220,8 @@ describe('a simulation room on F', () => {
     again.send({ kind: 'input', node: node('Notebook 1.10'), app: 'terminal', action: 'enter', args: { line: 'touch left.txt' }, reqId: 'r' });
     await until(() => again.got.some((message) => message.kind === 'ack'));
     again.socket.close();
-    await until(() => server.sims.stats().rooms === 0, 5_000);
+    await until(() => server.log.lines.some((line) => line.event === 'sim.roomClosed'), 5_000);
+    expect(server.sims.stats().rooms).toBe(0);
     expect(server.log.lines.filter((line) => line.event === 'sim.roomClosed')).toEqual([{ level: 'info', event: 'sim.roomClosed', project, writeBack: true }]);
     // The document let go once the room had written back.
     await until(() => server.sync.hocuspocus.getDocumentsCount() === 0);

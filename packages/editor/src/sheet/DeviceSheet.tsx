@@ -34,6 +34,7 @@ import { ConnectionsPanel } from './ConnectionsPanel.js';
 import { FirewallPanel } from './FirewallPanel.js';
 import { DhcpServerPanel, PortForwardingPanel } from './ServicePanels.js';
 import { SheetCheck, SheetField } from './SheetField.js';
+import { SheetLock, SheetLocked } from './SheetLock.js';
 import './sheet.css';
 
 /** The device's sheet, read anew after every change of the document. */
@@ -60,6 +61,8 @@ export interface DeviceSheetProps {
   readonly onClose: () => void;
   /** The cable to draw active (a router's card whose tab is open), or none. */
   readonly onHighlight: (link: string | null) => void;
+  /** Who only reads (on F): everything shown, nothing changed (SheetLock). */
+  readonly readOnly?: boolean;
 }
 
 /** A page of the sheet that Java opens as a dialog. */
@@ -67,7 +70,7 @@ export type SheetPage = 'dhcp' | 'forwarding' | 'firewall' | 'connections';
 
 const PAGE_TITLES: Readonly<Record<SheetPage, string>> = { dhcp: 'sheet.dhcpServer', forwarding: 'sheet.portForwarding', firewall: 'sheet.firewall', connections: 'sheet.connections' };
 
-export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onClose, onHighlight }: DeviceSheetProps) {
+export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false }: DeviceSheetProps) {
   const t = useTranslate();
   const sheet = useDeviceSheet(doc, id);
   // The page open, if any; the editor makes a sheet per device, so another device starts at its fields.
@@ -86,6 +89,7 @@ export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onCl
   };
   const title = t(`device.${sheet.kind}`);
   return (
+    <SheetLocked.Provider value={readOnly}>
     <aside className="device-sheet" aria-label={t('sheet.title')} data-device={id}>
       <header>
         {open === null ? (
@@ -103,17 +107,25 @@ export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onCl
       {/* A field per device: a text typed for one device is not offered to the next. Kept while a page is open, so that its tab stays as Java's panel does behind a dialog. */}
       <div key={id} hidden={open !== null}>
         {sheet.kind === 'pc' || sheet.kind === 'notebook' ? (
-          <HostFields sheet={sheet} label={label} change={change} onMessage={onMessage} onOpen={onOpen} />
+          <SheetLock>
+            <HostFields sheet={sheet} label={label} change={change} onMessage={onMessage} onOpen={onOpen} />
+          </SheetLock>
         ) : sheet.kind === 'networkSwitch' ? (
-          <SwitchFields sheet={sheet} change={change} />
+          <SheetLock>
+            <SwitchFields sheet={sheet} change={change} />
+          </SheetLock>
         ) : sheet.kind === 'remoteLink' ? (
-          <ModemFields sheet={sheet} change={change} />
+          <SheetLock>
+            <ModemFields sheet={sheet} change={change} />
+          </SheetLock>
         ) : sheet.kind === 'router' ? (
           <RouterFields sheet={sheet} change={change} onHighlight={onHighlight} onOpen={onOpen} />
         ) : sheet.kind === 'gateway' ? (
           <HomeRouterFields sheet={sheet} change={change} onHighlight={onHighlight} onOpen={onOpen} />
         ) : (
-          <NameField name={sheet.name} change={change} />
+          <SheetLock>
+            <NameField name={sheet.name} change={change} />
+          </SheetLock>
         )}
       </div>
       {open === 'dhcp' && (sheet.kind === 'pc' || sheet.kind === 'notebook' || sheet.kind === 'gateway') ? (
@@ -126,14 +138,19 @@ export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onCl
         </div>
       ) : open === 'connections' && sheet.kind === 'router' ? (
         <div key={`${id}-connections`}>
-          <ConnectionsPanel sheet={sheet} change={change} />
+          <SheetLock>
+            <ConnectionsPanel sheet={sheet} change={change} />
+          </SheetLock>
         </div>
       ) : open === 'forwarding' && sheet.kind === 'gateway' ? (
         <div key={`${id}-forwarding`}>
-          <PortForwardingPanel sheet={sheet} change={change} />
+          <SheetLock>
+            <PortForwardingPanel sheet={sheet} change={change} />
+          </SheetLock>
         </div>
       ) : null}
     </aside>
+    </SheetLocked.Provider>
   );
 }
 

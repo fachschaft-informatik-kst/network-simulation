@@ -28,6 +28,7 @@ import type { Change } from './NameField.js';
 import { RowsEditor, type RowsColumn } from './RowsEditor.js';
 import { SheetCheck, SheetField } from './SheetField.js';
 import { SheetTabs } from './SheetTabs.js';
+import { SheetPanel } from './SheetLock.js';
 
 export function DhcpServerPanel({ server, change }: { readonly server: DhcpServerSheet; readonly change: Change }) {
   const t = useTranslate();
@@ -44,7 +45,7 @@ export function DhcpServerPanel({ server, change }: { readonly server: DhcpServe
         selected={tab}
         onSelect={setTab}
       />
-      <div role="tabpanel" key={tab}>
+      <SheetPanel key={tab}>
         {tab === 'basic' ? (
           <>
             <SheetField name="lowerBound" label={t('dhcp.lowerBound')} value={server.lowerBoundIPAddress} rule="ipAddress" inputMode="decimal" onCommit={address('lowerBoundIPAddress')} />
@@ -105,7 +106,7 @@ export function DhcpServerPanel({ server, change }: { readonly server: DhcpServe
             onRemove={(index) => change.run(() => removeDhcpStaticAssignment(change.doc, change.id, index, change.origin))}
           />
         )}
-      </div>
+      </SheetPanel>
     </>
   );
 }

@@ -1,8 +1,11 @@
-// The editor's page. Embedded in the dashboard (F6) it gets its document and
-// language over the bridge; on its own — for development and the browser
-// tests — it opens one of FILIUS' examples, an empty project or a file
-// (`?example=<name>` opens that example at once, `?example=new` an empty
-// project, `?lang=en` and `?theme=dark` set the rest).
+// The editor's page. On a project of server F (`?project=<uuid>`, and
+// `&server=<address>` when F is not where the page comes from) it opens the
+// shared document and the room there (SharedProject); embedded in the
+// dashboard (F6) it gets its language and theme over the bridge. On its own
+// — for development and the browser tests — it opens one of FILIUS'
+// examples, an empty project or a file (`?example=<name>` opens that example
+// at once, `?example=new` an empty project, `?lang=en` and `?theme=dark` set
+// the rest), with its room in a worker of the page.
 
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -11,6 +14,7 @@ import { changeFiles, desktopView, deviceSheet, emptyProject, fileText, topology
 import { openProjectArchive } from '@mdg-filius/fls';
 import { startBridge } from './bridge/dashboardBridge.js';
 import { Editor } from './Editor.js';
+import { SharedProject } from './remote/SharedProject.js';
 import { LanguageProvider, translate, type Language } from './i18n/i18n.js';
 import './theme/tokens.css';
 
@@ -32,6 +36,7 @@ function App() {
   /** The open file's name, for what the editor exports. */
   const [fileName, setFileName] = useState<string | undefined>(undefined);
   const [example, setExample] = useState(params.get('example') ?? '');
+  const project = params.get('project');
 
   useEffect(() => {
     if (params.get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
@@ -81,6 +86,14 @@ function App() {
   }, [doc]);
 
   const t = (key: string) => translate(language, key);
+  if (project !== null)
+    return (
+      <LanguageProvider language={language}>
+        <main style={{ height: '100%' }}>
+          <SharedProject server={params.get('server') ?? window.location.origin} project={project} />
+        </main>
+      </LanguageProvider>
+    );
   return (
     <LanguageProvider language={language}>
       <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>

@@ -24,6 +24,7 @@ import { useTranslate } from '../i18n/i18n.js';
 import type { Change } from './NameField.js';
 import { SheetCheck, SheetField, SheetNote } from './SheetField.js';
 import { SheetTabs } from './SheetTabs.js';
+import { SheetPanel } from './SheetLock.js';
 
 /** Java's protocol names in the rule table (ruleAsVector): "*" for all. */
 const PROTOCOL_NAMES: Readonly<Record<FirewallProtocol, string>> = { all: '*', tcp: 'TCP', udp: 'UDP', icmp: 'ICMP' };
@@ -51,7 +52,7 @@ export function FirewallPanel({ firewall, change }: { readonly firewall: Firewal
         selected={tab}
         onSelect={setTab}
       />
-      <div role="tabpanel" key={tab}>
+      <SheetPanel key={tab}>
         {tab === 'general' ? (
           <>
             <SheetCheck name="firewallActive" label={t('firewall.active')} checked={firewall.isActive} onChange={flag('isActive')} />
@@ -174,7 +175,7 @@ export function FirewallPanel({ firewall, change }: { readonly firewall: Firewal
             )}
           </>
         )}
-      </div>
+      </SheetPanel>
     </>
   );
 }

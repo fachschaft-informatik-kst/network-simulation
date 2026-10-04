@@ -9,6 +9,7 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@hocuspocus/provider": "3.4.4",
     "@mdg-filius/core": "0.0.0",
     "@mdg-filius/doc": "0.0.0",
     "@mdg-filius/fls": "0.0.0",

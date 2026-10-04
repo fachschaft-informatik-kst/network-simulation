@@ -13,6 +13,12 @@
 // Every change goes through packages/doc's commands with this editor's own
 // origin, so that its undo takes back what this person did and nothing of
 // the others in the room.
+//
+// Who only reads (on F: a read grant, or a frozen project) sees everything
+// and changes nothing: no palette, no undo, nothing moves or has a menu, the
+// sheet's fields are disabled, the simulation is neither started nor
+// stopped by them; desktops and the data exchange window open to watch. The
+// room's simulation names who started it.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type * as Y from 'yjs';
@@ -50,7 +56,7 @@ import { Palette, type PaletteKind } from './design/Palette.js';
 import { RouterDialog } from './design/RouterDialog.js';
 import { DeviceSheet } from './sheet/DeviceSheet.js';
 import { DesktopWindow, type DesktopWindowName } from './desktop/DesktopWindow.js';
-import { useLanguage, useTranslate } from './i18n/i18n.js';
+import { translate, useLanguage, useTranslate } from './i18n/i18n.js';
 import { CaptureWindow } from './simulation/CaptureWindow.js';
 import { captureWords, reportTraffic } from './simulation/captureCells.js';
 import { ModeBar, type EditorMode } from './simulation/ModeBar.js';
@@ -143,9 +149,13 @@ export interface EditorProps {
   readonly createSimHost?: SimHostFactory;
   /** The project's name (its file's), for what is exported. */
   readonly projectName?: string;
+  /** This person only reads (on F). */
+  readonly readOnly?: boolean;
+  /** …because the project is frozen (its deadline passed). */
+  readonly frozen?: boolean;
 }
 
-export function Editor({ doc, createSimHost, projectName }: EditorProps) {
+export function Editor({ doc, createSimHost, projectName, readOnly = false, frozen = false }: EditorProps) {
   const t = useTranslate();
   const language = useLanguage();
   const view = useTopologyView(doc);
@@ -166,6 +176,11 @@ export function Editor({ doc, createSimHost, projectName }: EditorProps) {
   const [message, setMessage] = useState<string | null>(null);
   // The cable of the card whose tab is open in the sheet (Java's Kabel.setAktiv).
   const [highlightedLink, setHighlightedLink] = useState<string | null>(null);
+
+  // The room said no: told as a message, once each time.
+  useEffect(() => {
+    if (simulation.refusal !== null) setMessage(translate(language, `access.${simulation.refusal.code}Refused`));
+  }, [simulation.refusal, language]);
 
   // A message goes after a while.
   useEffect(() => {
@@ -352,7 +367,7 @@ export function Editor({ doc, createSimHost, projectName }: EditorProps) {
   // The keyboard: undo and redo, delete what is selected, Escape lets go.
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
-      if (typing(event.target) || simulating) return;
+      if (typing(event.target) || simulating || readOnly) return;
       const command = event.ctrlKey || event.metaKey;
       if (command && event.key.toLowerCase() === 'z') {
         event.preventDefault();
@@ -371,13 +386,13 @@ export function Editor({ doc, createSimHost, projectName }: EditorProps) {
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [manager, selection, menu, routerAt, remove, simulating]);
+  }, [manager, selection, menu, routerAt, remove, simulating, readOnly]);
 
   return (
     <div style={{ display: 'flex', height: '100%' }}>
       {simulating ? null : documenting ? (
-        <DocumentationSidebar onItem={onDocumentationItem} onExport={exportImage} onReport={makeReport} />
-      ) : (
+        <DocumentationSidebar onItem={onDocumentationItem} onExport={exportImage} onReport={makeReport} readOnly={readOnly} />
+      ) : readOnly ? null : (
         <Palette
           cableTool={cableTool}
           onCableTool={(on) => {
@@ -402,6 +417,7 @@ export function Editor({ doc, createSimHost, projectName }: EditorProps) {
             onCable={onCable}
             highlightedLink={highlightedLink}
             mode={editorMode}
+            locked={readOnly}
             onDocFrame={(id, frame) => setDocumentationFrame(doc, id, frame, origin)}
             renderDocText={(item, frame) => {
               const text = documentationText(doc, item.id);
@@ -426,6 +442,7 @@ export function Editor({ doc, createSimHost, projectName }: EditorProps) {
               else if (kind === 'gateway') openDesktop(id, 'nat');
             }}
             onMenu={(target, at) => {
+              if (readOnly && !simulating) return;
               if (editorMode === 'documentation') {
                 if (target.kind !== 'doc') return;
                 setSelection(target);
@@ -441,8 +458,18 @@ export function Editor({ doc, createSimHost, projectName }: EditorProps) {
             }}
           />
           <div role="toolbar" className="editor-toolbar">
-            <ModeBar mode={editorMode} speed={simulation.speed} onMode={changeMode} onSpeed={simulation.setSpeed} />
-            {simulating ? <DropControl simulation={simulation} /> : (
+            <ModeBar mode={editorMode} speed={simulation.speed} onMode={changeMode} onSpeed={simulation.setSpeed} canRun={!readOnly} />
+            {simulating && simulation.startedBy !== undefined ? (
+              <span className="editor-note" data-note="startedBy">
+                {t('access.startedBy', { name: simulation.startedBy })}
+              </span>
+            ) : null}
+            {readOnly ? (
+              <span className="editor-note" data-note="readOnly">
+                {t(frozen ? 'access.frozen' : 'access.readOnly')}
+              </span>
+            ) : null}
+            {simulating ? (readOnly ? null : <DropControl simulation={simulation} />) : readOnly ? null : (
               <>
                 <button type="button" style={toolButton} disabled={!canUndo} onClick={() => manager?.undo()} aria-label={t('design.undo')} title={t('design.undo')}>
                   ↶
@@ -578,6 +605,7 @@ export function Editor({ doc, createSimHost, projectName }: EditorProps) {
             onMessage={setMessage}
             onHighlight={setHighlightedLink}
             onClose={() => setSelection(null)}
+            readOnly={readOnly}
           />
         )}
       </div>

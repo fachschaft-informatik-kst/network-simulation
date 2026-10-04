@@ -27,6 +27,18 @@
   pointer-events: auto;
 }
 
+/* A word beside the mode buttons: who started the simulation, that this person only reads. */
+.editor-note {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+
 .editor-area {
   position: relative;
   flex: 1;
@@ -336,3 +348,18 @@
   color: var(--text-secondary);
 }
 
+
+/* A locked sheet's body and tab panels (SheetLock): a fieldset without its own frame. */
+.sheet-lock {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Instead of the editor on a project of F: that it is coming, or why not. */
+.remote-message {
+  margin: 0;
+  padding: 24px;
+  color: var(--text-primary);
+}

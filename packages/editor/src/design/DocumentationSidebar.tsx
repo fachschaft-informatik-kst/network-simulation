@@ -22,6 +22,8 @@ export interface DocumentationSidebarProps {
   readonly onExport: () => Promise<void>;
   /** „Report“: the report saved as a PDF; rejected, it failed. */
   readonly onReport: () => Promise<void>;
+  /** Who only reads makes no texts or rectangles; the picture and the report stay. */
+  readonly readOnly?: boolean;
 }
 
 const ITEMS: readonly { readonly kind: DocumentationItemKind; readonly icon: string; readonly label: string }[] = [
@@ -48,7 +50,7 @@ const item: CSSProperties = {
   touchAction: 'none',
 };
 
-export function DocumentationSidebar({ onItem, onExport, onReport }: DocumentationSidebarProps) {
+export function DocumentationSidebar({ onItem, onExport, onReport, readOnly = false }: DocumentationSidebarProps) {
   const t = useTranslate();
   const [ghost, setGhost] = useState<{ kind: DocumentationItemKind; x: number; y: number } | null>(null);
   const press = useRef<{ kind: DocumentationItemKind; x: number; y: number; dragging: boolean } | null>(null);
@@ -106,7 +108,7 @@ export function DocumentationSidebar({ onItem, onExport, onReport }: Documentati
         flexShrink: 0,
       }}
     >
-      {ITEMS.map((each) => (
+      {(readOnly ? [] : ITEMS).map((each) => (
         <button
           key={each.kind}
           type="button"

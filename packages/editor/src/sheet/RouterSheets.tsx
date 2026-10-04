@@ -27,6 +27,7 @@ import { NameField, type Change } from './NameField.js';
 import { RowsEditor } from './RowsEditor.js';
 import { SheetTabs, type Tab } from './SheetTabs.js';
 import { SheetCheck, SheetField } from './SheetField.js';
+import { SheetPanel } from './SheetLock.js';
 
 /** Reports the cable of the card whose tab is open, and none once the sheet goes. */
 function useHighlight(link: string | null, onHighlight: (link: string | null) => void): void {
@@ -94,7 +95,7 @@ export function RouterFields({
     <>
       <SheetTabs tabs={tabs} selected={shown} onSelect={setTab} />
       {/* A panel per tab: a text typed on one card is not offered to the next. */}
-      <div role="tabpanel" key={shown}>
+      <SheetPanel key={shown}>
         {shown === 'general' ? (
           <>
             <NameField name={sheet.name} change={change} />
@@ -115,7 +116,7 @@ export function RouterFields({
         ) : (
           <RouteTable sheet={sheet} change={change} />
         )}
-      </div>
+      </SheetPanel>
     </>
   );
 }
@@ -144,7 +145,7 @@ export function HomeRouterFields({
   return (
     <>
       <SheetTabs tabs={tabs} selected={tab} onSelect={setTab} />
-      <div role="tabpanel" key={tab}>
+      <SheetPanel key={tab}>
         {tab === 'general' ? (
           <>
             <NameField name={sheet.name} change={change} />
@@ -175,7 +176,7 @@ export function HomeRouterFields({
             <SheetCheck name="dhcpClient" label={t('sheet.dhcpClient')} checked={sheet.dhcpClient} onChange={(on) => change.run(() => setDhcpClient(change.doc, change.id, on, change.origin))} />
           </>
         )}
-      </div>
+      </SheetPanel>
     </>
   );
 }
