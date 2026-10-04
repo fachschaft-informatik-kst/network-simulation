@@ -1,0 +1,12 @@
+# What the image's build (deploy/Dockerfile) does not need: installed and
+# built things are made anew inside, the oracles and test output stay here,
+# and the environment files hold secrets.
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+.git
+tools
+test-results
+playwright-report
+coverage
+deploy/*.env

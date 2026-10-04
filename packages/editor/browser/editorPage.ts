@@ -10,6 +10,11 @@ import type { DesktopView, DeviceSheet, TopologyView } from '@mdg-filius/doc';
 
 const config = join(dirname(fileURLToPath(import.meta.url)), '../vite.config.ts');
 
+/** The editor built into `outDir`, as the image's build builds it. */
+export async function buildEditor(outDir: string): Promise<void> {
+  await build({ configFile: config, logLevel: 'silent', build: { outDir, emptyOutDir: true } });
+}
+
 export async function serveEditor(): Promise<{ readonly base: string; readonly close: () => Promise<void> }> {
   await build({ configFile: config, logLevel: 'silent' });
   const server: PreviewServer = await preview({ configFile: config, preview: { port: 0 }, logLevel: 'silent' });

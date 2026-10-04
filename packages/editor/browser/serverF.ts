@@ -4,6 +4,8 @@
 // editor's page comes from, so that F's cookie goes with the page's
 // requests. A project is made in F's store straight from a FILIUS file; a
 // person signs in as the dashboard would let them, with a ticket at /__auth.
+// Given a built editor, F hands it out itself, as in the image: then the
+// editor's page comes from F's own origin.
 
 import { spawn, type ChildProcess } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
@@ -34,8 +36,8 @@ export interface ServerF {
   close(): Promise<void>;
 }
 
-/** Server F on the editor page's host (`editorBase`), for pages from there. */
-export async function startServerF(editorBase: string): Promise<ServerF> {
+/** Server F on the editor page's host (`editorBase`), for pages from there, or from itself with `editorFolder`. */
+export async function startServerF(editorBase: string, editorFolder?: string): Promise<ServerF> {
   const editor = new URL(editorBase);
   const database: TestDatabase = await testDatabase();
   const out = mkdtempSync(join(tmpdir(), 'filius-server-f-'));
@@ -53,13 +55,15 @@ export async function startServerF(editorBase: string): Promise<ServerF> {
     logLevel: 'error',
   });
   const port = 20_000 + Math.floor(Math.random() * 20_000);
+  const base = `${editor.protocol}//${editor.hostname}:${port}`;
   const child: ChildProcess = spawn(process.execPath, [join(out, 'main.mjs')], {
     env: {
       ...process.env,
       DATABASE_URL: database.url,
       FILIUS_TICKET_SECRET: TICKET_SECRET,
       FILIUS_SERVICE_KEY: SERVICE_KEY,
-      FILIUS_ORIGINS: editor.origin,
+      FILIUS_ORIGINS: editorFolder === undefined ? editor.origin : base,
+      ...(editorFolder === undefined ? {} : { FILIUS_EDITOR_DIR: editorFolder }),
       FILIUS_PORT: String(port),
       FILIUS_INSECURE_COOKIE: '1',
     },
@@ -71,7 +75,6 @@ export async function startServerF(editorBase: string): Promise<ServerF> {
     });
     child.once('exit', (code) => reject(new Error(`server F ended (${code})`)));
   });
-  const base = `${editor.protocol}//${editor.hostname}:${port}`;
   const sql = new pg.Pool({ connectionString: database.url });
   return {
     base,

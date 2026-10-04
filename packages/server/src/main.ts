@@ -5,9 +5,15 @@
 // them F does not start: an empty secret would let anyone sign. The cookie
 // goes over HTTPS only, unless FILIUS_INSECURE_COOKIE=1 (a developer's
 // machine without HTTPS). The rooms' thread is the bundle beside this one
-// (dist/simWorker.mjs).
+// (dist/simWorker.mjs), the editor's page and bundle the folder editor/
+// beside it (FILIUS_EDITOR_DIR elsewhere); without that folder F answers
+// only its own routes and says so in the log.
 
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { PostgresBlobs } from './blobs.js';
+import { editorFiles } from './editorFiles.js';
 import { jsonLog } from './log.js';
 import { startServer } from './server.js';
 import { PostgresSessions } from './sessions.js';
@@ -28,6 +34,9 @@ const blobs = new PostgresBlobs(store.pool);
 await store.migrate();
 await sessions.migrate();
 await blobs.migrate();
+const editorFolder = process.env.FILIUS_EDITOR_DIR ?? fileURLToPath(new URL('./editor/', import.meta.url));
+const editor = existsSync(join(editorFolder, 'index.html')) ? editorFiles(editorFolder) : undefined;
+if (editor === undefined) log.warn('editor.missing', { folder: editorFolder });
 const server = await startServer({
   port: Number(process.env.FILIUS_PORT ?? 8080),
   store,
@@ -39,6 +48,7 @@ const server = await startServer({
   origins: config.FILIUS_ORIGINS!.split(',').map((origin) => origin.trim()),
   secureCookie,
   workerUrl: new URL('./simWorker.mjs', import.meta.url),
+  ...(editor === undefined ? {} : { editor }),
 });
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {
   process.once(signal, () => {
