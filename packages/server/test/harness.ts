@@ -16,7 +16,7 @@ import { expect } from 'vitest';
 import WebSocket from 'ws';
 import * as Y from 'yjs';
 import { emptyProject, writeProject } from '@mdg-filius/doc';
-import { startServer, type DocStore, type FiliusServer, type Log, type ServerOptions, type SessionStore } from '../src/index.js';
+import { PostgresBlobs, startServer, type DocStore, type PostgresStore, type FiliusServer, type Log, type ServerOptions, type SessionStore } from '../src/index.js';
 import { signTicket } from './tickets.js';
 
 export const TICKET_SECRET = 'test-ticket-secret';
@@ -37,6 +37,13 @@ export function memoryLog(): MemoryLog {
 }
 
 export type TestServer = FiliusServer & { readonly log: MemoryLog; readonly base: string };
+
+/** F's blob store in the test database (the table made, once a file). */
+async function testBlobs(store: DocStore): Promise<PostgresBlobs> {
+  const blobs = new PostgresBlobs((store as PostgresStore).pool);
+  await blobs.migrate();
+  return blobs;
+}
 
 let roomThread: Promise<URL> | undefined;
 
@@ -63,6 +70,7 @@ export async function startTestServer(store: DocStore, sessions: SessionStore, o
     origins: [EDITOR_ORIGIN],
     secureCookie: false,
     workerUrl: await bundledRoomThread(),
+    blobs: await testBlobs(store),
     simThreads: 1,
     ...options,
   });

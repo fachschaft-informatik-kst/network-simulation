@@ -1,4 +1,5 @@
 // Public surface of the shared document.
+export * from './blobs.js';
 export * from './commands.js';
 export * from './documentation.js';
 export * from './fields.js';

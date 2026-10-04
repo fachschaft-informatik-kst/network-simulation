@@ -35,6 +35,7 @@ import {
 } from '@mdg-filius/core';
 import type { FlsOwnApplication, ImportedProject } from '@mdg-filius/fls';
 import { fromY, toY, type PlainValue } from './values.js';
+import { BLOB_THRESHOLD_BYTES, blobSha, blobSideOf, type BlobSide } from './blobs.js';
 
 export const SCHEMA_VERSION = 1;
 
@@ -98,23 +99,29 @@ function ownApplications(text: string): FlsOwnApplication[] {
   ) as FlsOwnApplication[];
 }
 
-export function fileEntry(order: number, content: VirtualFileContent): Y.Map<unknown> {
+/** A file's entry; a large binary as a blob when the document has a blob side (blobs.ts). */
+export function fileEntry(order: number, content: VirtualFileContent, blobs?: BlobSide): Y.Map<unknown> {
   const entry = new Y.Map<unknown>();
   entry.set('order', order);
   entry.set('kind', content.kind);
   if (content.kind === 'text') entry.set('text', new Y.Text(content.text));
-  if (content.kind === 'binary' || content.kind === 'image') entry.set('data', content.data);
+  if ((content.kind === 'binary' || content.kind === 'image') && blobs !== undefined && content.data.length >= BLOB_THRESHOLD_BYTES) {
+    const sha = blobSha(content.data);
+    blobs.keep(sha, content.data);
+    entry.set('blob', sha);
+    entry.set('size', content.data.length);
+  } else if (content.kind === 'binary' || content.kind === 'image') entry.set('data', content.data);
   if ((content.kind === 'binary' || content.kind === 'image') && content.mediaType !== undefined) entry.set('mediaType', content.mediaType);
   return entry;
 }
 
 /** A device's files, each folder's entries in the order they were made (parents before their entries). */
-function filesMap(files: VirtualFileSystem): Y.Map<Y.Map<unknown>> {
+function filesMap(files: VirtualFileSystem, blobs: BlobSide | undefined): Y.Map<Y.Map<unknown>> {
   const map = new Y.Map<Y.Map<unknown>>();
   let order = 0;
   const walk = (folder: string): void => {
     for (const entry of files.entriesInCreationOrder(folder)) {
-      map.set(entry.path, fileEntry(order++, entry.content));
+      map.set(entry.path, fileEntry(order++, entry.content, blobs));
       if (entry.content.kind === 'directory') walk(entry.path);
     }
   };
@@ -123,7 +130,7 @@ function filesMap(files: VirtualFileSystem): Y.Map<Y.Map<unknown>> {
 }
 
 /** A device's entry in the document, with what the project holds for it. */
-export function nodeEntry(node: TopologyNode, order: number, project: ImportedProject): Y.Map<unknown> {
+export function nodeEntry(node: TopologyNode, order: number, project: ImportedProject, blobs?: BlobSide): Y.Map<unknown> {
   const map = new Y.Map<unknown>();
   map.set('order', order);
   map.set('kind', node.kind);
@@ -159,7 +166,7 @@ export function nodeEntry(node: TopologyNode, order: number, project: ImportedPr
   }
   map.set('programs', programs);
   const files = project.virtualFileSystems.get(node.id);
-  if (files !== undefined) map.set('files', filesMap(files));
+  if (files !== undefined) map.set('files', filesMap(files, blobs));
   const own = project.ownApplicationsByNodeId.get(node.id);
   if (own !== undefined) map.set('own', ownText(own));
   return map;
@@ -202,7 +209,7 @@ export function writeProject(doc: Y.Doc, project: ImportedProject, origin: unkno
     meta.set('schema', SCHEMA_VERSION);
     meta.set('versionLine', project.versionLine);
     const nodes = doc.getMap<Y.Map<unknown>>(ROOTS.nodes);
-    project.graph.nodes.forEach((node, index) => nodes.set(node.id, nodeEntry(node, index, project)));
+    project.graph.nodes.forEach((node, index) => nodes.set(node.id, nodeEntry(node, index, project, blobSideOf(doc))));
     const links = doc.getMap<Y.Map<unknown>>(ROOTS.links);
     project.graph.links.forEach((link, index) => links.set(link.id, linkMap(link, index)));
     const docs = doc.getMap<Y.Map<unknown>>(ROOTS.docs);
@@ -225,6 +232,15 @@ export function inOrder(map: Y.Map<Y.Map<unknown>>): [string, Y.Map<unknown>][] 
  * system refuses (its folder missing before the janitor ran, or a name two
  * people gave at once in different case) is left out, not the project.
  */
+const NO_BYTES = new Uint8Array(0);
+
+/** A binary entry's bytes: its own, or its blob's (none while they have not come). */
+export function bytesOf(entry: Y.Map<unknown>): Uint8Array {
+  const blob = entry.get('blob');
+  if (typeof blob === 'string') return blobSideOf(entry.doc)?.bytes(blob) ?? NO_BYTES;
+  return entry.get('data') as Uint8Array;
+}
+
 export function fileSystemOf(files: Y.Map<Y.Map<unknown>>): VirtualFileSystem {
   const fileSystem = new VirtualFileSystem();
   for (const [path, entry] of inOrder(files)) {
@@ -233,8 +249,8 @@ export function fileSystemOf(files: Y.Map<Y.Map<unknown>>): VirtualFileSystem {
     try {
       if (kind === 'directory') fileSystem.createDirectory(path);
       else if (kind === 'text') fileSystem.writeTextFile(path, (entry.get('text') as Y.Text).toString());
-      else if (kind === 'image') fileSystem.writeImageFile(path, entry.get('data') as Uint8Array, mediaType!);
-      else fileSystem.writeBinaryFile(path, entry.get('data') as Uint8Array, mediaType);
+      else if (kind === 'image') fileSystem.writeImageFile(path, bytesOf(entry), mediaType!);
+      else fileSystem.writeBinaryFile(path, bytesOf(entry), mediaType);
     } catch {
       // Left out (see above).
     }

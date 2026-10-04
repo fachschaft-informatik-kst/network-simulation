@@ -1,6 +1,8 @@
 // Server F (plan §8): the shared documents, the simulation rooms, the
 // sign-in and the dashboard's service.
 export * from './auth.js';
+export * from './blobRoutes.js';
+export * from './blobs.js';
 export * from './log.js';
 export * from './persistence.js';
 export * from './server.js';

@@ -7,6 +7,7 @@
 // machine without HTTPS). The rooms' thread is the bundle beside this one
 // (dist/simWorker.mjs).
 
+import { PostgresBlobs } from './blobs.js';
 import { jsonLog } from './log.js';
 import { startServer } from './server.js';
 import { PostgresSessions } from './sessions.js';
@@ -23,12 +24,15 @@ const secureCookie = process.env.FILIUS_INSECURE_COOKIE !== '1';
 if (!secureCookie) log.warn('auth.insecureCookie', { note: 'the session cookie goes over plain HTTP' });
 const store = PostgresStore.connect(config.DATABASE_URL!);
 const sessions = new PostgresSessions(store.pool);
+const blobs = new PostgresBlobs(store.pool);
 await store.migrate();
 await sessions.migrate();
+await blobs.migrate();
 const server = await startServer({
   port: Number(process.env.FILIUS_PORT ?? 8080),
   store,
   sessions,
+  blobs,
   log,
   ticketSecret: config.FILIUS_TICKET_SECRET!,
   serviceKey: config.FILIUS_SERVICE_KEY!,

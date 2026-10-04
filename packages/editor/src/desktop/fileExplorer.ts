@@ -41,7 +41,7 @@ import {
   type FolderEntry,
   type Id,
 } from '@mdg-filius/core';
-import { changeFiles, nodeFiles } from '@mdg-filius/doc';
+import { changeFiles, nodeFiles, onBlobsArrive } from '@mdg-filius/doc';
 import { WindowState, windowOf } from './windowState.js';
 
 /** A row of the explorer's tree: every folder and file, each folder's entries after it in the order they were made. */
@@ -214,6 +214,8 @@ export class ImageViewerWindow extends WindowState {
   ) {
     super();
     doc.on('update', () => this.pathValue !== null && this.changed());
+    // A picture that is a blob shows once its bytes have come.
+    onBlobsArrive(doc, () => this.pathValue !== null && this.changed());
   }
 
   private files(): VirtualFileSystem {

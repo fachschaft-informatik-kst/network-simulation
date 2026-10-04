@@ -367,6 +367,7 @@
   "remote.refused": "Der Filius-Dienst hat die Verbindung abgelehnt ({reason}).",
   "remote.revoked": "Ihr Zugang zu diesem Projekt wurde beendet.",
   "remote.unknownProject": "Dieses Projekt gibt es nicht mehr.",
+  "remote.uploadFailed": "Eine Datei konnte nicht zum Filius-Dienst gebracht werden; andere sehen sie nicht. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
   "report.apps": "Anwendungen",
   "report.baseConfig": "Basiskonfiguration",
   "report.components": "Komponenten",

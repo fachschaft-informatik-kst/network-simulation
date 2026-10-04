@@ -4,9 +4,14 @@
 // refuses or lets go — of the document or the room — a word why, instead of
 // the editor. Who only reads gets the editor locked (Editor's readOnly).
 // The others in the project are shown in the editor and told to whoever
-// embeds it (`onPeople`: the dashboard's header, over the bridge).
+// embeds it (`onPeople`: the dashboard's header, over the bridge). The
+// document's large binary files come from F and go to it (remoteBlobs):
+// fetched as the document names them; one that could not be taken to F is
+// said.
 
 import { useEffect, useMemo, useState } from 'react';
+import { attachBlobs } from '@mdg-filius/doc';
+import { remoteBlobs, type RemoteBlobs } from './remoteBlobs.js';
 import { peopleOf, type PresenceUser } from './presence.js';
 import { usePresence } from './usePresence.js';
 import { Editor } from '../Editor.js';
@@ -18,7 +23,25 @@ import { connectSharedDoc, type SharedDocState } from './sharedDoc.js';
 type Ready = Extract<SharedDocState, { kind: 'ready' }>;
 
 /** The editor on the ready document, with the others in the project. */
-function ReadyEditor({ state, createSimHost, onPeople }: { readonly state: Ready; readonly createSimHost: SimHostFactory; readonly onPeople: ((people: readonly PresenceUser[]) => void) | undefined }) {
+function ReadyEditor({
+  state,
+  createSimHost,
+  onPeople,
+  blobs,
+}: {
+  readonly state: Ready;
+  readonly createSimHost: SimHostFactory;
+  readonly onPeople: ((people: readonly PresenceUser[]) => void) | undefined;
+  readonly blobs: RemoteBlobs;
+}) {
+  // The blob side before anything reads or writes a file of the document.
+  useMemo(() => attachBlobs(state.doc, blobs), [state.doc, blobs]);
+  useEffect(() => {
+    const fetchMissing = () => void blobs.fetchMissing(state.doc);
+    fetchMissing();
+    state.doc.on('update', fetchMissing);
+    return () => state.doc.off('update', fetchMissing);
+  }, [state.doc, blobs]);
   const presence = usePresence(state.awareness, state.you);
   const key = JSON.stringify(peopleOf(presence.peers, state.you.id));
   useEffect(() => onPeople?.(JSON.parse(key) as PresenceUser[]), [key, onPeople]);
@@ -39,6 +62,8 @@ export function SharedProject({ server, project, onPeople }: SharedProjectProps)
   const [state, setState] = useState<SharedDocState>({ kind: 'connecting' });
   /** F ended the room for this page: the editor goes as when the document is let go. */
   const [roomEnd, setRoomEnd] = useState<string | null>(null);
+  const [uploadFailed, setUploadFailed] = useState(false);
+  const blobs = useMemo(() => remoteBlobs({ server, project, onFailure: () => setUploadFailed(true) }), [server, project]);
   useEffect(() => connectSharedDoc({ server, project, onState: setState }), [server, project]);
   const createSimHost = useMemo<SimHostFactory>(
     () => () => {
@@ -63,5 +88,14 @@ export function SharedProject({ server, project, onPeople }: SharedProjectProps)
         {t('remote.connecting')}
       </p>
     );
-  return <ReadyEditor key={state.doc.guid} state={state} createSimHost={createSimHost} onPeople={onPeople} />;
+  return (
+    <>
+      {uploadFailed ? (
+        <p role="alert" className="remote-notice">
+          {t('remote.uploadFailed')}
+        </p>
+      ) : null}
+      <ReadyEditor key={state.doc.guid} state={state} createSimHost={createSimHost} onPeople={onPeople} blobs={blobs} />
+    </>
+  );
 }

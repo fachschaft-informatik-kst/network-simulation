@@ -396,3 +396,19 @@
   height: 10px;
   border-radius: 5px;
 }
+
+/* Over the editor on a project of F: something went wrong that the person should know. */
+.remote-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 100;
+  transform: translateX(-50%);
+  max-width: min(90vw, 560px);
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  background: var(--danger-soft);
+  color: var(--danger-on-soft);
+}

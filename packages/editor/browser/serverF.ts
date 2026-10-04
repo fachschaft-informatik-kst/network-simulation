@@ -29,6 +29,8 @@ export interface ServerF {
   /** Signs a person in, in this browser context. */
   signIn(context: BrowserContext, project: string, person: { readonly name: string; readonly level?: 'read' | 'write'; readonly user?: string }): Promise<void>;
   service(method: string, path: string, body?: unknown): Promise<Response>;
+  /** The size of a blob in F's store, none without it. */
+  blobSize(sha: string): Promise<number | undefined>;
   close(): Promise<void>;
 }
 
@@ -87,6 +89,10 @@ export async function startServerF(editorBase: string): Promise<ServerF> {
       const response = await page.goto(`${base}/__auth?ticket=${encodeURIComponent(ticket)}&next=/healthz`);
       if (response?.status() !== 200) throw new Error(`not signed in: ${response?.status()}`);
       await page.close();
+    },
+    async blobSize(sha) {
+      const result = await sql.query<{ size: number }>('SELECT size FROM filius_blob WHERE sha = $1', [sha]);
+      return result.rows[0]?.size;
     },
     service: (method, path, body) => fetch(`${base}${path}`, { method, headers: { 'x-filius-service-key': SERVICE_KEY }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }),
     async close() {

@@ -191,6 +191,15 @@ export class SimulationRoom {
     }
   }
 
+  /**
+   * The bytes of blobs came (on F, after the simulation read the files
+   * without them): every node's files read anew into the running engine.
+   */
+  blobsArrived(): void {
+    if (this.mode !== 'simulation') return;
+    this.guarded(() => this.syncFiles(new Set(this.engine.state.topologySnapshot.fileSystemsByNodeId.keys())));
+  }
+
   /** Whether a node's files changed since they were last written back; marked written if so. */
   private takeChangedFiles(id: Id, files: { readonly revision: number } | undefined): boolean {
     const written = this.writtenFiles.get(id);
