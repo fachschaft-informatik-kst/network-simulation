@@ -2,8 +2,9 @@
 // and „Gliederungsfläche“ with Java's icons. An item is dragged onto the
 // surface, where it lands with its middle under the pointer, as Java's does;
 // tapped, it lands in the middle of the view (Java's tap makes nothing).
-// „Exportieren“ saves the surface as an image (F4.8c); if that fails, Java's
-// „Fehler beim Speichern aufgetreten!“ shows below it.
+// „Exportieren“ saves the surface as an image (F4.8c), „Report“ the report as
+// a PDF (F4.8d); if that fails, Java's „Fehler beim Speichern aufgetreten!“
+// shows below them.
 
 import { useRef, useState, type CSSProperties } from 'react';
 import type { DocumentationItemKind } from '@mdg-filius/core';
@@ -12,12 +13,15 @@ import { useTranslate } from '../i18n/i18n.js';
 import addRectangle from '../assets/documentation/add_small.png';
 import addText from '../assets/documentation/add_text_small.png';
 import exportIcon from '../assets/documentation/download_small.png';
+import reportIcon from '../assets/documentation/pdf_small.png';
 
 export interface DocumentationSidebarProps {
   /** An item dropped at a point of the screen, or tapped (no point). */
   readonly onItem: (kind: DocumentationItemKind, at: { readonly clientX: number; readonly clientY: number } | null) => void;
   /** „Exportieren“: the surface saved as an image; rejected, it failed. */
   readonly onExport: () => Promise<void>;
+  /** „Report“: the report saved as a PDF; rejected, it failed. */
+  readonly onReport: () => Promise<void>;
 }
 
 const ITEMS: readonly { readonly kind: DocumentationItemKind; readonly icon: string; readonly label: string }[] = [
@@ -44,7 +48,7 @@ const item: CSSProperties = {
   touchAction: 'none',
 };
 
-export function DocumentationSidebar({ onItem, onExport }: DocumentationSidebarProps) {
+export function DocumentationSidebar({ onItem, onExport, onReport }: DocumentationSidebarProps) {
   const t = useTranslate();
   const [ghost, setGhost] = useState<{ kind: DocumentationItemKind; x: number; y: number } | null>(null);
   const press = useRef<{ kind: DocumentationItemKind; x: number; y: number; dragging: boolean } | null>(null);
@@ -52,10 +56,10 @@ export function DocumentationSidebar({ onItem, onExport }: DocumentationSidebarP
   const afterDrag = useRef(false);
   const [exporting, setExporting] = useState(false);
   const [failed, setFailed] = useState(false);
-  const exportImage = () => {
+  const save = (make: () => Promise<void>) => () => {
     setExporting(true);
     setFailed(false);
-    onExport().then(
+    make().then(
       () => setExporting(false),
       () => {
         setExporting(false);
@@ -124,9 +128,13 @@ export function DocumentationSidebar({ onItem, onExport }: DocumentationSidebarP
           {t(each.label)}
         </button>
       ))}
-      <button type="button" style={{ ...item, cursor: exporting ? 'progress' : 'pointer' }} title={t('docu.exportHint')} disabled={exporting} onClick={exportImage}>
+      <button type="button" style={{ ...item, cursor: exporting ? 'progress' : 'pointer' }} title={t('docu.exportHint')} disabled={exporting} onClick={save(onExport)}>
         <img src={exportIcon} alt="" width={40} height={40} draggable={false} />
         {t('docu.export')}
+      </button>
+      <button type="button" style={{ ...item, cursor: exporting ? 'progress' : 'pointer' }} title={t('docu.reportHint')} disabled={exporting} onClick={save(onReport)}>
+        <img src={reportIcon} alt="" width={40} height={40} draggable={false} />
+        {t('docu.report')}
       </button>
       {failed ? (
         <p role="alert" style={{ margin: 0, fontSize: 12, color: 'var(--danger)' }}>

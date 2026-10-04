@@ -69,3 +69,23 @@ export function exportText(frames: readonly TraceFrame[], clock: number, words: 
     frames.map((frame) => frameCells(frame, clock, words)),
   );
 }
+
+/** The card's rows as the report writes them (Lauscher.getDaten with addresses): every layer's row of every frame, seven cells each. */
+export function reportRows(frames: readonly TraceFrame[], clock: number, words: CaptureWords): string[][] {
+  return frames.flatMap((frame) =>
+    frame.rows.map((row) => [String(row.number), timeOfDay(clock, row.timeMilliseconds, true), row.source ?? '', row.destination ?? '', row.protocol, words.layers[row.layer], commentOf(row, words)]),
+  );
+}
+
+/** The report's data exchange: each card that saw frames, under its device's label and its address, with its rows. */
+export function reportTraffic(
+  cards: readonly { readonly portId: string; readonly label: string; readonly ipAddress: string }[],
+  frames: ReadonlyMap<string, readonly TraceFrame[]>,
+  clock: number,
+  words: CaptureWords,
+): { title: string; header: readonly string[]; rows: string[][] }[] {
+  return cards.flatMap((card) => {
+    const seen = frames.get(card.portId) ?? [];
+    return seen.length === 0 ? [] : [{ title: `${card.label} - ${card.ipAddress}`, header: words.header, rows: reportRows(seen, clock, words) }];
+  });
+}

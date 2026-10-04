@@ -28,6 +28,8 @@ import {
   removeDocumentation,
   removeLink,
   removeLinksOf,
+  reportCards,
+  reportDevices,
   setDocumentationColor,
   setDocumentationFont,
   setDocumentationFrame,
@@ -50,6 +52,7 @@ import { DeviceSheet } from './sheet/DeviceSheet.js';
 import { DesktopWindow, type DesktopWindowName } from './desktop/DesktopWindow.js';
 import { useLanguage, useTranslate } from './i18n/i18n.js';
 import { CaptureWindow } from './simulation/CaptureWindow.js';
+import { captureWords, reportTraffic } from './simulation/captureCells.js';
 import { ModeBar, type EditorMode } from './simulation/ModeBar.js';
 import { DropControl } from './simulation/DropControl.js';
 import { ViewerWindow, type ViewerKind } from './simulation/ViewerWindow.js';
@@ -297,6 +300,16 @@ export function Editor({ doc, createSimHost, projectName }: EditorProps) {
     saveFile(await networkImage(view, names.footer), names.file);
   };
 
+  /** „Report“: Java's report with the image, the devices and each card's frames so far, as a PDF under the project's name (pdf-lib loaded only now). */
+  const makeReport = async () => {
+    const names = exportNames(projectName);
+    const cards = reportCards(doc);
+    const [image, frames, { reportPdf }] = await Promise.all([networkImage(view, names.footer), simulation.captures(cards.map((card) => card.portId)), import('./report/reportPdf.js')]);
+    const traffic = reportTraffic(cards, frames, simulation.clock, captureWords(t, language));
+    const bytes = await reportPdf({ ...(projectName === undefined ? {} : { projectName }), png: new Uint8Array(await image.arrayBuffer()), image: { width: 0, height: 0 }, devices: reportDevices(doc), traffic, t });
+    saveFile(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }), names.report);
+  };
+
   const changeMode = (mode: EditorMode) => {
     setDocumenting(mode === 'documentation');
     if (mode === 'simulation') simulation.start(language);
@@ -363,7 +376,7 @@ export function Editor({ doc, createSimHost, projectName }: EditorProps) {
   return (
     <div style={{ display: 'flex', height: '100%' }}>
       {simulating ? null : documenting ? (
-        <DocumentationSidebar onItem={onDocumentationItem} onExport={exportImage} />
+        <DocumentationSidebar onItem={onDocumentationItem} onExport={exportImage} onReport={makeReport} />
       ) : (
         <Palette
           cableTool={cableTool}

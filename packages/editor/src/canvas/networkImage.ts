@@ -201,10 +201,11 @@ export function paintNetworkImage(context: Painter, view: TopologyView, icons: R
   return layout;
 }
 
-/** The footer's words and the image's file name: the project's name and that name as a PNG, as Java names it after its file; without a name „Filius“. */
-export function exportNames(projectName: string | undefined): { readonly footer: string; readonly file: string } {
+/** The footer's words and the files' names: the project's name, the image and the report named after it, as Java names them after its file; without a name „Filius“. */
+export function exportNames(projectName: string | undefined): { readonly footer: string; readonly file: string; readonly report: string } {
   const name = projectName?.trim() ?? '';
-  if (name === '') return { footer: 'Filius', file: 'Filius.png' };
+  if (name === '') return { footer: 'Filius', file: 'Filius.png', report: 'Filius.pdf' };
   const dot = name.lastIndexOf('.');
-  return { footer: name, file: `${dot > 0 ? name.slice(0, dot) : name}.png` };
+  const stem = dot > 0 ? name.slice(0, dot) : name;
+  return { footer: name, file: `${stem}.png`, report: `${stem}.pdf` };
 }

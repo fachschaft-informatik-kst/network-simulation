@@ -54,7 +54,7 @@ test('makes, moves, resizes, colours and types documentation as Java does, and p
   await expect(canvas).toHaveAttribute('data-mode', 'documentation');
   await expect(page.getByRole('navigation', { name: 'Komponenten' })).toHaveCount(0);
   const sidebar = page.getByRole('navigation', { name: 'Dokumentation' });
-  await expect(sidebar.getByRole('button')).toHaveText(['Text', 'Gliederungsfläche', 'Exportieren']);
+  await expect(sidebar.getByRole('button')).toHaveText(['Text', 'Gliederungsfläche', 'Exportieren', 'Report']);
 
   // A rectangle dragged onto the surface: 100 × 50, its middle where it was dropped, grey, with the focus.
   const surface = (await canvas.boundingBox())!;
@@ -241,6 +241,7 @@ test('keeps the documentation mode within reach on a phone', async ({ page }) =>
   await page.getByRole('button', { name: 'Wechselt in den Dokumentationsmodus' }).click();
   await expect(page.getByRole('button', { name: 'Gliederungsfläche' })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('button', { name: 'Exportieren' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Report' })).toBeInViewport({ ratio: 1 });
   const rights = await page.locator('.editor-toolbar > *').evaluateAll((parts) => parts.map((part) => part.getBoundingClientRect().right));
   expect(Math.max(...rights)).toBeLessThanOrEqual(360);
 });

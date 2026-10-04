@@ -57,6 +57,8 @@ export interface Simulation {
   clearCapture(): void;
   /** Watches these topics until the returned function is called; a topic two parts watch is sent for once. */
   watch(topics: readonly Topic[]): () => void;
+  /** Every frame of these cards so far, as the room has them now (for the report); rejected if the room does not answer within 10 s. */
+  captures(portIds: readonly string[]): Promise<ReadonlyMap<string, readonly TraceFrame[]>>;
   /** An action in a program's window (the room answers with its new lines). */
   act(node: string, app: AppKind, action: string, args?: Readonly<Record<string, unknown>>): void;
 }
@@ -66,6 +68,8 @@ const NO_LINKS: ReadonlySet<string> = new Set();
 export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimHost): Simulation {
   const host = useRef<SimHost | null>(null);
   const watched = useRef(new Map<Topic, number>());
+  /** The cards a report waits for: each answered with all its frames once subscribed anew. */
+  const awaiting = useRef(new Set<{ readonly wanted: ReadonlySet<string>; readonly got: Map<string, readonly TraceFrame[]>; readonly done: () => void }>());
   const [mode, setMode] = useState<SimMode>('design');
   const [speed, setSpeedState] = useState(100);
   const [activeLinks, setActiveLinks] = useState<ReadonlySet<string>>(NO_LINKS);
@@ -104,6 +108,13 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
           });
           return;
         case 'trace':
+          if (message.reset) {
+            for (const each of awaiting.current) {
+              if (!each.wanted.has(message.portId)) continue;
+              each.got.set(message.portId, message.frames);
+              if (each.got.size === each.wanted.size) each.done();
+            }
+          }
           setTraces((before) => new Map(before).set(message.portId, message.reset ? message.frames : (before.get(message.portId) ?? []).concat(message.frames)));
           return;
         case 'dropped':
@@ -153,9 +164,40 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     };
   }, []);
 
+  const captures = useCallback((portIds: readonly string[]) => {
+    const made = host.current;
+    const wanted = new Set(portIds);
+    if (made === null || wanted.size === 0) return Promise.resolve(new Map<string, readonly TraceFrame[]>());
+    return new Promise<ReadonlyMap<string, readonly TraceFrame[]>>((resolve, reject) => {
+      const topics = [...wanted].map((portId): Topic => `trace:${portId}`);
+      const finish = () => {
+        clearTimeout(timer);
+        awaiting.current.delete(request);
+        // What no window watches is let go again; what one does stays.
+        const unwatched = topics.filter((topic) => !watched.current.has(topic));
+        if (unwatched.length > 0) host.current?.send({ v: 1, kind: 'unsub', topics: unwatched });
+      };
+      const request = {
+        wanted,
+        got: new Map<string, readonly TraceFrame[]>(),
+        done: () => {
+          finish();
+          resolve(request.got);
+        },
+      };
+      const timer = setTimeout(() => {
+        finish();
+        reject(new Error('the room sent no frames'));
+      }, 10_000);
+      awaiting.current.add(request);
+      // Subscribed anew, even where a window watches: the room answers each with all its frames.
+      made.send({ v: 1, kind: 'sub', topics });
+    });
+  }, []);
+
   const act = useCallback((node: string, app: AppKind, action: string, args: Readonly<Record<string, unknown>> = {}) => {
     host.current?.send({ v: 1, kind: 'input', node, app, action, args, reqId: crypto.randomUUID() });
   }, []);
 
-  return { mode, speed, activeLinks, nodes, apps, views, failed, clock, dropped, traces, start, stop, setSpeed, drop, clearCapture, watch, act };
+  return { mode, speed, activeLinks, nodes, apps, views, failed, clock, dropped, traces, start, stop, setSpeed, drop, clearCapture, watch, captures, act };
 }

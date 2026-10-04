@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { captureRows, TCP_FLAG, type CapturedFrame, type EthernetFrame } from '@mdg-filius/core';
 import type { TraceFrame } from '@mdg-filius/protocol';
 import { translate } from '../src/i18n/i18n.js';
-import { captureWords, exportText, frameCells, frameDetails } from '../src/simulation/captureCells.js';
+import { captureWords, exportText, frameCells, frameDetails, reportRows, reportTraffic } from '../src/simulation/captureCells.js';
 
 /** A TCP segment with data from 10.0.0.1:50000 to 10.0.0.2:80, as the room sends it. */
 function frame(number: number, timeMilliseconds: number): TraceFrame {
@@ -74,5 +74,28 @@ describe("the data exchange window's cells", () => {
       `| 1          | 08:30:00.000         | 10.0.0.1:50000       | 10.0.0.2:80          | HTTP                 | Application          | ${'GET / HTTP/1.1 Host: x'.padEnd(40)} | `,
     );
     expect(text.match(/^\+-/gm)).toHaveLength(2);
+  });
+});
+
+describe("the report's data exchange", () => {
+  it('writes every layer of a frame as a row, with addresses, as Java\'s report does', () => {
+    expect(reportRows([frame(3, 1_234)], clock, words('de'))).toEqual([
+      ['3', '08:30:01.234', '02:00:00:00:00:01', '02:00:00:00:00:02', '', 'Netzzugang', '0x800'],
+      ['3', '08:30:01.234', '10.0.0.1', '10.0.0.2', 'IP', 'Vermittlung', 'Protokoll: 6, TTL: 64'],
+      ['3', '08:30:01.234', '10.0.0.1:50000', '10.0.0.2:80', 'TCP', 'Transport', 'SEQ: 2.000.001, ACK: 1.000.001'],
+      ['3', '08:30:01.234', '10.0.0.1:50000', '10.0.0.2:80', 'HTTP', 'Anwendung', 'GET / HTTP/1.1\nHost: x\n'],
+    ]);
+  });
+
+  it("lists each card that saw frames, under its device's label and address; one without frames not", () => {
+    const cards = [
+      { portId: 'a', label: 'Rechner 1', ipAddress: '10.0.0.1' },
+      { portId: 'b', label: 'Rechner 2', ipAddress: '10.0.0.2' },
+      { portId: 'c', label: 'Rechner 3', ipAddress: '10.0.0.3' },
+    ];
+    const traffic = reportTraffic(cards, new Map([['a', [frame(1, 0)]], ['b', []]]), clock, words('de'));
+    expect(traffic.map((card) => card.title)).toEqual(['Rechner 1 - 10.0.0.1']);
+    expect(traffic[0]!.header).toEqual(words('de').header);
+    expect(traffic[0]!.rows.length).toBe(4);
   });
 });

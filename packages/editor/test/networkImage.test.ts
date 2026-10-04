@@ -144,16 +144,16 @@ describe('the words of a text in the image', () => {
 });
 
 describe("the image's names", () => {
-  it("writes the project's name in the footer and names the image after it, as Java names it after its file", () => {
-    expect(exportNames('nat_with_mapped_port.fls')).toEqual({ footer: 'nat_with_mapped_port.fls', file: 'nat_with_mapped_port.png' });
-    expect(exportNames('netz.v2.fls')).toEqual({ footer: 'netz.v2.fls', file: 'netz.v2.png' });
-    expect(exportNames('Netz')).toEqual({ footer: 'Netz', file: 'Netz.png' });
-    expect(exportNames('.fls')).toEqual({ footer: '.fls', file: '.fls.png' });
+  it("writes the project's name in the footer and names the image and the report after it, as Java names them after its file", () => {
+    expect(exportNames('nat_with_mapped_port.fls')).toEqual({ footer: 'nat_with_mapped_port.fls', file: 'nat_with_mapped_port.png', report: 'nat_with_mapped_port.pdf' });
+    expect(exportNames('netz.v2.fls')).toEqual({ footer: 'netz.v2.fls', file: 'netz.v2.png', report: 'netz.v2.pdf' });
+    expect(exportNames('Netz')).toEqual({ footer: 'Netz', file: 'Netz.png', report: 'Netz.pdf' });
+    expect(exportNames('.fls')).toEqual({ footer: '.fls', file: '.fls.png', report: '.fls.pdf' });
   });
 
   it('writes „Filius“ without a name, as Java does without a file', () => {
-    expect(exportNames(undefined)).toEqual({ footer: 'Filius', file: 'Filius.png' });
-    expect(exportNames('  ')).toEqual({ footer: 'Filius', file: 'Filius.png' });
+    expect(exportNames(undefined)).toEqual({ footer: 'Filius', file: 'Filius.png', report: 'Filius.pdf' });
+    expect(exportNames('  ')).toEqual({ footer: 'Filius', file: 'Filius.png', report: 'Filius.pdf' });
   });
 });
 

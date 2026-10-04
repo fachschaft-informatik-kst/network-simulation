@@ -5,6 +5,7 @@ export * from './fields.js';
 export * from './files.js';
 export * from './janitor.js';
 export * from './projectDoc.js';
+export * from './report.js';
 export * from './settings.js';
 export * from './simulation.js';
 export * from './sheet.js';
