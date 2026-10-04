@@ -256,6 +256,8 @@ const FROM_JAVA: Readonly<Record<string, string>> = {
   'docu.styleItalic': 'guievents_msg20',
   'docu.styleBold': 'guievents_msg21',
   'docu.color': 'guievents_msg13',
+  'docu.export': 'docusidebar_msg5',
+  'docu.exportHint': 'docusidebar_msg6',
   'capture.title': 'lauscherdialog_msg1',
   'capture.number': 'rp_lauscher_msg1',
   'capture.time': 'rp_lauscher_msg2',
@@ -361,6 +363,8 @@ const FROM_JAVA: Readonly<Record<string, string>> = {
 
 /** Java's words, mended: the prompt says "Vermittlungsrechnerns" (guicontainer_msg1). */
 const FROM_JAVA_MENDED: Readonly<Record<string, readonly [string, (java: string) => string]>> = {
+  // Java's English misspells it.
+  'docu.saveFailed': ['guimainmemu_msg11', (java) => java.replace('occured', 'occurred')],
   'router.prompt': ['guicontainer_msg1', (java) => java.replace(' \\n ', ' ').replace('Vermittlungsrechnerns', 'Vermittlungsrechners')],
   // A label above its list, without the colon of Java's label beside it.
   'sheet.network': ['jhostkonfiguration_msg15', (java) => java.replace(/:$/, '')],

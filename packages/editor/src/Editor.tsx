@@ -41,6 +41,9 @@ import { ContextMenu, type MenuItem } from './design/ContextMenu.js';
 import { DocumentationMenu } from './design/DocumentationMenu.js';
 import { DocumentationSidebar } from './design/DocumentationSidebar.js';
 import { DocumentationText } from './design/DocumentationText.js';
+import { networkImage } from './design/exportImage.js';
+import { exportNames } from './canvas/networkImage.js';
+import { saveFile } from './download.js';
 import { Palette, type PaletteKind } from './design/Palette.js';
 import { RouterDialog } from './design/RouterDialog.js';
 import { DeviceSheet } from './sheet/DeviceSheet.js';
@@ -132,7 +135,14 @@ const toFront = (open: readonly OpenDesktop[], id: string): readonly OpenDesktop
   return open.some((each) => each.id === id && each.z === top) ? open : open.map((each) => (each.id === id ? { ...each, z: top + 1 } : each));
 };
 
-export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly createSimHost?: SimHostFactory }) {
+export interface EditorProps {
+  readonly doc: Y.Doc;
+  readonly createSimHost?: SimHostFactory;
+  /** The project's name (its file's), for what is exported. */
+  readonly projectName?: string;
+}
+
+export function Editor({ doc, createSimHost, projectName }: EditorProps) {
   const t = useTranslate();
   const language = useLanguage();
   const view = useTopologyView(doc);
@@ -281,6 +291,12 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
     setSelection({ kind: 'doc', id });
   };
 
+  /** „Exportieren“: the surface as Java's image, saved under the project's name. */
+  const exportImage = async () => {
+    const names = exportNames(projectName);
+    saveFile(await networkImage(view, names.footer), names.file);
+  };
+
   const changeMode = (mode: EditorMode) => {
     setDocumenting(mode === 'documentation');
     if (mode === 'simulation') simulation.start(language);
@@ -347,7 +363,7 @@ export function Editor({ doc, createSimHost }: { readonly doc: Y.Doc; readonly c
   return (
     <div style={{ display: 'flex', height: '100%' }}>
       {simulating ? null : documenting ? (
-        <DocumentationSidebar onItem={onDocumentationItem} />
+        <DocumentationSidebar onItem={onDocumentationItem} onExport={exportImage} />
       ) : (
         <Palette
           cableTool={cableTool}

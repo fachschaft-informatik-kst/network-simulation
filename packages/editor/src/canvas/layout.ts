@@ -25,7 +25,7 @@ import type { Point, Rect } from './viewport.js';
 export const JAVA_LABEL_FONT = '14px Arial, Helvetica, "Liberation Sans", "DejaVu Sans", sans-serif';
 /** Its FontMetrics.getHeight, as most of the files' bounds have it. */
 export const JAVA_LABEL_FONT_HEIGHT = 17;
-const JAVA_LABEL_ASCENT = 14;
+export const JAVA_LABEL_ASCENT = 14;
 const BORDER = 8;
 
 /** Java's default icons (IconMode.DEFAULT) and their sizes. */
@@ -88,16 +88,28 @@ export function deviceBox(node: { readonly kind: NodeKind; readonly cloud: boole
   };
 }
 
-/** JCablePanel's curve between two devices' middles, as an SVG path. */
-export function cablePath(first: Point, second: Point): string {
+/** JCablePanel's bounds: the rectangle the two ends span, with 2 to spare (updateBounds). */
+export function cableFrame(first: Point, second: Point): Rect {
+  const left = Math.min(first.x, second.x) - 2;
+  const top = Math.min(first.y, second.y) - 2;
+  return { x: left, y: top, width: Math.abs(first.x - second.x) + 4, height: Math.abs(first.y - second.y) + 4 };
+}
+
+/** JCablePanel's quadratic curve between two devices' middles: its control point. */
+export function cableControl(first: Point, second: Point): Point {
   const [x1, y1, x2, y2] = [first.x, first.y, second.x, second.y];
-  // The panel spans the two ends with 2 to spare (updateBounds); the control point is relative to it.
-  const left = Math.min(x1, x2) - 2;
-  const top = Math.min(y1, y2) - 2;
+  // The control point is relative to the panel's bounds.
+  const { x: left, y: top } = cableFrame(first, second);
   let controlX = Math.trunc((x1 - left + x2 - left) / 4);
   if ((x1 > x2 && y1 > y2) || (x1 < x2 && y1 < y2)) controlX = 3 * controlX;
   const controlY = Math.trunc((y1 - top + y2 - top) / 4);
-  return `M ${x1} ${y1} Q ${left + controlX} ${top + controlY} ${x2} ${y2}`;
+  return { x: left + controlX, y: top + controlY };
+}
+
+/** JCablePanel's curve, as an SVG path. */
+export function cablePath(first: Point, second: Point): string {
+  const control = cableControl(first, second);
+  return `M ${first.x} ${first.y} Q ${control.x} ${control.y} ${second.x} ${second.y}`;
 }
 
 /** The rectangle around all of them. */

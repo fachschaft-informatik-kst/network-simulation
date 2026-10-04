@@ -29,6 +29,8 @@ function App() {
   const params = new URLSearchParams(window.location.search);
   const [language, setLanguage] = useState<Language>(params.get('lang') === 'en' ? 'en' : 'de');
   const [doc, setDoc] = useState<Y.Doc | null>(null);
+  /** The open file's name, for what the editor exports. */
+  const [fileName, setFileName] = useState<string | undefined>(undefined);
   const [example, setExample] = useState(params.get('example') ?? '');
 
   useEffect(() => {
@@ -51,13 +53,17 @@ function App() {
       const doc = new Y.Doc();
       writeProject(doc, emptyProject());
       setDoc(doc);
+      setFileName(undefined);
       return;
     }
     const url = exampleUrl(example);
     if (url === undefined) return;
     void fetch(url)
       .then((response) => response.arrayBuffer())
-      .then((buffer) => setDoc(docOf(new Uint8Array(buffer))));
+      .then((buffer) => {
+        setDoc(docOf(new Uint8Array(buffer)));
+        setFileName(example);
+      });
   }, [example]);
 
   // The development page lets its browser tests read the document's drawing and write into a file as another would (never the editor embedded in the dashboard).
@@ -102,13 +108,17 @@ function App() {
               accept=".fls"
               onChange={(event) => {
                 const file = event.target.files?.[0];
-                if (file !== undefined) void file.arrayBuffer().then((buffer) => setDoc(docOf(new Uint8Array(buffer))));
+                if (file !== undefined)
+                  void file.arrayBuffer().then((buffer) => {
+                    setDoc(docOf(new Uint8Array(buffer)));
+                    setFileName(file.name);
+                  });
               }}
             />
           </label>
         </header>
         <main style={{ flex: 1, minHeight: 0 }}>
-          {doc === null ? null : <Editor key={doc.guid} doc={doc} />}
+          {doc === null ? null : <Editor key={doc.guid} doc={doc} {...(fileName === undefined ? {} : { projectName: fileName })} />}
         </main>
       </div>
     </LanguageProvider>
