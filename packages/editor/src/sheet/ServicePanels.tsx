@@ -44,6 +44,7 @@ export function DhcpServerPanel({ server, change }: { readonly server: DhcpServe
         ]}
         selected={tab}
         onSelect={setTab}
+        variant="segmented"
       />
       <SheetPanel key={tab}>
         {tab === 'basic' ? (

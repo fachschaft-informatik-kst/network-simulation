@@ -215,6 +215,78 @@
   cursor: default;
 }
 
+/* The segmented control (SheetTabs `segmented`), after the dashboard's
+ * SegmentedControl: one frame, lines between the segments, the chosen one in
+ * the accent — not bold, so that its width does not jump (see SheetTabs).
+ * Equal shares; a segment's words wrap at their spaces, and where a word no
+ * longer fits its share the segments stand under one another. */
+.sheet-segments {
+  display: flex;
+  margin: 4px 0 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+
+.sheet-segments[data-stacked='true'] {
+  flex-direction: column;
+}
+
+.sheet-segments button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: none;
+  border-right: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sheet-segments button:last-child {
+  border-right: none;
+}
+
+.sheet-segments[data-stacked='true'] button {
+  flex: none;
+  border-right: none;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.sheet-segments[data-stacked='true'] button:last-child {
+  border-bottom: none;
+}
+
+.sheet-segments button:hover:not(:disabled):not([aria-selected='true']) {
+  background: var(--surface-hover, var(--surface-sunken));
+  color: var(--text-primary);
+}
+
+.sheet-segments button[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+/* Inside: outside, the frame's overflow would cut the ring off. */
+.sheet-segments button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.sheet-segments button:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
 .sheet-buttons {
   display: flex;
   flex-wrap: wrap;
