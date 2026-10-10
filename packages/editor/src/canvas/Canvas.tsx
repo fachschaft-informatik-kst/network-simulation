@@ -13,7 +13,14 @@
 //   and take the pointer (Java's documentation panel moves to the top): a
 //   tap gives one the focus, a drag on a rectangle (on a text: on the band
 //   around it while it has the focus) moves it, on its edge resizes it,
-//   a long press opens its menu. The devices take nothing.
+//   a long press opens its menu. The devices take nothing. For a finger
+//   (Java has none) the focused item shows handles of 44 px: its corners and
+//   the middles of its long enough sides resize it, and a text has one above
+//   its top left corner that moves it — its middle is the field typed into.
+//   Its three-dot button stands above its top right corner, clear of them
+//   (each moves aside where the surface ends). A tap on a handle is one on
+//   what lies under it, a long press opens the item's menu; on an item too
+//   small for handles on its edge the one left stands outside its corner.
 //
 // The pointer is captured only once it has moved: captured at once, it would
 // take the click from whatever lies under it (pointer-capture trap; jsdom
@@ -28,13 +35,13 @@ import { ICON_URLS } from './icons.js';
 import { bounds, cablePath, deviceBox, ICONS, iconOf, JAVA_LABEL_FONT, type DeviceBox } from './layout.js';
 import { fitted, middle, shifted, spread, toScreen, toSurface, zoomedAt, zoomIn, zoomOut, type Point, type Size, type Viewport } from './viewport.js';
 import { ZoomBar } from './ZoomBar.js';
+import { gripPlace, handlePlace, HANDLES, menuPlace, NO_EDGE, shownHandles, TARGET, type Edges } from './handles.js';
 import { EDGE_BAND, edgesAt, FOCUS_BAND, FOCUS_BORDER, fontFamily, holdFrame, rectangleBorder, rectangleFill, TEXT_BORDER, textColor, type Frame } from './documentationPaint.js';
 
 /** How far a pointer moves before a press becomes a drag. */
 export const DRAG_THRESHOLD = 4;
 /** How long a press lasts before it opens the menu. */
 export const LONG_PRESS_MILLISECONDS = 500;
-
 export type Selection = { readonly kind: 'device'; readonly id: string } | { readonly kind: 'link'; readonly id: string } | { readonly kind: 'doc'; readonly id: string };
 export type Tool = 'select' | 'cable';
 /** Where on a home router's button a cable meets it: Java takes the left half for WAN, the right for LAN. */
@@ -254,6 +261,8 @@ type Gesture =
       readonly origin: Frame;
       /** The edges a drag moves; none: it moves the item; null: it does nothing (a text without the focus). */
       readonly edges: { left: boolean; right: boolean; top: boolean; bottom: boolean } | null;
+      /** Begun on a handle: a tap without a drag is one on what lies under it. */
+      readonly handle?: boolean;
       moved: boolean;
       longPressed: boolean;
     };
@@ -398,7 +407,7 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
   /** Whether a gesture was on a device or an item: its end lets the editor write what it was dragging, if anything (a tap, a long press, the cable tool drag nothing). */
   const draggedSomething = (now: Gesture | null) => now?.kind === 'device' || now?.kind === 'doc';
 
-  const onPointerDown = (event: React.PointerEvent<SVGSVGElement>) => {
+  const onPointerDown = (event: React.PointerEvent<Element>) => {
     const point = local(event.clientX, event.clientY);
     pointers.current.set(event.pointerId, point);
     // A press that takes the place of a drag ends it where it is: a second finger (a pinch), or WebKit's
@@ -464,7 +473,33 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
     }
   };
 
-  const onPointerMove = (event: React.PointerEvent<SVGSVGElement>) => {
+  /** A finger on a handle of the focused item: the drag resizes it by those edges, or (none) moves it. */
+  const onHandleDown = (id: string, edges: Edges) => (event: React.PointerEvent<HTMLDivElement>) => {
+    // A second finger: a pinch, as on the surface.
+    if (pointers.current.size > 0) {
+      onPointerDown(event);
+      return;
+    }
+    const item = view.docs.find((each) => each.id === id);
+    if (item === undefined) return;
+    const point = local(event.clientX, event.clientY);
+    pointers.current.set(event.pointerId, point);
+    gesture.current = { kind: 'doc', id, start: point, origin: { x: item.x, y: item.y, width: item.width, height: item.height }, edges: { ...edges }, handle: true, moved: false, longPressed: false };
+    // A long press opens the item's menu, as on the item.
+    longPress.current = setTimeout(() => {
+      const now = gesture.current;
+      if (now?.kind !== 'doc' || now.moved) return;
+      now.longPressed = true;
+      onMenu?.({ kind: 'doc', id: now.id }, now.start);
+    }, LONG_PRESS_MILLISECONDS);
+    // Captured at once: a handle is no button, there is no click to take; the surface follows the drag from here.
+    // WebKit still gives a tap's end to the handle (measured: pointerup on the handle, with the capture on the
+    // surface), so the handle hands its events on too — else the finger would stay down, and the next one pinch.
+    capture(event.pointerId);
+  };
+
+
+  const onPointerMove = (event: React.PointerEvent<Element>) => {
     if (!pointers.current.has(event.pointerId)) return;
     const point = local(event.clientX, event.clientY);
     pointers.current.set(event.pointerId, point);
@@ -522,7 +557,7 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
     }
   };
 
-  const onPointerUp = (event: React.PointerEvent<SVGSVGElement>) => {
+  const onPointerUp = (event: React.PointerEvent<Element>) => {
     const point = pointers.current.get(event.pointerId) ?? local(event.clientX, event.clientY);
     pointers.current.delete(event.pointerId);
     if (surface.current?.hasPointerCapture(event.pointerId) === true) surface.current.releasePointerCapture(event.pointerId);
@@ -540,7 +575,11 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
     if (now.kind === 'doc') {
       if (now.longPressed) return;
       if (now.moved) onMoveEnd?.();
-      else onSelect?.({ kind: 'doc', id: now.id });
+      else if (now.handle === true) {
+        // A handle lies over what is near the item's edge (a text in a rectangle's corner): a tap is meant for that.
+        const under = docAt(now.start);
+        onSelect?.(under === null ? null : { kind: 'doc', id: under.item.id });
+      } else onSelect?.({ kind: 'doc', id: now.id });
       return;
     }
     if (now.kind === 'background') {
@@ -600,6 +639,9 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
     return () => element.removeEventListener('wheel', onWheel);
   }, [local]);
 
+  /** A handle's own moves and ends, handed on (see onHandleDown). */
+  const handleEvents = { onPointerMove, onPointerUp, onPointerCancel: onPointerUp };
+
   // The three-dot button of what is selected — at a device's top right corner, in a cable's middle — in screen pixels (44 px for a finger).
   const menuAnchor = ((): Point | null => {
     if (selection?.kind === 'device') {
@@ -608,7 +650,9 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
     }
     if (selection?.kind === 'doc') {
       const item = view.docs.find((each) => each.id === selection.id);
-      return item === undefined ? null : { x: item.x + item.width, y: item.y };
+      if (item === undefined) return null;
+      const hold = holdFrame(item, item.id === focusedDoc);
+      return { x: hold.x + hold.width, y: hold.y };
     }
     if (selection?.kind === 'link') {
       const link = view.links.find((each) => each.id === selection.id);
@@ -617,7 +661,18 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
     }
     return null;
   })();
-  const menuButton = menuAnchor === null ? null : toScreen(current, menuAnchor);
+  // The focused item's handles and, for a text, its grip, in screen pixels; none for who only reads.
+  const handled = ((): { readonly item: DocumentationView; readonly frame: { x: number; y: number; width: number; height: number } } | null => {
+    const item = focusedDoc === null || locked ? undefined : view.docs.find((each) => each.id === focusedDoc);
+    if (item === undefined) return null;
+    const hold = holdFrame(item, true);
+    const corner = toScreen(current, { x: hold.x, y: hold.y });
+    return { item, frame: { x: corner.x, y: corner.y, width: hold.width * current.scale, height: hold.height * current.scale } };
+  })();
+  // A text's grip and the three-dot button, clear of the handles and of the surface's edge (handles.ts).
+  const grip = handled === null || handled.item.kind !== 'text' ? null : gripPlace(handled.frame, size);
+  const anchored = menuAnchor === null ? null : toScreen(current, menuAnchor);
+  const menuButton = anchored === null || selection?.kind !== 'doc' || handled === null ? anchored : menuPlace(handled.frame, size, grip);
 
   const centre = { x: size.width / 2, y: size.height / 2 };
   const style: CSSProperties = { width: '100%', height: '100%', display: 'block', background: 'var(--canvas-bg)', touchAction: 'none', userSelect: 'none' };
@@ -708,6 +763,33 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
         const corner = toScreen(current, { x: item.x, y: item.y });
         return renderDocText(item, { left: corner.x, top: corner.y, width: item.width * current.scale, height: item.height * current.scale, scale: current.scale });
       })()}
+      {handled === null ? null : (
+        <div className="doc-handles" data-handles={handled.item.id}>
+          {HANDLES.filter(({ name }) => shownHandles(handled.frame).includes(name)).map(({ name, edges, cursor }) => {
+            const { centre, dot } = handlePlace(name, handled.frame);
+            return (
+              <div
+                key={name}
+                className="doc-handle"
+                data-handle={name}
+                title={t('docu.resize')}
+                onPointerDown={onHandleDown(handled.item.id, edges)}
+                {...handleEvents}
+                style={{ left: centre.x - TARGET / 2, top: centre.y - TARGET / 2, cursor }}
+              >
+                <span style={{ borderColor: FOCUS_BORDER, transform: `translate(${dot.x}px, ${dot.y}px)` }} />
+              </div>
+            );
+          })}
+          {grip === null ? null : (
+            <div className="doc-handle doc-grip" data-handle="move" title={t('docu.move')} onPointerDown={onHandleDown(handled.item.id, NO_EDGE)} {...handleEvents} style={{ left: grip.x - TARGET / 2, top: grip.y - TARGET / 2 }}>
+              <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" />
+              </svg>
+            </div>
+          )}
+        </div>
+      )}
       {menuButton === null || selection === null || (simulating ? hasMenu?.(selection) !== true : locked) ? null : (
         <button
           type="button"

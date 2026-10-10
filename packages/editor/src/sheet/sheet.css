@@ -50,6 +50,45 @@
   overflow-y: auto;
 }
 
+/* A focused documentation item's handles (Canvas): a finger's target of
+ * 44 px around a dot in Java's focus blue, over the field a text is typed
+ * into; a text's grip a round button above its corner. */
+.doc-handle {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  touch-action: none;
+}
+
+.doc-handle > span {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid;
+  border-radius: 7px;
+  background: var(--surface-raised);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-color) 25%, transparent);
+}
+
+.doc-grip {
+  cursor: move;
+}
+
+.doc-grip > svg {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border: 1px solid var(--border-default);
+  border-radius: 18px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-color) 20%, transparent);
+}
+
 /* The device sheet beside the surface: the surface shrinks instead of being
  * covered, so the device stays in sight. */
 .editor-work {
