@@ -4,12 +4,13 @@
 // tapped, it lands in the middle of the view (Java's tap makes nothing).
 // „Exportieren“ saves the surface as an image (F4.8c), „Report“ the report as
 // a PDF (F4.8d); if that fails, Java's „Fehler beim Speichern aufgetreten!“
-// shows below them.
+// shows below them. The bar folds away as the palette does (SideBar).
 
 import { useRef, useState, type CSSProperties } from 'react';
 import type { DocumentationItemKind } from '@mdg-filius/core';
 import { DRAG_THRESHOLD } from '../canvas/Canvas.js';
 import { useTranslate } from '../i18n/i18n.js';
+import { SideBar } from './SideBar.js';
 import addRectangle from '../assets/documentation/add_small.png';
 import addText from '../assets/documentation/add_text_small.png';
 import exportIcon from '../assets/documentation/download_small.png';
@@ -24,6 +25,8 @@ export interface DocumentationSidebarProps {
   readonly onReport: () => Promise<void>;
   /** Who only reads makes no texts or rectangles; the picture and the report stay. */
   readonly readOnly?: boolean;
+  readonly folded: boolean;
+  readonly onFold: (folded: boolean) => void;
 }
 
 const ITEMS: readonly { readonly kind: DocumentationItemKind; readonly icon: string; readonly label: string }[] = [
@@ -50,7 +53,7 @@ const item: CSSProperties = {
   touchAction: 'none',
 };
 
-export function DocumentationSidebar({ onItem, onExport, onReport, readOnly = false }: DocumentationSidebarProps) {
+export function DocumentationSidebar({ onItem, onExport, onReport, readOnly = false, folded, onFold }: DocumentationSidebarProps) {
   const t = useTranslate();
   const [ghost, setGhost] = useState<{ kind: DocumentationItemKind; x: number; y: number } | null>(null);
   const press = useRef<{ kind: DocumentationItemKind; x: number; y: number; dragging: boolean } | null>(null);
@@ -94,20 +97,7 @@ export function DocumentationSidebar({ onItem, onExport, onReport, readOnly = fa
   };
 
   return (
-    <nav
-      aria-label={t('docu.sidebar')}
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 4,
-        padding: 6,
-        overflowY: 'auto',
-        background: 'var(--surface-card)',
-        borderRight: '1px solid var(--border-default)',
-        width: 124,
-        flexShrink: 0,
-      }}
-    >
+    <SideBar label={t('docu.sidebar')} folded={folded} onFold={onFold}>
       {(readOnly ? [] : ITEMS).map((each) => (
         <button
           key={each.kind}
@@ -162,6 +152,6 @@ export function DocumentationSidebar({ onItem, onExport, onReport, readOnly = fa
           }}
         />
       )}
-    </nav>
+    </SideBar>
   );
 }

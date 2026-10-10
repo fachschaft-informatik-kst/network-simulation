@@ -1,6 +1,57 @@
-/* The device sheet beside the surface on a wide screen, below it on a phone
- * (the dashboard's phone width, 639 px): the surface shrinks instead of
- * being covered, so the device stays in sight. */
+/* The editor: the bar at the left, the surface, the device sheet beside it.
+ * The sheet on a phone (the dashboard's phone width, 639 px) covers all of
+ * it, the bar and the mode buttons too — the root holds it. */
+.editor-root {
+  position: relative;
+  display: flex;
+  height: 100%;
+}
+
+/* The bar at the left (SideBar): the fold button at the top, the items below
+ * it scrolling on their own; folded, only the button's slim column. */
+.side-bar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 4px;
+  width: 124px;
+  padding: 6px;
+  border-right: 1px solid var(--border-default);
+  background: var(--surface-card);
+}
+
+.side-bar[data-folded="true"] {
+  width: 44px;
+}
+
+.side-bar__fold {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.side-bar__fold:hover {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.side-bar__items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* The device sheet beside the surface: the surface shrinks instead of being
+ * covered, so the device stays in sight. */
 .editor-work {
   flex: 1;
   min-width: 0;
@@ -57,18 +108,17 @@
   color: var(--text-primary);
 }
 
+/* On a phone a third of the width beside the surface or half its height
+ * below it leaves neither enough to work in: the sheet takes the whole
+ * editor, over the bar and the mode buttons (50); a message (60) stays over
+ * it, and closing it gives the surface back. */
 @media (max-width: 639px) {
-  .editor-work {
-    flex-direction: column;
-  }
-
   .device-sheet {
+    position: absolute;
+    inset: 0;
+    z-index: 55;
     width: auto;
-    max-height: 50%;
     border-left: none;
-    border-top: 1px solid var(--border-default);
-    border-radius: 16px 16px 0 0;
-    box-shadow: 0 -4px 16px color-mix(in srgb, var(--shadow-color) 15%, transparent);
   }
 }
 

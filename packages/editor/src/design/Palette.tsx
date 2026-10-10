@@ -1,7 +1,8 @@
 // The palette (Java's design sidebar, GUIDesignSidebar): the cable tool
 // first, then the devices in Java's order, each with Java's icon and name.
 // A device is dragged onto the surface, or tapped to land in the middle of
-// the view; the cable is a tool that stays on until tapped again.
+// the view; the cable is a tool that stays on until tapped again. The bar
+// folds away (SideBar).
 
 import { useRef, useState, type CSSProperties } from 'react';
 import { PALETTE } from '@mdg-filius/doc';
@@ -11,6 +12,7 @@ import { ICON_URLS } from '../canvas/icons.js';
 import { iconOf } from '../canvas/layout.js';
 import cableIcon from '../assets/hardware/kabel.png';
 import { DRAG_THRESHOLD } from '../canvas/Canvas.js';
+import { SideBar } from './SideBar.js';
 
 export type PaletteKind = (typeof PALETTE)[number];
 
@@ -19,6 +21,8 @@ export interface PaletteProps {
   readonly onCableTool: (on: boolean) => void;
   /** A device dropped at a point of the screen, or tapped (no point). */
   readonly onDevice: (kind: PaletteKind, at: { readonly clientX: number; readonly clientY: number } | null) => void;
+  readonly folded: boolean;
+  readonly onFold: (folded: boolean) => void;
 }
 
 const item: CSSProperties = {
@@ -40,7 +44,7 @@ const item: CSSProperties = {
   touchAction: 'none',
 };
 
-export function Palette({ cableTool, onCableTool, onDevice }: PaletteProps) {
+export function Palette({ cableTool, onCableTool, onDevice, folded, onFold }: PaletteProps) {
   const t = useTranslate();
   const [ghost, setGhost] = useState<{ kind: PaletteKind; x: number; y: number } | null>(null);
   const press = useRef<{ kind: PaletteKind; x: number; y: number; dragging: boolean } | null>(null);
@@ -74,7 +78,7 @@ export function Palette({ cableTool, onCableTool, onDevice }: PaletteProps) {
   };
 
   return (
-    <nav aria-label={t('design.palette')} style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: 6, overflowY: 'auto', background: 'var(--surface-card)', borderRight: '1px solid var(--border-default)', width: 124, flexShrink: 0 }}>
+    <SideBar label={t('design.palette')} folded={folded} onFold={onFold}>
       <button
         type="button"
         style={{ ...item, cursor: 'pointer', borderColor: cableTool ? 'var(--accent)' : 'transparent', background: cableTool ? 'var(--accent-soft)' : 'transparent' }}
@@ -116,6 +120,6 @@ export function Palette({ cableTool, onCableTool, onDevice }: PaletteProps) {
           style={{ position: 'fixed', left: ghost.x, top: ghost.y, transform: 'translate(-50%, -50%)', opacity: 0.7, pointerEvents: 'none', zIndex: 10 }}
         />
       )}
-    </nav>
+    </SideBar>
   );
 }

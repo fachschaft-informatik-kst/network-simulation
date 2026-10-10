@@ -61,6 +61,7 @@ import { networkImage } from './design/exportImage.js';
 import { exportNames } from './canvas/networkImage.js';
 import { saveFile } from './download.js';
 import { Palette, type PaletteKind } from './design/Palette.js';
+import { useBarFolded } from './design/SideBar.js';
 import { RouterDialog } from './design/RouterDialog.js';
 import { DeviceSheet } from './sheet/DeviceSheet.js';
 import { DesktopSheet, type DesktopWindowName } from './desktop/DesktopSheet.js';
@@ -173,6 +174,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
   const editorMode: EditorMode = simulating ? 'simulation' : documenting ? 'documentation' : 'design';
   const [sheet, setSheet] = useState<OpenSheet | null>(null);
   const [seeThrough, setSeeThrough] = useSeeThrough();
+  const [barFolded, foldBar] = useBarFolded();
   // The sheet begins below the toolbar, which wraps on a narrow screen.
   const toolbar = useRef<HTMLDivElement>(null);
   const [sheetTop, setSheetTop] = useState(68);
@@ -443,9 +445,9 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
   }, [manager, selection, menu, routerAt, remove, simulating, readOnly]);
 
   return (
-    <div style={{ display: 'flex', height: '100%' }}>
+    <div className="editor-root">
       {simulating ? null : documenting ? (
-        <DocumentationSidebar onItem={onDocumentationItem} onExport={exportImage} onReport={makeReport} readOnly={readOnly} />
+        <DocumentationSidebar onItem={onDocumentationItem} onExport={exportImage} onReport={makeReport} readOnly={readOnly} folded={barFolded} onFold={foldBar} />
       ) : readOnly ? null : (
         <Palette
           cableTool={cableTool}
@@ -454,6 +456,8 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
             setCableFrom(null);
           }}
           onDevice={onDevice}
+          folded={barFolded}
+          onFold={foldBar}
         />
       )}
       <div className="editor-work">

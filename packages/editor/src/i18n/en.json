@@ -51,6 +51,8 @@
   "connections.remove": "Remove interface",
   "design.actions": "Actions",
   "design.palette": "Components",
+  "design.foldBar": "Collapse the bar",
+  "design.unfoldBar": "Expand the bar",
   "design.redo": "Redo",
   "design.undo": "Undo",
   "desktop.home": "Home Screen",

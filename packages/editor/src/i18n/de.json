@@ -51,6 +51,8 @@
   "connections.remove": "Schnittstelle entfernen",
   "design.actions": "Aktionen",
   "design.palette": "Komponenten",
+  "design.foldBar": "Leiste einklappen",
+  "design.unfoldBar": "Leiste ausklappen",
   "design.redo": "Wiederholen",
   "design.undo": "Rückgängig",
   "desktop.home": "Startbildschirm",

@@ -54,7 +54,8 @@ test('makes, moves, resizes, colours and types documentation as Java does, and p
   await expect(canvas).toHaveAttribute('data-mode', 'documentation');
   await expect(page.getByRole('navigation', { name: 'Komponenten' })).toHaveCount(0);
   const sidebar = page.getByRole('navigation', { name: 'Dokumentation' });
-  await expect(sidebar.getByRole('button')).toHaveText(['Text', 'Gliederungsfläche', 'Exportieren', 'Report']);
+  await expect(sidebar.getByRole('button', { name: 'Leiste einklappen' })).toBeVisible();
+  await expect(sidebar.locator('.side-bar__items').getByRole('button')).toHaveText(['Text', 'Gliederungsfläche', 'Exportieren', 'Report']);
 
   // A rectangle dragged onto the surface: 100 × 50, its middle where it was dropped, grey, with the focus.
   const surface = (await canvas.boundingBox())!;

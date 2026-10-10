@@ -8,7 +8,7 @@
 // 340 px sheet holds 139. So a segment's words may wrap at their spaces
 // ("Statische / Adresszuweisung"), the chosen one is not set bold (157 px; the
 // width would jump on every choice), and where even the longest word of a
-// segment no longer fits its share — a phone, another system font, English —
+// segment no longer fits its share — a small phone, another system font —
 // the segments stand under one another, still one control. That is decided by
 // measuring the words in the segments' own font, not by a breakpoint: a
 // breakpoint would hold for one font only.

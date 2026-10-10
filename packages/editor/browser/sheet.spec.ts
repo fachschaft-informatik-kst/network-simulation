@@ -1,7 +1,7 @@
 // The device sheet in Chromium (Playwright): it opens with the device that
 // is chosen, shows Java's fields, takes a field when it is left, marks and
 // keeps a text its rule refuses, moves a notebook into a wireless network —
-// beside the surface on a wide screen, below it on a phone.
+// beside the surface on a wide screen, over the whole editor on a phone.
 
 import { expect, test, type Page } from '@playwright/test';
 import type { HomeRouterSheet, HostSheet, RouterSheet } from '@mdg-filius/doc';
@@ -561,10 +561,14 @@ test("stacks the DHCP server's segments exactly where a segment's longest word, 
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test("stacks the DHCP server's segments where a word no longer fits its share — still one control", async ({ page }) => {
+  test("sets the DHCP server's segments side by side in the sheet that covers the phone, and stacks them on a small one — still one control", async ({ page }) => {
     await openEditor(page, server.base, 'new');
-    const { control, boxes } = await dhcpSegments(page);
+    const { control } = await dhcpSegments(page);
+    await expect(control).not.toHaveAttribute('data-stacked', 'true');
+    // 320 px: the share of „Grundeinstellungen" falls below the word.
+    await page.setViewportSize({ width: 320, height: 700 });
     await expect(control).toHaveAttribute('data-stacked', 'true');
+    const boxes = await Promise.all([0, 1].map(async (index) => (await control.getByRole('tab').nth(index).boundingBox())!));
     await expect(control).toHaveAttribute('aria-orientation', 'vertical');
     const [basic, assignments] = boxes as [{ x: number; y: number; width: number; height: number }, { x: number; y: number; width: number; height: number }];
     expect(Math.round(basic.x)).toBe(Math.round(assignments.x));
@@ -574,20 +578,36 @@ test.describe('on a phone', () => {
     }
   });
 
-  test('opens below the surface with a tap, the device still in sight', async ({ page }) => {
+  test('covers the whole editor with a tap, the bar and the mode buttons too, and gives the surface back when closed', async ({ page }) => {
     await openEditor(page, server.base, 'zwei_rechnernetze_komplett.fls');
     const id = await deviceNamed(page, 'Notebook 1.10');
     const at = await onDevice(page, id);
     await page.touchscreen.tap(at.x, at.y);
     await expect(sheet(page)).toBeVisible();
-    const surface = (await page.locator('svg.filius-canvas').boundingBox())!;
-    const aside = (await sheet(page).boundingBox())!;
-    expect(aside.y).toBeGreaterThanOrEqual(surface.y + surface.height - 1);
-    expect(aside.height).toBeLessThanOrEqual(844 / 2);
-    expect(surface.height).toBeGreaterThan(200);
+    expect(await sheet(page).boundingBox()).toEqual(await page.locator('.editor-root').boundingBox());
+    // What lies under it does not take the finger: the palette, the mode buttons.
+    for (const under of [page.locator('[data-palette="pc"]'), page.getByRole('button', { name: 'Wechselt in den Aktionsmodus' })]) {
+      const box = (await under.boundingBox())!;
+      const top = await page.evaluate(([x, y]) => Boolean(document.elementFromPoint(x!, y!)?.closest('.device-sheet')), [box.x + box.width / 2, box.y + box.height / 2]);
+      expect(top).toBe(true);
+    }
     const fieldBox = (await field(page, 'ipAddress').boundingBox())!;
     expect(fieldBox.height).toBeGreaterThanOrEqual(44);
+    await sheet(page).getByRole('button', { name: 'Schließen' }).tap();
+    await expect(sheet(page)).toHaveCount(0);
+    await expect(page.locator('svg.filius-canvas')).toBeVisible();
   });
+});
+
+test('covers the editor from the phone width down, 639 px, and stands beside the surface from 640', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 800 });
+  await openEditor(page, server.base, 'new');
+  await page.locator('[data-palette="pc"]').click();
+  await expect(sheet(page)).toBeVisible();
+  const surface = (await page.locator('svg.filius-canvas').boundingBox())!;
+  expect((await sheet(page).boundingBox())!.x).toBeGreaterThanOrEqual(surface.x + surface.width - 1);
+  await page.setViewportSize({ width: 639, height: 800 });
+  await expect.poll(async () => (await sheet(page).boundingBox())!.width).toBe(639);
 });
 
 test('speaks English when asked', async ({ page }) => {
