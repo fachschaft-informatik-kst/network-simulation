@@ -97,6 +97,8 @@ try {
 
   // Mia starts; the simulation runs for both, named after her.
   await mia.locator('button[name="simulationMode"]').click();
+  await eventually('the simulation runs for Ben', async () => (await canvas(ben).getAttribute('data-mode')) === 'simulation');
+  await ben.getByRole('button', { name: 'Eigenschaften' }).click();
   await eventually(
     'the simulation runs for both, started by Mia',
     async () => (await canvas(ben).getAttribute('data-mode')) === 'simulation' && (await ben.locator('[data-note="startedBy"]').textContent()) === 'Simulation gestartet von Mia',

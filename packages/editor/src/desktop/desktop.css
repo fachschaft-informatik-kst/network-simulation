@@ -1320,8 +1320,7 @@
   font-weight: 600;
 }
 
-.viewer-bar button,
-.drop-control button {
+.viewer-bar button {
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--border-default);
@@ -1330,47 +1329,6 @@
   color: var(--text-primary);
   font: inherit;
   cursor: pointer;
-}
-
-/* "Pakete verwerfen" (SimulationControl): held, then the list of dropped frames below. */
-.drop-control {
-  position: relative;
-}
-
-.drop-control-bar {
-  display: flex;
-  gap: 6px;
-}
-
-.drop-control-hold {
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-
-.drop-control button[aria-pressed='true'] {
-  background: var(--danger-soft);
-  border-color: var(--danger);
-  color: var(--danger-on-soft);
-}
-
-.drop-control-list {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  width: min(720px, calc(100vw - 32px));
-  max-height: 240px;
-  margin: 0;
-  overflow: auto;
-  padding: 6px;
-  border: 1px solid var(--border-default);
-  border-radius: 8px;
-  background: var(--surface-card);
-  color: var(--text-primary);
-  font: 12px ui-monospace, Menlo, Consolas, monospace;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
 /* The data exchange (AggregatedExchangeDialog): the tabs, a bar for what

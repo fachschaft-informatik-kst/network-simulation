@@ -59,7 +59,7 @@
 }
 
 /* The mode buttons (and the design's undo and redo, the simulation's
- * "Pakete verwerfen") over the surface: they wrap on a narrow screen; the
+ * „Eigenschaften“) over the surface: they wrap on a narrow screen; the
  * space between them lets taps through to the surface. */
 .editor-toolbar {
   position: absolute;
@@ -78,7 +78,7 @@
   pointer-events: auto;
 }
 
-/* A word beside the mode buttons: who started the simulation, that this person only reads. */
+/* A word beside the mode buttons: that this person only reads. */
 .editor-note {
   display: flex;
   align-items: center;
@@ -533,4 +533,50 @@
   border-radius: 8px;
   background: var(--danger-soft);
   color: var(--danger-on-soft);
+}
+
+/* The simulation's „Eigenschaften“ (PropertiesSheet): its two parts apart,
+ * "Pakete verwerfen" held red, the dropped frames in Java's monospace. */
+.properties-sheet section + section {
+  margin-top: 20px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.properties-confirm p {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.sheet-buttons .properties-restart {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger-on-soft);
+}
+
+.drop-hold {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.sheet-buttons .drop-hold[aria-pressed='true'] {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger-on-soft);
+}
+
+.dropped-list {
+  max-height: 320px;
+  margin: 8px 0 0;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font: 12px ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

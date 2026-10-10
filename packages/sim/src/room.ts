@@ -393,6 +393,9 @@ export class SimulationRoom {
       case 'stop':
         this.stop();
         return;
+      case 'restart':
+        this.restart(input.language, client.name);
+        return;
       case 'drop':
         if (this.mode !== 'simulation') {
           client.send(message({ kind: 'error', code: 'notRunning' }));
@@ -473,6 +476,28 @@ export class SimulationRoom {
     this.lastWall = undefined;
     this.broadcast(this.state());
     this.flush([...this.clients.values()], false);
+  }
+
+  /**
+   * Starts the simulation anew, as though nothing had run before: stopped as
+   * by stop (what the devices wrote stays in the document), every card's
+   * capture, the dropped frames and every program window emptied — Java's
+   * outlive a stop — and started. Each watcher gets its lists and windows
+   * anew, from their beginning (the dropped frames start does anew anyway; a
+   * view is compared, so a changed one goes out by itself).
+   */
+  restart(language?: PageLanguage, startedBy?: string): void {
+    this.stop();
+    this.engine.clearCapture();
+    // The cables light up again with the first frame, not once a card has more than before.
+    this.framesSeen.clear();
+    this.terminalWindows.clear();
+    this.browserWindows.clear();
+    for (const client of this.clients.values()) {
+      client.traceSent.clear();
+      client.appSent.clear();
+    }
+    this.start(language, startedBy);
   }
 
   /** Lets the simulation run to the wall clock's time, then sends what came of it. */

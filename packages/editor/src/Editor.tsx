@@ -69,7 +69,7 @@ import { translate, useLanguage, useTranslate } from './i18n/i18n.js';
 import { CaptureSheet } from './simulation/CaptureSheet.js';
 import { captureWords, reportTraffic } from './simulation/captureCells.js';
 import { ModeBar, type EditorMode } from './simulation/ModeBar.js';
-import { DropControl } from './simulation/DropControl.js';
+import { PropertiesSheet } from './simulation/PropertiesSheet.js';
 import { ViewerSheet, type ViewerKind } from './simulation/ViewerSheet.js';
 import { useSeeThrough, type SheetFrame } from './simulation/SimulationSheet.js';
 import { useSimulation, type SimHostFactory } from './simulation/useSimulation.js';
@@ -124,6 +124,9 @@ const toolButton: CSSProperties = {
   cursor: 'pointer',
 };
 
+/** A tool that is on: the sheet it opens is open. */
+const pressedButton: CSSProperties = { borderColor: 'var(--accent)', background: 'var(--accent-soft)' };
+
 /** Whether a key press belongs to a field being typed in. */
 const typing = (target: EventTarget | null) => target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
@@ -175,6 +178,8 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
   const [sheet, setSheet] = useState<OpenSheet | null>(null);
   const [seeThrough, setSeeThrough] = useSeeThrough();
   const [barFolded, foldBar] = useBarFolded();
+  // The simulation's „Eigenschaften“ beside the surface (PropertiesSheet).
+  const [properties, setProperties] = useState(false);
   // The sheet begins below the toolbar, which wraps on a narrow screen.
   const toolbar = useRef<HTMLDivElement>(null);
   const [sheetTop, setSheetTop] = useState(68);
@@ -512,18 +517,17 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
           />
           <div role="toolbar" className="editor-toolbar" ref={toolbar}>
             <ModeBar mode={editorMode} speed={simulation.speed} onMode={changeMode} onSpeed={simulation.setSpeed} canRun={!readOnly} />
-            {simulating && simulation.startedBy !== undefined ? (
-              <span className="editor-note" data-note="startedBy">
-                {t('access.startedBy', { name: simulation.startedBy })}
-              </span>
-            ) : null}
             <PeopleRow people={people} />
             {readOnly ? (
               <span className="editor-note" data-note="readOnly">
                 {t(frozen ? 'access.frozen' : 'access.readOnly')}
               </span>
             ) : null}
-            {simulating ? (readOnly ? null : <DropControl simulation={simulation} />) : readOnly ? null : (
+            {simulating ? (
+              <button type="button" style={properties ? { ...toolButton, ...pressedButton } : toolButton} aria-pressed={properties} onClick={() => setProperties(!properties)}>
+                {t('properties.title')}
+              </button>
+            ) : readOnly ? null : (
               <>
                 <button type="button" style={toolButton} disabled={!canUndo} onClick={() => manager?.undo()} aria-label={t('design.undo')} title={t('design.undo')}>
                   ↶
@@ -637,6 +641,18 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
             </div>
           )}
         </div>
+        {simulating && properties ? (
+          <PropertiesSheet
+            simulation={simulation}
+            readOnly={readOnly}
+            onClose={() => setProperties(false)}
+            onRestart={() => {
+              // The data exchange's tables begin anew, with nothing chosen, as after „Tabellen löschen“.
+              setCaptureTabs((before) => ({ ...before, tabs: before.tabs.map((tab) => ({ ...tab, chosen: undefined })) }));
+              simulation.restart(language);
+            }}
+          />
+        ) : null}
         {/* Java shows the settings of the device that is chosen (not in the simulation: the design is locked); closing them lets go of it, as a click beside it does. */}
         {selected === undefined || simulating ? null : (
           <DeviceSheet

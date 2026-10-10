@@ -49,6 +49,7 @@ test('the editor from F itself: two people, one simulation, the bundle packed', 
   await expect(ben.page.locator('g.device')).toHaveCount(await mia.page.locator('g.device').count());
   await mia.page.locator('button[name="simulationMode"]').click();
   await expect(ben.page.locator('svg.filius-canvas')).toHaveAttribute('data-mode', 'simulation');
+  await ben.page.getByRole('button', { name: 'Eigenschaften' }).click();
   await expect(ben.page.locator('[data-note="startedBy"]')).toHaveText('Simulation gestartet von Mia');
   expect([...mia.encodings.values()]).toEqual(['br']);
 });

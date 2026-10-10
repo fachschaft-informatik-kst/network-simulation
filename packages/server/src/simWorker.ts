@@ -44,7 +44,8 @@ function askForBlobs(name: string, held: HeldRoom): void {
   post({ type: 'needBlobs', room: name, shas });
 }
 
-const isStart = (message: unknown) => typeof message === 'object' && message !== null && (message as { kind?: unknown }).kind === 'start';
+/** A start, or a start anew: it waits for the files' bytes the room still asked for. */
+const isStart = (message: unknown) => typeof message === 'object' && message !== null && ['start', 'restart'].includes((message as { kind?: unknown }).kind as string);
 
 port.on('message', (message: ToRoomThread) => {
   if (message.type === 'open') {

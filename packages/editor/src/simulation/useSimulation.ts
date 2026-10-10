@@ -55,6 +55,8 @@ export interface Simulation {
   /** Starts in the language the person runs FILIUS in: the routers' pages come in it, as Java's in its locale. */
   start(language?: Language): void;
   stop(): void;
+  /** Starts anew for everyone: every window, list and capture emptied, what the devices wrote kept (not Java's). */
+  restart(language?: Language): void;
   setSpeed(value: number): void;
   /** Java's "Pakete verwerfen": held (true) or let go (false). */
   drop(on: boolean): void;
@@ -155,6 +157,10 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     host.current?.send(language === undefined ? { v: 1, kind: 'start' } : { v: 1, kind: 'start', language });
   }, []);
   const stop = useCallback(() => host.current?.send({ v: 1, kind: 'stop' }), []);
+  const restart = useCallback((language?: Language) => {
+    setFailed(false);
+    host.current?.send(language === undefined ? { v: 1, kind: 'restart' } : { v: 1, kind: 'restart', language });
+  }, []);
   const setSpeed = useCallback((value: number) => host.current?.send({ v: 1, kind: 'speed', value }), []);
   const drop = useCallback((on: boolean) => host.current?.send({ v: 1, kind: 'drop', on }), []);
   const clearCapture = useCallback(() => host.current?.send({ v: 1, kind: 'clearCapture' }), []);
@@ -211,5 +217,5 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     host.current?.send({ v: 1, kind: 'input', node, app, action, args, reqId: crypto.randomUUID() });
   }, []);
 
-  return { mode, speed, activeLinks, nodes, apps, views, failed, startedBy, refusal, clock, dropped, traces, start, stop, setSpeed, drop, clearCapture, watch, captures, act };
+  return { mode, speed, activeLinks, nodes, apps, views, failed, startedBy, refusal, clock, dropped, traces, start, stop, restart, setSpeed, drop, clearCapture, watch, captures, act };
 }

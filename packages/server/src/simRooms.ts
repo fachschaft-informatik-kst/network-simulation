@@ -10,9 +10,9 @@
 // whose bytes are not there.
 //
 // Who may do what: everyone in the project watches; only with a write grant
-// does one start, stop, set the speed, hold "Pakete verwerfen", clear the
-// capture or act in a window (WRITING_KINDS; else `readOnly`). A frozen
-// project's simulation does not start (`frozen`); freezing stops a running
+// does one start, stop, restart, set the speed, hold "Pakete verwerfen", clear
+// the capture or act in a window (WRITING_KINDS; else `readOnly`). A frozen
+// project's simulation does not start, nor start anew (`frozen`); freezing stops a running
 // one, what it left written back first.
 //
 // When the last person leaves, the room stays LINGER_MILLISECONDS (a tab
@@ -250,11 +250,11 @@ export class SimRooms {
         answer({ kind: 'error', code: 'readOnly', ...request });
         return;
       }
-      if (kind === 'start' && room.frozen) {
+      if ((kind === 'start' || kind === 'restart') && room.frozen) {
         answer({ kind: 'error', code: 'frozen', ...request });
         return;
       }
-      if (kind === 'start' || kind === 'stop') this.options.log.info(`sim.${kind}`, { project: room.project, user: person.login });
+      if (kind === 'start' || kind === 'stop' || kind === 'restart') this.options.log.info(`sim.${kind}`, { project: room.project, user: person.login });
     }
     this.post(room, { type: 'client', room: room.project, client, message });
   }
