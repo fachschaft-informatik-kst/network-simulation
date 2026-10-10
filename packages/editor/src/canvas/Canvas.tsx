@@ -36,7 +36,7 @@ import { bounds, cablePath, deviceBox, ICONS, iconOf, JAVA_LABEL_FONT, type Devi
 import { fitted, middle, shifted, spread, toScreen, toSurface, zoomedAt, zoomIn, zoomOut, type Point, type Size, type Viewport } from './viewport.js';
 import { ZoomBar } from './ZoomBar.js';
 import { gripPlace, handlePlace, HANDLES, menuPlace, NO_EDGE, shownHandles, TARGET, type Edges } from './handles.js';
-import { EDGE_BAND, edgesAt, FOCUS_BAND, FOCUS_BORDER, fontFamily, holdFrame, rectangleBorder, rectangleFill, TEXT_BORDER, textColor, type Frame } from './documentationPaint.js';
+import { darkRectangleBorder, darkRectangleFill, darkTextColor, EDGE_BAND, edgesAt, FOCUS_BAND, FOCUS_BORDER, fontFamily, holdFrame, rectangleBorder, rectangleFill, textColor, type Frame } from './documentationPaint.js';
 
 /** How far a pointer moves before a press becomes a drag. */
 export const DRAG_THRESHOLD = 4;
@@ -152,6 +152,8 @@ function Documentation({ item, documenting, focused }: { readonly item: Document
           fill={rectangleFill(item.color, documenting)}
           stroke={focused ? 'none' : rectangleBorder(item.color)}
           strokeWidth={1}
+          // The dark scheme's paint (sheet.css takes it): Java's is for a white surface.
+          style={{ '--doc-fill-dark': darkRectangleFill(item.color, documenting), '--doc-stroke-dark': focused ? 'none' : darkRectangleBorder(item.color) } as CSSProperties}
         />
       </g>
     );
@@ -166,14 +168,15 @@ function Documentation({ item, documenting, focused }: { readonly item: Document
           style={{
             boxSizing: 'border-box',
             padding: 1,
-            color: textColor(item.color),
+            // The words' colour, in the dark scheme drawn towards light (sheet.css).
+            ...({ '--doc-ink': textColor(item.color), '--doc-ink-dark': darkTextColor(item.color) } as CSSProperties),
             font: `${item.italic ? 'italic ' : ''}${item.bold ? 'bold ' : ''}${item.size}px ${fontFamily(item.font)}`,
             whiteSpace: 'pre-wrap',
             overflowWrap: 'break-word',
             overflow: 'hidden',
             width: '100%',
             height: '100%',
-            border: documenting && !focused ? `1px solid ${TEXT_BORDER}` : undefined,
+            border: documenting && !focused ? '1px solid var(--doc-text-border)' : undefined,
             visibility: focused ? 'hidden' : undefined,
           }}
         >

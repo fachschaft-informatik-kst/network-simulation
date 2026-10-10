@@ -11,7 +11,27 @@ import design from '../assets/modes/entwurfsmodus.png';
 import designOn from '../assets/modes/entwurfsmodus_aktiv.png';
 import documentation from '../assets/modes/dokumodus.png';
 import documentationOn from '../assets/modes/dokumodus_aktiv.png';
+import simulationDark from '../assets/modes/aktionsmodus_dunkel.png';
+import simulationOnDark from '../assets/modes/aktionsmodus_aktiv_dunkel.png';
+import designDark from '../assets/modes/entwurfsmodus_dunkel.png';
+import designOnDark from '../assets/modes/entwurfsmodus_aktiv_dunkel.png';
+import documentationDark from '../assets/modes/dokumodus_dunkel.png';
+import documentationOnDark from '../assets/modes/dokumodus_aktiv_dunkel.png';
 import { useTranslate } from '../i18n/i18n.js';
+
+/**
+ * A mode's picture: Java's (a grey button's gradient, light blue when on),
+ * and for the dark scheme the same freed from its ground, the button showing
+ * whether it is on (sheet.css: .mode-picture).
+ */
+function ModePicture({ light, dark }: { readonly light: string; readonly dark: string }) {
+  return (
+    <>
+      <img className="mode-picture" data-scheme="light" src={light} alt="" width={50} height={50} />
+      <img className="mode-picture" data-scheme="dark" src={dark} alt="" width={50} height={50} />
+    </>
+  );
+}
 
 const modeButton: CSSProperties = {
   width: 52,
@@ -46,6 +66,7 @@ export function ModeBar({
       <button
         type="button"
         name="documentationMode"
+        className="mode-button"
         style={modeButton}
         aria-pressed={mode === 'documentation'}
         aria-label={t('mode.documentation')}
@@ -53,13 +74,13 @@ export function ModeBar({
         disabled={!canRun && mode === 'simulation'}
         onClick={() => onMode('documentation')}
       >
-        <img src={mode === 'documentation' ? documentationOn : documentation} alt="" width={50} height={50} />
+        <ModePicture light={mode === 'documentation' ? documentationOn : documentation} dark={mode === 'documentation' ? documentationOnDark : documentationDark} />
       </button>
-      <button type="button" name="designMode" style={modeButton} aria-pressed={mode === 'design'} aria-label={t('mode.design')} title={t('mode.design')} disabled={!canRun && mode === 'simulation'} onClick={() => onMode('design')}>
-        <img src={mode === 'design' ? designOn : design} alt="" width={50} height={50} />
+      <button type="button" name="designMode" className="mode-button" style={modeButton} aria-pressed={mode === 'design'} aria-label={t('mode.design')} title={t('mode.design')} disabled={!canRun && mode === 'simulation'} onClick={() => onMode('design')}>
+        <ModePicture light={mode === 'design' ? designOn : design} dark={mode === 'design' ? designOnDark : designDark} />
       </button>
-      <button type="button" name="simulationMode" style={modeButton} aria-pressed={mode === 'simulation'} aria-label={t('mode.simulation')} title={t('mode.simulation')} disabled={!canRun} onClick={() => onMode('simulation')}>
-        <img src={mode === 'simulation' ? simulationOn : simulation} alt="" width={50} height={50} />
+      <button type="button" name="simulationMode" className="mode-button" style={modeButton} aria-pressed={mode === 'simulation'} aria-label={t('mode.simulation')} title={t('mode.simulation')} disabled={!canRun} onClick={() => onMode('simulation')}>
+        <ModePicture light={mode === 'simulation' ? simulationOn : simulation} dark={mode === 'simulation' ? simulationOnDark : simulationDark} />
       </button>
       {mode === 'simulation' ? (
         <label style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '0 8px', minHeight: 52, borderRadius: 8, background: 'var(--surface-raised)', border: '1px solid var(--border-default)' }}>

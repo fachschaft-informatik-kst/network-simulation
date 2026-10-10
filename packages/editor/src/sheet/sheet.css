@@ -50,6 +50,30 @@
   overflow-y: auto;
 }
 
+/* Documentation on the surface: a text's words in their colour; in the dark
+ * scheme a rectangle as a tint and the words drawn towards light
+ * (documentationPaint.ts) — Java paints for a white surface. Java's icons get
+ * a faint light outline there, or its black switches and routers would sink
+ * into the dark. */
+.doc-text,
+.doc-text-field {
+  color: var(--doc-ink);
+}
+
+:root[data-theme='dark'] .doc-text,
+:root[data-theme='dark'] .doc-text-field {
+  color: var(--doc-ink-dark);
+}
+
+:root[data-theme='dark'] .doc-rectangle {
+  fill: var(--doc-fill-dark);
+  stroke: var(--doc-stroke-dark);
+}
+
+:root[data-theme='dark'] .filius-canvas .devices image {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 55%));
+}
+
 /* A focused documentation item's handles (Canvas): a finger's target of
  * 44 px around a dot in Java's focus blue, over the field a text is typed
  * into; a text's grip a round button above its corner. */
@@ -115,6 +139,26 @@
 
 .editor-toolbar > * {
   pointer-events: auto;
+}
+
+/* The mode buttons' pictures (ModeBar): Java's in the light scheme; in the
+ * dark one freed from their grey ground, the button marking the mode that is on. */
+.mode-picture {
+  display: block;
+}
+
+.mode-picture[data-scheme='dark'],
+:root[data-theme='dark'] .mode-picture[data-scheme='light'] {
+  display: none;
+}
+
+:root[data-theme='dark'] .mode-picture[data-scheme='dark'] {
+  display: block;
+}
+
+:root[data-theme='dark'] .mode-button[aria-pressed='true'] {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
 }
 
 /* A word beside the mode buttons: that this person only reads. */

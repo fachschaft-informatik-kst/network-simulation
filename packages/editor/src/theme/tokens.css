@@ -45,6 +45,28 @@
   --capture-on-layer: #000000;
   --capture-chosen: #000000;
   --capture-on-chosen: #ffffff;
+  /* A documentation text's border in the documentation mode (textPanelBorderNormalColor). */
+  --doc-text-border: rgb(179 179 179);
+  /* Java's Swing look in the desktop's program windows (Metal): a panel, a field, its border and text, a button, a
+   * table's head, a chosen row, the focus, a refused entry; the taskbar (GUIDesktopPanel). */
+  --java-panel: #eeeeee;
+  --java-field: #ffffff;
+  --java-text: #000000;
+  --java-border: #a0a0a0;
+  --java-border-strong: #808080;
+  --java-grid: #c0c0c0;
+  --java-line: #b0b0b0;
+  --java-rule: #dddddd;
+  --java-disabled: #a0a0a0;
+  --java-button: #f8f8f8;
+  --java-head: #e4e4e4;
+  --java-tab: #e0e0e0;
+  --java-selected: #b8cfe5;
+  --java-focus: rgb(99 130 191);
+  --java-invalid: #ff0000;
+  --java-invalid-text: #ff1414;
+  --java-taskbar: rgb(180 180 180);
+  color-scheme: light;
 }
 
 :root[data-theme='dark'] {
@@ -70,12 +92,13 @@
   --danger: #f2695a;
   --danger-soft: #3a1a17;
   --danger-on-soft: #ffa79b;
-  /* Java's icons are drawn for a light ground: the surface stays light, a shade darker. */
-  --canvas-bg: #e9ecf1;
-  --canvas-cable: rgb(64 64 64);
-  --canvas-cable-wireless: rgb(150 150 150);
-  --canvas-cable-active: rgb(0 200 50);
-  --canvas-label: #000000;
+  /* The surface dark too, a step above the sheets, so that Java's black switches and routers keep their edge
+   * (each icon gets a faint light outline, sheet.css); labels and cables light. */
+  --canvas-bg: #262b33;
+  --canvas-cable: rgb(150 158 170);
+  --canvas-cable-wireless: rgb(105 113 125);
+  --canvas-cable-active: rgb(40 220 90);
+  --canvas-label: #e6e9ef;
   --connection-plugged: rgb(0 190 0);
   --connection-free: rgb(210 40 40);
   --connection-marked: rgb(235 215 0);
@@ -86,6 +109,25 @@
   --capture-on-layer: #e6e9ef;
   --capture-chosen: #e6e9ef;
   --capture-on-chosen: #14171c;
+  --doc-text-border: #4a5361;
+  --java-panel: #20252c;
+  --java-field: #15181d;
+  --java-text: #e6e9ef;
+  --java-border: #4a5361;
+  --java-border-strong: #5c6573;
+  --java-grid: #3a414c;
+  --java-line: #3a414c;
+  --java-rule: #2e343d;
+  --java-disabled: #6b7380;
+  --java-button: #2b3038;
+  --java-head: #2a2f37;
+  --java-tab: #262b33;
+  --java-selected: #2c4a66;
+  --java-focus: #6f9ad6;
+  --java-invalid: #f2695a;
+  --java-invalid-text: #ff8a7d;
+  --java-taskbar: #2a2f37;
+  color-scheme: dark;
 }
 
 html,

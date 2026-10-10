@@ -40,6 +40,24 @@ export function textColor(color: Color): string {
   return `rgba(${byte(color.red)}, ${byte(color.green)}, ${byte(color.blue)}, ${color.alpha})`;
 }
 
+/**
+ * The editor's dark scheme (not Java's — it has none; the exported image and
+ * the report keep Java's paint): a rectangle's colour as a tint of the dark
+ * surface, stronger while documenting, its border the colour itself, faded.
+ */
+export function darkRectangleFill(color: Color, documenting: boolean): string {
+  return `rgba(${byte(color.red)}, ${byte(color.green)}, ${byte(color.blue)}, ${documenting ? 0.28 : 0.2})`;
+}
+
+export function darkRectangleBorder(color: Color): string {
+  return `rgba(${byte(color.red)}, ${byte(color.green)}, ${byte(color.blue)}, 0.7)`;
+}
+
+/** A text's colour on the dark surface: drawn towards the light text colour, so that Java's black reads as light and a red as a light red. */
+export function darkTextColor(color: Color): string {
+  return `color-mix(in oklab, ${textColor(color)} 15%, var(--canvas-label))`;
+}
+
 /** Java's logical font names as the browser has them; any other a font of that name, else sans-serif. */
 export function fontFamily(name: string): string {
   switch (name.toLowerCase()) {

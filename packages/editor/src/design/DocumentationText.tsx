@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react';
 import type * as Y from 'yjs';
 import { replaceText, type DocumentationView } from '@mdg-filius/doc';
 import type { ScreenFrame } from '../canvas/Canvas.js';
-import { fontFamily, textColor } from '../canvas/documentationPaint.js';
+import { darkTextColor, fontFamily, textColor } from '../canvas/documentationPaint.js';
 import { followText } from '../desktop/textBinding.js';
 import { useTranslate } from '../i18n/i18n.js';
 
@@ -37,6 +37,7 @@ export function DocumentationText({ item, frame, text, origin, onDone, onRemove 
       ref={area}
       aria-label={t('docu.text')}
       data-doc-text={item.id}
+      className="doc-text-field"
       spellCheck={false}
       onInput={(event) => {
         const next = event.currentTarget.value;
@@ -67,7 +68,8 @@ export function DocumentationText({ item, frame, text, origin, onDone, onRemove 
         resize: 'none',
         overflow: 'hidden',
         background: 'transparent',
-        color: textColor(item.color),
+        // The words' colour as the drawn text has it, in the dark scheme too (sheet.css).
+        ...({ '--doc-ink': textColor(item.color), '--doc-ink-dark': darkTextColor(item.color) } as React.CSSProperties),
         font: `${item.italic ? 'italic ' : ''}${item.bold ? 'bold ' : ''}${item.size}px ${fontFamily(item.font)}`,
         lineHeight: 'normal',
         whiteSpace: 'pre-wrap',
