@@ -33,6 +33,8 @@ ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /src/packages/server/dist/main.mjs /src/packages/server/dist/simWorker.mjs ./
 COPY --from=build /src/packages/editor/dist ./editor
+# FILIUS' examples, from which the dashboard makes projects (/svc/examples).
+COPY corpus/java-examples ./examples
 COPY LICENSE README.md CHANGES.md ./
 # Not root: F needs no privilege, and a hole in it should not get one.
 USER node

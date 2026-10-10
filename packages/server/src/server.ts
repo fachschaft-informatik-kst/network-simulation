@@ -54,6 +54,8 @@ export interface ServerOptions extends SyncOptions {
   readonly blobs: BlobStore;
   /** The editor's page and bundle; without them only F's own routes answer (development, tests). */
   readonly editor?: EditorFiles;
+  /** The folder of FILIUS' examples (/svc/examples); none: there are none. */
+  readonly examplesFolder?: string;
   readonly simThreads?: number;
   readonly lingerMilliseconds?: number;
   readonly pingMilliseconds?: number;

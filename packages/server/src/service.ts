@@ -6,24 +6,33 @@
 // a running simulation stops, what it left written back), end a person's
 // grant to a project or all their sessions (whoever is connected, to the
 // document or the room, is let go), and list who is signed in to what (the
-// dashboard checks it against its shares). Snapshots, restoring,
-// copying and the .fls come with the commits (F6).
+// dashboard checks it against its shares). FILIUS files (F6.1,
+// transfer.ts): make a project from one of FILIUS' examples or from a .fls
+// the dashboard sends, copy a project (as it is now, also while people work
+// in it), and give a project as a .fls (with what it could not hold, as
+// warnings in X-Filius-Warnings, base64url JSON). Snapshots and restoring come
+// with the commits (F7).
 
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import * as Y from 'yjs';
 import { emptyProject, writeProject } from '@mdg-filius/doc';
 import type { SyncClosing } from '@mdg-filius/protocol';
+import type { BlobStore } from './blobs.js';
 import type { Log } from './log.js';
 import type { SessionStore } from './sessions.js';
 import type { SimRooms } from './simRooms.js';
 import type { DocStore } from './store.js';
 import { accessMessage, type ConnectionContext, type Sync } from './sync.js';
 import { isUuid } from './ticket.js';
+import { archiveOf, exampleArchive, exampleNames, stateOfArchive } from './transfer.js';
 
 export const SERVICE_KEY_HEADER = 'x-filius-service-key';
 /** A request's body at most (the service sends small JSON). */
 export const SERVICE_BODY_BYTES = 64 * 1024;
+/** A FILIUS file to import at most: pictures of up to 16 MiB each (BLOB_MAX_BYTES) may be in it. */
+export const IMPORT_BYTES = 64 * 1024 * 1024;
+export const WARNINGS_HEADER = 'x-filius-warnings';
 /** Hocuspocus' code for a connection ended for want of rights. */
 const FORBIDDEN = 4403;
 
@@ -34,7 +43,13 @@ export interface ServiceOptions {
   readonly sims: SimRooms;
   readonly log: Log;
   readonly serviceKey: string;
+  readonly blobs: BlobStore;
+  /** The folder of FILIUS' examples (beside main.mjs in the image); none: there are none. */
+  readonly examplesFolder?: string;
 }
+
+/** What a route answers: JSON, or a FILIUS file with its warnings. */
+type Answer = readonly [number, object] | { readonly file: Uint8Array; readonly warnings: readonly string[] };
 
 class HttpError extends Error {
   constructor(
@@ -52,17 +67,22 @@ export function serviceKeyMatches(given: string | string[] | undefined, expected
   return expected !== '' && typeof given === 'string' && timingSafeEqual(digest(given), digest(expected));
 }
 
-async function body(request: IncomingMessage): Promise<Record<string, unknown>> {
+async function bytes(request: IncomingMessage, most: number): Promise<Buffer> {
   const parts: Buffer[] = [];
   let size = 0;
   for await (const part of request as AsyncIterable<Buffer>) {
     size += part.length;
-    if (size > SERVICE_BODY_BYTES) throw new HttpError(413, 'tooLarge');
+    if (size > most) throw new HttpError(413, 'tooLarge');
     parts.push(part);
   }
+  return Buffer.concat(parts);
+}
+
+async function body(request: IncomingMessage): Promise<Record<string, unknown>> {
+  const given = await bytes(request, SERVICE_BODY_BYTES);
   let value: unknown;
   try {
-    value = JSON.parse(Buffer.concat(parts).toString('utf8'));
+    value = JSON.parse(given.toString('utf8'));
   } catch {
     throw new HttpError(400, 'notJson');
   }
@@ -88,27 +108,92 @@ export async function handleService(request: IncomingMessage, response: ServerRe
     return;
   }
   try {
-    const [status, value] = await route(request, path, options);
-    send(status, value);
+    const answer = await route(request, path, options);
+    if (!('file' in answer)) send(...answer);
+    else {
+      response.writeHead(200, {
+        'content-type': 'application/octet-stream',
+        'content-length': String(answer.file.length),
+        'cache-control': 'no-store',
+        [WARNINGS_HEADER]: Buffer.from(JSON.stringify(answer.warnings)).toString('base64url'),
+      });
+      response.end(answer.file);
+    }
   } catch (error) {
     if (!(error instanceof HttpError)) throw error;
     send(error.status, { error: error.code });
   }
 }
 
-async function route(request: IncomingMessage, path: string, { store, sessions, sync, sims, log }: ServiceOptions): Promise<[number, object]> {
+/** A FILIUS file as a new project's first state; refused when it is none. */
+async function readArchive(archive: Uint8Array, blobs: BlobStore, log: Log, project: string) {
+  try {
+    return await stateOfArchive(archive, blobs);
+  } catch (error) {
+    log.warn('svc.notAFiliusFile', { project, bytes: archive.length, error: error instanceof Error ? error.message : String(error) });
+    throw new HttpError(422, 'notAFiliusFile');
+  }
+}
+
+async function route(request: IncomingMessage, path: string, { store, sessions, sync, sims, log, blobs, examplesFolder }: ServiceOptions): Promise<Answer> {
   const close = (connections: ReturnType<Sync['connections']>, reason: SyncClosing) => {
     for (const connection of connections) connection.close({ code: FORBIDDEN, reason });
     return connections.length;
   };
-  const project = /^\/svc\/projects\/([^/]+)(\/freeze)?$/.exec(path);
+  /** A project's document as it is now, held while `use` runs (a project no one has open is loaded for it). */
+  const withDocument = async <T>(id: string, use: (doc: Y.Doc) => Promise<T>): Promise<T> => {
+    const direct = await sync.hocuspocus.openDirectConnection(id, { service: true }).catch(() => undefined);
+    if (direct === undefined) throw new HttpError(404, 'unknownProject');
+    try {
+      return await use(direct.document!);
+    } finally {
+      await direct.disconnect();
+    }
+  };
+  const project = /^\/svc\/projects\/([^/]+)(\/freeze|\/import|\/copy|\/export)?$/.exec(path);
+  if (request.method === 'GET' && path === '/svc/examples') return [200, { examples: await exampleNames(examplesFolder) }];
   if (request.method === 'POST' && path === '/svc/projects') {
-    const id = uuid((await body(request)).project, 'notAProject');
-    const doc = new Y.Doc();
-    writeProject(doc, emptyProject());
-    if (!(await store.create(id, Y.encodeStateAsUpdate(doc)))) throw new HttpError(409, 'exists');
-    log.info('svc.created', { project: id });
-    return [201, { project: id }];
+    const given = await body(request);
+    const id = uuid(given.project, 'notAProject');
+    let made: { readonly state: Uint8Array; readonly warnings: readonly string[] };
+    if (given.example === undefined) {
+      const doc = new Y.Doc();
+      writeProject(doc, emptyProject());
+      made = { state: Y.encodeStateAsUpdate(doc), warnings: [] };
+    } else {
+      const archive = await exampleArchive(examplesFolder, given.example);
+      if (archive === undefined) throw new HttpError(404, 'unknownExample');
+      made = await readArchive(archive, blobs, log, id);
+    }
+    if (!(await store.create(id, made.state))) throw new HttpError(409, 'exists');
+    log.info('svc.created', { project: id, ...(given.example === undefined ? {} : { example: given.example }) });
+    return [201, { project: id, warnings: made.warnings }];
+  }
+  if (request.method === 'POST' && project !== null && project[2] === '/import') {
+    const id = uuid(project[1], 'notAProject');
+    const archive = await bytes(request, IMPORT_BYTES);
+    const made = await readArchive(archive, blobs, log, id);
+    if (!(await store.create(id, made.state))) throw new HttpError(409, 'exists');
+    log.info('svc.imported', { project: id, bytes: archive.length, warnings: made.warnings.length });
+    return [201, { project: id, warnings: made.warnings }];
+  }
+  if (request.method === 'POST' && project !== null && project[2] === '/copy') {
+    const id = uuid(project[1], 'notAProject');
+    const to = uuid((await body(request)).to, 'notAProject');
+    const state = await withDocument(id, async (doc) => Y.encodeStateAsUpdate(doc));
+    if (!(await store.create(to, state))) throw new HttpError(409, 'exists');
+    log.info('svc.copied', { project: id, to });
+    return [201, { project: to }];
+  }
+  if (request.method === 'GET' && project !== null && project[2] === '/export') {
+    const id = uuid(project[1], 'notAProject');
+    const made = await withDocument(id, (doc) => archiveOf(doc, blobs));
+    if ('missing' in made) {
+      log.error('svc.exportMissingBlobs', { project: id, missing: made.missing });
+      throw new HttpError(409, 'missingBlobs');
+    }
+    log.info('svc.exported', { project: id, bytes: made.archive.length, warnings: made.warnings.length });
+    return { file: made.archive, warnings: made.warnings };
   }
   if (request.method === 'DELETE' && project !== null && project[2] === undefined) {
     const id = uuid(project[1], 'notAProject');

@@ -261,7 +261,7 @@ describe("the dashboard's service", () => {
   it('makes an empty project once', async () => {
     const server = await start();
     const project = randomUUID();
-    expect(await answer(await service(server, 'POST', '/svc/projects', { project }))).toEqual([201, { project }]);
+    expect(await answer(await service(server, 'POST', '/svc/projects', { project }))).toEqual([201, { project, warnings: [] }]);
     expect(await answer(await service(server, 'POST', '/svc/projects', { project }))).toEqual([409, { error: 'exists' }]);
     const doc = new Y.Doc();
     Y.applyUpdate(doc, (await store.load(project))!.state);

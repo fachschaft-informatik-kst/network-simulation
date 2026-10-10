@@ -53,7 +53,7 @@ export async function startServerF(editorBase: string, editorFolder?: string): P
     outdir: out,
     outExtension: { '.js': '.mjs' },
     external: ['pg-native'],
-    banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" },
+    banner: { js: "import { createRequire as createBundleRequire } from 'node:module'; const require = createBundleRequire(import.meta.url);" },
     logLevel: 'error',
   });
   const port = 20_000 + Math.floor(Math.random() * 20_000);

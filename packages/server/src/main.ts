@@ -7,7 +7,8 @@
 // machine without HTTPS). The rooms' thread is the bundle beside this one
 // (dist/simWorker.mjs), the editor's page and bundle the folder editor/
 // beside it (FILIUS_EDITOR_DIR elsewhere); without that folder F answers
-// only its own routes and says so in the log.
+// only its own routes and says so in the log. FILIUS' examples lie in the
+// folder examples/ beside it (FILIUS_EXAMPLES_DIR elsewhere).
 
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -37,6 +38,8 @@ await blobs.migrate();
 const editorFolder = process.env.FILIUS_EDITOR_DIR ?? fileURLToPath(new URL('./editor/', import.meta.url));
 const editor = existsSync(join(editorFolder, 'index.html')) ? editorFiles(editorFolder) : undefined;
 if (editor === undefined) log.warn('editor.missing', { folder: editorFolder });
+const examplesFolder = process.env.FILIUS_EXAMPLES_DIR ?? fileURLToPath(new URL('./examples/', import.meta.url));
+if (!existsSync(examplesFolder)) log.warn('examples.missing', { folder: examplesFolder });
 const server = await startServer({
   port: Number(process.env.FILIUS_PORT ?? 8080),
   store,
@@ -49,6 +52,7 @@ const server = await startServer({
   secureCookie,
   workerUrl: new URL('./simWorker.mjs', import.meta.url),
   ...(editor === undefined ? {} : { editor }),
+  examplesFolder,
 });
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {
   process.once(signal, () => {
