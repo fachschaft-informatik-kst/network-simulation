@@ -35,6 +35,11 @@ export function drawing(page: Page): Promise<TopologyView> {
   return page.evaluate(() => (window as unknown as { filiusDev: { view: () => TopologyView } }).filiusDev.view());
 }
 
+/** How many changes the document has had since the page opened it. */
+export function documentUpdates(page: Page): Promise<number> {
+  return page.evaluate(() => (window as unknown as { filiusDev: { updates: () => number } }).filiusDev.updates());
+}
+
 /** What the device sheet reads of a device. */
 export function sheetOf(page: Page, id: string): Promise<DeviceSheet | undefined> {
   return page.evaluate((each) => (window as unknown as { filiusDev: { sheet: (id: string) => DeviceSheet | undefined } }).filiusDev.sheet(each), id);

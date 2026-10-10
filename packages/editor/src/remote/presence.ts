@@ -1,6 +1,7 @@
 // Who else is in the project (plan §7.4), over Yjs awareness: each editor
-// says who it is (F told it, `access.you`), the device it has chosen and the
-// windows it has open — nothing else: no pointer (a tablet has none, and on
+// says who it is (F told it, `access.you`), the device it has chosen, the
+// windows it has open and what it is dragging, where to (moving.ts: the
+// document gets the place only when it is let go) — nothing else: no pointer (a tablet has none, and on
 // a desktop it distracts in class) and nothing that changes without a
 // cause, such as a time (Scratch's lesson 1: else a few events a minute
 // become a stream). What another editor says is read with care: a state of
@@ -10,6 +11,8 @@
 // changes their own editor could show another name to the others in the
 // project; F does not check the awareness (it passes it on as Hocuspocus
 // does). They see no more than before by it.
+
+import type { Moving } from '../moving.js';
 
 export const PRESENCE_VERSION = 1;
 
@@ -29,6 +32,8 @@ export interface PresenceState {
   readonly selection: string | null;
   /** The windows it has open (windowKey). */
   readonly windows: readonly string[];
+  /** What it is dragging, where to; none from an editor before drags were told. */
+  readonly moving: Moving | null;
 }
 
 export interface Peer {
@@ -50,17 +55,32 @@ export function colorOf(user: PresenceUser): string {
 }
 
 const isText = (value: unknown, most = 200): value is string => typeof value === 'string' && value.length <= most;
+/** A place on the surface: Java's coordinates are whole numbers well within this (NaN and the infinities are not). */
+const isPlace = (value: unknown): value is number => typeof value === 'number' && Math.abs(value) <= 1_000_000;
+
+/** A drag as another editor tells it: null without one (also from an editor that does not tell drags), undefined when it is of another shape. */
+function readMoving(value: unknown): Moving | null | undefined {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== 'object') return undefined;
+  const { kind, id, x, y, width, height } = value as Record<string, unknown>;
+  if (!isText(id) || id === '' || !isPlace(x) || !isPlace(y)) return undefined;
+  if (kind === 'device') return { kind, id, x, y };
+  if (kind === 'doc' && isPlace(width) && isPlace(height)) return { kind, id, x, y, width, height };
+  return undefined;
+}
 
 /** Another editor's state, if it has the shape this one writes. */
 export function readPresence(value: unknown): PresenceState | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
   const { v, user, selection, windows } = value as Record<string, unknown>;
+  const moving = readMoving((value as Record<string, unknown>).moving);
   if (v !== PRESENCE_VERSION || typeof user !== 'object' || user === null) return undefined;
   const { id, name, color } = user as Record<string, unknown>;
   if (!isText(id) || id === '' || !isText(name) || !isText(color, 32)) return undefined;
   if (selection !== null && !isText(selection)) return undefined;
   if (!Array.isArray(windows) || windows.length > 100 || !windows.every((each) => isText(each))) return undefined;
-  return { v: 1, user: { id, name, color }, selection, windows: windows as string[] };
+  if (moving === undefined) return undefined;
+  return { v: 1, user: { id, name, color }, selection, windows: windows as string[], moving };
 }
 
 /** The other editors in the project (this one left out), by name. */
@@ -91,6 +111,11 @@ export function selectionsOf(peers: readonly Peer[]): Map<string, string[]> {
     chosen.set(state.selection, people);
   }
   return new Map([...chosen].map(([device, people]) => [device, [...people.values()]]));
+}
+
+/** What the others are dragging: each drag where it is now. */
+export function movesOf(peers: readonly Peer[]): Moving[] {
+  return peers.flatMap(({ state }) => (state.moving === null ? [] : [state.moving]));
 }
 
 /** Each window open in other editors: who has it open, each person once. */

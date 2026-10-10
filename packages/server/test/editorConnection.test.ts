@@ -82,9 +82,9 @@ describe("the editor's shared document", () => {
     expect(miaReady.you).toEqual({ id: miaId, name: 'Mia', color: '#3366cc' });
     expect(benReady.you).toMatchObject({ id: benId, name: 'Ben' });
     // A reader is seen too: the awareness is not the document.
-    benReady.awareness.setLocalState({ v: 1, user: benReady.you, selection: 'router', windows: [] });
+    benReady.awareness.setLocalState({ v: 1, user: benReady.you, selection: 'router', windows: [], moving: null });
     await until(() => peersOf(miaReady.awareness.getStates(), miaReady.awareness.clientID).length === 1);
-    expect(peersOf(miaReady.awareness.getStates(), miaReady.awareness.clientID)[0]!.state).toEqual({ v: 1, user: benReady.you, selection: 'router', windows: [] });
+    expect(peersOf(miaReady.awareness.getStates(), miaReady.awareness.clientID)[0]!.state).toEqual({ v: 1, user: benReady.you, selection: 'router', windows: [], moving: null });
     // Gone, he is gone for her too.
     ben.close();
     await until(() => peersOf(miaReady.awareness.getStates(), miaReady.awareness.clientID).length === 0);

@@ -72,18 +72,23 @@ function App() {
       });
   }, [example]);
 
-  // The development page lets its browser tests read the document's drawing and write into a file as another would (never the editor embedded in the dashboard).
+  // The development page lets its browser tests read the document's drawing, count its changes and write into a file as another would (never the editor embedded in the dashboard).
   useEffect(() => {
+    let updates = 0;
+    const counted = () => (updates += 1);
+    doc?.on('update', counted);
     (window as unknown as { filiusDev?: unknown }).filiusDev =
       doc === null
         ? undefined
         : {
             view: () => topologyView(doc),
+            updates: () => updates,
             sheet: (id: string) => deviceSheet(doc, id),
             desktop: (id: string) => desktopView(doc, id),
             insertText: (id: string, path: string, index: number, text: string) => doc.transact(() => fileText(doc, id, path)?.insert(index, text), 'other'),
             writeFile: (id: string, path: string, text: string) => changeFiles(doc, id, 'other', (files) => files.writeTextFile(path, text)),
           };
+    return () => doc?.off('update', counted);
   }, [doc]);
 
   const t = (key: string) => translate(language, key);

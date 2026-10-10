@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { JAVA_LABEL_FONT } from '../src/canvas/layout.js';
-import { drag, drawing, openEditor, serveEditor } from './editorPage.js';
+import { documentUpdates, drag, drawing, openEditor, serveEditor } from './editorPage.js';
 
 let server: { readonly base: string; readonly close: () => Promise<void> };
 
@@ -69,9 +69,11 @@ test('makes, moves, resizes, colours and types documentation as Java does, and p
   // Java's paint in the documentation mode: grey at an opacity of 200.
   expect(await fill(page, rectangle.id)).toBe('rgba(204, 204, 204, 0.784)');
 
-  // Moved by its middle, resized by its corner to Java's smallest (20 × 20).
+  // Moved by its middle, resized by its corner to Java's smallest (20 × 20); a drag is one change of the document, when it is let go.
+  const changes = await documentUpdates(page);
   await drag(page, drop, { x: drop.x + 40, y: drop.y + 30 });
   await expect.poll(async () => (await docOf(page, rectangle.id))!.x - rectangle.x).toBeGreaterThan(20);
+  expect(await documentUpdates(page)).toBe(changes + 1);
   const moved = (await docOf(page, rectangle.id))!;
   const corner = (await page.locator(`g[data-doc="${rectangle.id}"] .doc-focus`).boundingBox())!;
   await drag(page, { x: corner.x + corner.width - 2, y: corner.y + corner.height - 2 }, { x: corner.x - 50, y: corner.y - 50 });

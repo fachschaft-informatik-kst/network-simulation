@@ -33,6 +33,8 @@ export interface ServerF {
   service(method: string, path: string, body?: unknown): Promise<Response>;
   /** The size of a blob in F's store, none without it. */
   blobSize(sha: string): Promise<number | undefined>;
+  /** How many updates of a project F has stored since it last compacted it. */
+  updateCount(project: string): Promise<number>;
   close(): Promise<void>;
 }
 
@@ -96,6 +98,10 @@ export async function startServerF(editorBase: string, editorFolder?: string): P
     async blobSize(sha) {
       const result = await sql.query<{ size: number }>('SELECT size FROM filius_blob WHERE sha = $1', [sha]);
       return result.rows[0]?.size;
+    },
+    async updateCount(project) {
+      const result = await sql.query<{ count: string }>('SELECT count(*) FROM filius_doc_update WHERE project_uuid = $1', [project]);
+      return Number(result.rows[0]!.count);
     },
     service: (method, path, body) => fetch(`${base}${path}`, { method, headers: { 'x-filius-service-key': SERVICE_KEY }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }),
     async close() {

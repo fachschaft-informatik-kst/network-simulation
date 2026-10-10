@@ -22,8 +22,10 @@
 //
 // On F the others are shown (plan §7.4, presence.ts): a frame in their
 // colour around a device they have chosen, a dot on a window they have open
-// too, a circle each beside the mode buttons; this editor tells them its own
-// choice and windows, and nothing more.
+// too, a circle each beside the mode buttons, a device or an item they drag
+// where it is now; this editor tells them its own choice, windows and drag,
+// and nothing more. A drag goes into the document once, when it is let go
+// (moving.ts).
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type * as Y from 'yjs';
@@ -34,7 +36,6 @@ import {
   connect,
   createUndoManager,
   documentationText,
-  moveDevice,
   removeDevice,
   removeDocumentation,
   removeLink,
@@ -43,7 +44,6 @@ import {
   reportDevices,
   setDocumentationColor,
   setDocumentationFont,
-  setDocumentationFrame,
   topologyView,
   type TopologyView,
 } from '@mdg-filius/doc';
@@ -69,7 +69,8 @@ import { DropControl } from './simulation/DropControl.js';
 import { ViewerWindow, type ViewerKind } from './simulation/ViewerWindow.js';
 import { useSimulation, type SimHostFactory } from './simulation/useSimulation.js';
 import { PeopleRow } from './remote/PresenceMarks.js';
-import { peopleOf, selectionsOf, watchersOf, windowKey } from './remote/presence.js';
+import { commitMove, movedView, type Moving } from './moving.js';
+import { movesOf, peopleOf, selectionsOf, watchersOf, windowKey } from './remote/presence.js';
 import type { Presence } from './remote/usePresence.js';
 
 /** The document's drawing, read anew after every change. */
@@ -186,6 +187,19 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
   const [message, setMessage] = useState<string | null>(null);
   // The cable of the card whose tab is open in the sheet (Java's Kabel.setAktiv).
   const [highlightedLink, setHighlightedLink] = useState<string | null>(null);
+  // This editor's drag: shown and told while it lasts, written when it ends (the ref for the end, which may come before a render).
+  const [moving, setMovingState] = useState<Moving | null>(null);
+  const movingRef = useRef<Moving | null>(null);
+  const setMoving = useCallback((next: Moving | null) => {
+    movingRef.current = next;
+    setMovingState(next);
+  }, []);
+  const endMove = useCallback(() => {
+    const move = movingRef.current;
+    if (move !== null) commitMove(doc, move, origin);
+    setMoving(null);
+    manager?.stopCapturing();
+  }, [doc, origin, manager, setMoving]);
 
   // The room said no: told as a message, once each time.
   useEffect(() => {
@@ -376,13 +390,18 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
 
   // The others: told this editor's chosen device and open windows (a window is open only while the simulation runs).
   const windows = simulating ? desktops.map((desktop) => (desktop.viewer === 'capture' ? windowKey('capture') : windowKey(desktop.viewer ?? 'desktop', desktop.id))) : [];
-  const told = JSON.stringify([selected?.id ?? null, windows]);
+  const told = JSON.stringify([selected?.id ?? null, windows, moving]);
   const publish = presence?.publish;
   useEffect(() => {
-    const [device, open] = JSON.parse(told) as [string | null, string[]];
-    publish?.(device, open);
+    const [device, open, drag] = JSON.parse(told) as [string | null, string[], Moving | null];
+    publish?.(device, open, drag);
   }, [told, publish]);
   const peers = presence?.peers;
+  // What the surface shows: the document, with the others' drags and this editor's own (the last of a thing wins: one's own).
+  const shown = useMemo(() => {
+    const theirs = movesOf(peers ?? []);
+    return movedView(view, moving === null ? theirs : [...theirs, moving]);
+  }, [view, peers, moving]);
   const chosenBy = useMemo(() => selectionsOf(peers ?? []), [peers]);
   const watchers = useMemo(() => watchersOf(peers ?? []), [peers]);
   const people = useMemo(() => peopleOf(peers ?? [], presence?.you.id), [peers, presence?.you.id]);
@@ -429,20 +448,20 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
         <div className="editor-area">
           <Canvas
             ref={canvas}
-            view={view}
+            view={shown}
             tool={cableTool ? 'cable' : 'select'}
             selection={selection}
             cableFrom={cableFrom}
             onSelect={setSelection}
-            onMoveDevice={(id, x, y) => moveDevice(doc, id, x, y, origin)}
-            onMoveEnd={() => manager?.stopCapturing()}
+            onMoveDevice={(id, x, y) => setMoving({ kind: 'device', id, x, y })}
+            onMoveEnd={endMove}
             onCableStart={setCableFrom}
             onCable={onCable}
             highlightedLink={highlightedLink}
             mode={editorMode}
             locked={readOnly}
             chosenBy={chosenBy}
-            onDocFrame={(id, frame) => setDocumentationFrame(doc, id, frame, origin)}
+            onDocFrame={(id, frame) => setMoving({ kind: 'doc', id, ...frame })}
             renderDocText={(item, frame) => {
               const text = documentationText(doc, item.id);
               return text === undefined ? null : (
