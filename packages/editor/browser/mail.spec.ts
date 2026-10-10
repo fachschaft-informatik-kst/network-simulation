@@ -5,7 +5,7 @@
 // its question before it removes one, its domain only while it is off.
 
 import { expect, test, type Page } from '@playwright/test';
-import { drawing, onDevice, openEditor, serveEditor } from './editorPage.js';
+import { drawing, onDevice, openEditor, serveEditor, showDesktop } from './editorPage.js';
 
 let server: { readonly base: string; readonly close: () => Promise<void> };
 
@@ -25,9 +25,7 @@ async function start(page: Page): Promise<void> {
 /** Opens a computer's desktop with a tap and a program's window on it. */
 async function openProgram(page: Page, name: string, program: string) {
   const id = (await drawing(page)).nodes.find((node) => node.name === name)!.id;
-  const at = await onDevice(page, id);
-  await page.mouse.click(at.x, at.y);
-  const desktop = page.locator(`section[data-desktop="${id}"]`);
+  const desktop = await showDesktop(page, id);
   await desktop.locator(`[data-program="${program}"]`).click();
   return { desktop, window: desktop.locator(`[data-program-window="${program}"]`) };
 }

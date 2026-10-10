@@ -68,6 +68,29 @@ export async function onDevice(page: Page, id: string, across = 0.5, down = 0.4)
   return { x: box.x + box.width * across, y: box.y + box.height * down };
 }
 
+/**
+ * In the simulation: a tap chooses the device, its three-dot button opens its
+ * menu, the item opens its sheet — a desktop, a table, the data exchange. A
+ * sheet already open covers the surface; it is closed first. With `touch`,
+ * by finger.
+ */
+export async function showFromMenu(page: Page, id: string, item: string | RegExp, touch = false): Promise<void> {
+  const open = page.locator('.simulation-sheet__close');
+  if ((await open.count()) > 0) await (touch ? open.tap() : open.click());
+  const at = await onDevice(page, id);
+  await (touch ? page.touchscreen.tap(at.x, at.y) : page.mouse.click(at.x, at.y));
+  const button = page.locator('.device-menu-button');
+  await (touch ? button.tap() : button.click());
+  const entry = page.getByRole('menuitem', { name: item, exact: true });
+  await (touch ? entry.tap() : entry.click());
+}
+
+/** A computer's desktop as the simulation's sheet (showFromMenu), in either language; its section. */
+export async function showDesktop(page: Page, id: string, touch = false) {
+  await showFromMenu(page, id, /^(Desktop anzeigen|Show desktop)$/, touch);
+  return page.locator(`section[data-desktop="${id}"]`);
+}
+
 /** The surface's scale. */
 export async function scaleOf(page: Page): Promise<number> {
   return Number(await page.locator('[data-zoom]').getAttribute('data-zoom'));

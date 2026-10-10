@@ -6,7 +6,7 @@
 // network left.
 
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { drawing, onDevice, openEditor, serveEditor } from './editorPage.js';
+import { drawing, onDevice, openEditor, serveEditor, showDesktop } from './editorPage.js';
 
 let server: { readonly base: string; readonly close: () => Promise<void> };
 
@@ -24,9 +24,7 @@ async function idOf(page: Page, name: string) {
 
 async function desktopOf(page: Page, name: string) {
   const id = await idOf(page, name);
-  const at = await onDevice(page, id);
-  await page.mouse.click(at.x, at.y);
-  return page.locator(`section[data-desktop="${id}"]`);
+  return showDesktop(page, id);
 }
 
 async function install(desktop: Locator, program: string) {
@@ -51,7 +49,7 @@ test('joins, searches and downloads as Java’s Gnutella window does', async ({ 
     (id) => (window as unknown as { filiusDev: { writeFile: (id: string, path: string, text: string) => void } }).filiusDev.writeFile(id, '/peer2peer/lied.txt', 'La la la'),
     otherId,
   );
-  await other.locator('.desktop-close').click();
+  await other.locator('.simulation-sheet__close').click();
 
   const desktop = await desktopOf(page, 'Rechner 1');
   await install(desktop, 'Gnutella');

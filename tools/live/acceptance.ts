@@ -12,7 +12,7 @@
 import { randomUUID } from 'node:crypto';
 import { chromium, type Browser, type Page } from '@playwright/test';
 import { nodeFiles, readProject } from '@mdg-filius/doc';
-import { drag, onDevice } from '../../packages/editor/browser/editorPage.js';
+import { drag, onDevice, showDesktop } from '../../packages/editor/browser/editorPage.js';
 import { cleanUp, joinDoc, seededProject, signIn, signInAddress } from './lib.js';
 
 const results: [string, boolean, string][] = [];
@@ -43,9 +43,7 @@ async function person(browser: Browser, project: string, name: string, user: str
 }
 
 async function commandLine(page: Page, id: string) {
-  const at = await onDevice(page, id);
-  await page.mouse.click(at.x, at.y);
-  const desktop = page.locator(`section[data-desktop="${id}"]`);
+  const desktop = await showDesktop(page, id);
   await desktop.locator('[data-program="commandPrompt"]').click();
   const window = desktop.locator('[data-program-window="commandPrompt"]');
   return { input: window.locator('input[name="terminalInput"]'), text: window.locator('.terminal-text') };

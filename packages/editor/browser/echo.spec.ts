@@ -7,7 +7,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { drawing, onDevice, serveEditor } from './editorPage.js';
+import { drawing, onDevice, serveEditor, showDesktop } from './editorPage.js';
 
 let server: { readonly base: string; readonly close: () => Promise<void> };
 
@@ -33,9 +33,7 @@ async function openPages(page: Page): Promise<void> {
 /** A computer's desktop opened with a tap, a program installed on it, and its window opened. */
 async function install(page: Page, name: string, program: string, label: string) {
   const id = (await drawing(page)).nodes.find((node) => node.name === name)!.id;
-  const at = await onDevice(page, id);
-  await page.mouse.click(at.x, at.y);
-  const desktop = page.locator(`section[data-desktop="${id}"]`);
+  const desktop = await showDesktop(page, id);
   await desktop.locator('[data-program="installation"]').click();
   const installation = desktop.locator('[data-program-window="installation"]');
   await installation.locator('[data-list="available"] [role="option"]').filter({ hasText: label }).click();
@@ -63,7 +61,7 @@ test('echoes a message from the generic client, as Java’s windows do', async (
   await expect(port).toHaveAttribute('readonly', '');
   const serverLog = echo.window.getByLabel('Ausgabe');
   await expect(serverLog).toHaveText('Annahme von Verbindungsanfragen gestartet\n');
-  await echo.desktop.locator('.desktop-close').click();
+  await echo.desktop.locator('.simulation-sheet__close').click();
 
   const client = await install(page, 'Browser', 'simpleClient', 'Einfacher Client');
   const send = client.window.getByRole('button', { name: 'Senden' });

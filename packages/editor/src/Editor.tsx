@@ -2,13 +2,16 @@
 // mode (F4.4b), the device sheet of the selected device (F4.5), Java's mode
 // buttons and the simulation (F4.6): while it runs, the design is locked as
 // in Java — no palette, no sheet, nothing moves — the cables that carry a
-// frame light up, and a tap on a computer opens its desktop. In the
+// frame light up, and a tap chooses a device: its three-dot button (or a long
+// press) opens its desktop, its table, its data exchange — each as the
+// simulation's sheet (SimulationSheet), one at a time, never as a window in
+// the window. In the
 // documentation mode (F4.8b) the sidebar makes texts and rectangles, which
 // lie over the network and are moved, resized, typed into and coloured
-// there; for the room it is the design (Java stops a simulation for it). Desktops left
-// open stay over a return to the design and show again at the next start,
-// as Java's do (GUIContainer.closeDialogs, reopenDialogs); so does the data
-// exchange window with its tabs (F4.7).
+// there; for the room it is the design (Java stops a simulation for it). A sheet left
+// open stays over a return to the design and shows again at the next start,
+// as Java's windows do (GUIContainer.closeDialogs, reopenDialogs); the data
+// exchange keeps its tabs (F4.7), a desktop the program open on it.
 //
 // Every change goes through packages/doc's commands with this editor's own
 // origin, so that its undo takes back what this person did and nothing of
@@ -17,11 +20,11 @@
 // Who only reads (on F: a read grant, or a frozen project) sees everything
 // and changes nothing: no palette, no undo, nothing moves or has a menu, the
 // sheet's fields are disabled, the simulation is neither started nor
-// stopped by them; desktops and the data exchange window open to watch. The
+// stopped by them; desktops and the data exchange open to watch. The
 // room's simulation names who started it.
 //
 // On F the others are shown (plan §7.4, presence.ts): a frame in their
-// colour around a device they have chosen, a dot on a window they have open
+// colour around a device they have chosen, a dot on a sheet they have open
 // too, a circle each beside the mode buttons, a device or an item they drag
 // where it is now; this editor tells them its own choice, windows and drag,
 // and nothing more. A drag goes into the document once, when it is let go
@@ -60,13 +63,14 @@ import { saveFile } from './download.js';
 import { Palette, type PaletteKind } from './design/Palette.js';
 import { RouterDialog } from './design/RouterDialog.js';
 import { DeviceSheet } from './sheet/DeviceSheet.js';
-import { DesktopWindow, type DesktopWindowName } from './desktop/DesktopWindow.js';
+import { DesktopSheet, type DesktopWindowName } from './desktop/DesktopSheet.js';
 import { translate, useLanguage, useTranslate } from './i18n/i18n.js';
-import { CaptureWindow } from './simulation/CaptureWindow.js';
+import { CaptureSheet } from './simulation/CaptureSheet.js';
 import { captureWords, reportTraffic } from './simulation/captureCells.js';
 import { ModeBar, type EditorMode } from './simulation/ModeBar.js';
 import { DropControl } from './simulation/DropControl.js';
-import { ViewerWindow, type ViewerKind } from './simulation/ViewerWindow.js';
+import { ViewerSheet, type ViewerKind } from './simulation/ViewerSheet.js';
+import { useSeeThrough, type SheetFrame } from './simulation/SimulationSheet.js';
 import { useSimulation, type SimHostFactory } from './simulation/useSimulation.js';
 import { PeopleRow } from './remote/PresenceMarks.js';
 import { commitMove, movedView, type Moving } from './moving.js';
@@ -122,21 +126,19 @@ const toolButton: CSSProperties = {
 /** Whether a key press belongs to a field being typed in. */
 const typing = (target: EventTarget | null) => target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
-/** The data exchange window's place among the desktops (it is one window, with a tab per card). */
-const CAPTURE_WINDOW = 'capture';
+/** The data exchange's id as a sheet (it is one sheet, with a tab per card). */
+const CAPTURE_SHEET = 'capture';
 
 /**
- * A desktop open on the surface — or a switch's or home router's viewer
- * (`viewer`), or the data exchange window (`capture`) —: whose, where its
- * window lies, and how far up (the last one touched on top).
+ * The sheet open in the simulation: a computer's desktop — or a switch's or
+ * home router's table (`viewer`), or the data exchange (`capture`) —, and the
+ * window open on a desktop (kept over a return to the design, as Java's
+ * desktop keeps it; closed, the desktop begins at its home screen again).
  */
-interface OpenDesktop {
+interface OpenSheet {
   readonly id: string;
   readonly viewer?: ViewerKind | 'capture';
-  readonly x: number;
-  readonly y: number;
-  readonly z: number;
-  readonly program: DesktopWindowName | null;
+  readonly program?: DesktopWindowName | null;
 }
 
 /** A card's tab in the data exchange window: whose card, the frame chosen in it, whether it scrolls along (AggregatedMessageTable's own). */
@@ -146,12 +148,6 @@ interface OpenCaptureTab {
   readonly chosen: number | undefined;
   readonly autoscroll: boolean;
 }
-
-/** Brings a desktop to the top by its stacking, not its place in the page: moved in the page, it would lose the press on it. */
-const toFront = (open: readonly OpenDesktop[], id: string): readonly OpenDesktop[] => {
-  const top = Math.max(0, ...open.map((each) => each.z));
-  return open.some((each) => each.id === id && each.z === top) ? open : open.map((each) => (each.id === id ? { ...each, z: top + 1 } : each));
-};
 
 export interface EditorProps {
   readonly doc: Y.Doc;
@@ -175,7 +171,20 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
   const [documenting, setDocumenting] = useState(false);
   // The simulation comes first: started, it ends the documentation mode (changeMode).
   const editorMode: EditorMode = simulating ? 'simulation' : documenting ? 'documentation' : 'design';
-  const [desktops, setDesktops] = useState<readonly OpenDesktop[]>([]);
+  const [sheet, setSheet] = useState<OpenSheet | null>(null);
+  const [seeThrough, setSeeThrough] = useSeeThrough();
+  // The sheet begins below the toolbar, which wraps on a narrow screen.
+  const toolbar = useRef<HTMLDivElement>(null);
+  const [sheetTop, setSheetTop] = useState(68);
+  useEffect(() => {
+    const bar = toolbar.current;
+    if (bar === null || typeof ResizeObserver === 'undefined') return undefined;
+    const measure = () => setSheetTop(bar.offsetTop + bar.offsetHeight + 8);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
   const origin = useMemo(() => ({ editor: crypto.randomUUID() }), []);
   const { manager, canUndo, canRedo } = useUndo(doc, origin);
   const canvas = useRef<CanvasHandle>(null);
@@ -228,19 +237,19 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [simulation.failed]);
 
-  // A desktop whose computer is gone, or is no computer any more, closes (Java: reopenDialogs); so does a viewer whose switch or home router is.
+  // A desktop whose computer is gone, or is no computer any more, closes (Java: reopenDialogs); so does a table whose switch or home router is.
   useEffect(() => {
     const kinds = new Map(view.nodes.map((node) => [node.id, node.kind]));
-    const fits = (each: OpenDesktop) => {
+    const fits = (each: OpenSheet) => {
       const kind = kinds.get(each.id);
       if (each.viewer === 'capture') return true;
       return each.viewer === 'sat' ? kind === 'networkSwitch' : each.viewer === 'nat' ? kind === 'gateway' : kind === 'pc' || kind === 'notebook';
     };
-    setDesktops((open) => (open.every(fits) ? open : open.filter(fits)));
+    setSheet((open) => (open === null || fits(open) ? open : null));
   }, [view]);
 
-  // The data exchange window's tabs (Java keeps them when the window is closed); a card that is gone loses its tab
-  // (Java: clearUnavailableComponents). Without a tab the window shows nothing; it keeps its place, as Java's dialog does.
+  // The data exchange's tabs (Java keeps them when its window is closed); a card that is gone loses its tab
+  // (Java: clearUnavailableComponents). Without a tab the sheet shows nothing.
   const [captureTabs, setCaptureTabs] = useState<{ readonly tabs: readonly OpenCaptureTab[]; readonly selected: string | null }>({ tabs: [], selected: null });
   const changeCaptureTab = useCallback(
     (port: string, change: Partial<OpenCaptureTab>) => setCaptureTabs((before) => ({ ...before, tabs: before.tabs.map((tab) => (tab.port === port ? { ...tab, ...change } : tab)) })),
@@ -255,14 +264,8 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
     });
   }, [view, doc]);
 
-  /** Opens a computer's desktop, or a switch's or home router's viewer, or the data exchange window, or brings it to the front. */
-  const openDesktop = useCallback((id: string, viewer?: ViewerKind | 'capture') => {
-    setDesktops((open) => {
-      if (open.some((each) => each.id === id)) return toFront(open, id);
-      // Java stacks a desktop that does not fit beside the others a little further on.
-      return [...open, { id, ...(viewer === undefined ? {} : { viewer }), x: 24 + 24 * open.length, y: 76 + 24 * open.length, z: Math.max(0, ...open.map((each) => each.z)) + 1, program: null }];
-    });
-  }, []);
+  /** Opens a computer's desktop, or a switch's or home router's table, or the data exchange, as the sheet (it covers the surface: one at a time). */
+  const openSheet = useCallback((id: string, viewer?: ViewerKind | 'capture') => setSheet({ id, ...(viewer === undefined ? {} : { viewer }) }), []);
 
   // What is selected may be gone (removed here or by someone else).
   useEffect(() => {
@@ -318,9 +321,9 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
   const openCapture = useCallback(
     (node: string, port: string) => {
       setCaptureTabs((before) => ({ tabs: before.tabs.some((tab) => tab.port === port) ? before.tabs : [...before.tabs, { node, port, chosen: undefined, autoscroll: true }], selected: port }));
-      openDesktop(CAPTURE_WINDOW, 'capture');
+      openSheet(CAPTURE_SHEET, 'capture');
     },
-    [openDesktop],
+    [openSheet],
   );
 
   /** A text or rectangle from the sidebar: its middle where it was dropped (Java), or in the middle of the view; it has the focus. */
@@ -358,10 +361,18 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
   const menuItems = (target: Selection): MenuItem[] => {
     if (target.kind === 'doc') return [];
     if (simulating) {
-      // Java's menu in the simulation: a computer's desktop, then each card's data exchange with its address.
+      // Java's menu in the simulation: a computer's desktop, then each card's data exchange with its address. Before them,
+      // what Java's click on the device opens — a switch's or home router's table —: a tap here only chooses.
       if (target.kind !== 'device') return [];
       const node = view.nodes.find((each) => each.id === target.id);
-      const items: MenuItem[] = node?.kind === 'pc' || node?.kind === 'notebook' ? [{ key: 'showDesktop', label: t('menu.showDesktop'), onChoose: () => openDesktop(target.id) }] : [];
+      const items: MenuItem[] =
+        node?.kind === 'pc' || node?.kind === 'notebook'
+          ? [{ key: 'showDesktop', label: t('menu.showDesktop'), onChoose: () => openSheet(target.id) }]
+          : node?.kind === 'networkSwitch'
+            ? [{ key: 'showSat', label: t('menu.showSat'), onChoose: () => openSheet(target.id, 'sat') }]
+            : node?.kind === 'gateway'
+              ? [{ key: 'showNat', label: t('menu.showNat'), onChoose: () => openSheet(target.id, 'nat') }]
+              : [];
       for (const card of captureCards(doc, target.id)) {
         items.push({ key: `showCapture-${card.portId}`, label: `${t('menu.showCapture')} (${card.ipAddress})`, onChoose: () => openCapture(target.id, card.portId) });
       }
@@ -389,7 +400,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
   const selected = selection?.kind === 'device' ? view.nodes.find((node) => node.id === selection.id) : undefined;
 
   // The others: told this editor's chosen device and open windows (a window is open only while the simulation runs).
-  const windows = simulating ? desktops.map((desktop) => (desktop.viewer === 'capture' ? windowKey('capture') : windowKey(desktop.viewer ?? 'desktop', desktop.id))) : [];
+  const windows = simulating && sheet !== null ? [sheet.viewer === 'capture' ? windowKey('capture') : windowKey(sheet.viewer ?? 'desktop', sheet.id)] : [];
   // A device chosen in the simulation only carries its three-dot button: the others see it chosen only in the design.
   const told = JSON.stringify([simulating ? null : (selected?.id ?? null), windows, moving]);
   const publish = presence?.publish;
@@ -478,13 +489,6 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
               );
             }}
             activeLinks={simulation.activeLinks}
-            onActivate={(id) => {
-              const kind = view.nodes.find((node) => node.id === id)?.kind;
-              if (kind === 'pc' || kind === 'notebook') openDesktop(id);
-              // Java's click on a switch shows its table, on a home router its NAT table.
-              else if (kind === 'networkSwitch') openDesktop(id, 'sat');
-              else if (kind === 'gateway') openDesktop(id, 'nat');
-            }}
             hasMenu={(target) => menuItems(target).length > 0}
             onMenu={(target, at) => {
               if (readOnly && !simulating) return;
@@ -502,7 +506,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
               setMenu({ target, at });
             }}
           />
-          <div role="toolbar" className="editor-toolbar">
+          <div role="toolbar" className="editor-toolbar" ref={toolbar}>
             <ModeBar mode={editorMode} speed={simulation.speed} onMode={changeMode} onSpeed={simulation.setSpeed} canRun={!readOnly} />
             {simulating && simulation.startedBy !== undefined ? (
               <span className="editor-note" data-note="startedBy">
@@ -526,18 +530,16 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
               </>
             )}
           </div>
-          {simulating
-            ? desktops.map((desktop) =>
-                desktop.viewer === 'capture' ? (
-                  captureTabs.selected === null ? null : (
-                    <CaptureWindow
-                      key={desktop.id}
+          {simulating && sheet !== null
+            ? (() => {
+                const frame = (key: string): SheetFrame => ({ top: sheetTop, seeThrough, onSeeThrough: setSeeThrough, onClose: () => setSheet(null), watchers: watchers.get(key) });
+                if (sheet.viewer === 'capture') {
+                  return captureTabs.selected === null ? null : (
+                    <CaptureSheet
+                      frame={frame(windowKey('capture'))}
                       tabs={captureTabs.tabs.map((tab) => ({ ...tab, title: captureCards(doc, tab.node).find((card) => card.portId === tab.port)?.title ?? '' }))}
                       selected={captureTabs.selected}
                       simulation={simulation}
-                      x={desktop.x}
-                      y={desktop.y}
-                      z={desktop.z}
                       onSelect={(port) => setCaptureTabs((before) => ({ ...before, selected: port }))}
                       onCloseTab={(port) =>
                         setCaptureTabs((before) => {
@@ -552,47 +554,36 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
                         setCaptureTabs((before) => ({ ...before, tabs: before.tabs.map((tab) => ({ ...tab, chosen: undefined })) }));
                         simulation.clearCapture();
                       }}
-                      onMove={(x, y) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, x, y } : each)))}
-                      onFront={() => setDesktops((open) => toFront(open, desktop.id))}
-                      onClose={() => setDesktops((open) => open.filter((each) => each.id !== desktop.id))}
-                      watchers={watchers.get(windowKey('capture'))}
                     />
-                  )
-                ) : desktop.viewer !== undefined ? (
-                  <ViewerWindow
-                    key={desktop.id}
-                    kind={desktop.viewer}
-                    id={desktop.id}
-                    label={view.nodes.find((node) => node.id === desktop.id)?.label ?? ''}
+                  );
+                }
+                if (sheet.viewer !== undefined) {
+                  return (
+                    <ViewerSheet
+                      key={sheet.id}
+                      frame={frame(windowKey(sheet.viewer, sheet.id))}
+                      kind={sheet.viewer}
+                      id={sheet.id}
+                      label={view.nodes.find((node) => node.id === sheet.id)?.label ?? ''}
+                      simulation={simulation}
+                    />
+                  );
+                }
+                const id = sheet.id;
+                return (
+                  <DesktopSheet
+                    key={id}
+                    frame={frame(windowKey('desktop', id))}
                     simulation={simulation}
-                    x={desktop.x}
-                    y={desktop.y}
-                    z={desktop.z}
-                    onMove={(x, y) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, x, y } : each)))}
-                    onFront={() => setDesktops((open) => toFront(open, desktop.id))}
-                    onClose={() => setDesktops((open) => open.filter((each) => each.id !== desktop.id))}
-                    watchers={watchers.get(windowKey(desktop.viewer, desktop.id))}
+                    doc={doc}
+                    id={id}
+                    active={view.links.some((link) => (link.sourceNode === id || link.targetNode === id) && simulation.activeLinks.has(link.id))}
+                    program={sheet.program ?? null}
+                    origin={origin}
+                    onProgram={(program) => setSheet((open) => (open?.id === id ? { ...open, program } : open))}
                   />
-                ) : (
-                <DesktopWindow
-                  key={desktop.id}
-                  simulation={simulation}
-                  doc={doc}
-                  id={desktop.id}
-                  active={view.links.some((link) => (link.sourceNode === desktop.id || link.targetNode === desktop.id) && simulation.activeLinks.has(link.id))}
-                  x={desktop.x}
-                  y={desktop.y}
-                  z={desktop.z}
-                  program={desktop.program}
-                  origin={origin}
-                  onProgram={(program) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, program } : each)))}
-                  onMove={(x, y) => setDesktops((open) => open.map((each) => (each.id === desktop.id ? { ...each, x, y } : each)))}
-                  onFront={() => setDesktops((open) => toFront(open, desktop.id))}
-                  onClose={() => setDesktops((open) => open.filter((each) => each.id !== desktop.id))}
-                  watchers={watchers.get(windowKey('desktop', desktop.id))}
-                />
-                ),
-              )
+                );
+              })()
             : null}
           {menu === null ? null : menu.target.kind === 'doc' ? (
             (() => {

@@ -1,6 +1,7 @@
-// The data exchange window while the simulation runs, after Java's
+// The data exchange while the simulation runs, after Java's
 // AggregatedExchangeDialog (measured with tools/java-oracle's
-// ExchangeWindowRun): a tab per card ("<label> - <address>", or the address
+// ExchangeWindowRun), as the simulation's sheet (SimulationSheet) instead of
+// Java's window: a tab per card ("<label> - <address>", or the address
 // where the label is it), each with a close button; the card's frames, one
 // row per frame in its highest layer's colour (Java's LayerColorVar); the
 // chosen frame's details below; „Tabellen löschen“ (every card's list),
@@ -12,16 +13,15 @@
 // details take the row's index for it); an empty comment is exported empty
 // (Java writes "null").
 
-import { memo, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { memo, useEffect, useMemo, useRef } from 'react';
 import type { TraceFrame } from '@mdg-filius/protocol';
 import { saveFile } from '../download.js';
 import { useLanguage, useTranslate } from '../i18n/i18n.js';
 import { captureWords, exportText, frameCells, frameDetails, type CaptureWords } from './captureCells.js';
 import type { Simulation } from './useSimulation.js';
-import { WindowWatchers } from '../remote/PresenceMarks.js';
-import type { PresenceUser } from '../remote/presence.js';
+import { SimulationSheet, type SheetFrame } from './SimulationSheet.js';
 
-/** A card's tab: its title, the frame chosen in it and whether it scrolls along — each table's own, as in Java, kept while the window is closed. */
+/** A card's tab: its title, the frame chosen in it and whether it scrolls along — each table's own, as in Java, kept while the sheet is closed. */
 export interface CaptureTab {
   readonly port: string;
   readonly title: string;
@@ -29,24 +29,18 @@ export interface CaptureTab {
   readonly autoscroll: boolean;
 }
 
-export interface CaptureWindowProps {
-  /** Who else in the project has this window open (plan §7.4). */
-  readonly watchers?: readonly PresenceUser[] | undefined;
+export interface CaptureSheetProps {
+  /** The sheet's place, its see-through and close, who else has it open. */
+  readonly frame: SheetFrame;
   readonly tabs: readonly CaptureTab[];
   readonly selected: string;
   readonly simulation: Simulation;
-  readonly x: number;
-  readonly y: number;
-  readonly z: number;
   readonly onSelect: (port: string) => void;
   readonly onCloseTab: (port: string) => void;
   readonly onChoose: (port: string, number: number) => void;
   readonly onAutoscroll: (port: string, on: boolean) => void;
   /** "Tabellen löschen": every card's frames, and what was chosen in them. */
   readonly onClear: () => void;
-  readonly onMove: (x: number, y: number) => void;
-  readonly onFront: () => void;
-  readonly onClose: () => void;
 }
 
 const FrameRow = memo(function FrameRow({
@@ -80,7 +74,7 @@ const FrameRow = memo(function FrameRow({
   );
 });
 
-export function CaptureWindow({ tabs, selected, simulation, x, y, z, onSelect, onCloseTab, onChoose, onAutoscroll, onClear, onMove, onFront, onClose, watchers }: CaptureWindowProps) {
+export function CaptureSheet({ frame, tabs, selected, simulation, onSelect, onCloseTab, onChoose, onAutoscroll, onClear }: CaptureSheetProps) {
   const t = useTranslate();
   const language = useLanguage();
   const words = useMemo(() => captureWords(t, language), [t, language]);
@@ -88,7 +82,6 @@ export function CaptureWindow({ tabs, selected, simulation, x, y, z, onSelect, o
   useEffect(() => watch([`trace:${selected}`]), [watch, selected]);
   const frames = simulation.traces.get(selected) ?? [];
   const scroller = useRef<HTMLDivElement>(null);
-  const [drag, setDrag] = useState<{ readonly pointer: number; readonly dx: number; readonly dy: number; moved: boolean } | null>(null);
   const title = t('capture.title');
   const tab = tabs.find((each) => each.port === selected);
   const chosenFrame = frames.find((frame) => frame.number === tab?.chosen);
@@ -99,34 +92,12 @@ export function CaptureWindow({ tabs, selected, simulation, x, y, z, onSelect, o
     if (autoscroll && scroller.current !== null) scroller.current.scrollTop = scroller.current.scrollHeight;
   }, [autoscroll, frames.length, selected]);
 
-  // The title bar moves the window; the pointer is captured once it moves (pointer-capture trap).
-  const onPointerDown = (event: ReactPointerEvent<HTMLElement>) => {
-    if ((event.target as Element).closest('button') !== null) return;
-    setDrag({ pointer: event.pointerId, dx: event.clientX - x, dy: event.clientY - y, moved: false });
-  };
-  const onPointerMove = (event: ReactPointerEvent<HTMLElement>) => {
-    if (drag === null || drag.pointer !== event.pointerId) return;
-    if (!drag.moved) {
-      drag.moved = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
-    }
-    onMove(Math.max(0, event.clientX - drag.dx), Math.max(0, event.clientY - drag.dy));
-  };
-  const onPointerUp = () => setDrag(null);
-
   const choose = useMemo(() => (number: number) => onChoose(selected, number), [onChoose, selected]);
 
   const download = () => saveFile(new Blob([exportText(frames, clock, words)], { type: 'text/plain;charset=utf-8' }), `${tab?.title ?? title}.txt`);
 
   return (
-    <section className="desktop-window capture-window" role="dialog" aria-label={title} data-capture="" style={{ left: x, top: y, zIndex: 5 + z }} onPointerDownCapture={onFront}>
-      <header className="desktop-titlebar" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
-        <h2>{title}</h2>
-        <WindowWatchers watchers={watchers} />
-        <button type="button" className="desktop-close" aria-label={t('sheet.close')} title={t('sheet.close')} onClick={onClose}>
-          ×
-        </button>
-      </header>
+    <SimulationSheet frame={frame} title={title} attributes={{ 'data-capture': '' }} className="capture-sheet">
       <div className="capture-tabs" role="tablist">
         {tabs.map((each) => (
           <span key={each.port} className="capture-tab">
@@ -176,6 +147,6 @@ export function CaptureWindow({ tabs, selected, simulation, x, y, z, onSelect, o
               </li>
             ))}
       </ul>
-    </section>
+    </SimulationSheet>
   );
 }

@@ -104,7 +104,10 @@ test('builds FILIUS\' „zwei Rechnernetze“ by finger and pings across (the ac
   // The simulation; the command line installed on the first computer; a ping across the router.
   await page.getByRole('button', { name: 'Wechselt in den Aktionsmodus' }).tap();
   await expect(page.locator('svg.filius-canvas')).toHaveAttribute('data-mode', 'simulation');
+  // A tap chooses the computer; its three-dot button opens its menu, „Desktop anzeigen“ its desktop as the sheet.
   await finger.tap(await onDevice(page, pcA));
+  await page.getByRole('button', { name: 'Aktionen' }).tap();
+  await page.getByRole('menuitem', { name: 'Desktop anzeigen' }).tap();
   const desktop = page.locator(`section[data-desktop="${pcA}"]`);
   await desktop.locator('[data-program="installation"]').tap();
   const installation = desktop.locator('[data-program-window="installation"]');

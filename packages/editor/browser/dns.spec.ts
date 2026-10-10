@@ -5,7 +5,7 @@
 // server stopped; and another computer's command line resolving the new name.
 
 import { expect, test, type Page } from '@playwright/test';
-import { drawing, onDevice, openEditor, serveEditor } from './editorPage.js';
+import { drawing, onDevice, openEditor, serveEditor, showDesktop } from './editorPage.js';
 
 let server: { readonly base: string; readonly close: () => Promise<void> };
 
@@ -19,9 +19,7 @@ test.afterAll(async () => {
 
 async function desktopOf(page: Page, name: string) {
   const id = (await drawing(page)).nodes.find((node) => node.name === name)!.id;
-  const at = await onDevice(page, id);
-  await page.mouse.click(at.x, at.y);
-  return page.locator(`section[data-desktop="${id}"]`);
+  return showDesktop(page, id);
 }
 
 test('keeps the records as Java’s DNS window does, and the server answers with them', async ({ page }) => {
@@ -65,7 +63,7 @@ test('keeps the records as Java’s DNS window does, and the server answers with
   await expect(cell).toHaveValue('10.0.0.2');
 
   // A computer whose DNS server it is resolves the new name (the desktop closed, which covered it).
-  await desktop.locator('.desktop-close').click();
+  await desktop.locator('.simulation-sheet__close').click();
   const web = await desktopOf(page, 'Web-Server');
   await web.locator('[data-program="installation"]').click();
   const installation = web.locator('[data-program-window="installation"]');
@@ -77,7 +75,7 @@ test('keeps the records as Java’s DNS window does, and the server answers with
   await input.fill('host neu.schule.de');
   await input.press('Enter');
   await expect(web.locator('.terminal-text')).toContainText('10.0.0.2', { timeout: 30_000 });
-  await web.locator('.desktop-close').click();
+  await web.locator('.simulation-sheet__close').click();
   await desktopOf(page, 'DNS-Server');
   await desktop.locator('[data-program="dnsServer"]').click();
 

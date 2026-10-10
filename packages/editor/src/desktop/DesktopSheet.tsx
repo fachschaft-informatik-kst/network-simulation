@@ -1,5 +1,5 @@
 // A computer's desktop in the simulation, after Java's GUIDesktopWindow and
-// GUIDesktopPanel: a window titled with the computer's label and address
+// GUIDesktopPanel: a sheet titled with the computer's label and address
 // (the label alone where it is the address), Java's background, the
 // software installation's icon first and then the installed programs in the
 // order of Java's list, a grey taskbar with "home screen" in the middle and,
@@ -8,8 +8,8 @@
 // has a "change" button under read-only fields, which writes back what they
 // show; it is left out.
 //
-// On a wide screen the window lies over the surface and moves by its title
-// bar, as Java's windows do; on a phone it fills the surface. A program's
+// Java's window is the simulation's sheet here (SimulationSheet), not a
+// window in the window. A program's
 // icon opens its window over the desktop (ProgramFrame), the home button
 // leaves it; so far the command line (F4.6b), the web browser and the web
 // server (F4.6d), the e-mail program and server (F4.6e), the text editor
@@ -19,7 +19,7 @@
 // text editor's from its open file, the image viewer's from its picture, as
 // Java's do.
 
-import { useCallback, useEffect, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type * as Y from 'yjs';
 import { desktopView } from '@mdg-filius/doc';
 import { browserTitle } from '@mdg-filius/protocol';
@@ -46,31 +46,22 @@ import { GnutellaPanel } from './GnutellaPanel.js';
 import { ImageViewerPanel, useImageViewer } from './ImageViewerPanel.js';
 import { WebServerPanel } from './WebServerPanel.js';
 import './desktop.css';
-import { WindowWatchers } from '../remote/PresenceMarks.js';
-import type { PresenceUser } from '../remote/presence.js';
+import { SimulationSheet, type SheetFrame } from '../simulation/SimulationSheet.js';
 
-export interface DesktopWindowProps {
-  /** Who else in the project has this window open (plan §7.4). */
-  readonly watchers?: readonly PresenceUser[] | undefined;
+export interface DesktopSheetProps {
+  /** The sheet's place, its see-through and close, who else has it open. */
+  readonly frame: SheetFrame;
   readonly doc: Y.Doc;
   readonly id: string;
   /** The room: the computer's network as it runs, its programs' windows. */
   readonly simulation: Simulation;
   /** Whether its cable carried a frame at the last tick. */
   readonly active: boolean;
-  /** The window's top left corner on the surface. */
-  readonly x: number;
-  readonly y: number;
-  /** Its place in the stack of desktops. */
-  readonly z: number;
   /** The window open on it — a program's or the installation's —, kept by the editor over a return to the design (Java's desktop keeps it). */
   readonly program: DesktopWindowName | null;
   readonly onProgram: (program: DesktopWindowName | null) => void;
   /** The person's origin, for what the installation changes in the document. */
   readonly origin: object;
-  readonly onMove: (x: number, y: number) => void;
-  readonly onFront: () => void;
-  readonly onClose: () => void;
 }
 
 /** What can be open on a desktop: a program's window or the software installation. */
@@ -91,7 +82,7 @@ function useDesktopView(doc: Y.Doc, id: string) {
   return view;
 }
 
-export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: open, onProgram: setOpen, origin, onMove, onFront, onClose, watchers }: DesktopWindowProps) {
+export function DesktopSheet({ frame, doc, id, simulation, active, program: open, onProgram: setOpen, origin }: DesktopSheetProps) {
   const t = useTranslate();
   const language = useLanguage();
   const view = useDesktopView(doc, id);
@@ -102,28 +93,12 @@ export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: o
   const settings = simulation.nodes.get(id);
   const [info, setInfo] = useState(false);
   const home = useCallback(() => setOpen(null), [setOpen]);
-  const [drag, setDrag] = useState<{ readonly pointer: number; readonly dx: number; readonly dy: number; moved: boolean } | null>(null);
   if (view === undefined) return null;
   const programs = desktopPrograms(view.programs, language);
   // A program removed while its window was open: the desktop shows.
   const shown = open === 'installation' || (open !== null && programs.includes(open)) ? open : null;
   const address = settings?.ipAddress ?? '';
   const title = view.addressAsName ? view.label : `${view.label} - ${address}`;
-
-  // The title bar moves the window; the pointer is captured once it moves (pointer-capture trap).
-  const onPointerDown = (event: ReactPointerEvent<HTMLElement>) => {
-    if ((event.target as Element).closest('button') !== null) return;
-    setDrag({ pointer: event.pointerId, dx: event.clientX - x, dy: event.clientY - y, moved: false });
-  };
-  const onPointerMove = (event: ReactPointerEvent<HTMLElement>) => {
-    if (drag === null || drag.pointer !== event.pointerId) return;
-    if (!drag.moved) {
-      drag.moved = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
-    }
-    onMove(Math.max(0, event.clientX - drag.dx), Math.max(0, event.clientY - drag.dy));
-  };
-  const onPointerUp = () => setDrag(null);
 
   const rows: readonly [string, string][] = [
     [t('network.ipAddress'), address],
@@ -134,15 +109,7 @@ export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: o
   ];
 
   return (
-    <section className="desktop-window" role="dialog" aria-label={title} data-desktop={id} style={{ left: x, top: y, zIndex: 5 + z }} onPointerDownCapture={onFront}>
-      <header className="desktop-titlebar" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
-        <img src={ICON_URLS[view.kind === 'notebook' ? 'laptop' : 'server']} alt="" />
-        <h2>{title}</h2>
-        <WindowWatchers watchers={watchers} />
-        <button type="button" className="desktop-close" aria-label={t('sheet.close')} title={t('sheet.close')} onClick={onClose}>
-          ×
-        </button>
-      </header>
+    <SimulationSheet frame={frame} title={title} icon={ICON_URLS[view.kind === 'notebook' ? 'laptop' : 'server']} attributes={{ 'data-desktop': id }}>
       <div className="desktop-screen" style={{ backgroundImage: `url(${background})` }}>
         <ul className="desktop-icons">
           <li>
@@ -230,6 +197,6 @@ export function DesktopWindow({ doc, id, simulation, active, x, y, z, program: o
           <img src={active ? networkOn : networkOff} alt="" />
         </button>
       </footer>
-    </section>
+    </SimulationSheet>
   );
 }

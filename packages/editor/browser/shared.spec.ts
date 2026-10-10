@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { BLOB_THRESHOLD_BYTES } from '@mdg-filius/doc';
-import { drag, onDevice, serveEditor } from './editorPage.js';
+import { drag, onDevice, serveEditor, showDesktop } from './editorPage.js';
 import { colorOf } from '../src/remote/presence.js';
 import { startServerF, type ServerF } from './serverF.js';
 
@@ -48,8 +48,7 @@ const desktop = (page: Page, id: string) => page.locator(`section[data-desktop="
 const note = (page: Page, kind: string) => page.locator(`[data-note="${kind}"]`);
 
 async function commandLine(page: Page, id: string) {
-  const at = await onDevice(page, id);
-  await page.mouse.click(at.x, at.y);
+  await showDesktop(page, id);
   await desktop(page, id).locator('[data-program="commandPrompt"]').click();
   const window = desktop(page, id).locator('[data-program-window="commandPrompt"]');
   return { input: window.locator('input[name="terminalInput"]'), text: window.locator('.terminal-text') };
@@ -206,9 +205,7 @@ test('takes a large picture one person imports to F as a blob, and shows it to a
   await mia.locator('button[name="simulationMode"]').click();
   for (const page of [mia, ben]) await expect(canvas(page)).toHaveAttribute('data-mode', 'simulation');
   const open = async (page: Page) => {
-    const at = await onDevice(page, notebook);
-    await page.mouse.click(at.x, at.y);
-    return desktop(page, notebook);
+    return showDesktop(page, notebook);
   };
   const miaDesktop = await open(mia);
   await miaDesktop.locator('[data-program="installation"]').click();

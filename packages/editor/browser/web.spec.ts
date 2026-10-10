@@ -8,7 +8,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { drawing, onDevice, serveEditor } from './editorPage.js';
+import { drawing, onDevice, serveEditor, showDesktop } from './editorPage.js';
 
 let server: { readonly base: string; readonly close: () => Promise<void> };
 
@@ -37,9 +37,7 @@ async function start(page: Page, name = 'Wechselt in den Aktionsmodus'): Promise
 /** Opens a computer's desktop with a tap and a program's window on it. */
 async function openProgram(page: Page, name: string, program: string) {
   const id = (await drawing(page)).nodes.find((node) => node.name === name)!.id;
-  const at = await onDevice(page, id);
-  await page.mouse.click(at.x, at.y);
-  const desktop = page.locator(`section[data-desktop="${id}"]`);
+  const desktop = await showDesktop(page, id);
   await desktop.locator(`[data-program="${program}"]`).click();
   const window = desktop.locator(`[data-program-window="${program}"]`);
   return { desktop, window, title: window.locator('.program-titlebar h3') };

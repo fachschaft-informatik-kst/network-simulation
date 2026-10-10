@@ -9,7 +9,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { drawing, onDevice, serveEditor } from './editorPage.js';
+import { drawing, onDevice, serveEditor, showDesktop } from './editorPage.js';
 
 let server: { readonly base: string; readonly close: () => Promise<void> };
 
@@ -38,9 +38,7 @@ test('makes, copies, pastes, renames, deletes and imports as Java’s explorer d
   test.setTimeout(120_000);
   await openPages(page);
   const id = (await drawing(page)).nodes.find((node) => node.name === 'Server')!.id;
-  const at = await onDevice(page, id);
-  await page.mouse.click(at.x, at.y);
-  const desktop = page.locator(`section[data-desktop="${id}"]`);
+  const desktop = await showDesktop(page, id);
   await desktop.locator('[data-program="installation"]').click();
   const installation = desktop.locator('[data-program-window="installation"]');
   const available = installation.locator('[data-list="available"] [role="option"]');
