@@ -390,7 +390,8 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
 
   // The others: told this editor's chosen device and open windows (a window is open only while the simulation runs).
   const windows = simulating ? desktops.map((desktop) => (desktop.viewer === 'capture' ? windowKey('capture') : windowKey(desktop.viewer ?? 'desktop', desktop.id))) : [];
-  const told = JSON.stringify([selected?.id ?? null, windows, moving]);
+  // A device chosen in the simulation only carries its three-dot button: the others see it chosen only in the design.
+  const told = JSON.stringify([simulating ? null : (selected?.id ?? null), windows, moving]);
   const publish = presence?.publish;
   useEffect(() => {
     const [device, open, drag] = JSON.parse(told) as [string | null, string[], Moving | null];
@@ -484,6 +485,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
               else if (kind === 'networkSwitch') openDesktop(id, 'sat');
               else if (kind === 'gateway') openDesktop(id, 'nat');
             }}
+            hasMenu={(target) => menuItems(target).length > 0}
             onMenu={(target, at) => {
               if (readOnly && !simulating) return;
               if (editorMode === 'documentation') {
@@ -640,8 +642,8 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
             </div>
           )}
         </div>
-        {/* Java shows the settings of the device that is chosen; closing them lets go of it, as a click beside it does. */}
-        {selected === undefined ? null : (
+        {/* Java shows the settings of the device that is chosen (not in the simulation: the design is locked); closing them lets go of it, as a click beside it does. */}
+        {selected === undefined || simulating ? null : (
           <DeviceSheet
             key={selected.id}
             doc={doc}

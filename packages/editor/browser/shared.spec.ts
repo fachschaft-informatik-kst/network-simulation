@@ -130,6 +130,9 @@ test('three people in one project of F: moving, reading only, one simulation for
   // Both have the notebook's desktop open: each sees the other's dot on it.
   await expect(desktop(mia, notebook).locator(`[data-watcher="${benUser}"]`)).toBeVisible();
   await expect(desktop(ben, notebook).locator(`[data-watcher="${miaUser}"]`)).toBeVisible();
+  // Their taps chose the notebook too (its three-dot button), but in the simulation that is no frame for the others —
+  // told in the same message as the open desktop just seen.
+  for (const page of [mia, ben]) await expect(page.locator('rect.chosen-by')).toHaveCount(0);
   // Rita may look, not type; she sees both on the desktop, and they see her.
   const ritas = await commandLine(rita, notebook);
   await expect(desktop(rita, notebook).locator('[data-watcher]')).toHaveCount(2);
