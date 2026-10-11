@@ -78,9 +78,8 @@ export async function showFromMenu(page: Page, id: string, item: string | RegExp
   const open = page.locator('.simulation-sheet__close');
   if ((await open.count()) > 0) await (touch ? open.tap() : open.click());
   const at = await onDevice(page, id);
+  // In the simulation a tap opens the device's menu.
   await (touch ? page.touchscreen.tap(at.x, at.y) : page.mouse.click(at.x, at.y));
-  const button = page.locator('.device-menu-button');
-  await (touch ? button.tap() : button.click());
   const entry = page.getByRole('menuitem', { name: item, exact: true });
   await (touch ? entry.tap() : entry.click());
 }

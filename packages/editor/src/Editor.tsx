@@ -122,7 +122,25 @@ const toolButton: CSSProperties = {
   color: 'var(--text-primary)',
   font: 'inherit',
   cursor: 'pointer',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
 };
+
+/**
+ * Undo's and redo's arrows, drawn: as characters (↶ ↷) each device took
+ * them from whatever font it had, small and askew on an iPad.
+ */
+function HistoryIcon({ redo }: { readonly redo: boolean }) {
+  return (
+    <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <g transform={redo ? 'matrix(-1 0 0 1 24 0)' : undefined}>
+        <path d="M9 14 4 9l5-5" />
+        <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+      </g>
+    </svg>
+  );
+}
 
 /** A tool that is on: the sheet it opens is open. */
 const pressedButton: CSSProperties = { borderColor: 'var(--accent)', background: 'var(--accent-soft)' };
@@ -369,7 +387,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
     if (target.kind === 'doc') return [];
     if (simulating) {
       // Java's menu in the simulation: a computer's desktop, then each card's data exchange with its address. Before them,
-      // what Java's click on the device opens — a switch's or home router's table —: a tap here only chooses.
+      // what Java's click on the device opens — a switch's or home router's table —: a tap here opens this menu.
       if (target.kind !== 'device') return [];
       const node = view.nodes.find((each) => each.id === target.id);
       const items: MenuItem[] =
@@ -498,7 +516,6 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
               );
             }}
             activeLinks={simulation.activeLinks}
-            hasMenu={(target) => menuItems(target).length > 0}
             onMenu={(target, at) => {
               if (readOnly && !simulating) return;
               if (editorMode === 'documentation') {
@@ -530,10 +547,10 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
             ) : readOnly ? null : (
               <>
                 <button type="button" style={toolButton} disabled={!canUndo} onClick={() => manager?.undo()} aria-label={t('design.undo')} title={t('design.undo')}>
-                  ↶
+                  <HistoryIcon redo={false} />
                 </button>
                 <button type="button" style={toolButton} disabled={!canRedo} onClick={() => manager?.redo()} aria-label={t('design.redo')} title={t('design.redo')}>
-                  ↷
+                  <HistoryIcon redo />
                 </button>
               </>
             )}

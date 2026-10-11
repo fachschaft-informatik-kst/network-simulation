@@ -95,10 +95,12 @@ test("opens a computer's desktop from its menu: Java's title, its programs in Ja
   const id = await deviceNamed(page, 'DNS-Server 2.10');
   expect((await desktopOf(page, id))!.programs).toHaveLength(3);
   await start(page);
-  // A tap only chooses the computer (Java's click opens its desktop): its three-dot button is there, no desktop.
+  // A tap opens the computer's menu (Java's click opens its desktop, its menu holds it), no desktop by itself, no three-dot button.
   await tap(page, id);
-  await expect(page.locator('.device-menu-button')).toBeVisible();
+  await expect(page.getByRole('menuitem')).toHaveText(['Desktop anzeigen', 'Datenaustausch anzeigen (141.99.2.10)']);
   await expect(page.locator('section[data-desktop]')).toHaveCount(0);
+  await expect(page.locator('.device-menu-button')).toHaveCount(0);
+  await page.keyboard.press('Escape');
   const window = await showDesktop(page, id);
   await expect(window.getByRole('heading')).toHaveText('DNS-Server 2.10 - 141.99.2.10');
   await expect(window.locator('.desktop-icon span')).toHaveText(['Software-Installation', 'Datei-Explorer', 'DNS-Server', 'Webserver']);
@@ -117,7 +119,6 @@ test("opens a computer's desktop from its menu: Java's title, its programs in Ja
   await window.getByRole('button', { name: 'Schließen' }).click();
   await expect(page.locator('section[data-desktop]')).toHaveCount(0);
   await tap(page, await deviceNamed(page, 'Switch 1'));
-  await page.locator('.device-menu-button').click();
   await expect(page.getByRole('menuitem')).toHaveText(['SAT Tabelle anzeigen']);
   await page.keyboard.press('Escape');
 
