@@ -1,7 +1,8 @@
 // The editor's page. On a project of server F (`?project=<uuid>`, and
 // `&server=<address>` when F is not where the page comes from) it opens the
 // shared document and the room there (SharedProject); embedded in the
-// dashboard (F6) it gets its language and theme over the bridge. On its own
+// dashboard (F6) it gets its language and theme over the bridge, and reaches
+// the person's own files through it (F8). On its own
 // — for development and the browser tests — it opens one of FILIUS'
 // examples, an empty project or a file (`?example=<name>` opens that example
 // at once, `?example=new` an empty project, `?lang=en` and `?theme=dark` set
@@ -12,7 +13,8 @@ import { createRoot } from 'react-dom/client';
 import * as Y from 'yjs';
 import { changeFiles, desktopView, deviceSheet, emptyProject, fileText, topologyView, writeProject } from '@mdg-filius/doc';
 import { openProjectArchive } from '@mdg-filius/fls';
-import { EVENTS, startBridge, tellDashboard } from './bridge/dashboardBridge.js';
+import { dashboardFiles, EVENTS, startBridge, tellDashboard } from './bridge/dashboardBridge.js';
+import { DashboardFilesContext, type FilesLink } from './bridge/dashboardFilesContext.js';
 import { Editor } from './Editor.js';
 import { SharedProject } from './remote/SharedProject.js';
 import type { PresenceUser } from './remote/presence.js';
@@ -39,6 +41,9 @@ function App() {
   const [example, setExample] = useState(params.get('example') ?? '');
   const project = params.get('project');
   const parent = params.get('parent');
+  /* The person's own files (F8), only beside the dashboard. */
+  const [files] = useState<(FilesLink & { stop(): void }) | null>(() => (parent === null ? null : dashboardFiles(window, parent)));
+  useEffect(() => () => files?.stop(), [files]);
 
   useEffect(() => {
     if (params.get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
@@ -96,11 +101,13 @@ function App() {
     return (
       <LanguageProvider language={language}>
         <main style={{ height: '100%' }}>
-          <SharedProject
-            server={params.get('server') ?? window.location.origin}
-            project={project}
-            {...(parent === null ? {} : { onPeople: (people: readonly PresenceUser[]) => tellDashboard(window, parent, EVENTS.PEOPLE, { people }) })}
-          />
+          <DashboardFilesContext.Provider value={files}>
+            <SharedProject
+              server={params.get('server') ?? window.location.origin}
+              project={project}
+              {...(parent === null ? {} : { onPeople: (people: readonly PresenceUser[]) => tellDashboard(window, parent, EVENTS.PEOPLE, { people }) })}
+            />
+          </DashboardFilesContext.Provider>
         </main>
       </LanguageProvider>
     );

@@ -7,10 +7,12 @@
 // embeds it (`onPeople`: the dashboard's header, over the bridge). The
 // document's large binary files come from F and go to it (remoteBlobs):
 // fetched as the document names them; one that could not be taken to F is
-// said.
+// said. The person's own files (F8) reach a computer only where she may
+// write: whoever reads or finds the project frozen may save, not choose.
 
 import { useEffect, useMemo, useState } from 'react';
 import { attachBlobs } from '@mdg-filius/doc';
+import { DashboardFilesContext, useDashboardFiles } from '../bridge/dashboardFilesContext.js';
 import { remoteBlobs, type RemoteBlobs } from './remoteBlobs.js';
 import { peopleOf, type PresenceUser } from './presence.js';
 import { usePresence } from './usePresence.js';
@@ -45,7 +47,14 @@ function ReadyEditor({
   const presence = usePresence(state.awareness, state.you);
   const key = JSON.stringify(peopleOf(presence.peers, state.you.id));
   useEffect(() => onPeople?.(JSON.parse(key) as PresenceUser[]), [key, onPeople]);
-  return <Editor doc={state.doc} createSimHost={createSimHost} readOnly={state.readOnly} frozen={state.frozen} presence={presence} />;
+  const files = useDashboardFiles();
+  const writing = !state.readOnly && !state.frozen;
+  const reach = useMemo(() => (files === null || writing ? files : { saveFile: files.saveFile }), [files, writing]);
+  return (
+    <DashboardFilesContext.Provider value={reach}>
+      <Editor doc={state.doc} createSimHost={createSimHost} readOnly={state.readOnly} frozen={state.frozen} presence={presence} />
+    </DashboardFilesContext.Provider>
+  );
 }
 
 export interface SharedProjectProps {

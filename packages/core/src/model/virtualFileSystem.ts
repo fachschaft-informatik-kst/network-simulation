@@ -74,6 +74,11 @@ export function isDirectoryContent(content: VirtualFileContent): boolean {
 
 const encoder = new TextEncoder();
 
+/** A text's bytes as UTF-8 — how a text file goes out of a computer (F8) and how the import reads one. */
+export function textBytes(text: string): Uint8Array {
+  return encoder.encode(text);
+}
+
 export function contentByteCount(content: VirtualFileContent): number {
   switch (content.kind) {
     case 'directory':

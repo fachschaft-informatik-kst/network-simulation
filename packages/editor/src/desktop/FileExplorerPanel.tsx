@@ -13,9 +13,11 @@
 
 import { useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import type * as Y from 'yjs';
-import { entryName } from '@mdg-filius/core';
+import { entryName, IMPORT_MAXIMUM_BYTES } from '@mdg-filius/core';
+import { fileBytes } from '@mdg-filius/doc';
 import fileIcon from '../assets/desktop/datei.png';
 import folderIcon from '../assets/desktop/ordner.png';
+import { useDashboardFiles } from '../bridge/dashboardFilesContext.js';
 import { ContextMenu } from '../design/ContextMenu.js';
 import { useTranslate } from '../i18n/i18n.js';
 import { fileExplorerWindow, type ExplorerItem, type FileExplorerWindow } from './fileExplorer.js';
@@ -49,6 +51,23 @@ export function FileExplorerPanel({ doc, node }: { readonly doc: Y.Doc; readonly
   const [notice, setNotice] = useState<string | null>(null);
   const folder = explorer.folder;
   const selected = explorer.selected;
+  const files = useDashboardFiles();
+  const selectedFile = selected !== null && explorer.entries().some((entry) => entry.path === selected && entry.kind === 'file');
+
+  /* D5 (F8): the chosen file into the person's own files — not Java's, the dashboard's; she chooses the folder there. */
+  const saveToFiles = async () => {
+    setNotice(null);
+    if (files === null || selected === null) return;
+    const found = fileBytes(doc, node, selected);
+    if (found === 'notFile') return;
+    if (found === 'missing') {
+      setNotice(t('explorer.notHereYet'));
+      return;
+    }
+    const { result, name } = await files.saveFile(found.name, found.bytes);
+    if (result === 'saved') setNotice(t('explorer.savedToFiles', { name }));
+    else if (result === 'failed') setNotice(t('explorer.saveFailed'));
+  };
 
   const run = (item: ExplorerItem) => {
     setNotice(null);
@@ -102,6 +121,11 @@ export function FileExplorerPanel({ doc, node }: { readonly doc: Y.Doc; readonly
         <button type="button" onClick={() => setAsking({ kind: 'import' })}>
           {t('explorer.import')}
         </button>
+        {files === null ? null : (
+          <button type="button" data-item="saveToFiles" disabled={!selectedFile} onClick={() => void saveToFiles()}>
+            {t('explorer.saveToFiles')}
+          </button>
+        )}
         {(['newFolder', 'delete', 'cut', 'copy', 'paste', 'rename'] as const).map((item) => (
           <button key={item} type="button" data-item={item} disabled={!enabled(item)} onClick={() => run(item)}>
             {t(ITEM_KEYS[item])}
@@ -157,7 +181,11 @@ export function FileExplorerPanel({ doc, node }: { readonly doc: Y.Doc; readonly
       {menu === null ? null : (
         <ContextMenu
           at={{ x: menu.x, y: menu.y }}
-          items={explorer.menu(menu.onEntry).map((item) => ({ key: item, label: t(ITEM_KEYS[item]), onChoose: () => run(item) }))}
+          items={[
+            ...explorer.menu(menu.onEntry).map((item) => ({ key: item, label: t(ITEM_KEYS[item]), onChoose: () => run(item) })),
+            // Not Java's: only beside the dashboard, only on a file.
+            ...(files !== null && menu.onEntry && selectedFile ? [{ key: 'saveToFiles', label: t('explorer.saveToFiles'), onChoose: () => void saveToFiles() }] : []),
+          ]}
           onClose={() => setMenu(null)}
         />
       )}
@@ -198,7 +226,7 @@ export function FileExplorerPanel({ doc, node }: { readonly doc: Y.Doc; readonly
           </button>
         </div>
       ) : null}
-      {asking?.kind === 'import' ? <ImportDialog explorer={explorer} onClose={() => setAsking(null)} /> : null}
+      {asking?.kind === 'import' ? <ImportDialog explorer={explorer} chooseFile={files?.chooseFile} onClose={() => setAsking(null)} /> : null}
     </div>
   );
 }
@@ -208,7 +236,15 @@ export function FileExplorerPanel({ doc, node }: { readonly doc: Y.Doc; readonly
  * wählen", the new name (the local file's at first), "Datei importieren",
  * the result, "Schließen".
  */
-function ImportDialog({ explorer, onClose }: { readonly explorer: FileExplorerWindow; readonly onClose: () => void }) {
+function ImportDialog({
+  explorer,
+  chooseFile,
+  onClose,
+}: {
+  readonly explorer: FileExplorerWindow;
+  readonly chooseFile: ((maxBytes: number) => Promise<{ readonly name: string; readonly bytes: Uint8Array } | null>) | undefined;
+  readonly onClose: () => void;
+}) {
   const t = useTranslate();
   const picker = useRef<HTMLInputElement>(null);
   const [local, setLocal] = useState<{ readonly name: string; readonly bytes: Uint8Array } | null>(null);
@@ -232,6 +268,21 @@ function ImportDialog({ explorer, onClose }: { readonly explorer: FileExplorerWi
         <button type="button" onClick={() => picker.current?.click()}>
           {t('explorer.chooseFile')}
         </button>
+        {/* D4 (F8): the same window, the file from the person's own files — Java's limit holds there too, the dashboard says it before fetching. */}
+        {chooseFile === undefined ? null : (
+          <button
+            type="button"
+            onClick={async () => {
+              const chosen = await chooseFile(IMPORT_MAXIMUM_BYTES);
+              if (chosen === null) return;
+              setLocal(chosen);
+              setName(chosen.name);
+              setOutput('');
+            }}
+          >
+            {t('explorer.fromFiles')}
+          </button>
+        )}
       </label>
       <input
         ref={picker}

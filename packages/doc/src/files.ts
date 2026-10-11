@@ -10,7 +10,7 @@
 
 import * as Y from 'yjs';
 import type { Id, VirtualFileContent, VirtualFileSystem } from '@mdg-filius/core';
-import { VirtualFileSystem as FileSystem } from '@mdg-filius/core';
+import { textBytes, VirtualFileSystem as FileSystem } from '@mdg-filius/core';
 import { blobSha, blobSideOf } from './blobs.js';
 import { fileEntry, fileSystemOf, inOrder, ROOTS } from './projectDoc.js';
 
@@ -123,6 +123,30 @@ export function fileText(doc: Y.Doc, id: Id, path: string): Y.Text | undefined {
   const entry = files.get(path) ?? [...files.entries()].find(([key]) => key.toLowerCase() === lower)?.[1];
   // Only a text file's entry has a text.
   return entry?.get('text') as Y.Text | undefined;
+}
+
+/**
+ * A file's bytes to take out of the project (F8, D5: into the person's own
+ * files): a text as UTF-8 — as the import reads it —, a picture or other
+ * file as it is. `missing` while a blob's bytes have not come yet (they read
+ * as none: saved so, the file would be empty); `notFile` for a folder or
+ * nothing at the path.
+ */
+export function fileBytes(doc: Y.Doc, id: Id, path: string): { readonly name: string; readonly bytes: Uint8Array } | 'missing' | 'notFile' {
+  const files = nodeMap(doc, id)?.get('files') as Y.Map<Y.Map<unknown>> | undefined;
+  if (files === undefined) return 'notFile';
+  const lower = path.toLowerCase();
+  const found = files.has(path) ? ([path, files.get(path)!] as const) : [...files.entries()].find(([key]) => key.toLowerCase() === lower);
+  if (found === undefined) return 'notFile';
+  const [key, entry] = found;
+  const name = key.slice(key.lastIndexOf('/') + 1);
+  const kind = entry.get('kind');
+  if (kind === 'text') return { name, bytes: textBytes((entry.get('text') as Y.Text).toString()) };
+  if (kind !== 'binary' && kind !== 'image') return 'notFile';
+  const blob = entry.get('blob');
+  if (typeof blob !== 'string') return { name, bytes: entry.get('data') as Uint8Array };
+  const held = blobSideOf(doc)?.bytes(blob);
+  return held === undefined ? 'missing' : { name, bytes: held };
 }
 
 /**
