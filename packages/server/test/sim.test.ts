@@ -132,6 +132,17 @@ describe('a simulation room on F', () => {
       ['sim.stop', 'ben'],
     ]);
     expect(server.sims.stats()).toEqual({ rooms: 1, people: 2, threads: [1] });
+    // What the dashboard's monitoring reads (F9): the same, and the process — only with the service key.
+    const status = await fetch(`${server.base}/svc/status`, { headers: { 'x-filius-service-key': SERVICE_KEY } });
+    expect(status.status).toBe(200);
+    const said = (await status.json()) as Record<string, unknown> & { memory: { rssMb: number; heapUsedMb: number }; uptimeSeconds: number };
+    expect(said).toMatchObject({ rooms: 1, people: 2, threads: [1], node: process.version });
+    expect(said.documents).toBeGreaterThanOrEqual(1);
+    expect(said.connections).toBeGreaterThanOrEqual(0);
+    expect(said.memory.rssMb).toBeGreaterThan(0);
+    expect(said.memory.heapUsedMb).toBeGreaterThan(0);
+    expect(said.uptimeSeconds).toBeGreaterThanOrEqual(0);
+    expect((await fetch(`${server.base}/svc/status`)).status).toBe(403);
     mia.socket.close();
     ben.socket.close();
     await server.close();

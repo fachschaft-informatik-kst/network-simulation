@@ -12,7 +12,8 @@
 // the dashboard sends, copy a project (as it is now, also while people work
 // in it), and give a project as a .fls (with what it could not hold, as
 // warnings in X-Filius-Warnings, base64url JSON). Snapshots and restoring come
-// with the commits (F7).
+// with the commits (F7). And how F is doing (/svc/status, F9): for the
+// dashboard's monitoring.
 
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -113,6 +114,26 @@ function openDocuments(sync: Sync): { readonly user: string; readonly project: s
     }
   }
   return [...seen.entries()].sort(([left], [right]) => left.localeCompare(right)).map(([, open]) => open);
+}
+
+/**
+ * How F is doing, for the dashboard's monitoring (plan F9): what /healthz
+ * says — documents, connections, rooms — and what it keeps to itself: the
+ * people in the rooms, the rooms each thread holds, the process's memory
+ * and how long it has run. Behind the service key: none of it is anybody
+ * else's business.
+ */
+function statusOf(sync: Sync, sims: SimRooms) {
+  const memory = process.memoryUsage();
+  const megabytes = (bytes: number) => Math.round(bytes / 1048576);
+  return {
+    documents: sync.hocuspocus.getDocumentsCount(),
+    connections: sync.hocuspocus.getConnectionsCount(),
+    ...sims.stats(),
+    memory: { rssMb: megabytes(memory.rss), heapUsedMb: megabytes(memory.heapUsed) },
+    uptimeSeconds: Math.round(process.uptime()),
+    node: process.version,
+  };
 }
 
 export async function handleService(request: IncomingMessage, response: ServerResponse, path: string, options: ServiceOptions): Promise<void> {
@@ -253,5 +274,6 @@ async function route(request: IncomingMessage, path: string, { store, sessions, 
     return [200, { revoked, disconnected }];
   }
   if (request.method === 'GET' && path === '/svc/sessions') return [200, { ...(await sessions.active()), open: openDocuments(sync) }];
+  if (request.method === 'GET' && path === '/svc/status') return [200, statusOf(sync, sims)];
   throw new HttpError(404, 'notFound');
 }
