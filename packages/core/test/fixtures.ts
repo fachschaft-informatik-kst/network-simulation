@@ -51,7 +51,7 @@ export function uuid(suffix: number): Id {
   return `00000000-0000-0000-0000-${suffix.toString(16).toUpperCase().padStart(12, '0')}`;
 }
 
-const FRAME_EVENTS = new Set(['ethernetLinkDeparture', 'ethernetLinkDelivery', 'remoteLinkDelivery', 'arpAnswered']);
+const FRAME_EVENTS = new Set(['ethernetLinkDeparture', 'ethernetLinkDelivery', 'arpAnswered']);
 
 /**
  * Advances until every frame in flight has arrived — what Swift's send did

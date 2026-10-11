@@ -19,6 +19,7 @@ import type {
   InterfaceKey,
   ManualRoute,
   SimpleClientConfiguration,
+  RemoteLinkConfiguration,
   SwitchConfiguration,
   WebServerConfiguration,
   EmailServerAccount,
@@ -95,6 +96,8 @@ export interface TopologySnapshot {
   /** A home router's port forwarding (Java GatewayFirmware.staticNAT), by node. */
   readonly portForwardingRowsByNodeId: ReadonlyMap<Id, readonly GatewayPortForwardingRow[]>;
   readonly switchConfigurationsByNodeId: ReadonlyMap<Id, SwitchConfiguration>;
+  /** The modems' pairs and relays (Java Modem), by node. */
+  readonly remoteLinkConfigurationsByNodeId: ReadonlyMap<Id, RemoteLinkConfiguration>;
   /** Nodes whose IP forwarding differs from their kind's (forwardsIPv4ByDefault): a host that forwards. */
   readonly ipForwardingByNodeId: ReadonlyMap<Id, boolean>;
   /** The installed echo servers (ServerBaustein), by node. */
@@ -132,6 +135,7 @@ export interface TopologySnapshotInput {
   firewallConfigurationsByNodeId?: ReadonlyMap<Id, FirewallConfiguration>;
   portForwardingRowsByNodeId?: ReadonlyMap<Id, readonly GatewayPortForwardingRow[]>;
   switchConfigurationsByNodeId?: ReadonlyMap<Id, SwitchConfiguration>;
+  remoteLinkConfigurationsByNodeId?: ReadonlyMap<Id, RemoteLinkConfiguration>;
   ipForwardingByNodeId?: ReadonlyMap<Id, boolean>;
   echoServersByNodeId?: ReadonlyMap<Id, EchoServerSnapshot>;
   simpleClientsByNodeId?: ReadonlyMap<Id, SimpleClientConfiguration>;
@@ -159,6 +163,7 @@ export function topologySnapshot(input: TopologySnapshotInput): TopologySnapshot
     firewallConfigurationsByNodeId: input.firewallConfigurationsByNodeId ?? new Map(),
     portForwardingRowsByNodeId: input.portForwardingRowsByNodeId ?? new Map(),
     switchConfigurationsByNodeId: input.switchConfigurationsByNodeId ?? new Map(),
+    remoteLinkConfigurationsByNodeId: input.remoteLinkConfigurationsByNodeId ?? new Map(),
     ipForwardingByNodeId: input.ipForwardingByNodeId ?? new Map(),
     echoServersByNodeId: input.echoServersByNodeId ?? new Map(),
     simpleClientsByNodeId: input.simpleClientsByNodeId ?? new Map(),

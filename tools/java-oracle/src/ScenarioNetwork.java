@@ -17,6 +17,7 @@ import filius.hardware.knoten.Gateway;
 import filius.hardware.knoten.InternetKnoten;
 import filius.hardware.knoten.Knoten;
 import filius.hardware.knoten.LokalerKnoten;
+import filius.hardware.knoten.Modem;
 import filius.hardware.knoten.Notebook;
 import filius.hardware.knoten.Rechner;
 import filius.hardware.knoten.Switch;
@@ -30,6 +31,7 @@ import filius.software.netzzugangsschicht.EthernetFrame;
 import filius.software.system.Betriebssystem;
 import filius.software.system.GatewayFirmware;
 import filius.software.system.InternetKnotenBetriebssystem;
+import filius.software.system.ModemFirmware;
 import filius.software.system.SwitchFirmware;
 import filius.software.system.VermittlungsrechnerBetriebssystem;
 import filius.software.transportschicht.Segment;
@@ -58,6 +60,8 @@ public class ScenarioNetwork {
     /** Each card's MAC address, under its node's id (the first card) or `id#index` (the others). */
     final Map<String, String> macByNode = new LinkedHashMap<>();
     final List<String> servers = new ArrayList<>();
+    /** The modems of the scenario, servers and clients. */
+    final List<String> modems = new ArrayList<>();
     /** Loaded from a .fls file (fromFile): started as the action mode starts it, in the file's order. */
     boolean fromFile;
     /** fromFile: each card's MAC address and its node's name with the card's index, `name/index`. */
@@ -135,6 +139,10 @@ public class ScenarioNetwork {
                 case "gateway":
                     // Its first card is the WAN port, its second the LAN port.
                     knoten = new Gateway();
+                    break;
+                case "remoteLink":
+                    // Java's modem: one port, no card; it joins its partner over TCP (modems below).
+                    knoten = new Modem();
                     break;
                 default:
                     throw new IllegalArgumentException("node kind " + kind + " is not built by this tool");
@@ -235,6 +243,17 @@ public class ScenarioNetwork {
         for (Object each : list(scenario.getOrDefault("rip", new ArrayList<>()))) {
             ((VermittlungsrechnerBetriebssystem) system(nodes.get((String) each))).setRipEnabled(true);
         }
+        // Modems: Java pairs a server and a client over TCP on the port (the client
+        // connects to ipAdresse); connectModems() makes the connection, as the
+        // button of the settings panel does.
+        for (Map.Entry<String, Object> entry : map(scenario.getOrDefault("modems", new HashMap<>())).entrySet()) {
+            Map<String, Object> config = map(entry.getValue());
+            ModemFirmware firmware = (ModemFirmware) nodes.get(entry.getKey()).getSystemSoftware();
+            firmware.setMode("server".equals(config.get("mode")) ? ModemFirmware.SERVER : ModemFirmware.CLIENT);
+            firmware.setPort(((Number) config.get("port")).intValue());
+            firmware.setIpAdresse("localhost");
+            modems.add(entry.getKey());
+        }
         // Firewalls: the core's defaults (inactive, drop, ICMP through, SYN only, UDP filtered) and its rules.
         for (Map.Entry<String, Object> entry : map(scenario.getOrDefault("firewalls", new HashMap<>())).entrySet()) {
             Map<String, Object> config = map(entry.getValue());
@@ -283,6 +302,20 @@ public class ScenarioNetwork {
         for (Map.Entry<String, Knoten> entry : nodes.entrySet()) {
             if (!(entry.getValue() instanceof Switch || servers.contains(entry.getKey()))) entry.getValue().getSystemSoftware().starten();
         }
+    }
+
+    /** Every server modem listens, then every client connects (JModemKonfiguration's button). */
+    void connectModems() throws InterruptedException {
+        for (String id : modems) {
+            ModemFirmware firmware = (ModemFirmware) nodes.get(id).getSystemSoftware();
+            if (firmware.getMode() == ModemFirmware.SERVER) firmware.starteServer();
+        }
+        Thread.sleep(300);
+        for (String id : modems) {
+            ModemFirmware firmware = (ModemFirmware) nodes.get(id).getSystemSoftware();
+            if (firmware.getMode() == ModemFirmware.CLIENT) firmware.starteClient();
+        }
+        Thread.sleep(300);
     }
 
     InternetKnotenBetriebssystem system(String nodeId) {

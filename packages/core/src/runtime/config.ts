@@ -139,14 +139,25 @@ export interface GatewayPortForwardingRow {
 }
 
 /**
- * The in-project pairing of two remote links (Java Modem). Swift's LAN
- * transport settings belong to its Network-framework controller and are not
- * part of the port.
+ * Where a modem's partner is when it is in another project (server F's
+ * relay): this modem offers a connection under a code derived from its
+ * project and itself, or joins the modem that offers `code`. Java's modem
+ * names the other FILIUS by IP address and port; a code takes their place.
+ */
+export type RemoteLinkRelay = { readonly role: 'offer' } | { readonly role: 'join'; readonly code: string };
+
+/**
+ * A modem (Java Modem, Swift remote link): paired in the project with the one
+ * other modem on its port (`pairIdentifier`), or, with `relay`, with a modem
+ * of another project. Swift's LAN transport settings belong to its
+ * Network-framework controller and are not part of the port.
  */
 export interface RemoteLinkConfiguration {
   readonly pairIdentifier: string;
   readonly latencyMilliseconds: number;
   readonly isEnabled: boolean;
+  /** A modem of another project; none: the pair in this project. */
+  readonly relay?: RemoteLinkRelay;
 }
 
 export const DEFAULT_REMOTE_LINK_LATENCY_MILLISECONDS = 20;

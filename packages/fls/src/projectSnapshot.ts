@@ -59,6 +59,7 @@ export function projectSnapshot(project: ImportedProject): TopologySnapshot {
     firewallConfigurationsByNodeId: project.firewallConfigurationsByNodeId,
     portForwardingRowsByNodeId: project.portForwardingRowsByNodeId,
     switchConfigurationsByNodeId: project.switchConfigurations,
+    remoteLinkConfigurationsByNodeId: project.remoteLinkConfigurations,
     ipForwardingByNodeId: project.ipForwardingByNodeId,
     echoServersByNodeId: echoServers,
     simpleClientsByNodeId: project.simpleClientConfigurations,

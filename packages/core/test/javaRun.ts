@@ -135,7 +135,7 @@ export function watchedEngine(scenario: Scenario, snapshot: TopologySnapshot = s
 
   /** Every frame when it first shows on a host's card (sent, or received). */
   const frames = (): SeenFrame[] => {
-    const hosts = new Set(scenario.nodes.filter((node) => node.kind !== 'networkSwitch').map((node) => node.id));
+    const hosts = new Set(scenario.nodes.filter((node) => node.kind !== 'networkSwitch' && node.kind !== 'remoteLink').map((node) => node.id));
     const firstSeen = new Map<number, SeenFrame>();
     for (const event of engine.state.packetTraces) {
       if (event.layer !== 'physical' || !hosts.has(event.nodeId) || event.frameIdentity === undefined) continue;
@@ -185,10 +185,10 @@ export interface CaptureCard {
   readonly portId: string;
 }
 
-/** A scenario's cards: its hosts' ports, under the node's id for the first card and `id#index` for the others (ScenarioNetwork). */
+/** A scenario's cards: its hosts' ports, under the node's id for the first card and `id#index` for the others (ScenarioNetwork); switches and modems have none. */
 export function scenarioCards(scenario: Scenario): CaptureCard[] {
   return scenario.nodes
-    .filter((node) => node.kind !== 'networkSwitch')
+    .filter((node) => node.kind !== 'networkSwitch' && node.kind !== 'remoteLink')
     .flatMap((node) => node.ports.map((port, index) => ({ key: index === 0 ? node.id : `${node.id}#${index}`, portId: port.id })));
 }
 

@@ -58,6 +58,11 @@ export interface Scenario {
   portForwarding?: Record<string, [string, string, string, string][]>;
   /** Routers with RIP switched on. */
   rip?: string[];
+  /**
+   * Modems: Java pairs a server and a client on a port over TCP; the core
+   * pairs the two modems on a port (the mode is Java's only).
+   */
+  modems?: Record<string, { mode: 'server' | 'client'; port: number }>;
   /** Records as `name TYPE target` (Java's hinzuRecord: TTL 3600). */
   dnsServers?: Record<string, { records: string[]; recursive?: boolean }>;
   steps: {
@@ -124,6 +129,9 @@ export function snapshotOf(scenario: Scenario): TopologySnapshot {
       targetNodeId: link.targetNode,
       targetPortId: link.targetPort,
     })),
+    remoteLinkConfigurationsByNodeId: new Map(
+      Object.entries(scenario.modems ?? {}).map(([node, modem]) => [node, { pairIdentifier: `java-modem-port-${modem.port}`, latencyMilliseconds: 20, isEnabled: true }]),
+    ),
     deviceConfigurations: new Map(
       Object.entries(scenario.devices ?? {}).map(([node, device]) => [
         node,

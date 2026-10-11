@@ -8,6 +8,8 @@ export interface EthernetFrame {
   readonly sourceMacAddress: string;
   readonly destinationMacAddress: string;
   readonly payload: EthernetPayload;
+  /** How often the frame went through a modem into another project (server F's relay); none: never. */
+  readonly relayHops?: number;
 }
 
 export type EthernetPayload =
