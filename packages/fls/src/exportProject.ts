@@ -232,12 +232,12 @@ function exportNode(node: TopologyNode, project: ProjectToExport, servingModems:
   };
 }
 
-/** The first node of each remote link pair: its modem serves. */
+/** The first node of each remote link pair in the project: its modem serves (a modem of another project serves by its role). */
 function firstOfEachPair(nodes: readonly TopologyNode[], project: ProjectToExport): Set<Id> {
   const seen = new Set<string>();
   const serving = new Set<Id>();
   for (const node of nodes) {
-    if (node.kind !== 'remoteLink') continue;
+    if (node.kind !== 'remoteLink' || project.remoteLinkConfigurations.get(node.id)?.relay !== undefined) continue;
     const pair = project.remoteLinkConfigurations.get(node.id)?.pairIdentifier ?? '';
     if (seen.has(pair)) continue;
     seen.add(pair);
@@ -255,14 +255,13 @@ function exportSystem(node: TopologyNode, project: ProjectToExport, servingModem
       const configuration = project.switchConfigurations.get(id) ?? defaultSwitchConfiguration(id);
       return { ssid: configuration.ssid, retentionTime: configuration.retentionTimeMilliseconds };
     }
-    case 'remoteLink':
-      return {
-        modem: {
-          mode: servingModems.has(id) ? 1 : 2,
-          port: modemPort(project.remoteLinkConfigurations.get(id)?.pairIdentifier),
-          ipAddress: 'localhost',
-        },
-      };
+    case 'remoteLink': {
+      const configuration = project.remoteLinkConfigurations.get(id);
+      // A modem of another project: Java's server offers, its client joins; the code has no place in Java's file.
+      if (configuration?.relay !== undefined) warn('the connection to another project (its code) is not kept');
+      const serves = configuration?.relay === undefined ? servingModems.has(id) : configuration.relay.role === 'offer';
+      return { modem: { mode: serves ? 1 : 2, port: modemPort(configuration?.pairIdentifier), ipAddress: 'localhost' } };
+    }
     case 'unsupported':
       return {};
     default:

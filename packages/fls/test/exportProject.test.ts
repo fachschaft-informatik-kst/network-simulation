@@ -1029,6 +1029,28 @@ describe('exportProject rules', () => {
     ]);
   });
 
+  it("writes a modem of another project as Java's server when it offers and as its client when it joins, and says the code is not kept", () => {
+    const modems = project([node('offer', 'remoteLink', ['o0']), node('join', 'remoteLink', ['j0']), node('a', 'remoteLink', ['a0']), node('b', 'remoteLink', ['b0'])], []);
+    const { topology, warnings } = exportProject({
+      ...modems,
+      remoteLinkConfigurations: new Map([
+        // The joining modem comes first among the modems on port 12345: by its role, not as the first of a pair.
+        ['join', { pairIdentifier: 'java-modem-port-12345', latencyMilliseconds: 20, isEnabled: true, relay: { role: 'join', code: 'K7F3QX' } }],
+        ['offer', { pairIdentifier: 'java-modem-port-12345', latencyMilliseconds: 20, isEnabled: true, relay: { role: 'offer' } }],
+        ['a', { pairIdentifier: 'java-modem-port-12345', latencyMilliseconds: 20, isEnabled: true }],
+        ['b', { pairIdentifier: 'java-modem-port-12345', latencyMilliseconds: 20, isEnabled: true }],
+      ]),
+    });
+    expect(topology.nodes.map((each) => [each.name, each.system.modem?.mode])).toEqual([
+      ['offer', 1],
+      ['join', 2],
+      // The pair in the project: its first serves, the relay modems on the same port do not count.
+      ['a', 1],
+      ['b', 2],
+    ]);
+    expect(warnings).toEqual(["node 'offer': the connection to another project (its code) is not kept", "node 'join': the connection to another project (its code) is not kept"]);
+  });
+
   it('joins wirelessly only a host with a wireless card and a switch', () => {
     const { topology } = exportProject(
       project(

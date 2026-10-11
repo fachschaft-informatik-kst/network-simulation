@@ -477,15 +477,15 @@ test("installs and removes programs as Java's installation does, and a program i
   expect((await desktopOf(page, id))!.programs).toEqual(['commandPrompt']);
 });
 
-test('says so when the simulation fails, and goes back to the design', async ({ page }) => {
-  // FILIUS' modem example: the core has no modems yet (remote links); a ping to the other side fails it.
+test("runs FILIUS' modem example: both modems say they are connected, a ping goes through the pair", async ({ page }) => {
   await openEditor(page, server.base, 'modem_beispiel.fls');
   await start(page);
-  const { input } = await commandLine(page, 'Notebook 0.10');
+  for (const name of ['Modem (Zugreifend)', 'Modem (Zugangspunkt)'])
+    await expect(page.locator(`g.device[data-node="${await deviceNamed(page, name)}"] text[data-note]`)).toHaveText('verbunden');
+  const { input, text } = await commandLine(page, 'Notebook 0.10');
   await input.fill('ping 192.168.0.11');
   await input.press('Enter');
-  await expect(page.getByRole('alert')).toHaveText('Die Simulation ist auf einen Fehler gestoßen und wurde beendet.', { timeout: 20_000 });
-  await expect(page.locator('svg.filius-canvas')).toHaveAttribute('data-mode', 'design');
+  await expect(text).toContainText('4 Paket(e) gesendet, 4 Paket(e) empfangen', { timeout: 30_000 });
 });
 
 test('speaks English when asked', async ({ page }) => {

@@ -7,6 +7,7 @@
 
 import { useEffect, useState } from 'react';
 import type * as Y from 'yjs';
+import { modemCode, modemCodeText } from '@mdg-filius/core';
 import {
   deviceSheet,
   setDhcpClient,
@@ -14,6 +15,8 @@ import {
   setHostLabels,
   setHostWireless,
   setIpForwarding,
+  setModemCode,
+  setModemConnection,
   setModemPort,
   setSwitchCloud,
   setSwitchRetention,
@@ -21,6 +24,7 @@ import {
   type CheckedField,
   type DeviceSheet as Sheet,
   type HostSheet,
+  type ModemConnection,
   type ModemSheet,
   type SwitchSheet,
   type WirelessError,
@@ -63,6 +67,8 @@ export interface DeviceSheetProps {
   readonly onHighlight: (link: string | null) => void;
   /** Who only reads (on F): everything shown, nothing changed (SheetLock). */
   readonly readOnly?: boolean;
+  /** The project on F (a modem's code is derived from it); none on the development page. */
+  readonly project?: string;
 }
 
 /** A page of the sheet that Java opens as a dialog. */
@@ -70,7 +76,7 @@ export type SheetPage = 'dhcp' | 'forwarding' | 'firewall' | 'connections';
 
 const PAGE_TITLES: Readonly<Record<SheetPage, string>> = { dhcp: 'sheet.dhcpServer', forwarding: 'sheet.portForwarding', firewall: 'sheet.firewall', connections: 'sheet.connections' };
 
-export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false }: DeviceSheetProps) {
+export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false, project }: DeviceSheetProps) {
   const t = useTranslate();
   const sheet = useDeviceSheet(doc, id);
   // The page open, if any; the editor makes a sheet per device, so another device starts at its fields.
@@ -116,7 +122,7 @@ export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onCl
           </SheetLock>
         ) : sheet.kind === 'remoteLink' ? (
           <SheetLock>
-            <ModemFields sheet={sheet} change={change} />
+            <ModemFields sheet={sheet} change={change} project={project} onMessage={onMessage} />
           </SheetLock>
         ) : sheet.kind === 'router' ? (
           <RouterFields sheet={sheet} change={change} onHighlight={onHighlight} onOpen={onOpen} />
@@ -264,19 +270,103 @@ function SwitchFields({ sheet, change }: { readonly sheet: SwitchSheet; readonly
   );
 }
 
-function ModemFields({ sheet, change }: { readonly sheet: ModemSheet; readonly change: Change }) {
+const MODEM_CONNECTIONS: readonly ModemConnection[] = ['inProject', 'offer', 'join'];
+/** How long the copy button says the code is copied. */
+const COPIED_MILLISECONDS = 2_000;
+
+/**
+ * A modem (JModemKonfiguration): its name, and how it finds its partner —
+ * the other modem on its port in this project, as FILIUS' file pairs them;
+ * or a modem of another project, which takes the place of Java's IP address
+ * and port: this one offers a code to pass on, or joins the modem whose code
+ * is typed in (FILIUS_MODEM_PLAN). The code needs server F; on the
+ * development page there is none.
+ */
+function ModemFields({
+  sheet,
+  change,
+  project,
+  onMessage,
+}: {
+  readonly sheet: ModemSheet;
+  readonly change: Change;
+  readonly project: string | undefined;
+  readonly onMessage: (message: string) => void;
+}) {
   const t = useTranslate();
+  const code = project === undefined ? undefined : modemCodeText(modemCode(project, change.id));
+  // The button says so for a moment once the code is copied; a failure goes to the editor's message.
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), COPIED_MILLISECONDS);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  const copy = () => {
+    if (code === undefined) return;
+    (navigator.clipboard?.writeText(code) ?? Promise.reject(new Error('no clipboard'))).then(
+      () => setCopied(true),
+      () => onMessage(t('modem.copyFailed')),
+    );
+  };
   return (
     <>
       <NameField name={sheet.name} change={change} />
-      <SheetField
-        name="port"
-        label={t('sheet.port')}
-        value={String(sheet.port)}
-        rule="port"
-        inputMode="numeric"
-        onCommit={(text) => change.run(() => setModemPort(change.doc, change.id, text, change.origin))}
-      />
+      <fieldset className="sheet-group" role="radiogroup" aria-label={t('modem.connection')}>
+        {MODEM_CONNECTIONS.map((connection) => (
+          <label key={connection} className="sheet-check">
+            <input
+              type="radio"
+              name="modemConnection"
+              value={connection}
+              checked={sheet.connection === connection}
+              onChange={() => change.run(() => setModemConnection(change.doc, change.id, connection, change.origin))}
+            />
+            {t(`modem.connection.${connection}`)}
+          </label>
+        ))}
+      </fieldset>
+      {sheet.connection === 'inProject' ? (
+        <SheetField
+          name="port"
+          label={t('sheet.port')}
+          value={String(sheet.port)}
+          rule="port"
+          inputMode="numeric"
+          onCommit={(text) => change.run(() => setModemPort(change.doc, change.id, text, change.origin))}
+        />
+      ) : sheet.connection === 'offer' ? (
+        code === undefined ? (
+          <p className="sheet-note">{t('modem.serverOnly')}</p>
+        ) : (
+          <>
+            <div className="sheet-field">
+              <span>{t('modem.code')}</span>
+              <output className="modem-code" aria-label={t('modem.code')}>
+                {code}
+              </output>
+            </div>
+            <div className="sheet-buttons">
+              <button type="button" onClick={copy} aria-live="polite">
+                {t(copied ? 'modem.copied' : 'modem.copy')}
+              </button>
+            </div>
+            <p className="sheet-note">{t('modem.offerHint')}</p>
+          </>
+        )
+      ) : (
+        <>
+          <SheetField
+            name="modemCode"
+            label={t('modem.partnerCode')}
+            value={sheet.code === '' ? '' : modemCodeText(sheet.code)}
+            rule="modemCode"
+            unfilled
+            onCommit={(text) => change.run(() => setModemCode(change.doc, change.id, text, change.origin))}
+          />
+          <p className="sheet-note">{t(project === undefined ? 'modem.serverOnly' : 'modem.joinHint')}</p>
+        </>
+      )}
     </>
   );
 }

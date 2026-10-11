@@ -26,11 +26,13 @@ type Ready = Extract<SharedDocState, { kind: 'ready' }>;
 
 /** The editor on the ready document, with the others in the project. */
 function ReadyEditor({
+  project,
   state,
   createSimHost,
   onPeople,
   blobs,
 }: {
+  readonly project: string;
   readonly state: Ready;
   readonly createSimHost: SimHostFactory;
   readonly onPeople: ((people: readonly PresenceUser[]) => void) | undefined;
@@ -52,7 +54,7 @@ function ReadyEditor({
   const reach = useMemo(() => (files === null || writing ? files : { saveFile: files.saveFile }), [files, writing]);
   return (
     <DashboardFilesContext.Provider value={reach}>
-      <Editor doc={state.doc} createSimHost={createSimHost} readOnly={state.readOnly} frozen={state.frozen} presence={presence} />
+      <Editor doc={state.doc} project={project} createSimHost={createSimHost} readOnly={state.readOnly} frozen={state.frozen} presence={presence} />
     </DashboardFilesContext.Provider>
   );
 }
@@ -104,7 +106,7 @@ export function SharedProject({ server, project, onPeople }: SharedProjectProps)
           {t('remote.uploadFailed')}
         </p>
       ) : null}
-      <ReadyEditor key={state.doc.guid} state={state} createSimHost={createSimHost} onPeople={onPeople} blobs={blobs} />
+      <ReadyEditor key={state.doc.guid} project={project} state={state} createSimHost={createSimHost} onPeople={onPeople} blobs={blobs} />
     </>
   );
 }

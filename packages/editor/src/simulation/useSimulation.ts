@@ -1,14 +1,14 @@
 // The editor's side of the simulation room (plan §6): its mode and speed,
 // the cables that carry frames, a computer's network as it runs, the lines
 // and views of the programs' windows and the actions taken in them, the
-// cards' frames for the data exchange window. The room
+// cards' frames for the data exchange window, how each modem stands. The room
 // runs behind a SimHost — on F for everyone in the project (RemoteSimHost),
 // or in a worker of this page (LocalSimHost) on the development page; the
 // editor keeps no simulation of its own.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type * as Y from 'yjs';
-import type { AppKind, DroppedUnit, NodeSettings, SimHost, SimMode, Topic, TraceFrame } from '@mdg-filius/protocol';
+import type { AppKind, DroppedUnit, ModemStatus, NodeSettings, SimHost, SimMode, Topic, TraceFrame } from '@mdg-filius/protocol';
 import { LocalSimHost } from '@mdg-filius/sim';
 import SimWorker from '@mdg-filius/sim/worker?worker';
 import type { Language } from '../i18n/i18n.js';
@@ -52,6 +52,8 @@ export interface Simulation {
   readonly dropped: readonly DroppedUnit[];
   /** Each watched card's frames as the data exchange window shows them, by its port. */
   readonly traces: ReadonlyMap<string, readonly TraceFrame[]>;
+  /** How each modem stands while the simulation runs, by node; empty in the design. */
+  readonly modems: ReadonlyMap<string, ModemStatus>;
   /** Starts in the language the person runs FILIUS in: the routers' pages come in it, as Java's in its locale. */
   start(language?: Language): void;
   stop(): void;
@@ -71,6 +73,7 @@ export interface Simulation {
 }
 
 const NO_LINKS: ReadonlySet<string> = new Set();
+const NO_MODEMS: ReadonlyMap<string, ModemStatus> = new Map();
 
 export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimHost): Simulation {
   const host = useRef<SimHost | null>(null);
@@ -89,6 +92,7 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
   const [clock, setClock] = useState(0);
   const [dropped, setDropped] = useState<readonly DroppedUnit[]>([]);
   const [traces, setTraces] = useState<ReadonlyMap<string, readonly TraceFrame[]>>(new Map());
+  const [modems, setModems] = useState<ReadonlyMap<string, ModemStatus>>(NO_MODEMS);
 
   useEffect(() => {
     const made = createHost(doc);
@@ -132,6 +136,9 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
           return;
         case 'view':
           setViews((before) => new Map(before).set(`app:${message.node}/${message.app}`, message.view));
+          return;
+        case 'modems':
+          setModems(new Map(Object.entries(message.modems)));
           return;
         case 'error':
           if (message.code === 'engineFailed') setFailed(true);
@@ -217,5 +224,5 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     host.current?.send({ v: 1, kind: 'input', node, app, action, args, reqId: crypto.randomUUID() });
   }, []);
 
-  return { mode, speed, activeLinks, nodes, apps, views, failed, startedBy, refusal, clock, dropped, traces, start, stop, restart, setSpeed, drop, clearCapture, watch, captures, act };
+  return { mode, speed, activeLinks, nodes, apps, views, failed, startedBy, refusal, clock, dropped, traces, modems, start, stop, restart, setSpeed, drop, clearCapture, watch, captures, act };
 }

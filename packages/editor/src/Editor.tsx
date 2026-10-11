@@ -31,6 +31,7 @@
 // (moving.ts).
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import type { ModemStatus } from '@mdg-filius/protocol';
 import type * as Y from 'yjs';
 import {
   addDevice,
@@ -51,7 +52,7 @@ import {
   type TopologyView,
 } from '@mdg-filius/doc';
 import { DOCUMENTATION_NEW_SIZE, type DocumentationItemKind } from '@mdg-filius/core';
-import { Canvas, type CanvasHandle, type Selection, type Side } from './canvas/Canvas.js';
+import { Canvas, type CanvasHandle, type DeviceNote, type Selection, type Side } from './canvas/Canvas.js';
 import type { Point } from './canvas/viewport.js';
 import { ContextMenu, type MenuItem } from './design/ContextMenu.js';
 import { DocumentationMenu } from './design/DocumentationMenu.js';
@@ -182,14 +183,32 @@ export interface EditorProps {
   readonly frozen?: boolean;
   /** The others in the project and how to tell them this editor's state (on F). */
   readonly presence?: Presence;
+  /** The project on F, whose modems offer codes to other projects; none on the development page. */
+  readonly project?: string;
 }
 
-export function Editor({ doc, createSimHost, projectName, readOnly = false, frozen = false, presence }: EditorProps) {
+/** How a modem's standing reads under it: good news, a wait, or trouble. */
+const MODEM_TONES: Readonly<Record<ModemStatus, DeviceNote['tone']>> = {
+  connected: 'good',
+  waiting: 'waiting',
+  taken: 'trouble',
+  unpaired: 'trouble',
+  ambiguous: 'trouble',
+  detached: 'trouble',
+  unavailable: 'trouble',
+};
+
+export function Editor({ doc, createSimHost, projectName, readOnly = false, frozen = false, presence, project }: EditorProps) {
   const t = useTranslate();
   const language = useLanguage();
   const view = useTopologyView(doc);
   const simulation = useSimulation(doc, createSimHost);
   const simulating = simulation.mode === 'simulation';
+  // How each modem stands, under its label, while the simulation runs.
+  const modemNotes = useMemo(
+    () => new Map([...simulation.modems].map(([id, status]) => [id, { text: t(`modem.status.${status}`), tone: MODEM_TONES[status] }] as const)),
+    [simulation.modems, t],
+  );
   const [documenting, setDocumenting] = useState(false);
   // The simulation comes first: started, it ends the documentation mode (changeMode).
   const editorMode: EditorMode = simulating ? 'simulation' : documenting ? 'documentation' : 'design';
@@ -516,6 +535,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
               );
             }}
             activeLinks={simulation.activeLinks}
+            notes={modemNotes}
             onMenu={(target, at) => {
               if (readOnly && !simulating) return;
               if (editorMode === 'documentation') {
@@ -683,6 +703,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
             onHighlight={setHighlightedLink}
             onClose={() => setSelection(null)}
             readOnly={readOnly}
+            {...(project === undefined ? {} : { project })}
           />
         )}
       </div>

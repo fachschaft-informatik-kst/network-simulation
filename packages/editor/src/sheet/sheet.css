@@ -427,6 +427,15 @@
   margin: 8px 0;
 }
 
+/* A modem's code to pass on: read aloud or copied off the board, so large and spaced. */
+.modem-code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+}
+
 .sheet-connected,
 .sheet-note {
   margin: 8px 0;
