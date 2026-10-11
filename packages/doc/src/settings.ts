@@ -41,7 +41,6 @@ import {
   firewallConfiguration,
   firewallRule,
   forwardsIPv4ByDefault,
-  modemCodeOf,
   type FirewallAction,
   type FirewallProtocol,
   type DhcpStaticAssignment,
@@ -251,11 +250,7 @@ export function setModemConnection(doc: Y.Doc, id: Id, connection: ModemConnecti
 
 /** The code of the modem a joining modem connects to, as typed (spaces, dashes, small letters allowed); refused when it is no code. */
 export function setModemCode(doc: Y.Doc, id: Id, text: string, origin: unknown): CheckedField {
-  const node = nodes(doc).get(id);
-  const code = modemCodeOf(text);
-  if (node === undefined || code === undefined) return { invalid: true };
-  doc.transact(() => modemSetting(node).set('relay', toY({ role: 'join', code })), origin);
-  return { value: code };
+  return setChecked(doc, id, checkField('modemCode', text), (node, code) => modemSetting(node).set('relay', toY({ role: 'join', code })), origin);
 }
 
 const portsOf = (node: Y.Map<unknown>) => node.get('ports') as Y.Array<Y.Map<unknown>>;
