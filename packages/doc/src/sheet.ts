@@ -19,9 +19,11 @@ import {
   type HostLabelPolicy,
   type ManualRoute,
   type NodeKind,
+  type RemoteLinkRelay,
   type RouteRow,
 } from '@mdg-filius/core';
 import { modemPort } from '@mdg-filius/fls';
+import type { ModemConnection } from './settings.js';
 import { inOrder, ROOTS } from './projectDoc.js';
 import { fromY } from './values.js';
 import { cardAddress, nodeLabel } from './view.js';
@@ -79,7 +81,12 @@ export interface SwitchSheet {
 export interface ModemSheet {
   readonly kind: 'remoteLink';
   readonly name: string;
+  /** The pair in the project: two modems on one port. */
   readonly port: number;
+  /** How it finds its partner (setModemConnection). */
+  readonly connection: ModemConnection;
+  /** Joining: the code of the modem it connects to ('' while none is given). */
+  readonly code: string;
 }
 
 /** A router's or home router's card. */
@@ -239,8 +246,17 @@ export function deviceSheet(doc: Y.Doc, id: string): DeviceSheet | undefined {
         cloud: config?.get('showsAsCloud') === true,
       };
     }
-    case 'remoteLink':
-      return { kind, name, port: modemPort(setting(node, 'remoteLink')?.get('pairIdentifier') as string | undefined) };
+    case 'remoteLink': {
+      const config = setting(node, 'remoteLink');
+      const relay = fromY(config?.get('relay')) as RemoteLinkRelay | undefined;
+      return {
+        kind,
+        name,
+        port: modemPort(config?.get('pairIdentifier') as string | undefined),
+        connection: relay?.role ?? 'inProject',
+        code: relay?.role === 'join' ? relay.code : '',
+      };
+    }
     case 'router': {
       const interfaces = interfacesOf(doc, id, node);
       const gateway = text(setting(node, 'device'), 'defaultGateway');

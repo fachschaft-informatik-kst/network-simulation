@@ -6,7 +6,8 @@
 // waits until the ones asked for have come (or F said it has not got them),
 // so that the simulation starts with the files' bytes. One F has not got —
 // yet: the editor that made it may still be taking it there — is asked for
-// again a few times; when it comes, the running simulation reads it.
+// again a few times; when it comes, the running simulation reads it. A
+// room's modems of other projects talk through the main thread's relay.
 
 import { parentPort } from 'node:worker_threads';
 import * as Y from 'yjs';
@@ -56,7 +57,14 @@ port.on('message', (message: ToRoomThread) => {
     doc.on('update', (update: Uint8Array, origin: unknown) => {
       if (origin !== MAIN_ORIGIN && rooms.get(message.room)?.doc === doc) post({ type: 'doc', room: message.room, update });
     });
-    const room = new SimulationRoom(doc, { now: () => performance.now(), seed: () => Math.floor(Math.random() * 2 ** 31) });
+    const room = new SimulationRoom(doc, {
+      now: () => performance.now(),
+      seed: () => Math.floor(Math.random() * 2 ** 31),
+      relay: {
+        modems: (modems) => post({ type: 'relayModems', room: message.room, modems }),
+        frame: (node, frame) => post({ type: 'relayFrame', room: message.room, node, frame }),
+      },
+    });
     const held: HeldRoom = { doc, room, clients: new Map(), blobs, asked: new Set(), unavailable: new Set(), misses: new Map(), waiting: [] };
     rooms.set(message.room, held);
     askForBlobs(message.room, held);
@@ -112,6 +120,12 @@ port.on('message', (message: ToRoomThread) => {
       if (client !== undefined) held.room.disconnect(client);
       return;
     }
+    case 'relayFrame':
+      held.room.relayed(message.node, message.frame);
+      return;
+    case 'relayStates':
+      held.room.relayStatesChanged(message.states);
+      return;
     case 'stop':
       held.room.stop();
       post({ type: 'stopped', room: message.room });

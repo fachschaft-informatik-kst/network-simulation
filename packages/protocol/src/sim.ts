@@ -61,7 +61,7 @@ export type ClientMessage =
       readonly reqId: string;
     };
 
-export const HOST_MESSAGE_KINDS = ['state', 'activity', 'trace', 'dropped', 'app', 'view', 'node', 'ack', 'error'] as const;
+export const HOST_MESSAGE_KINDS = ['state', 'activity', 'trace', 'dropped', 'app', 'view', 'node', 'modems', 'ack', 'error'] as const;
 export type HostMessageKind = (typeof HOST_MESSAGE_KINDS)[number];
 
 export type SimMode = 'design' | 'simulation';
@@ -126,8 +126,22 @@ export type HostMessage =
    * on subscribing, when it changes, and none while the simulation never ran.
    */
   | { readonly v: 1; readonly kind: 'node'; readonly node: string; readonly settings: NodeSettings }
+  /** How each modem stands, by node: to every client when it changes and when it connects; none while the simulation does not run. */
+  | { readonly v: 1; readonly kind: 'modems'; readonly modems: Readonly<Record<string, ModemStatus>> }
   | { readonly v: 1; readonly kind: 'ack'; readonly reqId: string }
   | { readonly v: 1; readonly kind: 'error'; readonly code: ErrorCode; readonly reqId?: string; readonly detail?: string };
+
+/**
+ * How a modem stands while the simulation runs (shown under it):
+ * `connected` to its partner (in the project, or another project's);
+ * `unpaired`: no other modem on its port in the project; `ambiguous`: more
+ * than two there; `detached`: its cable or its partner's missing; for a
+ * modem of another project `waiting` (no partner: the other simulation does
+ * not run, or no modem has the code), `taken` (the modem with the code is
+ * connected with another) or `unavailable` (no server F: a room of one's own
+ * page cannot reach another project).
+ */
+export type ModemStatus = 'connected' | 'unpaired' | 'ambiguous' | 'detached' | 'waiting' | 'taken' | 'unavailable';
 
 /** What Java's desktop shows of a computer's network (NetworkInfoPanel, the window's title). */
 export interface NodeSettings {

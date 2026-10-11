@@ -15,6 +15,11 @@
 // project's simulation does not start, nor start anew (`frozen`); freezing stops a running
 // one, what it left written back first.
 //
+// A room's modems of other projects meet in one relay (modemRelay.ts): the
+// threads name them at a start and a stop, the relay pairs them by their
+// code and passes the frames between the rooms' threads; a room that ends
+// takes its modems along.
+//
 // When the last person leaves, the room stays LINGER_MILLISECONDS (a tab
 // changed, a tablet locked, a short drop of the network: plan §6.2), then
 // stops — what the simulation left written back — and ends. A thread that
@@ -29,6 +34,7 @@ import { SIM_CLOSED_CODE, SIM_ROOM_FAILED_CODE, WRITING_KINDS, type ClientMessag
 import type WebSocket from 'ws';
 import type { BlobStore } from './blobs.js';
 import { errorText, type Log } from './log.js';
+import { ModemRelay } from './modemRelay.js';
 import type { FromRoomThread, ToRoomThread } from './simChannel.js';
 
 export const LINGER_MILLISECONDS = 60_000;
@@ -99,6 +105,12 @@ export class SimRooms {
   private readonly ending = new Map<string, Promise<void>>();
   private nextClient = 1;
   private closing = false;
+  /** The modems of other projects, paired across the rooms. */
+  private readonly relay = new ModemRelay({
+    states: (project, states) => this.toRoom(project, (room) => ({ type: 'relayStates', room: room.project, states })),
+    frame: ({ project, node }, frame) => this.toRoom(project, (room) => ({ type: 'relayFrame', room: room.project, node, frame })),
+    paired: (offer, join, paired) => this.options.log.info(paired ? 'sim.modemsPaired' : 'sim.modemsParted', { offer: offer.project, join: join.project }),
+  });
 
   constructor(private readonly options: SimRoomsOptions) {
     const count = options.threads ?? Math.max(1, availableParallelism() - 1);
@@ -127,6 +139,14 @@ export class SimRooms {
 
   private post(room: Room, message: ToRoomThread): void {
     room.thread.worker.postMessage(message);
+  }
+
+  /** A message to a project's room, if it has one (the relay's: a room that ended takes nothing). */
+  private toRoom(project: string, message: (room: Room) => ToRoomThread): void {
+    for (const thread of this.threads)
+      for (const room of thread.rooms) {
+        if (room.project === project && !room.ended) this.post(room, message(room));
+      }
   }
 
   private fromThread(thread: Thread, message: FromRoomThread): void {
@@ -163,6 +183,12 @@ export class SimRooms {
       case 'stopped':
       case 'closed':
         room.waiting[message.type].shift()?.();
+        return;
+      case 'relayModems':
+        this.relay.setModems(room.project, message.modems);
+        return;
+      case 'relayFrame':
+        this.relay.frame({ project: room.project, node: message.node }, message.frame);
         return;
     }
   }
@@ -272,6 +298,7 @@ export class SimRooms {
   /** The room no longer reachable: a new one is made for whoever comes. */
   private forget(room: Room): void {
     room.ended = true;
+    this.relay.setModems(room.project, []);
     if (room.linger !== undefined) clearTimeout(room.linger);
     room.doc.off('update', room.forward);
     room.thread.rooms.delete(room);
@@ -349,10 +376,15 @@ export class SimRooms {
     return sockets.length;
   }
 
-  /** How many rooms, people in them, and rooms each thread holds. */
-  stats(): { readonly rooms: number; readonly people: number; readonly threads: readonly number[] } {
+  /** How many rooms, people in them, rooms each thread holds, and the modems of other projects with the pairs they make. */
+  stats(): { readonly rooms: number; readonly people: number; readonly threads: readonly number[]; readonly modems: { readonly modems: number; readonly pairs: number } } {
     const rooms = this.threads.flatMap((thread) => [...thread.rooms]);
-    return { rooms: rooms.length, people: rooms.reduce((sum, room) => sum + room.clients.size, 0), threads: this.threads.map((thread) => thread.rooms.size) };
+    return {
+      rooms: rooms.length,
+      people: rooms.reduce((sum, room) => sum + room.clients.size, 0),
+      threads: this.threads.map((thread) => thread.rooms.size),
+      modems: this.relay.stats(),
+    };
   }
 
   /** The threads' workers (for the stats' tests: one may be ended to see the rooms go). */

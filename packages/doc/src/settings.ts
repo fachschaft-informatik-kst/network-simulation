@@ -41,6 +41,7 @@ import {
   firewallConfiguration,
   firewallRule,
   forwardsIPv4ByDefault,
+  modemCodeOf,
   type FirewallAction,
   type FirewallProtocol,
   type DhcpStaticAssignment,
@@ -226,10 +227,35 @@ export function setModemPort(doc: Y.Doc, id: Id, text: string, origin: unknown):
     doc,
     id,
     checkField('port', text),
-    (node, value) =>
-      settingMap(node, 'remoteLink', { pairIdentifier: '', latencyMilliseconds: DEFAULT_REMOTE_LINK_LATENCY_MILLISECONDS, isEnabled: true }).set('pairIdentifier', modemPair(Number(value))),
+    (node, value) => modemSetting(node).set('pairIdentifier', modemPair(Number(value))),
     origin,
   );
+}
+
+/** How a modem finds its partner (FILIUS_MODEM_PLAN): the pair on its port in this project, or another project's modem — offering a code, or joining one. */
+export type ModemConnection = 'inProject' | 'offer' | 'join';
+
+const modemSetting = (node: Y.Map<unknown>) =>
+  settingMap(node, 'remoteLink', { pairIdentifier: '', latencyMilliseconds: DEFAULT_REMOTE_LINK_LATENCY_MILLISECONDS, isEnabled: true });
+
+/** A modem's connection; joining starts without a code. Its port stays for the pair in the project. */
+export function setModemConnection(doc: Y.Doc, id: Id, connection: ModemConnection, origin: unknown): void {
+  const node = nodes(doc).get(id);
+  if (node === undefined || kindOf(node) !== 'remoteLink') return;
+  doc.transact(() => {
+    const setting = modemSetting(node);
+    if (connection === 'inProject') setting.delete('relay');
+    else setting.set('relay', toY(connection === 'offer' ? { role: 'offer' } : { role: 'join', code: '' }));
+  }, origin);
+}
+
+/** The code of the modem a joining modem connects to, as typed (spaces, dashes, small letters allowed); refused when it is no code. */
+export function setModemCode(doc: Y.Doc, id: Id, text: string, origin: unknown): CheckedField {
+  const node = nodes(doc).get(id);
+  const code = modemCodeOf(text);
+  if (node === undefined || code === undefined) return { invalid: true };
+  doc.transact(() => modemSetting(node).set('relay', toY({ role: 'join', code })), origin);
+  return { value: code };
 }
 
 const portsOf = (node: Y.Map<unknown>) => node.get('ports') as Y.Array<Y.Map<unknown>>;
