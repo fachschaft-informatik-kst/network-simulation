@@ -51,7 +51,7 @@ let roomThread: Promise<URL> | undefined;
 export function bundledRoomThread(): Promise<URL> {
   roomThread ??= (async () => {
     const outfile = joinPath(mkdtempSync(joinPath(tmpdir(), 'filius-room-thread-')), 'simWorker.mjs');
-    await build({ entryPoints: [new URL('../src/simWorker.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', target: 'node20', outfile, logLevel: 'error' });
+    await build({ entryPoints: [new URL('../src/simWorker.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', target: 'node24', outfile, logLevel: 'error' });
     return pathToFileURL(outfile);
   })();
   return roomThread;

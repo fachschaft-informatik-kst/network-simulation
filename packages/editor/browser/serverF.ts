@@ -49,7 +49,7 @@ export async function startServerF(editorBase: string, editorFolder?: string): P
     bundle: true,
     platform: 'node',
     format: 'esm',
-    target: 'node20',
+    target: 'node24',
     outdir: out,
     outExtension: { '.js': '.mjs' },
     external: ['pg-native'],

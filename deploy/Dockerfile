@@ -11,11 +11,11 @@
 # and a .gz beside its files. The second stage takes only these files, so
 # the image holds no node_modules, no sources and no compiler.
 #
-# Node 24 (active LTS), not the 20 of the development machines: 20 has had
-# no security fixes since April 2026, and a service facing the browsers of a
-# whole school should not run on it. The bundles are built for node20 and
-# run unchanged on 24; the image's run is checked before each release (see
-# the README).
+# Node 24 (active LTS) — and since 24.10.2026 the same major as the
+# development machines, so the bundles are built for exactly the runtime that
+# carries them. 20 has had no security fixes since April 2026, and a service
+# facing the browsers of a whole school should not run on it. The image's run
+# is checked before each release (see the README).
 
 FROM node:24-alpine AS build
 WORKDIR /src
