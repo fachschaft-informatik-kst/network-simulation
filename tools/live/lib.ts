@@ -17,7 +17,11 @@ const env = Object.fromEntries(
     .filter((l) => l.includes('='))
     .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
 );
-export const HOST = process.env.FILIUS_HOST ?? 'test-filius.hub.mdg-hamburg.de';
+// No deployment's host as a fallback: this repository is handed out, and
+// a measuring tool that aims at somebody else's server by default is a
+// trap. Unset, the run says what to set.
+export const HOST = process.env.FILIUS_HOST ?? '';
+if (!HOST) throw new Error('set FILIUS_HOST to the instance to measure');
 export const BASE = `https://${HOST}`;
 const SECRET = env.FILIUS_TICKET_SECRET!;
 const KEY = env.FILIUS_SERVICE_KEY!;

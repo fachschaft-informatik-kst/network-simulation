@@ -9,7 +9,7 @@
 //
 //   npx vite-node tools/live/m3.ts [steps, e.g. 1,10,25,50] [seconds per step]
 
-import { cleanUp, openRoom, seededProject, signIn, svc, type Room } from './lib.js';
+import { BASE, cleanUp, openRoom, seededProject, signIn, svc, type Room } from './lib.js';
 
 const EXAMPLE = 'java-examples/Internet_Komplett_mit_eMail_Webserver_Intranet_Portforwarding_Firewall_DHCP_DE.fls';
 const steps = (process.argv[2] ?? '1,10,25,50,100,150,200').split(',').map(Number);
@@ -75,7 +75,7 @@ try {
     await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
     lost += [...pending.values()].filter((sent) => performance.now() - sent > 5_000).length;
     const sorted = [...samples].sort((a, b) => a - b);
-    const health = await (await fetch('https://test-filius.hub.mdg-hamburg.de/healthz')).json();
+    const health = await (await fetch(`${BASE}/healthz`)).json();
     console.log(
       [rooms.length, sorted.length, quantile(sorted, 0.5), quantile(sorted, 0.95), quantile(sorted, 0.99), sorted.at(-1) ?? NaN]
         .map((value, index) => (index < 2 ? String(value) : value.toFixed(0)).padStart(index === 0 ? 5 : 7))
@@ -88,6 +88,6 @@ try {
     room.close();
   }
   await cleanUp();
-  const health = await (await fetch('https://test-filius.hub.mdg-hamburg.de/healthz')).json();
+  const health = await (await fetch(`${BASE}/healthz`)).json();
   console.log('after clean-up:', JSON.stringify(health), (await svc('GET', '/svc/sessions')).status);
 }
