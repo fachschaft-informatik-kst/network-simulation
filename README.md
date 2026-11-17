@@ -95,3 +95,8 @@ Entwicklung auf Node 20; vor einem Update einmal mit
 
 Code, Kommentare und Testnamen sind englisch; sichtbare Texte stehen hinter
 i18n-Schlüsseln (Deutsch/Englisch).
+
+## Lizenz
+
+**GPL-3.0** (`LICENSE`), geerbt aus den portierten Vorlagen — Herkunft je Datei
+im Kopf, je Paket in `CHANGES.md`, zusammengefasst in [`NOTICE`](NOTICE).
