@@ -62,6 +62,8 @@ import { DocumentationText } from './design/DocumentationText.js';
 import { networkImage } from './design/exportImage.js';
 import { exportNames } from './canvas/networkImage.js';
 import { saveFile } from './download.js';
+import { AdvancedTutorial } from './design/AdvancedTutorial.js';
+import type { LessonId } from './design/lessonCatalog.js';
 import { ClassroomTutorial } from './design/ClassroomTutorial.js';
 import { LiveProtocolMonitor } from './simulation/LiveProtocolMonitor.js';
 import { Palette, type PaletteKind } from './design/Palette.js';
@@ -190,7 +192,7 @@ export interface EditorProps {
   readonly project?: string;
   /** Classroom shortcuts in the standalone app. */
   readonly classroom?: boolean;
-  readonly tutorial?: boolean;
+  readonly tutorial?: LessonId | false;
   readonly onTutorialClose?: () => void;
 }
 
@@ -728,7 +730,8 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
       </div>
     </div>
     {classroom && simulating && <LiveProtocolMonitor doc={doc} view={view} simulation={simulation} onCapture={openCapture}/>}
-    {classroom && tutorial && <ClassroomTutorial doc={doc} view={view} simulation={simulation} onSelect={id => { setCableTool(false); setCableFrom(null); setSelection({ kind: 'device', id }); }} onClose={() => onTutorialClose?.()}/>}
+    {classroom && tutorial === 'lan' && <ClassroomTutorial doc={doc} view={view} simulation={simulation} onSelect={id => { setCableTool(false); setCableFrom(null); setSelection({ kind: 'device', id }); }} onClose={() => onTutorialClose?.()}/>}
+    {classroom && tutorial && tutorial !== 'lan' && <AdvancedTutorial key={tutorial} lesson={tutorial} doc={doc} view={view} simulation={simulation} onSelect={id => { if (!simulating) { setCableTool(false); setCableFrom(null); setSelection({ kind: 'device', id }); } }} onOpen={(id, program) => { if (simulating) { setMenu(null); setSheet({ id, program }); } }} onCapture={openCapture} onClose={() => onTutorialClose?.()}/>}
     </>
   );
 }
