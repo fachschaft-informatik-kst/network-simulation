@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import { expect, test, type Page } from '@playwright/test';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { showDesktop } from '../packages/editor/browser/editorPage.js';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const corpus = join(root, 'corpus/java-examples');
+const files = readdirSync(corpus).filter(name => name.endsWith('.fls')).sort();
+const canvas = (page: Page) => page.locator('svg.filius-canvas');
+const nodes = (page: Page) => canvas(page).locator('g.device[data-node]');
+const cables = (page: Page) => canvas(page).locator('path[data-link]');
+const nameField = (page: Page) => page.getByLabel('Projektname');
+const upload = (page: Page) => page.locator('header input[type=file]').first();
+
+async function openFile(page: Page, path: string, name: string) {
+  await upload(page).setInputFiles(path);
+  await expect(nameField(page)).toHaveValue(name);
+  await expect(canvas(page)).toBeVisible();
+}
+
+async function start(page: Page) {
+  await page.getByRole('button', { name: 'Wechselt in den Aktionsmodus' }).click();
+  await expect(canvas(page)).toHaveAttribute('data-mode', 'simulation');
+}
+
+async function stop(page: Page) {
+  await page.getByRole('button', { name: 'Wechselt in den Entwurfsmodus' }).click();
+  await expect(canvas(page)).toHaveAttribute('data-mode', 'design');
+}
+
+async function desktopNamed(page: Page, name: string) {
+  const node = nodes(page).filter({ hasText: name });
+  // The text labels are the visible names on the SVG devices.
+  const exact = nodes(page).filter({ has: page.getByText(name, { exact: true }) });
+  const candidate = await exact.count() === 1 ? exact : node;
+  await expect(candidate).toHaveCount(1);
+  const id = await candidate.getAttribute('data-node');
+  expect(id).toBeTruthy();
+  return showDesktop(page, id!);
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('./');
+  await expect(canvas(page)).toBeVisible();
+});
+
+test('all original FILIUS example files can be opened from the bundled selector', async ({ page }) => {
+  expect(files.length).toBeGreaterThan(10);
+  for (const name of files) {
+    await test.step(name, async () => {
+      // A fresh page prevents discarding dirty state from the previous project.
+      await page.goto('./');
+      const select = page.getByLabel('Beispiele');
+      await select.selectOption({ label: name });
+      await expect(nameField(page)).toHaveValue(name);
+      await expect(nodes(page).first()).toBeAttached();
+    });
+  }
+});
+
+test('nonempty project roundtrip preserves visible topology and can start again', async ({ page }, info) => {
+  const name = 'zwei_rechnernetze_komplett.fls';
+  await openFile(page, join(corpus, name), name);
+  const labels = (await nodes(page).evaluateAll(elements => elements.map(e => e.getAttribute('aria-label')).sort()));
+  const linkCount = await cables(page).count();
+  expect(labels.length).toBeGreaterThan(2);
+  expect(linkCount).toBeGreaterThan(1);
+  await start(page);
+  await stop(page);
+  // The export can warn about unrepresentable data; this is not a claim of losslessness.
+  page.on('dialog', dialog => dialog.accept());
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Speichern (.fls)', exact: true }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe(name);
+  const path = info.outputPath('roundtrip.fls');
+  await download.saveAs(path);
+  await page.getByRole('button', { name: 'Neu', exact: true }).click();
+  await expect(nodes(page)).toHaveCount(0);
+  await openFile(page, path, 'roundtrip.fls');
+  await expect(nodes(page)).toHaveCount(labels.length);
+  await expect(cables(page)).toHaveCount(linkCount);
+  expect(await nodes(page).evaluateAll(elements => elements.map(e => e.getAttribute('aria-label')).sort())).toEqual(labels);
+  await start(page);
+  await stop(page);
+});
+
+test('invalid FLS leaves the current project intact and shows an error', async ({ page }) => {
+  const name = 'einfaches_rechnernetz_komplett.fls';
+  await openFile(page, join(corpus, name), name);
+  const count = await nodes(page).count();
+  expect(count).toBeGreaterThan(0);
+  await upload(page).setInputFiles({ name: 'broken.fls', mimeType: 'application/octet-stream', buffer: Buffer.from('not a FILIUS archive') });
+  await expect(page.getByText(/Öffnen fehlgeschlagen:/)).toBeVisible();
+  await expect(nameField(page)).toHaveValue(name);
+  await expect(nodes(page)).toHaveCount(count);
+});
+
+test('actual Web Worker: routed ping through NAT returns four replies', async ({ page }) => {
+  const name = 'nat_with_mapped_port.fls';
+  await openFile(page, join(corpus, name), name);
+  await start(page);
+  const desktop = await desktopNamed(page, 'Webserver - 192.168.0.10');
+  await desktop.locator('[data-program="installation"]').click();
+  const installation = desktop.locator('[data-program-window="installation"]');
+  await installation.locator('[data-list="available"] [role="option"]').filter({ hasText: 'Befehlszeile' }).click();
+  await installation.getByRole('button', { name: 'Installieren' }).click();
+  await installation.getByRole('button', { name: 'Änderungen annehmen' }).click();
+  await desktop.locator('[data-program="commandPrompt"]').click();
+  const input = desktop.locator('input[name="terminalInput"]');
+  await input.fill('ping 141.99.4.10');
+  await input.press('Enter');
+  await expect(desktop.locator('.terminal-text')).toContainText('4 Paket(e) gesendet, 4 Paket(e) empfangen', { timeout: 45_000 });
+});
+
+test('virtual HTTP returns the actual page without using the real network', async ({ page }) => {
+  const external: string[] = [];
+  page.on('request', req => { if (/^https?:/.test(req.url()) && !req.url().startsWith('http://127.0.0.1:4173/')) external.push(req.url()); });
+  await openFile(page, join(root, 'packages/editor/browser/fixtures/web-pages.fls'), 'web-pages.fls');
+  await start(page);
+  const desktop = await desktopNamed(page, 'Browser');
+  await desktop.locator('[data-program="webBrowser"]').click();
+  const window = desktop.locator('[data-program-window="webBrowser"]');
+  const address = window.getByRole('textbox', { name: 'Adresse' });
+  await address.fill('192.168.0.20');
+  await address.press('Enter');
+  await expect(window.locator('.program-titlebar h3')).toHaveText('Seiten & Formulare', { timeout: 45_000 });
+  const frame = window.frameLocator('iframe[title="Seite"]');
+  await expect(frame.locator('h1')).toHaveText('Start');
+  await expect(frame.locator('script')).toHaveCount(0);
+  expect(external).toEqual([]);
+});
