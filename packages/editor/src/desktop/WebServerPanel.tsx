@@ -70,18 +70,18 @@ export function WebServerPanel({ node, simulation }: { readonly node: string; re
   return (
     <div className="web-server">
       <div className="web-server-bar">
-        <button type="button" onClick={() => act(node, 'webServer', 'setActive', { active: !view.active })}>
+        <button className={view.active ? "btn btn-outline-danger" : "btn btn-success"} type="button" onClick={() => act(node, 'webServer', 'setActive', { active: !view.active })}>
           {t(view.active ? 'server.stop' : 'server.start')}
         </button>
         <label>
-          <input type="checkbox" checked={view.useVirtualHosts} onChange={(event) => act(node, 'webServer', 'useVirtualHosts', { use: event.target.checked })} />
+          <input className="form-check-input" type="checkbox" checked={view.useVirtualHosts} onChange={(event) => act(node, 'webServer', 'useVirtualHosts', { use: event.target.checked })} />
           {t('webServer.useVirtualHosts')}
         </label>
       </div>
       {view.useVirtualHosts ? (
         <div className="web-server-hosts">
           <span id={`${node}-virtual-hosts`}>{t('webServer.virtualHosts')}</span>
-          <table aria-labelledby={`${node}-virtual-hosts`}>
+          <table className="table table-sm table-bordered align-middle mb-0" aria-labelledby={`${node}-virtual-hosts`}>
             <thead>
               <tr>
                 <th>{t('webServer.hostName')}</th>
