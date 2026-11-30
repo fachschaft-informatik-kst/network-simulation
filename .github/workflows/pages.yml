@@ -1,5 +1,8 @@
 name: Build static preview
 on:
+  push:
+    branches: [main]
+    paths: ['kst/**', 'packages/**', '.github/workflows/pages.yml', 'package-lock.json']
   workflow_dispatch:
     inputs:
       deploy:
@@ -11,6 +14,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,6 +36,20 @@ jobs:
         run: npm test -- packages/core packages/fls packages/doc packages/sim
       - name: Build static editor
         run: npm run build -w @mdg-filius/editor
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test FLS download and reopen at GitHub Pages subpath
+        run: |
+          mkdir -p /tmp/kst-preview
+          ln -s "$PWD/packages/editor/dist" /tmp/kst-preview/network-simulation
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory /tmp/kst-preview &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/network-simulation/ >/dev/null; then break; fi
+            sleep 1
+          done
+          timeout 90s node kst/smoke.mjs
       - name: Include licensing and project information
         run: |
           cp LICENSE NOTICE KST-PROJECT.md packages/editor/dist/
