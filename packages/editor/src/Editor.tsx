@@ -495,6 +495,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
         <DocumentationSidebar onItem={onDocumentationItem} onExport={exportImage} onReport={makeReport} readOnly={readOnly} folded={barFolded} onFold={foldBar} />
       ) : readOnly ? null : (
         <Palette
+          classroom={classroom}
           cableTool={cableTool}
           onCableTool={(on) => {
             setCableTool(on);
@@ -508,6 +509,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
       <div className="editor-work">
         <div className="editor-area">
           <Canvas
+            classroom={classroom}
             ref={canvas}
             view={shown}
             tool={cableTool ? 'cable' : 'select'}
@@ -556,7 +558,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
             }}
           />
           <div role="toolbar" className="editor-toolbar" ref={toolbar}>
-            <ModeBar mode={editorMode} speed={simulation.speed} onMode={changeMode} onSpeed={simulation.setSpeed} canRun={!readOnly} />
+            <ModeBar classroom={classroom} mode={editorMode} speed={simulation.speed} onMode={changeMode} onSpeed={simulation.setSpeed} canRun={!readOnly} />
             <PeopleRow people={people} />
             {readOnly ? (
               <span className="editor-note" data-note="readOnly">
@@ -620,6 +622,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
                 const id = sheet.id;
                 return (
                   <DesktopSheet
+                    classroom={classroom}
                     key={id}
                     frame={frame(windowKey('desktop', id))}
                     simulation={simulation}
@@ -696,6 +699,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
         {/* Java shows the settings of the device that is chosen (not in the simulation: the design is locked); closing them lets go of it, as a click beside it does. */}
         {selected === undefined || simulating ? null : (
           <DeviceSheet
+            classroom={classroom}
             key={selected.id}
             doc={doc}
             id={selected.id}
