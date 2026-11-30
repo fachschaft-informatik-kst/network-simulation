@@ -238,3 +238,29 @@ test('classroom service controls install software, edit HTML and serve it after 
   await address.press('Enter');
   await expect(browser.frameLocator('iframe[title="Seite"]').locator('h1')).toHaveText('Hallo KST', { timeout: 45_000 });
 });
+
+
+test('visual identity is applied to the canvas, controls and virtual desktop', async ({ page }) => {
+  await openFile(page, join(root, 'packages/editor/browser/fixtures/web-pages.fls'), 'web-pages.fls');
+  await expect(page.locator('.kst-brand')).toContainText('Network Lab');
+  await expect(page.locator('header.kst-header')).toHaveCSS('background-color', 'rgb(15, 23, 42)');
+  await expect(canvas(page)).toHaveCSS('background-image', /radial-gradient/);
+  await expect(page.locator('[name="designMode"]')).toContainText('Entwurf');
+  await expect(page.locator('[name="simulationMode"]')).toContainText('Simulation');
+  await expect(nodes(page).first().locator('image')).toHaveAttribute('href', /^data:image\/svg\+xml,/);
+  await expect(page.locator('[data-palette="cable"] img')).toHaveAttribute('src', /^data:image\/svg\+xml,/);
+  await start(page);
+  const desktop = await desktopNamed(page, 'Browser');
+  await expect(desktop.locator('.desktop-screen')).toHaveCSS('background-image', /linear-gradient/);
+  await expect(desktop.locator('[data-program="webBrowser"] img')).toHaveAttribute('src', /^data:image\/svg\+xml,/);
+  await desktop.locator('[data-program="webBrowser"]').click();
+  await expect(desktop.locator('.program-titlebar')).toHaveCSS('background-color', 'rgb(30, 41, 59)');
+  await page.screenshot({ path: test.info().outputPath('network-lab-program.png') });
+  await desktop.locator('.simulation-sheet__close').click();
+  await stop(page);
+  await page.screenshot({ path: test.info().outputPath('network-lab-workspace.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const mode of ['designMode', 'simulationMode', 'documentationMode']) {
+    await expect(page.locator('[name="' + mode + '"]')).toBeInViewport({ ratio: 1 });
+  }
+});
