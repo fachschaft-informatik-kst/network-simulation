@@ -38,6 +38,7 @@ import {
 } from '../http.js';
 import type { Steps } from '../threads.js';
 import { CommandThread, ProgramLog } from './program.js';
+import { classroomShare } from './classroomFiles.js';
 import { TcpServerProgram } from './server.js';
 
 /** The port FILIUS' browser always connects to (WebBrowser.initConnection). */
@@ -177,6 +178,10 @@ export class WebServer extends TcpServerProgram {
     // HTTPNachricht reads the method in any case; the server answers only GET and POST as written.
     if (parsed.request.method !== HTTP_GET && parsed.request.method !== HTTP_POST) return response(501);
     const path = httpPath(parsed.request.path);
+    if (path === '/networklab-share.html') {
+      const html = classroomShare(this.fileSystem, parsed.request.method === HTTP_POST ? parsed.request.data : undefined);
+      if (html !== undefined) return response(200, 'text/html', html);
+    }
     let file = path === '/' ? 'index.html' : path.startsWith('/') ? path.slice(1) : path;
     let folder = this.virtualHostFolder(parsed.request.host);
     if (!folder.endsWith('/')) folder += '/';
