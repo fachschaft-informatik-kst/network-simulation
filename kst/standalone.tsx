@@ -13,6 +13,20 @@ import './theme/kst.css';
 
 const examples = import.meta.glob('../../../corpus/java-examples/*.fls', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
+// Keep upstream file names unchanged for compatibility, but group them by lesson topic.
+const exampleGroups = [
+  ['Grundlagen und Subnetze', /^(einfaches_rechnernetz|zwei_rechnernetze|internetwork|anwendung)/i],
+  ['DHCP und DNS', /^(dhcp|dns)/i],
+  ['Serverdienste', /^(webserver|email|multicast)/i],
+  ['Internet und Sicherheit', /^(Internet_|Public_and_Private|private_|nat|man-in-the-middle|modem)/i],
+] as const;
+const exampleName = (path: string) => path.split('/').pop() ?? path;
+const categorized = exampleGroups.map(([label, pattern]) => ({
+  label, paths: Object.keys(examples).filter(path => pattern.test(exampleName(path))).sort()
+}));
+const remaining = Object.keys(examples).filter(path => !categorized.some(group => group.paths.includes(path))).sort();
+const allGroups = [...categorized, { label: 'Weitere Beispiele', paths: remaining }].filter(group => group.paths.length);
+
 function makeDoc(bytes?: Uint8Array) {
   const doc = new Y.Doc();
   try {
@@ -166,7 +180,7 @@ function App() {
           <button className="kst-button kst-primary" disabled={busy} title="Strg+S / Cmd+S" onClick={() => void save()}><Icon name="save"/>Speichern (.fls)</button>
         </div>
         <label className="kst-field kst-project"><span>Projektname</span><input value={project.name} disabled={busy} onChange={event => { const name = event.target.value; setProject(previous => ({ ...previous, name })); setDirty(true); version.current++; }}/></label>
-        <label className="kst-field kst-examples"><span>Beispiele</span><select disabled={busy} value="" onChange={event => void loadExample(event.target.value)}><option value="">Auswählen …</option>{Object.keys(examples).sort().map(path => <option key={path} value={path}>{path.split('/').pop()}</option>)}</select></label>
+        <label className="kst-field kst-examples"><span>Beispiele</span><select disabled={busy} value="" onChange={event => void loadExample(event.target.value)}><option value="">Auswählen …</option>{allGroups.map(group => <optgroup key={group.label} label={group.label}>{group.paths.map(path => <option key={path} value={path}>{exampleName(path)}</option>)}</optgroup>)}</select></label>
         <div className="kst-utilities">
           <span className="kst-status" data-dirty={dirty} role="status"><span aria-hidden="true"/> {busy ? 'Bitte warten …' : dirty ? 'Ungespeichert' : 'Lokales Projekt'}</span>
           <button className="kst-button kst-icon-button" aria-label="Dunkles Design" aria-pressed={dark} title="Helles / dunkles Design" onClick={() => setDark(value => !value)}><Icon name={dark ? 'sun' : 'moon'}/></button>
