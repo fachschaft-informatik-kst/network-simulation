@@ -306,7 +306,7 @@ test('tutorial builds a real LAN and monitors the successful ping', async ({ pag
   // Close the inspector so its resizing cannot shift the second cable endpoint.
   await page.locator('.device-sheet .sheet-close').click();
   const id = async (name: string) => (await nodes(page).filter({ has: page.getByText(name, { exact: true }) }).getAttribute('data-node'))!;
-  const first = await id('Rechner'), second = await id('Notebook'), hub = await id('Switch');
+  const first = await id('Rechner'), second = await id('Notebook'), hub = await id('Switch / WLAN');
   await page.locator('[data-palette="cable"]').click();
   for (const host of [first, second]) {
     const a = await onDevice(page, host), b = await onDevice(page, hub);
@@ -357,7 +357,7 @@ test('Network Lab favicon and tutorial library are bundled locally', async ({ pa
   await expect(page.locator('img.kst-logo')).toBeVisible();
   await page.getByRole('button',{name:'Tutorials',exact:true}).click();
   await expect(page.getByRole('dialog',{name:'Network Lab · Lernpfad'})).toBeVisible();
-  await expect(page.locator('.kst-lesson-card')).toHaveCount(8);
+  await expect(page.locator('.kst-lesson-card')).toHaveCount(9);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog',{name:'Network Lab · Lernpfad'})).toBeHidden();
 });
@@ -368,6 +368,7 @@ for (const [id,title] of [
   ['dns','Vom Domainnamen zur IP-Adresse'],
   ['http','Meine erste Webseite'],
   ['p2p','Dateien im Netzwerk teilen'],
+  ['share','Zentraler Dateidienst und Rechte'],
   ['privacy','Wer liest meine Daten mit?'],
   ['firewall','Ein Netzwerk absichern'],
 ] as const) {
