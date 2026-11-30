@@ -35,6 +35,7 @@ import { resizedFrame, type NodeKind } from '@mdg-filius/core';
 import type { DocumentationView, NodeView, TopologyView } from '@mdg-filius/doc';
 import { useTranslate } from '../i18n/i18n.js';
 import { ICON_URLS } from './icons.js';
+import { BRAND_HARDWARE } from '../theme/brandIcons.js';
 import { bounds, cablePath, deviceBox, ICONS, iconOf, JAVA_LABEL_FONT, type DeviceBox } from './layout.js';
 import { fitted, middle, shifted, spread, toScreen, toSurface, zoomedAt, zoomIn, zoomOut, type Point, type Size, type Viewport } from './viewport.js';
 import { ZoomBar } from './ZoomBar.js';
@@ -71,6 +72,7 @@ export interface ScreenFrame {
 }
 
 export interface CanvasProps {
+  readonly classroom?: boolean;
   readonly view: TopologyView;
   readonly tool?: Tool;
   readonly selection?: Selection | null;
@@ -205,6 +207,7 @@ function Device({
   node,
   box,
   kindName,
+  classroom,
   selected,
   pending,
   chosenBy,
@@ -213,6 +216,7 @@ function Device({
   readonly node: NodeView;
   readonly box: DeviceBox;
   readonly kindName: string;
+  readonly classroom: boolean;
   readonly selected: boolean;
   readonly pending: boolean;
   /** The colours of the others who have chosen it, each a frame further out. */
@@ -260,7 +264,7 @@ function Device({
           strokeDasharray={pending ? '6 4' : undefined}
         />
       ) : null}
-      <image href={ICON_URLS[box.icon]} x={box.iconRect.x} y={box.iconRect.y} width={box.iconRect.width} height={box.iconRect.height} />
+      <image href={(classroom ? BRAND_HARDWARE : ICON_URLS)[box.icon]} x={box.iconRect.x} y={box.iconRect.y} width={box.iconRect.width} height={box.iconRect.height} />
       <text x={box.label.x} y={box.label.y} textAnchor="middle" style={{ font: JAVA_LABEL_FONT, fill: 'var(--canvas-label)' }}>
         {node.label}
       </text>
@@ -294,6 +298,7 @@ type Gesture =
 export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
   {
     view,
+    classroom = false,
     tool = 'select',
     selection = null,
     cableFrom = null,
@@ -759,6 +764,7 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
                 node={node}
                 box={boxes.get(node.id)!}
                 kindName={t(`device.${node.kind}`)}
+                classroom={classroom}
                 selected={selection?.kind === 'device' && selection.id === node.id}
                 chosenBy={chosenBy.get(node.id) ?? NO_COLORS}
                 pending={cableFrom?.id === node.id}
