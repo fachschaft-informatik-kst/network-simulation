@@ -42,6 +42,7 @@ function makeDoc(bytes?: Uint8Array) {
 
 function App() {
   const [project, setProject] = useState(() => ({ ...makeDoc(), name: 'netzwerk.fls' }));
+  const [tutorial, setTutorial] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -80,8 +81,17 @@ function App() {
   function replace(bytes: Uint8Array | undefined, name: string) {
     const next = makeDoc(bytes);
     setProject({ ...next, name });
+    setTutorial(false);
     setDirty(false);
     setMessage(next.warnings?.join(' | ') || '');
+  }
+
+  function startTutorial() {
+    if (operation.current) return;
+    if (!mayReplace()) return;
+    if (!dirty && !window.confirm('Tutorial mit einem neuen leeren Projekt starten?')) return;
+    replace(undefined, 'erstes-netzwerk.fls');
+    setTutorial(true);
   }
 
   async function load(file: File) {
@@ -184,13 +194,14 @@ function App() {
         <label className="kst-field kst-project"><span className="form-label mb-0">Projektname</span><input className="form-control form-control-sm" value={project.name} disabled={busy} onChange={event => { const name = event.target.value; setProject(previous => ({ ...previous, name })); setDirty(true); version.current++; }}/></label>
         <label className="kst-field kst-examples"><span className="form-label mb-0">Beispiele</span><select className="form-select form-select-sm" disabled={busy} value="" onChange={event => void loadExample(event.target.value)}><option value="">Auswählen …</option>{allGroups.map(group => <optgroup key={group.label} label={group.label}>{group.paths.map(path => <option key={path} value={path}>{exampleName(path)}</option>)}</optgroup>)}</select></label>
         <div className="kst-utilities">
+          <button type="button" className="btn btn-outline-light btn-sm kst-tutorial-launch" disabled={busy} onClick={() => tutorial ? setTutorial(false) : startTutorial()}>{tutorial ? "Tutorial schliessen" : "Tutorial starten"}</button>
           <span className="kst-status badge rounded-pill" data-dirty={dirty} role="status"><span aria-hidden="true"/> {busy ? 'Bitte warten …' : dirty ? 'Ungespeichert' : 'Lokales Projekt'}</span>
           <button className="kst-button kst-icon-button btn btn-outline-light" aria-label="Dunkles Design" aria-pressed={dark} title="Helles / dunkles Design" onClick={() => setDark(value => !value)}><Icon name={dark ? 'sun' : 'moon'}/></button>
           <a className="kst-source" href="https://github.com/fachschaft-informatik-kst/network-simulation" title="Quellcode / GPL-3.0">GPL-3.0</a>
         </div>
       </header>
       {message && <div role="status" className="kst-message alert alert-info rounded-0 mb-0"><span>{message}</span><button className="btn-close" aria-label="Hinweis schliessen" onClick={() => setMessage('')}/></div>}
-      <main className="kst-workspace"><Editor key={doc.guid} doc={doc} projectName={project.name} classroom/></main>
+      <main className="kst-workspace"><Editor key={doc.guid} doc={doc} projectName={project.name} classroom tutorial={tutorial} onTutorialClose={() => setTutorial(false)}/></main>
       {dragging && <div className="kst-drop-overlay" aria-hidden="true"><div><Icon name="open"/><strong>FILIUS-Projekt öffnen</strong><span>.fls-Datei hier ablegen</span></div></div>}
     </div>
   </LanguageProvider>;
