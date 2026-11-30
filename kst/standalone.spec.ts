@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { showDesktop } from '../packages/editor/browser/editorPage.js';
+import { onDevice, showDesktop } from '../packages/editor/browser/editorPage.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const corpus = join(root, 'corpus/java-examples');
@@ -197,7 +197,9 @@ test('classroom service controls install software, edit HTML and serve it after 
   async function selectDevice(name: string) {
     const device = nodes(page).filter({ has: page.getByText(name, { exact: true }) });
     await expect(device).toHaveCount(1);
-    await device.locator('rect').first().click();
+    const id = (await device.getAttribute('data-node'))!;
+    const at = await onDevice(page, id);
+    await page.mouse.click(at.x, at.y);
     const services = page.getByRole('region', { name: 'Netzwerkdienste und Programme' });
     await expect(services).toBeAttached();
     return services;
