@@ -9,6 +9,7 @@ function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
 }
 function read(fs: VirtualFileSystem, path: string): string | undefined {
+  if (!fs.contains(path)) return undefined;
   const entry = fs.entry(path);
   return entry?.content.kind === 'text' ? entry.content.text : undefined;
 }
@@ -34,7 +35,7 @@ export function classroomShare(fs: VirtualFileSystem | undefined, post: string |
     else if (operation === 'write') {
       const content = params.get('content') ?? '';
       if (content.length > 4096) result = '<h2>Datei zu gross</h2>';
-      else { fs.writeTextFile(SHARE_FILE,content); result = '<h2>Datei gespeichert</h2>'; }
+      else { try { fs.writeTextFile(SHARE_FILE,content); result = '<h2>Datei gespeichert</h2>'; } catch { result = '<h2>Schreiben fehlgeschlagen</h2>'; } }
     } else result = '<h2>Datei gelesen</h2><pre>'+escapeHtml(read(fs,SHARE_FILE)??'')+'</pre>';
   }
   return '<html lang="de"><head><title>Network Lab Dateidienst</title></head><body><h1>Zentraler Dateidienst</h1><p>Gemeinsame Textdatei notes.txt. Nur fiktive Übungskonten verwenden: HTTP ist nicht verschlüsselt.</p>'+result+form+'</body></html>';
