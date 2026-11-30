@@ -32,11 +32,11 @@ export function ClassroomTutorial({ doc, view, simulation, onSelect, onClose }: 
   if (simulation.mode === 'simulation' && (!first || !second || !hub || !linked(first.id) || !linked(second.id) || !configured(first.id,'192.168.1.10') || !configured(second.id,'192.168.1.20') || !installedSoftware(doc, first.id)?.includes('commandPrompt'))) {
     title = 'Zurück zum Entwurf'; instruction = 'Wechsle zurück in den Entwurfsmodus, um die fehlende Konfiguration zu ergänzen.'; why = 'Im Simulationsmodus kann die Topologie nicht geändert werden.';
   } else if (!first || !second) {
-    title = 'Zwei Rechner hinzufügen'; instruction = 'Klicke zweimal auf Rechner oder Notebook in der Gerätepalette. Du kannst die Geräte auch auf die Arbeitsfläche ziehen.'; why = 'Rechner sind Endgeräte. Sie senden und empfangen Daten.';
+    title = 'Zwei Rechner hinzufügen'; instruction = 'Klicke zweimal auf Rechner oder Notebook in der Gerätepalette. Du kannst sie auch ziehen. Falls die Geräteeinstellungen die Palette verdecken, schliesse sie mit ×.'; why = 'Rechner sind Endgeräte. Sie senden und empfangen Daten.';
   } else if (!hub) {
     step = 2; title = 'Switch hinzufügen'; instruction = 'Füge einen Switch hinzu. Platziere ihn zwischen den beiden Rechnern.'; why = 'Ein Switch verbindet Geräte in einem lokalen Netzwerk.';
   } else if (!linked(first.id) || !linked(second.id)) {
-    step = 3; title = 'Netzwerkkabel verbinden'; instruction = 'Wähle Kabel. Klicke zuerst auf einen Rechner und dann auf den Switch. Wiederhole dies für den zweiten Rechner.'; why = 'Ein Kabel stellt eine physische Verbindung her. Ein Switch leitet Ethernet-Frames weiter.';
+    step = 3; title = 'Netzwerkkabel verbinden'; instruction = 'Schliesse gegebenenfalls die Geräteeinstellungen mit ×. Wähle Kabel. Klicke zuerst auf einen Rechner und dann auf den Switch. Wiederhole dies für den zweiten Rechner.'; why = 'Ein Kabel stellt eine physische Verbindung her. Ein Switch leitet Ethernet-Frames weiter.';
   } else if (!configured(first.id,'192.168.1.10')) {
     step = 4; title = 'Ersten Rechner konfigurieren'; instruction = 'Wähle den ersten Rechner. Setze IP-Adresse 192.168.1.10 und Netzmaske 255.255.255.0. Bestätige mit Enter.'; why = 'Die IP-Adresse identifiziert den Rechner im Netzwerk.'; focus = first.id;
   } else if (!configured(second.id,'192.168.1.20')) {
@@ -46,7 +46,7 @@ export function ClassroomTutorial({ doc, view, simulation, onSelect, onClose }: 
   } else if (simulation.mode !== 'simulation') {
     step = 7; title = 'Simulation starten'; instruction = 'Klicke oben auf Simulation. Alternativ öffne die Befehlszeile direkt in den Geräteeigenschaften.'; why = 'Jetzt werden die konfigurierten Geräte und Netzwerkprotokolle ausgeführt.'; focus = first.id;
   } else if (!passed) {
-    step = 8; title = 'Verbindung mit Ping testen'; instruction = 'Öffne den Desktop des ersten Rechners und seine Befehlszeile. Gib ping 192.168.1.20 ein und bestätige mit Enter. Beobachte den Live-Protokollmonitor.'; why = 'ARP ermittelt die MAC-Adresse, ICMP prüft die Erreichbarkeit. Vier Antworten bestätigen die Verbindung.';
+    step = 8; title = 'Verbindung mit Ping testen'; instruction = 'Klicke auf den ersten Rechner, wähle «Desktop anzeigen» und öffne die Befehlszeile. Gib ping 192.168.1.20 ein und bestätige mit Enter. Beobachte den Live-Protokollmonitor.'; why = 'ARP ermittelt die MAC-Adresse, ICMP prüft die Erreichbarkeit. Vier Antworten bestätigen die Verbindung.';
   } else {
     step = 9; title = 'Dein erstes Netzwerk funktioniert!'; instruction = 'Vier ICMP-Antworten sind angekommen. Öffne die Paketdetails im Live-Monitor und speichere dein Projekt als .fls.'; why = 'Du hast ein lokales Netz aufgebaut, IP-Adressen vergeben und die Verbindung mit einem echten simulierten Ping überprüft.';
   }
