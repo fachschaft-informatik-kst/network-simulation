@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import * as Y from 'yjs';
 import type { Id, InstallableProgram, VirtualFileSystem } from '@mdg-filius/core';
 import { openProjectArchive, PROGRAM_OF_CLASS, saveProjectArchive, type ImportedProject } from '@mdg-filius/fls';
-import { addDevice, createUndoManager, emptyProject, installedSoftware, NEW_GNUTELLA_PEERS, readProject, ROOTS, setSoftware, writeProject, type Software } from '../src/index.js';
+import { addDevice, changeFiles, createUndoManager, emptyProject, installedSoftware, softwareActive, writeRunState, NEW_GNUTELLA_PEERS, readProject, ROOTS, setSoftware, writeProject, type Software } from '../src/index.js';
 
 const fixture = join(dirname(fileURLToPath(import.meta.url)), 'fixtures/installed-programs.fls');
 let counter = 0;
@@ -159,4 +159,20 @@ describe('the software installation', () => {
     const again = reopened.graph.nodes[0]!.id;
     expect(slice(reopened, again)).toEqual(slice(project, 'pc'));
   });
+});
+
+it('keeps classroom service startup and edited web page through native FLS export', () => {
+  const doc = computer();
+  expect(softwareActive(doc, 'pc', 'webServer')).toBeUndefined();
+  setSoftware(doc, 'pc', { install: ['webServer'], remove: [] }, 'de', 'me');
+  expect(softwareActive(doc, 'pc', 'webServer')).toBe(false);
+  writeRunState(doc, new Map([['pc', { active: { webServer: true } }]]), 'me');
+  expect(softwareActive(doc, 'pc', 'webServer')).toBe(true);
+  const html = '<html><body>Network Lab</body></html>';
+  changeFiles(doc, 'pc', 'me', files => files.writeTextFile('/webserver/index.html', html));
+  let ids = 0;
+  const reopened = openProjectArchive(saveProjectArchive(readProject(doc)).archive, () => 'new-' + ++ids);
+  const id = reopened.graph.nodes[0]!.id;
+  expect(reopened.activePrograms.get(id)?.has('webServer')).toBe(true);
+  expect(reopened.virtualFileSystems.get(id)?.textFile('/webserver/index.html')).toBe(html);
 });
