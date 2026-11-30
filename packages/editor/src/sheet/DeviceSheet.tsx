@@ -210,17 +210,17 @@ function HostFields({
       <SheetField name="dnsServer" label={t('sheet.dnsServer')} value={sheet.dnsServer} rule="ipAddressOrEmpty" inputMode="decimal" disabled={sheet.dhcpClient} onCommit={address('dnsServer')} />
       <fieldset className="sheet-group" role="radiogroup" aria-label={t('sheet.connection')}>
         <label className="sheet-check">
-          <input type="radio" name="connection" value="cable" checked={!sheet.wireless} onChange={() => wireless(false, chosen)} />
+          <input className="form-check-input" type="radio" name="connection" value="cable" checked={!sheet.wireless} onChange={() => wireless(false, chosen)} />
           {t('sheet.cable')}
         </label>
         <label className={sheet.wirelessPossible ? 'sheet-check' : 'sheet-check disabled'}>
-          <input type="radio" name="connection" value="wireless" checked={sheet.wireless} disabled={!sheet.wirelessPossible} onChange={() => wireless(true, chosen)} />
+          <input className="form-check-input" type="radio" name="connection" value="wireless" checked={sheet.wireless} disabled={!sheet.wirelessPossible} onChange={() => wireless(true, chosen)} />
           {t('sheet.wireless')}
         </label>
       </fieldset>
       <label className="sheet-field">
         <span>{t('sheet.network')}</span>
-        <select name="ssid" value={chosen} disabled={!sheet.wireless} onChange={(event) => wireless(sheet.wireless, event.target.value)}>
+        <select className="form-select" name="ssid" value={chosen} disabled={!sheet.wireless} onChange={(event) => wireless(sheet.wireless, event.target.value)}>
           <option value="">{t('sheet.chooseNetwork')}</option>
           {sheet.networks.map((network) => (
             <option key={network} value={network}>
@@ -245,7 +245,7 @@ function HostFields({
       <SheetCheck name="dhcpClient" label={t('sheet.dhcpClient')} checked={sheet.dhcpClient} onChange={(on) => change.run(() => setDhcpClient(change.doc, change.id, on, change.origin))} />
       {/* Java closes the server's dialog while DHCP configures the card. */}
       <div className="sheet-buttons">
-        <button type="button" disabled={sheet.dhcpClient} onClick={() => onOpen('dhcp')}>
+        <button className="btn btn-outline-primary" type="button" disabled={sheet.dhcpClient} onClick={() => onOpen('dhcp')}>
           {t('sheet.dhcpServer')}
         </button>
       </div>
