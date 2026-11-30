@@ -1,0 +1,740 @@
+[
+  [
+    "bob;filius.de;bob;Nachname;Vorname;\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": []
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;\\u000Aalice;filius.de;alice;A;B;\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": []
+      },
+      {
+        "benutzername": "alice",
+        "passwort": "alice",
+        "nachname": "A",
+        "vorname": "B",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": []
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": []
+      }
+    ]
+  ],
+  [
+    "bob;;bob;Nachname;Vorname;\\u000A",
+    "!NoSuchElementException"
+  ],
+  [
+    "bob;filius.de;bob;Nachname\\u000A",
+    "!NoSuchElementException"
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;\\u000Abroken\\u000A",
+    "!NoSuchElementException"
+  ],
+  [
+    " bob ;filius.de; bob ;Nachname;Vorname;\\u000A",
+    [
+      {
+        "benutzername": " bob ",
+        "passwort": " bob ",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": []
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname\\u000D\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname\r",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": []
+      }
+    ]
+  ],
+  [
+    "",
+    []
+  ],
+  [
+    "\\u000A\\u000A",
+    []
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#Alice <alice@senior.de>$bob@filius.de$$$$Hi Bob!$Hi BoB!|\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              "Alice",
+              "alice@senior.de"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "bob@filius.de"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi Bob!",
+            "text": "Hi BoB!\n",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#Alice <alice@senior.de>$bob@filius.de$$$$Hi Bob!$Hi BoB!|#Alice <alice@senior.de>$bob@filius.de$$$$Hi Bob!$Hi BoB!|\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              "Alice",
+              "alice@senior.de"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "bob@filius.de"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi Bob!",
+            "text": "Hi BoB!\n",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          },
+          {
+            "absender": [
+              "Alice",
+              "alice@senior.de"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "bob@filius.de"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi Bob!",
+            "text": "Hi BoB!\n",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;Alice <alice@senior.de>$bob@filius.de$$$$Hi$Text\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              "Alice",
+              "alice@senior.de"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "bob@filius.de"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "Text",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#Alice <alice@senior.de>$bob@filius.de$$$$Hi$\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": []
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#Alice <alice@senior.de>$bob@filius.de$$$$$\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": []
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#Alice <alice@senior.de>$bob@filius.de$$$$Hi $5$Text\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": []
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#a@x$b@y$c@z$d@w$1234$Hi$Text\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              null,
+              "a@x"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "b@y"
+              ]
+            ],
+            "cc": [
+              [
+                null,
+                "c@z"
+              ]
+            ],
+            "bcc": [
+              [
+                null,
+                "d@w"
+              ]
+            ],
+            "betreff": "Hi",
+            "text": "Text",
+            "dateReceived": "1234",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#a@x$b@y, ,c@z,$$$$Hi$Text\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              null,
+              "a@x"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "b@y"
+              ],
+              [
+                null,
+                "c@z"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "Text",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#Name <a@x$b@y$$$$Hi$Text\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              "Name <a@x",
+              null
+            ],
+            "empfaenger": [
+              [
+                null,
+                "b@y"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "Text",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#<a@x>$Bob <b@y> , <c@z>$$$$Hi$Text\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              null,
+              "a@x"
+            ],
+            "empfaenger": [
+              [
+                "Bob",
+                "b@y"
+              ],
+              [
+                null,
+                "c@z"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "Text",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#Only Name$b@y$$$$Hi$Text\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              "Only Name",
+              null
+            ],
+            "empfaenger": [
+              [
+                null,
+                "b@y"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "Text",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#a@x$b@y$$$$Hi$l1||l2&&00124&&x&&00036&&y&&00059&&z&&00035&&w\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              null,
+              "a@x"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "b@y"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "l1\n\nl2|x$y;z#w",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#a@x$b@y$$$$Hi$&&00124&&|\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              null,
+              "a@x"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "b@y"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "|\n",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#a@x$b@y$$$$Hi$Text;extra\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              null,
+              "a@x"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "b@y"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "Text",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;##a@x$b@y$$$$Hi$Text##\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              null,
+              "a@x"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "b@y"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "Text",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#a@x$b@y$$$$Hi$Text\\u000D\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              null,
+              "a@x"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "b@y"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "Text\r",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ],
+  [
+    "bob;filius.de;bob;Nachname;Vorname;#\\u001Fa@x $b@y$$$$Hi$Text\\u000A",
+    [
+      {
+        "benutzername": "bob",
+        "passwort": "bob",
+        "nachname": "Nachname",
+        "vorname": "Vorname",
+        "emailAdresse": null,
+        "pop3server": null,
+        "pop3port": null,
+        "smtpserver": null,
+        "smtpport": null,
+        "nachrichten": [
+          {
+            "absender": [
+              null,
+              "a@x"
+            ],
+            "empfaenger": [
+              [
+                null,
+                "b@y"
+              ]
+            ],
+            "cc": [],
+            "bcc": [],
+            "betreff": "Hi",
+            "text": "Text",
+            "dateReceived": "",
+            "neu": true,
+            "delete": false,
+            "versendet": false
+          }
+        ]
+      }
+    ]
+  ]
+]

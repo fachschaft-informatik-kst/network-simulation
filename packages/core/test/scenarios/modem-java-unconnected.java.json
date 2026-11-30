@@ -1,0 +1,193 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000401": [
+      {
+        "time": 717,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      },
+      {
+        "time": 3468,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000403": [],
+    "00000000-0000-0000-0000-000000000407": [
+      {
+        "time": 838,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      },
+      {
+        "time": 3579,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      }
+    ]
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [],
+    "00000000-0000-0000-0000-000000000407": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [],
+    "00000000-0000-0000-0000-000000000407": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ]
+    ]
+  },
+  "events": [
+    [
+      713,
+      "sendProbe 10.0.0.2 called"
+    ],
+    [
+      6224,
+      "sendProbe 10.0.0.2 returned ICMP 3/1 from 127.0.0.1"
+    ]
+  ]
+}

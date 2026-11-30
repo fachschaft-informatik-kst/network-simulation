@@ -1,0 +1,1503 @@
+/* The simulation's sheet (SimulationSheet), after the dashboard's AppSheet:
+ * it comes out of the toolbar's lower edge and covers the surface to the
+ * bottom — a head (icon, title, who else has it open, see-through, ×) and the
+ * one body. Not a window in the window: it neither moves nor stacks. A
+ * computer's desktop inside keeps Java's colours in both themes (the screen is
+ * the simulated computer's, not the editor's) and a grey taskbar (180, 180,
+ * 180; 44 pixels high for a finger, Java's has 30). */
+.simulation-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: 0 -4px 16px color-mix(in srgb, var(--shadow-color) 18%, transparent);
+  animation: simulation-sheet-in 140ms ease-out;
+}
+
+/* „Durchsichtig“: the network shows through the body, the sheet still takes
+ * the pointer; the head stays as it is, so that its title and buttons read. */
+.simulation-sheet[data-see-through='true'] {
+  background: transparent;
+}
+
+.simulation-sheet[data-see-through='true'] .simulation-sheet__body {
+  opacity: 0.55;
+}
+
+@keyframes simulation-sheet-in {
+  from {
+    transform: translateY(-1rem);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simulation-sheet {
+    animation: none;
+  }
+
+  .simulation-sheet__body {
+    transition: none;
+  }
+}
+
+.simulation-sheet__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  border-bottom: 1px solid var(--border-subtle, var(--border-default));
+  background: var(--surface-card);
+}
+
+.simulation-sheet__head img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.simulation-sheet__head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.simulation-sheet__see-through,
+.simulation-sheet__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.simulation-sheet__see-through[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.simulation-sheet__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 140ms ease-out;
+}
+
+.desktop-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background-size: cover;
+  background-position: top left;
+}
+
+.desktop-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 5px;
+  margin: 0;
+  padding: 10px 5px;
+  list-style: none;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 120px;
+  height: 96px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.desktop-icon[aria-disabled='true'] {
+  cursor: default;
+}
+
+.desktop-icon:focus-visible {
+  outline: 2px solid #ffffff;
+}
+
+.desktop-icon img {
+  width: 64px;
+  height: 64px;
+}
+
+.desktop-info-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.desktop-network {
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px inset var(--java-grid);
+  background: var(--java-panel);
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+}
+
+.desktop-network div {
+  display: grid;
+  grid-template-columns: 110px 140px;
+  align-items: center;
+  min-height: 26px;
+}
+
+.desktop-network dt,
+.desktop-network dd {
+  margin: 0;
+}
+
+.desktop-network dd {
+  padding: 2px 6px;
+  background: var(--java-field);
+  border: 1px solid var(--java-line);
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.desktop-taskbar {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: stretch;
+  height: 44px;
+  flex: none;
+  background: var(--java-taskbar);
+}
+
+.desktop-home,
+.desktop-network-icon {
+  border: none;
+  background: transparent;
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.desktop-home {
+  justify-self: center;
+  padding: 0 12px;
+}
+
+.desktop-network-icon img {
+  width: 18px;
+  height: 18px;
+}
+
+/* A program's window over the desktop (GUIApplicationWindow): Java's dark
+ * grey title bar of 30 pixels with the icon at 16. */
+.program-window {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--java-field);
+}
+
+.program-titlebar {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  height: 30px;
+  flex: none;
+  background: rgb(64 64 64);
+}
+
+.program-titlebar img {
+  justify-self: center;
+  width: 16px;
+  height: 16px;
+}
+
+.program-titlebar h3 {
+  margin: 0;
+  text-align: center;
+  font: 13px Dialog, sans-serif;
+  color: rgb(225 225 225);
+}
+
+.program-content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The command line (GUIApplicationTerminalWindow): grey on black, the input
+ * line right after the text in the same scrolling area. 16 pixels in the
+ * input: Safari on the iPad zooms into smaller fields. */
+.terminal {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #000000;
+}
+
+.terminal-screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 5px 5px 5px;
+  color: rgb(222 222 222);
+  font: 14px ui-monospace, Menlo, Consolas, 'Courier New', monospace;
+  cursor: text;
+}
+
+.terminal-text {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.terminal-input {
+  display: flex;
+  align-items: baseline;
+}
+
+.terminal-prompt {
+  white-space: pre;
+}
+
+.terminal-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: rgb(222 222 222);
+  caret-color: rgb(222 222 222);
+  font: 16px ui-monospace, Menlo, Consolas, 'Courier New', monospace;
+}
+
+.terminal-keys {
+  display: flex;
+  gap: 6px;
+  flex: none;
+  overflow-x: auto;
+  padding: 6px;
+  background: rgb(32 32 32);
+}
+
+.terminal-chip {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgb(90 90 90);
+  border-radius: 8px;
+  background: rgb(48 48 48);
+  color: rgb(222 222 222);
+  font: 14px ui-monospace, Menlo, Consolas, monospace;
+  cursor: pointer;
+}
+
+/* The software installation (GUIInstallationsDialog): two lists of 170
+ * pixels in Java, the arrows between them, "apply changes" below. */
+.installation {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--java-panel);
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+}
+
+.installation-lists {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.installation-column {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.installation-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--java-field);
+  border: 1px solid var(--java-border);
+}
+
+.installation-list li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.installation-list li[aria-selected='true'] {
+  background: var(--java-selected);
+}
+
+.installation-list li:focus-visible {
+  outline: 2px solid var(--java-focus);
+  outline-offset: -2px;
+}
+
+.installation-arrows {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.installation-arrows button,
+.installation-apply {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--java-border);
+  border-radius: 6px;
+  background: var(--java-button);
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.installation-apply {
+  padding: 0 16px;
+  flex: none;
+}
+
+/* The web browser (GUIApplicationWebBrowserWindow): the address line with
+ * its button above the page, five pixels around each as in Java; the page
+ * in a frame of its own on white. */
+.browser {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--java-panel);
+  font: 13px Dialog, sans-serif;
+}
+
+.browser-address {
+  display: flex;
+  gap: 5px;
+  flex: none;
+  padding: 5px;
+}
+
+.browser-address input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 6px;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+  color: var(--java-text);
+  font: 16px Dialog, sans-serif;
+}
+
+.browser-address button,
+.web-server-bar button {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--java-border);
+  border-radius: 6px;
+  background: var(--java-button);
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.browser-page {
+  flex: 1;
+  min-height: 0;
+  margin: 0 5px 5px;
+  display: flex;
+  background: #ffffff;
+  border: 1px solid var(--java-border);
+}
+
+.browser-page iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #ffffff;
+}
+
+.browser-start {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.browser-start img {
+  max-width: 100%;
+}
+
+/* The web server (GUIApplicationWebServerWindow): the button and the check
+ * box above, the virtual hosts' table while it is ticked, the lines below. */
+.web-server {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 5px 10px 10px;
+  background: var(--java-panel);
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+}
+
+.web-server-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  flex: none;
+}
+
+.web-server-bar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.web-server-bar input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+}
+
+.web-server-hosts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: none;
+}
+
+.web-server-hosts table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: var(--java-field);
+}
+
+.web-server-hosts th {
+  padding: 4px;
+  border: 1px solid var(--java-border);
+  background: var(--java-head);
+  font-weight: normal;
+  text-align: left;
+}
+
+.web-server-hosts td {
+  padding: 0;
+  border: 1px solid var(--java-grid);
+}
+
+.web-server-hosts td input {
+  width: 100%;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  border: none;
+  background: transparent;
+  color: var(--java-text);
+  font: 16px Dialog, sans-serif;
+}
+
+.web-server-log {
+  flex: 1;
+  min-height: 120px;
+  margin: 0;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+  font: 12px ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+/* The e-mail program and server (GUIApplicationEmailAnwendungWindow,
+ * GUIApplicationEmailServerWindow): buttons above, Java's tabs as a row,
+ * a list, below the mail chosen or the page's form; writing and the account
+ * as a window over the program (Java's showModularWindow), Java's dialogs as
+ * a notice with its buttons. */
+.mail-client,
+.mail-server {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  background: var(--java-panel);
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+}
+
+.mail-toolbar,
+.mail-server-bar,
+.mail-dialog-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  flex: none;
+}
+
+.mail-toolbar button,
+.mail-server-bar button,
+.mail-dialog button,
+.mail-question button,
+.mail-form button,
+.mail-accounts > button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--java-border);
+  border-radius: 6px;
+  background: var(--java-button);
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.mail-toolbar img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.mail-server-bar label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 200px;
+}
+
+.mail-server-bar input,
+.mail-form input,
+.mail-dialog input,
+.mail-dialog select {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+  color: var(--java-text);
+  font: 16px Dialog, sans-serif;
+}
+
+.mail-client [aria-invalid='true'],
+.mail-server [aria-invalid='true'] {
+  border-color: var(--java-invalid);
+  color: var(--java-invalid);
+}
+
+.mail-tabs {
+  display: flex;
+  gap: 2px;
+  flex: none;
+  border-bottom: 1px solid var(--java-border);
+}
+
+.mail-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--java-border);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: var(--java-tab);
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.mail-tabs button[aria-selected='true'] {
+  background: var(--java-field);
+}
+
+.mail-list,
+.mail-accounts {
+  flex: 1;
+  min-height: 80px;
+  overflow: auto;
+  background: var(--java-field);
+  border: 1px solid var(--java-border);
+}
+
+.mail-accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 5px;
+}
+
+.mail-accounts > button {
+  align-self: flex-start;
+  margin-left: 5px;
+}
+
+.mail-list table,
+.mail-accounts table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.mail-list th,
+.mail-accounts th {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--java-border);
+  background: var(--java-head);
+  font-weight: normal;
+  text-align: left;
+}
+
+.mail-list td,
+.mail-accounts td {
+  height: 30px;
+  padding: 0 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.mail-list tr[aria-selected='true'] td,
+.mail-accounts tr[aria-selected='true'] td {
+  background: var(--java-selected);
+}
+
+.mail-preview {
+  flex: 1;
+  min-height: 80px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+}
+
+.mail-preview pre,
+.mail-log {
+  margin: 0;
+  font: 12px ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.mail-welcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.mail-log {
+  flex: 1;
+  min-height: 80px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+}
+
+.mail-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.mail-form label,
+.mail-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mail-form label span,
+.mail-dialog label span {
+  flex: none;
+  width: 140px;
+}
+
+.mail-form > button {
+  align-self: flex-start;
+}
+
+.mail-notice {
+  margin: 0;
+}
+
+.mail-dialog {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: auto;
+  padding: 0 8px 8px;
+  background: var(--java-panel);
+}
+
+.mail-dialog h4 {
+  margin: 0 -8px;
+  padding: 6px;
+  background: rgb(100 100 100);
+  color: rgb(250 250 250);
+  font: 13px Dialog, sans-serif;
+  text-align: center;
+}
+
+.mail-dialog textarea {
+  flex: 1;
+  min-height: 120px;
+  padding: 4px;
+  border: 1px solid var(--java-border);
+  font: 16px ui-monospace, Menlo, Consolas, monospace;
+}
+
+.mail-question {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  z-index: 3;
+  transform: translateX(-50%);
+  width: min(90%, 380px);
+  padding: 12px;
+  border: 1px solid var(--java-border-strong);
+  border-radius: 6px;
+  background: var(--java-field);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+}
+
+.mail-question p {
+  margin: 0 0 10px;
+}
+
+.mail-question button + button {
+  margin-left: 8px;
+}
+
+/* The text editor (GUIApplicationTextEditorWindow): Java's four buttons
+ * above, the text below in Courier; 16 pixels, as Safari on the iPad zooms
+ * into smaller fields. */
+.text-editor {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  background: var(--java-panel);
+}
+
+.text-editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  flex: none;
+}
+
+.text-editor-bar button,
+.file-dialog-folder button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--java-border);
+  border-radius: 6px;
+  background: var(--java-button);
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.text-editor-bar button:disabled,
+.file-dialog-folder button:disabled {
+  color: var(--java-disabled);
+  cursor: default;
+}
+
+.text-editor-text {
+  flex: 1;
+  min-height: 0;
+  resize: none;
+  padding: 4px;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+  color: var(--java-text);
+  font: 16px 'Courier New', Courier, monospace;
+}
+
+/* Java's file dialog (DMTNFileChooser) over the program. */
+.file-dialog-folder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.file-dialog-folder span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.file-dialog-entries {
+  flex: 1;
+  min-height: 96px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+  list-style: none;
+}
+
+.file-dialog-entries button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.file-dialog-entries button[aria-pressed='true'] {
+  background: var(--java-selected);
+}
+
+/* The file explorer (GUIApplicationFileExplorerWindow): the menu's actions
+ * as buttons, the tree beside the folder's entries (one above the other on
+ * a narrow screen). */
+.file-explorer {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  background: var(--java-panel);
+}
+
+.file-explorer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex: none;
+}
+
+.file-explorer-bar button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--java-border);
+  border-radius: 6px;
+  background: var(--java-button);
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+  cursor: pointer;
+}
+
+.file-explorer-bar button:disabled {
+  color: var(--java-disabled);
+  cursor: default;
+}
+
+.file-explorer-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 5px;
+}
+
+.file-explorer-tree,
+.file-explorer-entries {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+  list-style: none;
+}
+
+.file-explorer-tree button,
+.file-explorer-entries button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--java-text);
+  font: 13px Dialog, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.file-explorer-tree button[aria-current='true'],
+.file-explorer-tree button[aria-pressed='true'],
+.file-explorer-entries button[aria-pressed='true'] {
+  background: var(--java-selected);
+}
+
+@media (max-width: 639px) {
+  .file-explorer-body {
+    flex-direction: column;
+  }
+}
+
+.file-import label button {
+  flex: none;
+}
+
+.file-import-output {
+  min-height: 1.5em;
+  margin: 0;
+  font-weight: bold;
+  white-space: pre-line;
+}
+
+/* The image viewer (GUIApplicationImageViewerWindow): "Öffnen" above, the picture below. */
+.image-viewer {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  background: var(--java-panel);
+}
+
+.image-viewer-picture {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-viewer-picture img {
+  max-width: 100%;
+}
+
+/* The echo server and the generic client (GUIApplicationServerBausteinWindow,
+ * GUIApplicationClientBausteinWindow), on the web server's look. */
+.echo-server input,
+.simple-client input,
+.simple-client textarea {
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+  color: var(--java-text);
+  font: 16px Dialog, sans-serif;
+}
+
+.echo-server input {
+  width: 8em;
+}
+
+.echo-server [aria-invalid='true'],
+.simple-client [aria-invalid='true'] {
+  border-color: var(--java-invalid);
+  color: var(--java-invalid);
+}
+
+.echo-server input:read-only,
+.simple-client input:read-only {
+  background: var(--java-panel);
+}
+
+.simple-client-field,
+.simple-client-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.simple-client-field span {
+  flex: none;
+  width: 140px;
+}
+
+.simple-client-field input {
+  flex: 1;
+  min-width: 0;
+}
+
+.simple-client-message {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.simple-client-message textarea {
+  min-height: 3.5em;
+  padding: 4px 6px;
+  resize: vertical;
+}
+
+/* The DNS server (GUIApplicationDNSServerWindow): button and box, three tabs
+ * of two fields, two buttons and a table whose cells are written in place. */
+.dns-server-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dns-server input:not([type='checkbox']) {
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+  color: var(--java-text);
+  font: 16px Dialog, sans-serif;
+}
+
+.dns-server [aria-invalid='true'] {
+  border-color: var(--java-invalid);
+  color: var(--java-invalid);
+}
+
+.dns-server-notice {
+  white-space: pre-line;
+}
+
+.dns-server-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--java-field);
+}
+
+.dns-server-table th {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--java-border);
+  text-align: left;
+  font-weight: normal;
+}
+
+.dns-server-table td {
+  padding: 2px;
+  border-bottom: 1px solid var(--java-rule);
+}
+
+.dns-server-table td input {
+  width: 100%;
+  box-sizing: border-box;
+  border-color: transparent;
+}
+
+.dns-server-table tr[aria-selected='true'] td,
+.dns-server-table tr[aria-selected='true'] input {
+  background: var(--java-selected);
+}
+
+/* A computer's firewall (GUIApplicationFirewallWindow): two tabs, the boxes,
+ * the port with its two lists, two buttons and the table of rules; the log. */
+.personal-firewall-page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.personal-firewall-boxes {
+  display: flex;
+  flex-direction: column;
+}
+
+.personal-firewall-boxes label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.personal-firewall-boxes input {
+  width: 20px;
+  height: 20px;
+}
+
+.personal-firewall-hint {
+  margin: 0;
+}
+
+.personal-firewall input:not([type='checkbox']),
+.personal-firewall select {
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+  color: var(--java-text);
+  font: 16px Dialog, sans-serif;
+}
+
+.personal-firewall input:not([type='checkbox']) {
+  width: 6em;
+}
+
+.personal-firewall [aria-invalid='true'] {
+  border-color: var(--java-invalid);
+  color: var(--java-invalid);
+}
+
+.personal-firewall-table td {
+  min-height: 32px;
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+
+.personal-firewall-table tr {
+  cursor: pointer;
+}
+
+/* Gnutella (GUIApplicationPeerToPeerAnwendungWindow): four tabs with Java's
+ * symbols — the network, the search, the files, the settings. */
+.gnutella-page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gnutella .mail-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gnutella .mail-tabs img {
+  width: 24px;
+  height: 24px;
+}
+
+.gnutella-label {
+  margin: 0;
+}
+
+.gnutella input {
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--java-border);
+  background: var(--java-field);
+  color: var(--java-text);
+  font: 16px Dialog, sans-serif;
+}
+
+.gnutella [aria-invalid='true'] {
+  border-color: var(--java-invalid);
+  color: var(--java-invalid-text);
+}
+
+.gnutella-table td {
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+
+.gnutella-table tbody tr[tabindex] {
+  cursor: pointer;
+}
+
+/* A switch's or home router's table (SatViewer, NatViewer) and its reset. */
+.viewer-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  overflow: auto;
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.viewer-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.viewer-table th,
+.viewer-table td {
+  padding: 6px;
+  border-bottom: 1px solid var(--border-default);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.viewer-table th {
+  font-weight: 600;
+}
+
+.viewer-bar button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The data exchange (AggregatedExchangeDialog): the tabs, a bar for what
+ * Java's right mouse button offers, the table (a row per frame in its layer's
+ * colour, Java's fonts by column) and the chosen frame's details below. */
+.capture-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 8px 0;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.capture-tab {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-default);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: var(--surface-sunken);
+}
+
+.capture-tab button {
+  min-height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.capture-tab button[aria-selected='true'] {
+  font-weight: 600;
+}
+
+.capture-tab:has(button[aria-selected='true']) {
+  background: var(--surface-card);
+}
+
+.capture-tab-close {
+  min-width: 36px;
+  color: var(--text-secondary) !important;
+  font-size: 18px !important;
+}
+
+.capture-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.capture-bar button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.capture-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+.capture-bar input {
+  width: 20px;
+  height: 20px;
+}
+
+.capture-table {
+  flex: 3;
+  min-height: 0;
+  overflow: auto;
+  background: var(--surface-sunken);
+}
+
+.capture-table table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 0 2px;
+  font-size: 12px;
+}
+
+.capture-table th {
+  position: sticky;
+  top: 0;
+  padding: 6px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  text-align: left;
+  font-weight: 600;
+}
+
+.capture-row {
+  color: var(--capture-on-layer);
+  cursor: pointer;
+}
+
+.capture-row td {
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+
+/* Java's fonts: number and time plain, addresses and comment monospaced, the protocol bold, the layer bold italic. */
+.capture-row td:nth-child(3),
+.capture-row td:nth-child(4),
+.capture-row td:nth-child(7) {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.capture-row td:nth-child(5) {
+  font-weight: 700;
+}
+
+.capture-row td:nth-child(6) {
+  font-weight: 700;
+  font-style: italic;
+}
+
+.capture-networkAccess {
+  background: var(--capture-network-access);
+}
+
+.capture-internet {
+  background: var(--capture-internet);
+}
+
+.capture-transport {
+  background: var(--capture-transport);
+}
+
+.capture-application {
+  background: var(--capture-application);
+}
+
+.capture-row[aria-selected='true'] {
+  background: var(--capture-chosen);
+  color: var(--capture-on-chosen);
+}
+
+.capture-row:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+}
+
+/* MessageDetailsPanel: a tree in bold monospace, a long comment on lines of its own. */
+.capture-details {
+  flex: 2;
+  min-height: 0;
+  margin: 0;
+  padding: 6px;
+  overflow: auto;
+  list-style: none;
+  border-top: 1px solid var(--border-strong);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: 700 12px ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

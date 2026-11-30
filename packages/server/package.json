@@ -1,0 +1,30 @@
+{
+  "name": "@mdg-filius/server",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "esbuild src/main.ts src/simWorker.ts src/precompressMain.ts --bundle --platform=node --format=esm --target=node24 --outdir=dist --out-extension:.js=.mjs --external:pg-native --banner:js=\"import { createRequire as createBundleRequire } from 'node:module'; const require = createBundleRequire(import.meta.url);\"",
+    "start": "node dist/main.mjs"
+  },
+  "dependencies": {
+    "@hocuspocus/server": "3.4.4",
+    "@mdg-filius/core": "0.0.0",
+    "@mdg-filius/doc": "0.0.0",
+    "@mdg-filius/protocol": "0.0.0",
+    "@mdg-filius/sim": "0.0.0",
+    "pg": "8.23.1",
+    "ws": "8.22.0",
+    "y-protocols": "1.0.6",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "@hocuspocus/provider": "3.4.4",
+    "@types/pg": "8.23.1",
+    "@types/ws": "8.18.2"
+  }
+}

@@ -1,0 +1,580 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000401": [
+      {
+        "time": 734,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      },
+      {
+        "time": 1124,
+        "source": "02:00:00:00:04:13",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.1"
+      },
+      {
+        "time": 1129,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:13",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "sequence": 1
+      },
+      {
+        "time": 1466,
+        "source": "02:00:00:00:04:13",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "sequence": 1
+      },
+      {
+        "time": 1469,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:13",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "sequence": 2
+      },
+      {
+        "time": 1803,
+        "source": "02:00:00:00:04:13",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "sequence": 2
+      }
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      {
+        "time": 915,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      },
+      {
+        "time": 915,
+        "source": "02:00:00:00:04:13",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.1"
+      },
+      {
+        "time": 1298,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:13",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "sequence": 1
+      },
+      {
+        "time": 1299,
+        "source": "02:00:00:00:04:13",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "sequence": 1
+      },
+      {
+        "time": 1636,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:13",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "sequence": 2
+      },
+      {
+        "time": 1636,
+        "source": "02:00:00:00:04:13",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "sequence": 2
+      }
+    ],
+    "00000000-0000-0000-0000-000000000407": [
+      {
+        "time": 858,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      }
+    ]
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:13 [op=REPLY, sender=02:00:00:00:04:13|10.0.0.2, target=02:00:00:00:04:11|10.0.0.1]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:13 [op=REPLY, sender=02:00:00:00:04:13|10.0.0.2, target=02:00:00:00:04:11|10.0.0.1]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000407": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:13 [op=REPLY, sender=02:00:00:00:04:13|10.0.0.2, target=02:00:00:00:04:11|10.0.0.1]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:13 [op=REPLY, sender=02:00:00:00:04:13|10.0.0.2, target=02:00:00:00:04:11|10.0.0.1]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:13",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000407": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.2 [op=REQUEST, sender=02:00:00:00:04:11|10.0.0.1, target=FF:FF:FF:FF:FF:FF|10.0.0.2]"
+      ]
+    ]
+  },
+  "events": [
+    [
+      728,
+      "sendProbe 10.0.0.2 called"
+    ],
+    [
+      1468,
+      "sendProbe 10.0.0.2 returned ICMP 0/0 from 10.0.0.2"
+    ],
+    [
+      1468,
+      "sendProbe 10.0.0.2 called"
+    ],
+    [
+      1804,
+      "sendProbe 10.0.0.2 returned ICMP 0/0 from 10.0.0.2"
+    ]
+  ]
+}

@@ -1,0 +1,3001 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000101": [
+      {
+        "time": 457,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 462,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 67,
+        "destinationPort": 68,
+        "payload": "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      },
+      {
+        "time": 686,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "0.0.0.0",
+        "targetIp": "192.168.0.100"
+      },
+      {
+        "time": 799,
+        "source": "02:00:00:00:01:13",
+        "destination": "ff:ff:ff:ff:ff:ff",
+        "arp": 2,
+        "senderIp": "192.168.0.100",
+        "targetIp": "255.255.255.255"
+      },
+      {
+        "time": 911,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      },
+      {
+        "time": 966,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 3661,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 6411,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 9162,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 11912,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 11912,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 67,
+        "destinationPort": 68,
+        "payload": "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      },
+      {
+        "time": 12135,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      },
+      {
+        "time": 12191,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 14886,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "0.0.0.0",
+        "targetIp": "169.254.1.43"
+      },
+      {
+        "time": 17637,
+        "source": "02:00:00:00:01:12",
+        "destination": "ff:ff:ff:ff:ff:ff",
+        "arp": 2,
+        "senderIp": "169.254.1.43",
+        "targetIp": "255.255.255.255"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      {
+        "time": 335,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 573,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 67,
+        "destinationPort": 68,
+        "payload": "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      },
+      {
+        "time": 574,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "0.0.0.0",
+        "targetIp": "192.168.0.100"
+      },
+      {
+        "time": 799,
+        "source": "02:00:00:00:01:13",
+        "destination": "ff:ff:ff:ff:ff:ff",
+        "arp": 2,
+        "senderIp": "192.168.0.100",
+        "targetIp": "255.255.255.255"
+      },
+      {
+        "time": 799,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      },
+      {
+        "time": 855,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 3550,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 6300,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 9050,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 11801,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 12024,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 67,
+        "destinationPort": 68,
+        "payload": "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      },
+      {
+        "time": 12024,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      },
+      {
+        "time": 12080,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 14775,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "0.0.0.0",
+        "targetIp": "169.254.1.43"
+      },
+      {
+        "time": 17526,
+        "source": "02:00:00:00:01:12",
+        "destination": "ff:ff:ff:ff:ff:ff",
+        "arp": 2,
+        "senderIp": "169.254.1.43",
+        "targetIp": "255.255.255.255"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      {
+        "time": 457,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 574,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 67,
+        "destinationPort": 68,
+        "payload": "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      },
+      {
+        "time": 686,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "0.0.0.0",
+        "targetIp": "192.168.0.100"
+      },
+      {
+        "time": 688,
+        "source": "02:00:00:00:01:13",
+        "destination": "ff:ff:ff:ff:ff:ff",
+        "arp": 2,
+        "senderIp": "192.168.0.100",
+        "targetIp": "255.255.255.255"
+      },
+      {
+        "time": 911,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      },
+      {
+        "time": 966,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 3661,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 6411,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 9162,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 11912,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 12024,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 67,
+        "destinationPort": 68,
+        "payload": "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      },
+      {
+        "time": 12135,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      },
+      {
+        "time": 12191,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "sourceIp": "0.0.0.0",
+        "destinationIp": "255.255.255.255",
+        "protocol": 17,
+        "sourcePort": 68,
+        "destinationPort": 67,
+        "payload": "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      },
+      {
+        "time": 14886,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "0.0.0.0",
+        "targetIp": "169.254.1.43"
+      },
+      {
+        "time": 17637,
+        "source": "02:00:00:00:01:12",
+        "destination": "ff:ff:ff:ff:ff:ff",
+        "arp": 2,
+        "senderIp": "169.254.1.43",
+        "targetIp": "255.255.255.255"
+      }
+    ]
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000101": [
+      [
+        "1",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "0.0.0.0",
+        "192.168.0.100",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.100 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|192.168.0.100]"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:13",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "192.168.0.100",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:13 [op=REPLY, sender=02:00:00:00:01:13|192.168.0.100, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "6",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "7",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "8",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "8",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "9",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "9",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "10",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "10",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "11",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "11",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "12",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "12",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "12",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "13",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "13",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "14",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "14",
+        "0.0.0.0",
+        "169.254.1.43",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 169.254.1.43 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|169.254.1.43]"
+      ],
+      [
+        "15",
+        "02:00:00:00:01:12",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "15",
+        "169.254.1.43",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:12 [op=REPLY, sender=02:00:00:00:01:12|169.254.1.43, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      [
+        "1",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "0.0.0.0",
+        "192.168.0.100",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.100 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|192.168.0.100]"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:13",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "192.168.0.100",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:13 [op=REPLY, sender=02:00:00:00:01:13|192.168.0.100, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "6",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "7",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "8",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "8",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "9",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "9",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "10",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "10",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "11",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "11",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "12",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "12",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "12",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "13",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "13",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "14",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "14",
+        "0.0.0.0",
+        "169.254.1.43",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 169.254.1.43 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|169.254.1.43]"
+      ],
+      [
+        "15",
+        "02:00:00:00:01:12",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "15",
+        "169.254.1.43",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:12 [op=REPLY, sender=02:00:00:00:01:12|169.254.1.43, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      [
+        "1",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "0.0.0.0",
+        "192.168.0.100",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.100 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|192.168.0.100]"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:13",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "192.168.0.100",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:13 [op=REPLY, sender=02:00:00:00:01:13|192.168.0.100, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "6",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "7",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "8",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "8",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "9",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "9",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "10",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "10",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "11",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "11",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        "192.168.0.10:67",
+        "255.255.255.255:68",
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "12",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "12",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "12",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "13",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "13",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        "0.0.0.0:68",
+        "255.255.255.255:67",
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "14",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "14",
+        "0.0.0.0",
+        "169.254.1.43",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 169.254.1.43 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|169.254.1.43]"
+      ],
+      [
+        "15",
+        "02:00:00:00:01:12",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "15",
+        "169.254.1.43",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:12 [op=REPLY, sender=02:00:00:00:01:12|169.254.1.43, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000101": [
+      [
+        "1",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "67",
+        "68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "0.0.0.0",
+        "192.168.0.100",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.100 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|192.168.0.100]"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:13",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "192.168.0.100",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:13 [op=REPLY, sender=02:00:00:00:01:13|192.168.0.100, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "6",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "7",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "8",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "8",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "9",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "9",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "10",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "10",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "11",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "11",
+        "67",
+        "68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "12",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "12",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "12",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "13",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "13",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "14",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "14",
+        "0.0.0.0",
+        "169.254.1.43",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 169.254.1.43 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|169.254.1.43]"
+      ],
+      [
+        "15",
+        "02:00:00:00:01:12",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "15",
+        "169.254.1.43",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:12 [op=REPLY, sender=02:00:00:00:01:12|169.254.1.43, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      [
+        "1",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "67",
+        "68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "0.0.0.0",
+        "192.168.0.100",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.100 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|192.168.0.100]"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:13",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "192.168.0.100",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:13 [op=REPLY, sender=02:00:00:00:01:13|192.168.0.100, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "6",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "7",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "8",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "8",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "9",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "9",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "10",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "10",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "11",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "11",
+        "67",
+        "68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "12",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "12",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "12",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "13",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "13",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "14",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "14",
+        "0.0.0.0",
+        "169.254.1.43",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 169.254.1.43 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|169.254.1.43]"
+      ],
+      [
+        "15",
+        "02:00:00:00:01:12",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "15",
+        "169.254.1.43",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:12 [op=REPLY, sender=02:00:00:00:01:12|169.254.1.43, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      [
+        "1",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "1",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "1",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "1",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "2",
+        "67",
+        "68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "2",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "0.0.0.0",
+        "192.168.0.100",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.100 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|192.168.0.100]"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:13",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "192.168.0.100",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:13 [op=REPLY, sender=02:00:00:00:01:13|192.168.0.100, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "5",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "6",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "6",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "7",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "7",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "8",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "8",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "9",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "9",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "10",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "10",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "11",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "192.168.0.10",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "11",
+        "67",
+        "68",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPOFFER\nyiaddr=192.168.0.100\nchaddr=02:00:00:00:01:12\nrouter=0.0.0.0\nsubnetmask=255.255.255.0\ndnsserver=0.0.0.0\nserverident=192.168.0.10"
+      ],
+      [
+        "12",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "12",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "12",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDECLINE\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12\nrequested=192.168.0.100\nserverident=192.168.0.10"
+      ],
+      [
+        "13",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "0.0.0.0",
+        "255.255.255.255",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 1"
+      ],
+      [
+        "13",
+        "68",
+        "67",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        null,
+        null,
+        "DHCP",
+        "Anwendung",
+        "DHCPDISCOVER\nyiaddr=0.0.0.0\nchaddr=02:00:00:00:01:12"
+      ],
+      [
+        "14",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "14",
+        "0.0.0.0",
+        "169.254.1.43",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 169.254.1.43 [op=REQUEST, sender=02:00:00:00:01:12|0.0.0.0, target=FF:FF:FF:FF:FF:FF|169.254.1.43]"
+      ],
+      [
+        "15",
+        "02:00:00:00:01:12",
+        "ff:ff:ff:ff:ff:ff",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "15",
+        "169.254.1.43",
+        "255.255.255.255",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:12 [op=REPLY, sender=02:00:00:00:01:12|169.254.1.43, target=ff:ff:ff:ff:ff:ff|255.255.255.255]"
+      ]
+    ]
+  },
+  "devices": {
+    "00000000-0000-0000-0000-000000000101": [
+      "192.168.0.10",
+      "255.255.255.0",
+      "",
+      ""
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      "169.254.1.43",
+      "255.255.0.0",
+      "",
+      ""
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      "192.168.0.100",
+      "255.255.255.0",
+      "",
+      ""
+    ]
+  }
+}

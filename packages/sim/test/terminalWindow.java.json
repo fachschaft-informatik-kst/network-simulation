@@ -1,0 +1,144 @@
+{
+  "steps": [
+    {
+      "step": "open",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n",
+      "prompt": "/> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "enter:",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n",
+      "prompt": "/> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "enter:   ",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n",
+      "prompt": "/> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "enter:pwd",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/",
+      "prompt": "/> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "enter:mkdir dir",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/\n/> mkdir dir\nOrdner erstellt\n",
+      "prompt": "/> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "enter:cd dir",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/\n/> mkdir dir\nOrdner erstellt\n\n/> cd dir\n",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "enter:pwd",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/\n/> mkdir dir\nOrdner erstellt\n\n/> cd dir\n\n/dir> pwd\n/dir",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "enter:nosuchcommand",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/\n/> mkdir dir\nOrdner erstellt\n\n/> cd dir\n\n/dir> pwd\n/dir\n/dir> nosuchcommand\nUnbekannter Befehl!\nMit 'help' erhalten Sie eine Liste bekannter Befehle.",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "up",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/\n/> mkdir dir\nOrdner erstellt\n\n/> cd dir\n\n/dir> pwd\n/dir\n/dir> nosuchcommand\nUnbekannter Befehl!\nMit 'help' erhalten Sie eine Liste bekannter Befehle.",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": "nosuchcommand"
+    },
+    {
+      "step": "up",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/\n/> mkdir dir\nOrdner erstellt\n\n/> cd dir\n\n/dir> pwd\n/dir\n/dir> nosuchcommand\nUnbekannter Befehl!\nMit 'help' erhalten Sie eine Liste bekannter Befehle.",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": "pwd"
+    },
+    {
+      "step": "up",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/\n/> mkdir dir\nOrdner erstellt\n\n/> cd dir\n\n/dir> pwd\n/dir\n/dir> nosuchcommand\nUnbekannter Befehl!\nMit 'help' erhalten Sie eine Liste bekannter Befehle.",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": "cd dir"
+    },
+    {
+      "step": "down",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/\n/> mkdir dir\nOrdner erstellt\n\n/> cd dir\n\n/dir> pwd\n/dir\n/dir> nosuchcommand\nUnbekannter Befehl!\nMit 'help' erhalten Sie eine Liste bekannter Befehle.",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": "pwd"
+    },
+    {
+      "step": "down",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/\n/> mkdir dir\nOrdner erstellt\n\n/> cd dir\n\n/dir> pwd\n/dir\n/dir> nosuchcommand\nUnbekannter Befehl!\nMit 'help' erhalten Sie eine Liste bekannter Befehle.",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": "nosuchcommand"
+    },
+    {
+      "step": "down",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n  \n  \n\n/> pwd\n/\n/> mkdir dir\nOrdner erstellt\n\n/> cd dir\n\n/dir> pwd\n/dir\n/dir> nosuchcommand\nUnbekannter Befehl!\nMit 'help' erhalten Sie eine Liste bekannter Befehle.",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "enter:cls",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "enter:ls",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n\n/dir> ls\nVerzeichnis ist leer\n",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "restart",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n\n/dir> ls\nVerzeichnis ist leer\n",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "enter:pwd",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n\n/dir> ls\nVerzeichnis ist leer\n\n/dir> pwd\n/dir",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": ""
+    },
+    {
+      "step": "up",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n\n/dir> ls\nVerzeichnis ist leer\n\n/dir> pwd\n/dir",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": "pwd"
+    },
+    {
+      "step": "enter:exit",
+      "text": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n\n==========================================================================\nVerwende den Befehl 'help' um Liste der verfügbaren Befehle anzuzeigen\n oder nutze 'help <Befehl>' für weitere Infos zum Befehl.\n==========================================================================\n\n/dir> ls\nVerzeichnis ist leer\n\n/dir> pwd\n/dir\n/dir> exit\n",
+      "prompt": "/dir> ",
+      "promptShown": true,
+      "input": ""
+    }
+  ]
+}

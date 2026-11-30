@@ -1,0 +1,21 @@
+mdg-filius -- a network simulation after FILIUS
+===============================================
+
+Copyright (C) 2026 Julian Kiedaisch.
+
+Licensed under the GNU General Public License, version 3 (GPL-3.0); the full
+text is in LICENSE. The license is inherited, not chosen: the simulation core
+here is a port of
+
+  * `filius-project/filius-ipad` (Swift) -- core, `.fls` codec and tests,
+  * `filius1/filius` (Java) -- reference for the file format and the behaviour,
+
+both of which are under the GNU GPL, version 2 or 3. Every ported file names
+its source file in its header; `CHANGES.md` records the origin per package.
+GPL-3.0 is the version chosen out of that "2 or 3".
+
+This project is independent. It is published, run and endorsed by neither the
+original Filius project (Universität Siegen) nor `filius-project`.
+
+Nothing third-party is redistributed in this repository. The npm packages in
+the `package.json` files are fetched at build time and keep their own licenses.

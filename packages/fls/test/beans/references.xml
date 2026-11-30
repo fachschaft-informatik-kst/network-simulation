@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="17" class="java.beans.XMLDecoder">
+ <object class="java.util.LinkedList">
+  <void method="add">
+   <object class="filius.hardware.NetzwerkInterface">
+    <void property="ip">
+     <string>10.0.0.1</string>
+    </void>
+    <void id="Port0" property="port"/>
+   </object>
+  </void>
+  <void method="add">
+   <object idref="Port0"/>
+  </void>
+ </object>
+</java>

@@ -1,0 +1,457 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000201": [
+      {
+        "time": 518,
+        "source": "02:00:00:00:02:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 756,
+        "source": "02:00:00:00:02:12",
+        "destination": "02:00:00:00:02:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 758,
+        "source": "02:00:00:00:02:11",
+        "destination": "02:00:00:00:02:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 6,
+        "sourcePort": 56629,
+        "destinationPort": 25,
+        "payload": null,
+        "tcpFlags": "S",
+        "sequence": 5000000,
+        "acknowledgement": 0
+      }
+    ],
+    "00000000-0000-0000-0000-000000000202": [
+      {
+        "time": 642,
+        "source": "02:00:00:00:02:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 644,
+        "source": "02:00:00:00:02:12",
+        "destination": "02:00:00:00:02:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 872,
+        "source": "02:00:00:00:02:11",
+        "destination": "02:00:00:00:02:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 6,
+        "sourcePort": 56629,
+        "destinationPort": 25,
+        "payload": null,
+        "tcpFlags": "S",
+        "sequence": 5000000,
+        "acknowledgement": 0
+      }
+    ],
+    "00000000-0000-0000-0000-000000000203": [
+      {
+        "time": 642,
+        "source": "02:00:00:00:02:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000204": [
+      {
+        "time": 642,
+        "source": "02:00:00:00:02:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ]
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000201": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:02:12 [op=REPLY, sender=02:00:00:00:02:12|192.168.0.10, target=02:00:00:00:02:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:02:11",
+        "02:00:00:00:02:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "192.168.0.20:56629",
+        "192.168.0.10:25",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 5.000.000"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000202": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:02:12 [op=REPLY, sender=02:00:00:00:02:12|192.168.0.10, target=02:00:00:00:02:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:02:11",
+        "02:00:00:00:02:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "192.168.0.20:56629",
+        "192.168.0.10:25",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 5.000.000"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000203": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000204": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000201": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:02:12 [op=REPLY, sender=02:00:00:00:02:12|192.168.0.10, target=02:00:00:00:02:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:02:11",
+        "02:00:00:00:02:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "56629",
+        "25",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 5.000.000"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000202": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:02:12",
+        "02:00:00:00:02:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:02:12 [op=REPLY, sender=02:00:00:00:02:12|192.168.0.10, target=02:00:00:00:02:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:02:11",
+        "02:00:00:00:02:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "56629",
+        "25",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 5.000.000"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000203": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000204": [
+      [
+        "1",
+        "02:00:00:00:02:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:02:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ]
+  },
+  "events": [
+    [
+      212,
+      "client",
+      "null"
+    ],
+    [
+      214,
+      "server",
+      "null"
+    ],
+    [
+      218,
+      "otherServer",
+      "null"
+    ],
+    [
+      500,
+      "client",
+      "call versendeEmail bob@filius.de |  | "
+    ],
+    [
+      503,
+      "client",
+      "----"
+    ],
+    [
+      8810,
+      "client",
+      "filius.exception.TimeOutException: Zeitüberschreitung beim Verbindungsaufbau"
+    ]
+  ],
+  "inbox": [],
+  "sent": [],
+  "accounts": [
+    [
+      "anna",
+      [
+        [
+          "From: Bob Beispiel <bob@filius.de>\nTo: <anna@filius.de>\nSubject: Hallo Anna\n\nErste Zeile\nZweite Zeile",
+          "true",
+          "false"
+        ],
+        [
+          "From: Carla <carla@andere.de>\nTo: Anna Muster <anna@filius.de>, <bob@filius.de>\nCc: <chef@filius.de>\nSubject: Termin\n\nMorgen um 10?",
+          "true",
+          "false"
+        ]
+      ]
+    ],
+    [
+      "bob",
+      []
+    ]
+  ],
+  "otherAccounts": [
+    [
+      "carla",
+      []
+    ]
+  ]
+}

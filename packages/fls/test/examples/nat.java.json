@@ -1,0 +1,2752 @@
+{
+  "frames": {
+    "C1:60:0A:E1:76:C5": [
+      {
+        "time": 941,
+        "source": "25:13:13:0E:49:9D",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.1.10",
+        "targetIp": "141.99.1.1"
+      },
+      {
+        "time": 941,
+        "source": "C1:60:0A:E1:76:C5",
+        "destination": "25:13:13:0E:49:9D",
+        "arp": 2,
+        "senderIp": "141.99.1.1",
+        "targetIp": "141.99.1.10"
+      },
+      {
+        "time": 1053,
+        "source": "25:13:13:0E:49:9D",
+        "destination": "C1:60:0A:E1:76:C5",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.4.10",
+        "sequence": 1
+      },
+      {
+        "time": 1944,
+        "source": "C1:60:0A:E1:76:C5",
+        "destination": "25:13:13:0E:49:9D",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.4.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 1
+      },
+      {
+        "time": 2283,
+        "source": "25:13:13:0E:49:9D",
+        "destination": "C1:60:0A:E1:76:C5",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.5.10",
+        "sequence": 2
+      },
+      {
+        "time": 3175,
+        "source": "C1:60:0A:E1:76:C5",
+        "destination": "25:13:13:0E:49:9D",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.5.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 2
+      }
+    ],
+    "5A:54:FE:11:5D:6C": [
+      {
+        "time": 1053,
+        "source": "5A:54:FE:11:5D:6C",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.2.1",
+        "targetIp": "141.99.2.2"
+      },
+      {
+        "time": 1275,
+        "source": "6E:1E:CD:78:BE:78",
+        "destination": "5A:54:FE:11:5D:6C",
+        "arp": 2,
+        "senderIp": "141.99.2.2",
+        "targetIp": "141.99.2.1"
+      },
+      {
+        "time": 1275,
+        "source": "5A:54:FE:11:5D:6C",
+        "destination": "6E:1E:CD:78:BE:78",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.4.10",
+        "sequence": 1
+      },
+      {
+        "time": 1944,
+        "source": "6E:1E:CD:78:BE:78",
+        "destination": "5A:54:FE:11:5D:6C",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.4.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 1
+      },
+      {
+        "time": 2284,
+        "source": "5A:54:FE:11:5D:6C",
+        "destination": "6E:1E:CD:78:BE:78",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.5.10",
+        "sequence": 2
+      },
+      {
+        "time": 3175,
+        "source": "6E:1E:CD:78:BE:78",
+        "destination": "5A:54:FE:11:5D:6C",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.5.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 2
+      }
+    ],
+    "6E:1E:CD:78:BE:78": [
+      {
+        "time": 1164,
+        "source": "5A:54:FE:11:5D:6C",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.2.1",
+        "targetIp": "141.99.2.2"
+      },
+      {
+        "time": 1164,
+        "source": "6E:1E:CD:78:BE:78",
+        "destination": "5A:54:FE:11:5D:6C",
+        "arp": 2,
+        "senderIp": "141.99.2.2",
+        "targetIp": "141.99.2.1"
+      },
+      {
+        "time": 1387,
+        "source": "5A:54:FE:11:5D:6C",
+        "destination": "6E:1E:CD:78:BE:78",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.4.10",
+        "sequence": 1
+      },
+      {
+        "time": 1833,
+        "source": "6E:1E:CD:78:BE:78",
+        "destination": "5A:54:FE:11:5D:6C",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.4.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 1
+      },
+      {
+        "time": 2395,
+        "source": "5A:54:FE:11:5D:6C",
+        "destination": "6E:1E:CD:78:BE:78",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.5.10",
+        "sequence": 2
+      },
+      {
+        "time": 3064,
+        "source": "6E:1E:CD:78:BE:78",
+        "destination": "5A:54:FE:11:5D:6C",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.5.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 2
+      }
+    ],
+    "28:09:56:2D:27:6F": [
+      {
+        "time": 1387,
+        "source": "28:09:56:2D:27:6F",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.4.1",
+        "targetIp": "141.99.4.10"
+      },
+      {
+        "time": 1609,
+        "source": "E3:F7:EF:12:BC:94",
+        "destination": "28:09:56:2D:27:6F",
+        "arp": 2,
+        "senderIp": "141.99.4.10",
+        "targetIp": "141.99.4.1"
+      },
+      {
+        "time": 1610,
+        "source": "28:09:56:2D:27:6F",
+        "destination": "E3:F7:EF:12:BC:94",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.4.10",
+        "sequence": 1
+      },
+      {
+        "time": 1832,
+        "source": "E3:F7:EF:12:BC:94",
+        "destination": "28:09:56:2D:27:6F",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.4.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 1
+      },
+      {
+        "time": 2395,
+        "source": "28:09:56:2D:27:6F",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.4.1",
+        "targetIp": "141.99.4.2"
+      },
+      {
+        "time": 2618,
+        "source": "63:D3:1F:5D:56:02",
+        "destination": "28:09:56:2D:27:6F",
+        "arp": 2,
+        "senderIp": "141.99.4.2",
+        "targetIp": "141.99.4.1"
+      },
+      {
+        "time": 2618,
+        "source": "28:09:56:2D:27:6F",
+        "destination": "63:D3:1F:5D:56:02",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.5.10",
+        "sequence": 2
+      },
+      {
+        "time": 3063,
+        "source": "63:D3:1F:5D:56:02",
+        "destination": "28:09:56:2D:27:6F",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.5.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 2
+      }
+    ],
+    "F6:A4:32:18:E5:05": [],
+    "63:D3:1F:5D:56:02": [
+      {
+        "time": 1498,
+        "source": "28:09:56:2D:27:6F",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.4.1",
+        "targetIp": "141.99.4.10"
+      },
+      {
+        "time": 2506,
+        "source": "28:09:56:2D:27:6F",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.4.1",
+        "targetIp": "141.99.4.2"
+      },
+      {
+        "time": 2507,
+        "source": "63:D3:1F:5D:56:02",
+        "destination": "28:09:56:2D:27:6F",
+        "arp": 2,
+        "senderIp": "141.99.4.2",
+        "targetIp": "141.99.4.1"
+      },
+      {
+        "time": 2729,
+        "source": "28:09:56:2D:27:6F",
+        "destination": "63:D3:1F:5D:56:02",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.5.10",
+        "sequence": 2
+      },
+      {
+        "time": 2953,
+        "source": "63:D3:1F:5D:56:02",
+        "destination": "28:09:56:2D:27:6F",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.5.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 2
+      }
+    ],
+    "28:1D:80:BE:38:62": [
+      {
+        "time": 2729,
+        "source": "28:1D:80:BE:38:62",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.1",
+        "targetIp": "141.99.5.10"
+      },
+      {
+        "time": 2841,
+        "source": "2F:1F:C3:B1:68:1A",
+        "destination": "28:1D:80:BE:38:62",
+        "arp": 2,
+        "senderIp": "141.99.5.10",
+        "targetIp": "141.99.5.1"
+      },
+      {
+        "time": 2841,
+        "source": "28:1D:80:BE:38:62",
+        "destination": "2F:1F:C3:B1:68:1A",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.5.10",
+        "sequence": 2
+      },
+      {
+        "time": 2952,
+        "source": "2F:1F:C3:B1:68:1A",
+        "destination": "28:1D:80:BE:38:62",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.5.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 2
+      }
+    ],
+    "55:69:1F:18:4C:96": [
+      {
+        "time": 1164,
+        "source": "5A:54:FE:11:5D:6C",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.2.1",
+        "targetIp": "141.99.2.2"
+      }
+    ],
+    "95:11:22:49:65:CB": [
+      {
+        "time": 532,
+        "source": "95:11:22:49:65:CB",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.100",
+        "targetIp": "192.168.0.1"
+      },
+      {
+        "time": 768,
+        "source": "B9:64:F2:59:30:D6",
+        "destination": "95:11:22:49:65:CB",
+        "arp": 2,
+        "senderIp": "192.168.0.1",
+        "targetIp": "192.168.0.100"
+      },
+      {
+        "time": 772,
+        "source": "95:11:22:49:65:CB",
+        "destination": "B9:64:F2:59:30:D6",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.100",
+        "destinationIp": "141.99.4.10",
+        "sequence": 1
+      },
+      {
+        "time": 2114,
+        "source": "B9:64:F2:59:30:D6",
+        "destination": "95:11:22:49:65:CB",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.4.10",
+        "destinationIp": "192.168.0.100",
+        "sequence": 1
+      },
+      {
+        "time": 2116,
+        "source": "95:11:22:49:65:CB",
+        "destination": "B9:64:F2:59:30:D6",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.100",
+        "destinationIp": "141.99.5.10",
+        "sequence": 2
+      }
+    ],
+    "AE:F4:7A:63:81:B9": [
+      {
+        "time": 656,
+        "source": "95:11:22:49:65:CB",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.100",
+        "targetIp": "192.168.0.1"
+      }
+    ],
+    "E3:F7:EF:12:BC:94": [
+      {
+        "time": 1498,
+        "source": "28:09:56:2D:27:6F",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.4.1",
+        "targetIp": "141.99.4.10"
+      },
+      {
+        "time": 1499,
+        "source": "E3:F7:EF:12:BC:94",
+        "destination": "28:09:56:2D:27:6F",
+        "arp": 2,
+        "senderIp": "141.99.4.10",
+        "targetIp": "141.99.4.1"
+      },
+      {
+        "time": 1721,
+        "source": "28:09:56:2D:27:6F",
+        "destination": "E3:F7:EF:12:BC:94",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.4.10",
+        "sequence": 1
+      },
+      {
+        "time": 1721,
+        "source": "E3:F7:EF:12:BC:94",
+        "destination": "28:09:56:2D:27:6F",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.4.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 1
+      },
+      {
+        "time": 2506,
+        "source": "28:09:56:2D:27:6F",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.4.1",
+        "targetIp": "141.99.4.2"
+      }
+    ],
+    "6D:C7:88:09:72:A8": [],
+    "58:5D:D7:F0:C5:89": [],
+    "2F:1F:C3:B1:68:1A": [
+      {
+        "time": 2785,
+        "source": "28:1D:80:BE:38:62",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.5.1",
+        "targetIp": "141.99.5.10"
+      },
+      {
+        "time": 2785,
+        "source": "2F:1F:C3:B1:68:1A",
+        "destination": "28:1D:80:BE:38:62",
+        "arp": 2,
+        "senderIp": "141.99.5.10",
+        "targetIp": "141.99.5.1"
+      },
+      {
+        "time": 2896,
+        "source": "28:1D:80:BE:38:62",
+        "destination": "2F:1F:C3:B1:68:1A",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.5.10",
+        "sequence": 2
+      },
+      {
+        "time": 2897,
+        "source": "2F:1F:C3:B1:68:1A",
+        "destination": "28:1D:80:BE:38:62",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.5.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 2
+      }
+    ],
+    "FD:7A:10:01:33:82": [],
+    "25:13:13:0E:49:9D": [
+      {
+        "time": 885,
+        "source": "25:13:13:0E:49:9D",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "141.99.1.10",
+        "targetIp": "141.99.1.1"
+      },
+      {
+        "time": 997,
+        "source": "C1:60:0A:E1:76:C5",
+        "destination": "25:13:13:0E:49:9D",
+        "arp": 2,
+        "senderIp": "141.99.1.1",
+        "targetIp": "141.99.1.10"
+      },
+      {
+        "time": 997,
+        "source": "25:13:13:0E:49:9D",
+        "destination": "C1:60:0A:E1:76:C5",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.4.10",
+        "sequence": 1
+      },
+      {
+        "time": 1999,
+        "source": "C1:60:0A:E1:76:C5",
+        "destination": "25:13:13:0E:49:9D",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.4.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 1
+      },
+      {
+        "time": 2228,
+        "source": "25:13:13:0E:49:9D",
+        "destination": "C1:60:0A:E1:76:C5",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "141.99.1.10",
+        "destinationIp": "141.99.5.10",
+        "sequence": 2
+      },
+      {
+        "time": 3230,
+        "source": "C1:60:0A:E1:76:C5",
+        "destination": "25:13:13:0E:49:9D",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.5.10",
+        "destinationIp": "141.99.1.10",
+        "sequence": 2
+      }
+    ],
+    "B9:64:F2:59:30:D6": [
+      {
+        "time": 656,
+        "source": "95:11:22:49:65:CB",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.100",
+        "targetIp": "192.168.0.1"
+      },
+      {
+        "time": 657,
+        "source": "B9:64:F2:59:30:D6",
+        "destination": "95:11:22:49:65:CB",
+        "arp": 2,
+        "senderIp": "192.168.0.1",
+        "targetIp": "192.168.0.100"
+      },
+      {
+        "time": 885,
+        "source": "95:11:22:49:65:CB",
+        "destination": "B9:64:F2:59:30:D6",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.100",
+        "destinationIp": "141.99.4.10",
+        "sequence": 1
+      },
+      {
+        "time": 2003,
+        "source": "B9:64:F2:59:30:D6",
+        "destination": "95:11:22:49:65:CB",
+        "icmp": 0,
+        "icmpCode": 0,
+        "sourceIp": "141.99.4.10",
+        "destinationIp": "192.168.0.100",
+        "sequence": 1
+      },
+      {
+        "time": 2227,
+        "source": "95:11:22:49:65:CB",
+        "destination": "B9:64:F2:59:30:D6",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.100",
+        "destinationIp": "141.99.5.10",
+        "sequence": 2
+      }
+    ]
+  },
+  "rows": {
+    "C1:60:0A:E1:76:C5": [
+      [
+        "1",
+        "25:13:13:0E:49:9D",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.1.10",
+        "141.99.1.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.1.1 [op=REQUEST, sender=25:13:13:0E:49:9D|141.99.1.10, target=FF:FF:FF:FF:FF:FF|141.99.1.1]"
+      ],
+      [
+        "2",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.1.1",
+        "141.99.1.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist C1:60:0A:E1:76:C5 [op=REPLY, sender=C1:60:0A:E1:76:C5|141.99.1.1, target=25:13:13:0E:49:9D|141.99.1.10]"
+      ],
+      [
+        "3",
+        "25:13:13:0E:49:9D",
+        "C1:60:0A:E1:76:C5",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 63, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 62, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "25:13:13:0E:49:9D",
+        "C1:60:0A:E1:76:C5",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 63, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 61, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "5A:54:FE:11:5D:6C": [
+      [
+        "1",
+        "5A:54:FE:11:5D:6C",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.2.1",
+        "141.99.2.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.2.2 [op=REQUEST, sender=5A:54:FE:11:5D:6C|141.99.2.1, target=FF:FF:FF:FF:FF:FF|141.99.2.2]"
+      ],
+      [
+        "2",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.2.2",
+        "141.99.2.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 6E:1E:CD:78:BE:78 [op=REPLY, sender=6E:1E:CD:78:BE:78|141.99.2.2, target=5A:54:FE:11:5D:6C|141.99.2.1]"
+      ],
+      [
+        "3",
+        "5A:54:FE:11:5D:6C",
+        "6E:1E:CD:78:BE:78",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 62, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 63, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "5A:54:FE:11:5D:6C",
+        "6E:1E:CD:78:BE:78",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 62, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 62, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "6E:1E:CD:78:BE:78": [
+      [
+        "1",
+        "5A:54:FE:11:5D:6C",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.2.1",
+        "141.99.2.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.2.2 [op=REQUEST, sender=5A:54:FE:11:5D:6C|141.99.2.1, target=FF:FF:FF:FF:FF:FF|141.99.2.2]"
+      ],
+      [
+        "2",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.2.2",
+        "141.99.2.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 6E:1E:CD:78:BE:78 [op=REPLY, sender=6E:1E:CD:78:BE:78|141.99.2.2, target=5A:54:FE:11:5D:6C|141.99.2.1]"
+      ],
+      [
+        "3",
+        "5A:54:FE:11:5D:6C",
+        "6E:1E:CD:78:BE:78",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 62, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 63, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "5A:54:FE:11:5D:6C",
+        "6E:1E:CD:78:BE:78",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 62, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 62, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "28:09:56:2D:27:6F": [
+      [
+        "1",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.4.1",
+        "141.99.4.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.10 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.10]"
+      ],
+      [
+        "2",
+        "E3:F7:EF:12:BC:94",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.4.10",
+        "141.99.4.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist E3:F7:EF:12:BC:94 [op=REPLY, sender=E3:F7:EF:12:BC:94|141.99.4.10, target=28:09:56:2D:27:6F|141.99.4.1]"
+      ],
+      [
+        "3",
+        "28:09:56:2D:27:6F",
+        "E3:F7:EF:12:BC:94",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 61, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "E3:F7:EF:12:BC:94",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "141.99.4.1",
+        "141.99.4.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.2 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.2]"
+      ],
+      [
+        "6",
+        "63:D3:1F:5D:56:02",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "6",
+        "141.99.4.2",
+        "141.99.4.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 63:D3:1F:5D:56:02 [op=REPLY, sender=63:D3:1F:5D:56:02|141.99.4.2, target=28:09:56:2D:27:6F|141.99.4.1]"
+      ],
+      [
+        "7",
+        "28:09:56:2D:27:6F",
+        "63:D3:1F:5D:56:02",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 61, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "8",
+        "63:D3:1F:5D:56:02",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 63, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "F6:A4:32:18:E5:05": [],
+    "63:D3:1F:5D:56:02": [
+      [
+        "1",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.4.1",
+        "141.99.4.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.10 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.10]"
+      ],
+      [
+        "2",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.4.1",
+        "141.99.4.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.2 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.2]"
+      ],
+      [
+        "3",
+        "63:D3:1F:5D:56:02",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "141.99.4.2",
+        "141.99.4.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 63:D3:1F:5D:56:02 [op=REPLY, sender=63:D3:1F:5D:56:02|141.99.4.2, target=28:09:56:2D:27:6F|141.99.4.1]"
+      ],
+      [
+        "4",
+        "28:09:56:2D:27:6F",
+        "63:D3:1F:5D:56:02",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 61, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "5",
+        "63:D3:1F:5D:56:02",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 63, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "28:1D:80:BE:38:62": [
+      [
+        "1",
+        "28:1D:80:BE:38:62",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.1",
+        "141.99.5.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.10 [op=REQUEST, sender=28:1D:80:BE:38:62|141.99.5.1, target=FF:FF:FF:FF:FF:FF|141.99.5.10]"
+      ],
+      [
+        "2",
+        "2F:1F:C3:B1:68:1A",
+        "28:1D:80:BE:38:62",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.10",
+        "141.99.5.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 2F:1F:C3:B1:68:1A [op=REPLY, sender=2F:1F:C3:B1:68:1A|141.99.5.10, target=28:1D:80:BE:38:62|141.99.5.1]"
+      ],
+      [
+        "3",
+        "28:1D:80:BE:38:62",
+        "2F:1F:C3:B1:68:1A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 60, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "4",
+        "2F:1F:C3:B1:68:1A",
+        "28:1D:80:BE:38:62",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "55:69:1F:18:4C:96": [
+      [
+        "1",
+        "5A:54:FE:11:5D:6C",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.2.1",
+        "141.99.2.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.2.2 [op=REQUEST, sender=5A:54:FE:11:5D:6C|141.99.2.1, target=FF:FF:FF:FF:FF:FF|141.99.2.2]"
+      ]
+    ],
+    "95:11:22:49:65:CB": [
+      [
+        "1",
+        "95:11:22:49:65:CB",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.100",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=95:11:22:49:65:CB|192.168.0.100, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "B9:64:F2:59:30:D6",
+        "95:11:22:49:65:CB",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.100",
+        "ARP",
+        "Vermittlung",
+        "MAC ist B9:64:F2:59:30:D6 [op=REPLY, sender=B9:64:F2:59:30:D6|192.168.0.1, target=95:11:22:49:65:CB|192.168.0.100]"
+      ],
+      [
+        "3",
+        "95:11:22:49:65:CB",
+        "B9:64:F2:59:30:D6",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.100",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "B9:64:F2:59:30:D6",
+        "95:11:22:49:65:CB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "192.168.0.100",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 61, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "95:11:22:49:65:CB",
+        "B9:64:F2:59:30:D6",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.100",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "AE:F4:7A:63:81:B9": [
+      [
+        "1",
+        "95:11:22:49:65:CB",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.100",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=95:11:22:49:65:CB|192.168.0.100, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ]
+    ],
+    "E3:F7:EF:12:BC:94": [
+      [
+        "1",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.4.1",
+        "141.99.4.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.10 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.10]"
+      ],
+      [
+        "2",
+        "E3:F7:EF:12:BC:94",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.4.10",
+        "141.99.4.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist E3:F7:EF:12:BC:94 [op=REPLY, sender=E3:F7:EF:12:BC:94|141.99.4.10, target=28:09:56:2D:27:6F|141.99.4.1]"
+      ],
+      [
+        "3",
+        "28:09:56:2D:27:6F",
+        "E3:F7:EF:12:BC:94",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 61, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "E3:F7:EF:12:BC:94",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "141.99.4.1",
+        "141.99.4.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.2 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.2]"
+      ]
+    ],
+    "6D:C7:88:09:72:A8": [],
+    "58:5D:D7:F0:C5:89": [],
+    "2F:1F:C3:B1:68:1A": [
+      [
+        "1",
+        "28:1D:80:BE:38:62",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.1",
+        "141.99.5.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.10 [op=REQUEST, sender=28:1D:80:BE:38:62|141.99.5.1, target=FF:FF:FF:FF:FF:FF|141.99.5.10]"
+      ],
+      [
+        "2",
+        "2F:1F:C3:B1:68:1A",
+        "28:1D:80:BE:38:62",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.10",
+        "141.99.5.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 2F:1F:C3:B1:68:1A [op=REPLY, sender=2F:1F:C3:B1:68:1A|141.99.5.10, target=28:1D:80:BE:38:62|141.99.5.1]"
+      ],
+      [
+        "3",
+        "28:1D:80:BE:38:62",
+        "2F:1F:C3:B1:68:1A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 60, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "4",
+        "2F:1F:C3:B1:68:1A",
+        "28:1D:80:BE:38:62",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "FD:7A:10:01:33:82": [],
+    "25:13:13:0E:49:9D": [
+      [
+        "1",
+        "25:13:13:0E:49:9D",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.1.10",
+        "141.99.1.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.1.1 [op=REQUEST, sender=25:13:13:0E:49:9D|141.99.1.10, target=FF:FF:FF:FF:FF:FF|141.99.1.1]"
+      ],
+      [
+        "2",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.1.1",
+        "141.99.1.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist C1:60:0A:E1:76:C5 [op=REPLY, sender=C1:60:0A:E1:76:C5|141.99.1.1, target=25:13:13:0E:49:9D|141.99.1.10]"
+      ],
+      [
+        "3",
+        "25:13:13:0E:49:9D",
+        "C1:60:0A:E1:76:C5",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 63, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 62, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "25:13:13:0E:49:9D",
+        "C1:60:0A:E1:76:C5",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 63, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 61, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "B9:64:F2:59:30:D6": [
+      [
+        "1",
+        "95:11:22:49:65:CB",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.100",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=95:11:22:49:65:CB|192.168.0.100, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "B9:64:F2:59:30:D6",
+        "95:11:22:49:65:CB",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.100",
+        "ARP",
+        "Vermittlung",
+        "MAC ist B9:64:F2:59:30:D6 [op=REPLY, sender=B9:64:F2:59:30:D6|192.168.0.1, target=95:11:22:49:65:CB|192.168.0.100]"
+      ],
+      [
+        "3",
+        "95:11:22:49:65:CB",
+        "B9:64:F2:59:30:D6",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.100",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "B9:64:F2:59:30:D6",
+        "95:11:22:49:65:CB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "192.168.0.100",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 61, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "95:11:22:49:65:CB",
+        "B9:64:F2:59:30:D6",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.100",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "C1:60:0A:E1:76:C5": [
+      [
+        "1",
+        "25:13:13:0E:49:9D",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.1.10",
+        "141.99.1.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.1.1 [op=REQUEST, sender=25:13:13:0E:49:9D|141.99.1.10, target=FF:FF:FF:FF:FF:FF|141.99.1.1]"
+      ],
+      [
+        "2",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.1.1",
+        "141.99.1.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist C1:60:0A:E1:76:C5 [op=REPLY, sender=C1:60:0A:E1:76:C5|141.99.1.1, target=25:13:13:0E:49:9D|141.99.1.10]"
+      ],
+      [
+        "3",
+        "25:13:13:0E:49:9D",
+        "C1:60:0A:E1:76:C5",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 63, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 62, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "25:13:13:0E:49:9D",
+        "C1:60:0A:E1:76:C5",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 63, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 61, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "5A:54:FE:11:5D:6C": [
+      [
+        "1",
+        "5A:54:FE:11:5D:6C",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.2.1",
+        "141.99.2.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.2.2 [op=REQUEST, sender=5A:54:FE:11:5D:6C|141.99.2.1, target=FF:FF:FF:FF:FF:FF|141.99.2.2]"
+      ],
+      [
+        "2",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.2.2",
+        "141.99.2.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 6E:1E:CD:78:BE:78 [op=REPLY, sender=6E:1E:CD:78:BE:78|141.99.2.2, target=5A:54:FE:11:5D:6C|141.99.2.1]"
+      ],
+      [
+        "3",
+        "5A:54:FE:11:5D:6C",
+        "6E:1E:CD:78:BE:78",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 62, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 63, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "5A:54:FE:11:5D:6C",
+        "6E:1E:CD:78:BE:78",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 62, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 62, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "6E:1E:CD:78:BE:78": [
+      [
+        "1",
+        "5A:54:FE:11:5D:6C",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.2.1",
+        "141.99.2.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.2.2 [op=REQUEST, sender=5A:54:FE:11:5D:6C|141.99.2.1, target=FF:FF:FF:FF:FF:FF|141.99.2.2]"
+      ],
+      [
+        "2",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.2.2",
+        "141.99.2.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 6E:1E:CD:78:BE:78 [op=REPLY, sender=6E:1E:CD:78:BE:78|141.99.2.2, target=5A:54:FE:11:5D:6C|141.99.2.1]"
+      ],
+      [
+        "3",
+        "5A:54:FE:11:5D:6C",
+        "6E:1E:CD:78:BE:78",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 62, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 63, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "5A:54:FE:11:5D:6C",
+        "6E:1E:CD:78:BE:78",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 62, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "6E:1E:CD:78:BE:78",
+        "5A:54:FE:11:5D:6C",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 62, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "28:09:56:2D:27:6F": [
+      [
+        "1",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.4.1",
+        "141.99.4.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.10 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.10]"
+      ],
+      [
+        "2",
+        "E3:F7:EF:12:BC:94",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.4.10",
+        "141.99.4.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist E3:F7:EF:12:BC:94 [op=REPLY, sender=E3:F7:EF:12:BC:94|141.99.4.10, target=28:09:56:2D:27:6F|141.99.4.1]"
+      ],
+      [
+        "3",
+        "28:09:56:2D:27:6F",
+        "E3:F7:EF:12:BC:94",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 61, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "E3:F7:EF:12:BC:94",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "141.99.4.1",
+        "141.99.4.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.2 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.2]"
+      ],
+      [
+        "6",
+        "63:D3:1F:5D:56:02",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "6",
+        "141.99.4.2",
+        "141.99.4.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 63:D3:1F:5D:56:02 [op=REPLY, sender=63:D3:1F:5D:56:02|141.99.4.2, target=28:09:56:2D:27:6F|141.99.4.1]"
+      ],
+      [
+        "7",
+        "28:09:56:2D:27:6F",
+        "63:D3:1F:5D:56:02",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 61, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "8",
+        "63:D3:1F:5D:56:02",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 63, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "F6:A4:32:18:E5:05": [],
+    "63:D3:1F:5D:56:02": [
+      [
+        "1",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.4.1",
+        "141.99.4.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.10 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.10]"
+      ],
+      [
+        "2",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.4.1",
+        "141.99.4.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.2 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.2]"
+      ],
+      [
+        "3",
+        "63:D3:1F:5D:56:02",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "141.99.4.2",
+        "141.99.4.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 63:D3:1F:5D:56:02 [op=REPLY, sender=63:D3:1F:5D:56:02|141.99.4.2, target=28:09:56:2D:27:6F|141.99.4.1]"
+      ],
+      [
+        "4",
+        "28:09:56:2D:27:6F",
+        "63:D3:1F:5D:56:02",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 61, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "5",
+        "63:D3:1F:5D:56:02",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 63, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "28:1D:80:BE:38:62": [
+      [
+        "1",
+        "28:1D:80:BE:38:62",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.1",
+        "141.99.5.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.10 [op=REQUEST, sender=28:1D:80:BE:38:62|141.99.5.1, target=FF:FF:FF:FF:FF:FF|141.99.5.10]"
+      ],
+      [
+        "2",
+        "2F:1F:C3:B1:68:1A",
+        "28:1D:80:BE:38:62",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.10",
+        "141.99.5.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 2F:1F:C3:B1:68:1A [op=REPLY, sender=2F:1F:C3:B1:68:1A|141.99.5.10, target=28:1D:80:BE:38:62|141.99.5.1]"
+      ],
+      [
+        "3",
+        "28:1D:80:BE:38:62",
+        "2F:1F:C3:B1:68:1A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 60, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "4",
+        "2F:1F:C3:B1:68:1A",
+        "28:1D:80:BE:38:62",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "55:69:1F:18:4C:96": [
+      [
+        "1",
+        "5A:54:FE:11:5D:6C",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.2.1",
+        "141.99.2.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.2.2 [op=REQUEST, sender=5A:54:FE:11:5D:6C|141.99.2.1, target=FF:FF:FF:FF:FF:FF|141.99.2.2]"
+      ]
+    ],
+    "95:11:22:49:65:CB": [
+      [
+        "1",
+        "95:11:22:49:65:CB",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.100",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=95:11:22:49:65:CB|192.168.0.100, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "B9:64:F2:59:30:D6",
+        "95:11:22:49:65:CB",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.100",
+        "ARP",
+        "Vermittlung",
+        "MAC ist B9:64:F2:59:30:D6 [op=REPLY, sender=B9:64:F2:59:30:D6|192.168.0.1, target=95:11:22:49:65:CB|192.168.0.100]"
+      ],
+      [
+        "3",
+        "95:11:22:49:65:CB",
+        "B9:64:F2:59:30:D6",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.100",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "B9:64:F2:59:30:D6",
+        "95:11:22:49:65:CB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "192.168.0.100",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 61, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "95:11:22:49:65:CB",
+        "B9:64:F2:59:30:D6",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.100",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "AE:F4:7A:63:81:B9": [
+      [
+        "1",
+        "95:11:22:49:65:CB",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.100",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=95:11:22:49:65:CB|192.168.0.100, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ]
+    ],
+    "E3:F7:EF:12:BC:94": [
+      [
+        "1",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.4.1",
+        "141.99.4.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.10 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.10]"
+      ],
+      [
+        "2",
+        "E3:F7:EF:12:BC:94",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.4.10",
+        "141.99.4.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist E3:F7:EF:12:BC:94 [op=REPLY, sender=E3:F7:EF:12:BC:94|141.99.4.10, target=28:09:56:2D:27:6F|141.99.4.1]"
+      ],
+      [
+        "3",
+        "28:09:56:2D:27:6F",
+        "E3:F7:EF:12:BC:94",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 61, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "E3:F7:EF:12:BC:94",
+        "28:09:56:2D:27:6F",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "28:09:56:2D:27:6F",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "141.99.4.1",
+        "141.99.4.2",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.4.2 [op=REQUEST, sender=28:09:56:2D:27:6F|141.99.4.1, target=FF:FF:FF:FF:FF:FF|141.99.4.2]"
+      ]
+    ],
+    "6D:C7:88:09:72:A8": [],
+    "58:5D:D7:F0:C5:89": [],
+    "2F:1F:C3:B1:68:1A": [
+      [
+        "1",
+        "28:1D:80:BE:38:62",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.5.1",
+        "141.99.5.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.5.10 [op=REQUEST, sender=28:1D:80:BE:38:62|141.99.5.1, target=FF:FF:FF:FF:FF:FF|141.99.5.10]"
+      ],
+      [
+        "2",
+        "2F:1F:C3:B1:68:1A",
+        "28:1D:80:BE:38:62",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.5.10",
+        "141.99.5.1",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 2F:1F:C3:B1:68:1A [op=REPLY, sender=2F:1F:C3:B1:68:1A|141.99.5.10, target=28:1D:80:BE:38:62|141.99.5.1]"
+      ],
+      [
+        "3",
+        "28:1D:80:BE:38:62",
+        "2F:1F:C3:B1:68:1A",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 60, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "4",
+        "2F:1F:C3:B1:68:1A",
+        "28:1D:80:BE:38:62",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "FD:7A:10:01:33:82": [],
+    "25:13:13:0E:49:9D": [
+      [
+        "1",
+        "25:13:13:0E:49:9D",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "141.99.1.10",
+        "141.99.1.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 141.99.1.1 [op=REQUEST, sender=25:13:13:0E:49:9D|141.99.1.10, target=FF:FF:FF:FF:FF:FF|141.99.1.1]"
+      ],
+      [
+        "2",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "141.99.1.1",
+        "141.99.1.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist C1:60:0A:E1:76:C5 [op=REPLY, sender=C1:60:0A:E1:76:C5|141.99.1.1, target=25:13:13:0E:49:9D|141.99.1.10]"
+      ],
+      [
+        "3",
+        "25:13:13:0E:49:9D",
+        "C1:60:0A:E1:76:C5",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "141.99.1.10",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 63, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 62, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "25:13:13:0E:49:9D",
+        "C1:60:0A:E1:76:C5",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "141.99.1.10",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 63, Identifier: 1, Seq.-No.: 2"
+      ],
+      [
+        "6",
+        "C1:60:0A:E1:76:C5",
+        "25:13:13:0E:49:9D",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "141.99.5.10",
+        "141.99.1.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 61, Identifier: 1, Seq.-No.: 2"
+      ]
+    ],
+    "B9:64:F2:59:30:D6": [
+      [
+        "1",
+        "95:11:22:49:65:CB",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.100",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=95:11:22:49:65:CB|192.168.0.100, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "B9:64:F2:59:30:D6",
+        "95:11:22:49:65:CB",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.100",
+        "ARP",
+        "Vermittlung",
+        "MAC ist B9:64:F2:59:30:D6 [op=REPLY, sender=B9:64:F2:59:30:D6|192.168.0.1, target=95:11:22:49:65:CB|192.168.0.100]"
+      ],
+      [
+        "3",
+        "95:11:22:49:65:CB",
+        "B9:64:F2:59:30:D6",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.100",
+        "141.99.4.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "4",
+        "B9:64:F2:59:30:D6",
+        "95:11:22:49:65:CB",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "141.99.4.10",
+        "192.168.0.100",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Reply (pong), TTL: 61, Identifier: 1, Seq.-No.: 1"
+      ],
+      [
+        "5",
+        "95:11:22:49:65:CB",
+        "B9:64:F2:59:30:D6",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.100",
+        "141.99.5.10",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 64, Identifier: 1, Seq.-No.: 2"
+      ]
+    ]
+  },
+  "cards": {
+    "C1:60:0A:E1:76:C5": "Vermittlungsrechner/0",
+    "5A:54:FE:11:5D:6C": "Vermittlungsrechner/1",
+    "6E:1E:CD:78:BE:78": "Vermittlungsrechner#2/0",
+    "28:09:56:2D:27:6F": "Vermittlungsrechner#2/1",
+    "F6:A4:32:18:E5:05": "Vermittlungsrechner#2/2",
+    "63:D3:1F:5D:56:02": "Vermittlungsrechner#3/0",
+    "28:1D:80:BE:38:62": "Vermittlungsrechner#3/1",
+    "55:69:1F:18:4C:96": "DNS-Server/0",
+    "95:11:22:49:65:CB": "Notebook 1.10/0",
+    "AE:F4:7A:63:81:B9": "192.168.0.101/0",
+    "E3:F7:EF:12:BC:94": "Webserver www.jupiter.de/0",
+    "6D:C7:88:09:72:A8": "Webserver - 192.168.0.10/0",
+    "58:5D:D7:F0:C5:89": "Notebook 5.11/0",
+    "2F:1F:C3:B1:68:1A": "Heimrouter Vincent/0",
+    "FD:7A:10:01:33:82": "Heimrouter Vincent/1",
+    "25:13:13:0E:49:9D": "Heimrouter Paul/0",
+    "B9:64:F2:59:30:D6": "Heimrouter Paul/1"
+  },
+  "devices": {
+    "Vermittlungsrechner": [
+      "141.99.1.1",
+      "255.255.255.0",
+      "141.99.2.2",
+      ""
+    ],
+    "Vermittlungsrechner#2": [
+      "141.99.2.2",
+      "255.255.255.0",
+      "141.99.4.2",
+      ""
+    ],
+    "Vermittlungsrechner#3": [
+      "141.99.4.2",
+      "255.255.255.0",
+      "141.99.4.1",
+      ""
+    ],
+    "DNS-Server": [
+      "141.99.2.10",
+      "255.255.255.0",
+      "141.99.2.1",
+      "141.99.2.10"
+    ],
+    "Notebook 1.10": [
+      "192.168.0.100",
+      "255.255.255.0",
+      "192.168.0.1",
+      "141.99.2.10"
+    ],
+    "192.168.0.101": [
+      "192.168.0.101",
+      "255.255.255.0",
+      "192.168.0.1",
+      "141.99.2.10"
+    ],
+    "Webserver www.jupiter.de": [
+      "141.99.4.10",
+      "255.255.255.0",
+      "141.99.4.1",
+      "141.99.2.10"
+    ],
+    "Webserver - 192.168.0.10": [
+      "192.168.0.10",
+      "255.255.255.0",
+      "192.168.0.1",
+      "141.99.2.10"
+    ],
+    "Notebook 5.11": [
+      "192.168.0.100",
+      "255.255.255.0",
+      "192.168.0.1",
+      "141.99.2.10"
+    ],
+    "Heimrouter Vincent": [
+      "141.99.5.10",
+      "255.255.255.0",
+      "141.99.5.1",
+      ""
+    ],
+    "Heimrouter Paul": [
+      "141.99.1.10",
+      "255.255.255.0",
+      "141.99.1.1",
+      ""
+    ]
+  },
+  "ripTables": [],
+  "events": [
+    [
+      528,
+      "sendProbe 141.99.4.10 called"
+    ],
+    [
+      2116,
+      "sendProbe 141.99.4.10 returned ICMP 0/0 from 141.99.4.10"
+    ],
+    [
+      2116,
+      "sendProbe 141.99.5.10 called"
+    ],
+    [
+      4866,
+      "sendProbe 141.99.5.10 returned null"
+    ]
+  ]
+}

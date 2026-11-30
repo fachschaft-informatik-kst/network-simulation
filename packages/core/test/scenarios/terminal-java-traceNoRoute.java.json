@@ -1,0 +1,729 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000401": [
+      {
+        "time": 506,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.1"
+      },
+      {
+        "time": 742,
+        "source": "02:00:00:00:04:51",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "192.168.0.1",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 746,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:51",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "172.16.0.1",
+        "sequence": 967
+      },
+      {
+        "time": 971,
+        "source": "02:00:00:00:04:51",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 11,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.1",
+        "destinationIp": "192.168.0.20",
+        "sequence": 0
+      },
+      {
+        "time": 971,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:51",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "172.16.0.1",
+        "sequence": 968
+      },
+      {
+        "time": 1194,
+        "source": "02:00:00:00:04:51",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 3,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.1",
+        "destinationIp": "192.168.0.20",
+        "sequence": 0
+      }
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      {
+        "time": 628,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.1"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      {
+        "time": 628,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.1"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      {
+        "time": 628,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.1"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      {
+        "time": 628,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.1"
+      },
+      {
+        "time": 630,
+        "source": "02:00:00:00:04:51",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "192.168.0.1",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 859,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:51",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "172.16.0.1",
+        "sequence": 967
+      },
+      {
+        "time": 860,
+        "source": "02:00:00:00:04:51",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 11,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.1",
+        "destinationIp": "192.168.0.20",
+        "sequence": 0
+      },
+      {
+        "time": 1082,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:51",
+        "icmp": 8,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "172.16.0.1",
+        "sequence": 968
+      },
+      {
+        "time": 1083,
+        "source": "02:00:00:00:04:51",
+        "destination": "02:00:00:00:04:11",
+        "icmp": 3,
+        "icmpCode": 0,
+        "sourceIp": "192.168.0.1",
+        "destinationIp": "192.168.0.20",
+        "sequence": 0
+      }
+    ],
+    "00000000-0000-0000-0000-000000000405#1": [],
+    "00000000-0000-0000-0000-000000000406": []
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:51 [op=REPLY, sender=02:00:00:00:04:51|192.168.0.1, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:51",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "172.16.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 1, Identifier: 184, Seq.-No.: 967"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Time Exeeded (poof), TTL: 64, Identifier: 0, Seq.-No.: 0, Payload: [id=1; ttl=1; protocol=1; sender=192.168.0.20; target=172.16.0.1; icmpType=8; icmpCode=0; identifier=184; seqNr=967]"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:51",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "172.16.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 2, Identifier: 184, Seq.-No.: 968"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Network Unreachable, TTL: 64, Identifier: 0, Seq.-No.: 0, Payload: [id=3; ttl=1; protocol=1; sender=null; target=172.16.0.1; icmpType=8; icmpCode=0; identifier=184; seqNr=968]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:51 [op=REPLY, sender=02:00:00:00:04:51|192.168.0.1, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:51",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "172.16.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 1, Identifier: 184, Seq.-No.: 967"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Time Exeeded (poof), TTL: 64, Identifier: 0, Seq.-No.: 0, Payload: [id=1; ttl=1; protocol=1; sender=192.168.0.20; target=172.16.0.1; icmpType=8; icmpCode=0; identifier=184; seqNr=967]"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:51",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "172.16.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 2, Identifier: 184, Seq.-No.: 968"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Network Unreachable, TTL: 64, Identifier: 0, Seq.-No.: 0, Payload: [id=3; ttl=1; protocol=1; sender=null; target=172.16.0.1; icmpType=8; icmpCode=0; identifier=184; seqNr=968]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405#1": [],
+    "00000000-0000-0000-0000-000000000406": []
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:51 [op=REPLY, sender=02:00:00:00:04:51|192.168.0.1, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:51",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "172.16.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 1, Identifier: 184, Seq.-No.: 967"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Time Exeeded (poof), TTL: 64, Identifier: 0, Seq.-No.: 0, Payload: [id=1; ttl=1; protocol=1; sender=192.168.0.20; target=172.16.0.1; icmpType=8; icmpCode=0; identifier=184; seqNr=967]"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:51",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "172.16.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 2, Identifier: 184, Seq.-No.: 968"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Network Unreachable, TTL: 64, Identifier: 0, Seq.-No.: 0, Payload: [id=3; ttl=1; protocol=1; sender=null; target=172.16.0.1; icmpType=8; icmpCode=0; identifier=184; seqNr=968]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.1 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:51 [op=REPLY, sender=02:00:00:00:04:51|192.168.0.1, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:51",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "172.16.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 1, Identifier: 184, Seq.-No.: 967"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Time Exeeded (poof), TTL: 64, Identifier: 0, Seq.-No.: 0, Payload: [id=1; ttl=1; protocol=1; sender=192.168.0.20; target=172.16.0.1; icmpType=8; icmpCode=0; identifier=184; seqNr=967]"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:51",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "172.16.0.1",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Echo Request (ping), TTL: 2, Identifier: 184, Seq.-No.: 968"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:51",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.1",
+        "192.168.0.20",
+        "ICMP",
+        "Vermittlung",
+        "ICMP Network Unreachable, TTL: 64, Identifier: 0, Seq.-No.: 0, Payload: [id=3; ttl=1; protocol=1; sender=null; target=172.16.0.1; icmpType=8; icmpCode=0; identifier=184; seqNr=968]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405#1": [],
+    "00000000-0000-0000-0000-000000000406": []
+  },
+  "acts": [
+    [
+      500,
+      "00000000-0000-0000-0000-000000000401",
+      "traceroute 172.16.0.1"
+    ]
+  ],
+  "events": [
+    [
+      500,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "traceroute 172.16.0.1"
+    ],
+    [
+      501,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      501,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Verbindung nach 172.16.0.1 wird bestimmt (max. 20 Stationen).\n"
+    ],
+    [
+      501,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      " 1    "
+    ],
+    [
+      971,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "192.168.0.1"
+    ],
+    [
+      971,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\n"
+    ],
+    [
+      971,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      " 2    "
+    ],
+    [
+      1194,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "192.168.0.1"
+    ],
+    [
+      1194,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      1194,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\n\nFehler: 192.168.0.1 antwortet \"ICMP Network Unreachable\""
+    ]
+  ]
+}

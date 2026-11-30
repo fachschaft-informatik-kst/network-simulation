@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<java version="17" class="java.beans.XMLDecoder">
+ <object class="java.util.LinkedList">
+  <void method="add">
+   <object class="java.util.ArrayList" id="ArrayList0">
+    <void method="add">
+     <string>shared</string>
+    </void>
+   </object>
+  </void>
+  <void method="add">
+   <object class="java.util.ArrayList" id="ArrayList1">
+    <void method="add">
+     <string>other</string>
+    </void>
+   </object>
+  </void>
+  <void method="add">
+   <object idref="ArrayList0"/>
+  </void>
+  <void method="add">
+   <object idref="ArrayList1"/>
+  </void>
+ </object>
+ <object class="filius.software.system.Datei" id="Datei0">
+  <void property="name">
+   <string>hosts</string>
+  </void>
+  <void property="dateiTyp">
+   <string>text</string>
+  </void>
+  <void property="dateiInhalt">
+   <string>a.de. A 3600 1.2.3.4
+</string>
+  </void>
+ </object>
+ <object idref="Datei0"/>
+</java>

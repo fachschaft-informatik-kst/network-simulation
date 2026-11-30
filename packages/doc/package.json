@@ -1,0 +1,16 @@
+{
+  "name": "@mdg-filius/doc",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@mdg-filius/core": "0.0.0",
+    "@mdg-filius/fls": "0.0.0",
+    "@noble/hashes": "2.4.0",
+    "yjs": "^13.6.33"
+  }
+}

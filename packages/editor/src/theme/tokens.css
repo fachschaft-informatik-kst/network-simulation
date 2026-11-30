@@ -1,0 +1,141 @@
+/* The editor's colours: the dashboard's semantic tokens under the same names
+ * (frontend/src/index.css), light by default and dark when the dashboard says
+ * so over the bridge (data-theme on <html>) — never by the system's setting,
+ * which the dashboard has already resolved. The bridge may set any of them
+ * to the dashboard's own values. */
+:root {
+  --surface-page: #f5f6f8;
+  --surface-card: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f1f3f5;
+  --surface-hover: #eff1f4;
+  --surface-selected: #e8f0f6;
+  --text-primary: #1d2939;
+  --text-secondary: #667085;
+  --text-muted: #78839a;
+  --border-default: #dee2e6;
+  --border-subtle: #e9ebef;
+  --border-strong: #c7ced8;
+  --border-focus: #2c9c32;
+  --accent: #1a5984;
+  --accent-hover: #2980b9;
+  --accent-soft: #e8f0f6;
+  --accent-on-soft: #1a5984;
+  --text-on-accent: #ffffff;
+  --shadow-color: #101828;
+  --danger: #e74c3c;
+  --danger-soft: #f8d7da;
+  --danger-on-soft: #721c24;
+  /* The surface itself: Java's white design area and its dark grey cables (JCablePanel). */
+  --canvas-bg: #ffffff;
+  --canvas-cable: rgb(64 64 64);
+  --canvas-cable-wireless: rgb(192 192 192);
+  /* Java's active cable (JCablePanel.farbeBlinken): a frame on its way, or the card whose tab is open. */
+  --canvas-cable-active: rgb(0 255 64);
+  --canvas-label: #000000;
+  /* Java's buttons of a router's connections (JConnectionsDialog): a card plugged, free, marked. */
+  --connection-plugged: rgb(0 255 0);
+  --connection-free: rgb(255 0 0);
+  --connection-marked: rgb(255 255 0);
+  /* Java's layer colours of the data exchange window (LayerColorVar), black text; a chosen row white on black. */
+  --capture-network-access: #c9c9c9;
+  --capture-internet: #8faadc;
+  --capture-transport: #f4b183;
+  --capture-application: #ffd966;
+  --capture-on-layer: #000000;
+  --capture-chosen: #000000;
+  --capture-on-chosen: #ffffff;
+  /* A documentation text's border in the documentation mode (textPanelBorderNormalColor). */
+  --doc-text-border: rgb(179 179 179);
+  /* Java's Swing look in the desktop's program windows (Metal): a panel, a field, its border and text, a button, a
+   * table's head, a chosen row, the focus, a refused entry; the taskbar (GUIDesktopPanel). */
+  --java-panel: #eeeeee;
+  --java-field: #ffffff;
+  --java-text: #000000;
+  --java-border: #a0a0a0;
+  --java-border-strong: #808080;
+  --java-grid: #c0c0c0;
+  --java-line: #b0b0b0;
+  --java-rule: #dddddd;
+  --java-disabled: #a0a0a0;
+  --java-button: #f8f8f8;
+  --java-head: #e4e4e4;
+  --java-tab: #e0e0e0;
+  --java-selected: #b8cfe5;
+  --java-focus: rgb(99 130 191);
+  --java-invalid: #ff0000;
+  --java-invalid-text: #ff1414;
+  --java-taskbar: rgb(180 180 180);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --surface-page: #14171c;
+  --surface-card: #1b1f26;
+  --surface-raised: #232830;
+  --surface-sunken: #101318;
+  --surface-hover: #262c35;
+  --surface-selected: #1e3448;
+  --text-primary: #e6e9ef;
+  --text-secondary: #a7b0bf;
+  --text-muted: #7d8797;
+  --border-default: #333a45;
+  --border-subtle: #272d36;
+  --border-strong: #4a5361;
+  --border-focus: #3ecf4a;
+  --accent: #4a9fd5;
+  --accent-hover: #6cb6e4;
+  --accent-soft: #16344b;
+  --accent-on-soft: #8ec5e8;
+  --text-on-accent: #0d1b26;
+  --shadow-color: #000000;
+  --danger: #f2695a;
+  --danger-soft: #3a1a17;
+  --danger-on-soft: #ffa79b;
+  /* The surface dark too, a step above the sheets, so that Java's black switches and routers keep their edge
+   * (each icon gets a faint light outline, sheet.css); labels and cables light. */
+  --canvas-bg: #262b33;
+  --canvas-cable: rgb(150 158 170);
+  --canvas-cable-wireless: rgb(105 113 125);
+  --canvas-cable-active: rgb(40 220 90);
+  --canvas-label: #e6e9ef;
+  --connection-plugged: rgb(0 190 0);
+  --connection-free: rgb(210 40 40);
+  --connection-marked: rgb(235 215 0);
+  --capture-network-access: #3a3f47;
+  --capture-internet: #2c4369;
+  --capture-transport: #6b4128;
+  --capture-application: #5f4f17;
+  --capture-on-layer: #e6e9ef;
+  --capture-chosen: #e6e9ef;
+  --capture-on-chosen: #14171c;
+  --doc-text-border: #4a5361;
+  --java-panel: #20252c;
+  --java-field: #15181d;
+  --java-text: #e6e9ef;
+  --java-border: #4a5361;
+  --java-border-strong: #5c6573;
+  --java-grid: #3a414c;
+  --java-line: #3a414c;
+  --java-rule: #2e343d;
+  --java-disabled: #6b7380;
+  --java-button: #2b3038;
+  --java-head: #2a2f37;
+  --java-tab: #262b33;
+  --java-selected: #2c4a66;
+  --java-focus: #6f9ad6;
+  --java-invalid: #f2695a;
+  --java-invalid-text: #ff8a7d;
+  --java-taskbar: #2a2f37;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

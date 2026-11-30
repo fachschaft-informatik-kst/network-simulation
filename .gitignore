@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+test-results/
+playwright-report/
+deploy/*.env
+acceptance-*.png

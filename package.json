@@ -1,0 +1,28 @@
+{
+  "name": "mdg-filius",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -b && tsc -p packages/core/test && tsc -p packages/fls/test && tsc -p packages/doc/test && tsc -p packages/protocol/test && tsc -p packages/sim/test && tsc -p packages/server/test && tsc -p packages/sim/browser && tsc -p packages/editor && tsc -p packages/editor/test && tsc -p tools/live",
+    "test:browser": "playwright test",
+    "check": "npm run typecheck && npm run test",
+    "hooks": "git config core.hooksPath scripts/hooks",
+    "oracle": "tools/swift-oracle/run.sh",
+    "oracle:java": "tools/java-oracle/run.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@types/node": "^24.19.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

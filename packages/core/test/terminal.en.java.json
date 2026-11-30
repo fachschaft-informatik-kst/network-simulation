@@ -1,0 +1,6569 @@
+{
+  "cases": [
+    {
+      "name": "listing",
+      "steps": [
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\n\nNumber of directories:2\nNumber of files:3"
+            ]
+          ],
+          "returned": "Directory /:\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\n\nNumber of directories:2\nNumber of files:3",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "dir",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\n\nNumber of directories:2\nNumber of files:3"
+            ]
+          ],
+          "returned": "Directory /:\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\n\nNumber of directories:2\nNumber of files:3",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls Dokumente",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /Dokumente:\nbrief.txt...............................42\n[Alt]\n\nNumber of directories:1\nNumber of files:1"
+            ]
+          ],
+          "returned": "Directory /Dokumente:\nbrief.txt...............................42\n[Alt]\n\nNumber of directories:1\nNumber of files:1",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls /Dokumente/Alt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory is empty\n"
+            ]
+          ],
+          "returned": "Directory is empty\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls gibtsnicht",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory is empty\n"
+            ]
+          ],
+          "returned": "Directory is empty\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls ..",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory is empty\n"
+            ]
+          ],
+          "returned": "Directory is empty\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "dir /",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory :\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\n\nNumber of directories:2\nNumber of files:3"
+            ]
+          ],
+          "returned": "Directory :\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\n\nNumber of directories:2\nNumber of files:3",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls a b",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "dir / ls - show list of files in current directory\nUsage: dir\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "navigate",
+      "steps": [
+        {
+          "typed": "pwd",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "/"
+            ]
+          ],
+          "returned": "/",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd Dokumente",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "pwd",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "/Dokumente"
+            ]
+          ],
+          "returned": "/Dokumente",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd Alt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/Dokumente/Alt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd ..",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd ../..",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd /Dokumente/Alt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/Dokumente/Alt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd /",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd gibtsnicht",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory does not exist\n"
+            ]
+          ],
+          "returned": "Directory does not exist\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd DOKUMENTE",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "pwd",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "/Dokumente"
+            ]
+          ],
+          "returned": "/Dokumente",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "/Dokumente"
+            ]
+          ],
+          "returned": "/Dokumente",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd /",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd notizen.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/notizen.txt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "pwd",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "/notizen.txt"
+            ]
+          ],
+          "returned": "/notizen.txt",
+          "directory": "/notizen.txt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory is empty\n"
+            ]
+          ],
+          "returned": "Directory is empty\n",
+          "directory": "/notizen.txt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "files",
+      "steps": [
+        {
+          "typed": "touch neu.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File  created\n"
+            ]
+          ],
+          "returned": "File  created\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ]
+          ]
+        },
+        {
+          "typed": "touch neu.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File does already exist\n"
+            ]
+          ],
+          "returned": "File does already exist\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ]
+          ]
+        },
+        {
+          "typed": "touch NEU.TXT",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File does already exist\n"
+            ]
+          ],
+          "returned": "File does already exist\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ]
+          ]
+        },
+        {
+          "typed": "touch Dokumente/neu2.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File  created\n"
+            ]
+          ],
+          "returned": "File  created\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/neu2.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ]
+          ]
+        },
+        {
+          "typed": "touch /gibtsnicht/x.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File  created\n"
+            ]
+          ],
+          "returned": "File  created\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/neu2.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ]
+          ]
+        },
+        {
+          "typed": "touch ..",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Please enter a file name!\n"
+            ]
+          ],
+          "returned": "Please enter a file name!\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/neu2.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ]
+          ]
+        },
+        {
+          "typed": "mkdir Neu",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Folder is created\n"
+            ]
+          ],
+          "returned": "Folder is created\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/neu2.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/Neu"
+            ]
+          ]
+        },
+        {
+          "typed": "mkdir Neu",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Folder does already exist\n"
+            ]
+          ],
+          "returned": "Folder does already exist\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/neu2.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/Neu"
+            ]
+          ]
+        },
+        {
+          "typed": "mkdir neu",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Folder does already exist\n"
+            ]
+          ],
+          "returned": "Folder does already exist\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/neu2.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/Neu"
+            ]
+          ]
+        },
+        {
+          "typed": "mkdir Dokumente/Alt/Tief",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Folder is created\n"
+            ]
+          ],
+          "returned": "Folder is created\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/Alt/Tief"
+            ],
+            [
+              "/Dokumente/neu2.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/Neu"
+            ]
+          ]
+        },
+        {
+          "typed": "mkdir /gibtsnicht/x",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Folder does already exist\n"
+            ]
+          ],
+          "returned": "Folder does already exist\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/Alt/Tief"
+            ],
+            [
+              "/Dokumente/neu2.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/Neu"
+            ]
+          ]
+        },
+        {
+          "typed": "mkdir ..",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Please enter folder name!\n"
+            ]
+          ],
+          "returned": "Please enter folder name!\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/Alt/Tief"
+            ],
+            [
+              "/Dokumente/neu2.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/Neu"
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\nneu.txt.................................0\n[Neu]\n\nNumber of directories:3\nNumber of files:4"
+            ]
+          ],
+          "returned": "Directory /:\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\nneu.txt.................................0\n[Neu]\n\nNumber of directories:3\nNumber of files:4",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/Alt/Tief"
+            ],
+            [
+              "/Dokumente/neu2.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/neu.txt",
+              "text/txt",
+              "",
+              0
+            ],
+            [
+              "/Neu"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "copy",
+      "steps": [
+        {
+          "typed": "cp notizen.txt kopie.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully copied\n"
+            ]
+          ],
+          "returned": "File successfully copied\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/kopie.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "cp gibtsnicht.txt x.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File could not be copied\n"
+            ]
+          ],
+          "returned": "File could not be copied\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/kopie.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "cp notizen.txt NOTIZEN.TXT",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully copied\n"
+            ]
+          ],
+          "returned": "File successfully copied\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/kopie.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "copy bild.png Dokumente/bild2.png",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully copied\n"
+            ]
+          ],
+          "returned": "File successfully copied\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/bild2.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/kopie.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "cp kurz.txt /leer/kurz.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully copied\n"
+            ]
+          ],
+          "returned": "File successfully copied\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/bild2.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/leer/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/kopie.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "cp notizen.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "copy / cp - copy file\nUsage: copy <original file> <new file name>\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/bild2.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/leer/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/kopie.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "cp notizen.txt Dokumente",
+          "window": null,
+          "told": [],
+          "returned": "!ClassCastException",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/bild2.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/leer/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/kopie.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\nkopie.txt...............................6\n\nNumber of directories:2\nNumber of files:4"
+            ]
+          ],
+          "returned": "Directory /:\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\nkopie.txt...............................6\n\nNumber of directories:2\nNumber of files:4",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/bild2.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/leer/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/kopie.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "move",
+      "steps": [
+        {
+          "typed": "mv notizen.txt umbenannt.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully moved/renamed\n"
+            ]
+          ],
+          "returned": "File successfully moved/renamed\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/umbenannt.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "mv kurz.txt Dokumente/kurz.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully moved/renamed\n"
+            ]
+          ],
+          "returned": "File successfully moved/renamed\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/umbenannt.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "mv gibtsnicht.txt y.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File could not be moved/renamed\n"
+            ]
+          ],
+          "returned": "File could not be moved/renamed\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/umbenannt.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "move bild.png /leer/bild.png",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully moved/renamed\n"
+            ]
+          ],
+          "returned": "File successfully moved/renamed\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/leer/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/umbenannt.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "mv Dokumente Ordner",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File could not be moved/renamed\n"
+            ]
+          ],
+          "returned": "File could not be moved/renamed\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/leer/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/umbenannt.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\n[Dokumente]\n[leer]\numbenannt.txt...........................6\n\nNumber of directories:2\nNumber of files:1"
+            ]
+          ],
+          "returned": "Directory /:\n[Dokumente]\n[leer]\numbenannt.txt...........................6\n\nNumber of directories:2\nNumber of files:1",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/leer/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/umbenannt.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "rename",
+      "steps": [
+        {
+          "typed": "mv notizen.txt NOTIZEN.TXT",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully moved/renamed\n"
+            ]
+          ],
+          "returned": "File successfully moved/renamed\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\n\nNumber of directories:2\nNumber of files:2"
+            ]
+          ],
+          "returned": "Directory /:\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\n\nNumber of directories:2\nNumber of files:2",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "mv Dokumente/brief.txt /brief.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully moved/renamed\n"
+            ]
+          ],
+          "returned": "File successfully moved/renamed\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\nbrief.txt...............................42\n\nNumber of directories:2\nNumber of files:3"
+            ]
+          ],
+          "returned": "Directory /:\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\nbrief.txt...............................42\n\nNumber of directories:2\nNumber of files:3",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "delete",
+      "steps": [
+        {
+          "typed": "rm notizen.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully deleted\n"
+            ]
+          ],
+          "returned": "File successfully deleted\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "rm notizen.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File could not be deleted\n"
+            ]
+          ],
+          "returned": "File could not be deleted\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "del Dokumente",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully deleted\n"
+            ]
+          ],
+          "returned": "File successfully deleted\n",
+          "directory": "/",
+          "files": [
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "rm /leer",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully deleted\n"
+            ]
+          ],
+          "returned": "File successfully deleted\n",
+          "directory": "/",
+          "files": [
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ]
+          ]
+        },
+        {
+          "typed": "cd leer",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory does not exist\n"
+            ]
+          ],
+          "returned": "Directory does not exist\n",
+          "directory": "/",
+          "files": [
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ]
+          ]
+        },
+        {
+          "typed": "rm ../bild.png",
+          "window": null,
+          "told": [],
+          "returned": "!ArrayIndexOutOfBoundsException",
+          "directory": "/",
+          "files": [
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\nbild.png................................70\nkurz.txt................................5\n\nNumber of directories:0\nNumber of files:2"
+            ]
+          ],
+          "returned": "Directory /:\nbild.png................................70\nkurz.txt................................5\n\nNumber of directories:0\nNumber of files:2",
+          "directory": "/",
+          "files": [
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "show",
+      "steps": [
+        {
+          "typed": "cat notizen.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Hallo Welt"
+            ]
+          ],
+          "returned": "Hallo Welt",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "type Dokumente/brief.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Sehr geehrte Damen und Herren,\nviele Grüße"
+            ]
+          ],
+          "returned": "Sehr geehrte Damen und Herren,\nviele Grüße",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cat gibtsnicht",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "No such file"
+            ]
+          ],
+          "returned": "No such file",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cat",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "cat / type - show file contents\nUsage: cat <file name>\n"
+            ],
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cat Dokumente",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "No such file"
+            ]
+          ],
+          "returned": "No such file",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cat bild.png",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg=="
+            ]
+          ],
+          "returned": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "info",
+      "steps": [
+        {
+          "typed": "ipconfig",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "IP address . . .: 10.0.0.2\nNetmask. . . . .: 255.255.255.0\nPhysical address: 02:00:00:00:03:11\nStandard gateway: 10.0.0.1\nDNS server . . .: \n"
+            ]
+          ],
+          "returned": "IP address . . .: 10.0.0.2\nNetmask. . . . .: 255.255.255.0\nPhysical address: 02:00:00:00:03:11\nStandard gateway: 10.0.0.1\nDNS server . . .: \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ipconfig x",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "ipconfig - show network configuration\nUsage: ipconfig\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "route",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "|   Destination   |     Netmask     |     Gateway     |    Interface    |\n -------------------------------------------------------------------------\n| 10.0.0.2        | 255.255.255.255 | 127.0.0.1       | 127.0.0.1       | \n| 10.0.0.0        | 255.255.255.0   | 10.0.0.2        | 10.0.0.2        | \n| 127.0.0.0       | 255.0.0.0       | 127.0.0.1       | 127.0.0.1       | \n| 0.0.0.0         | 0.0.0.0         | 10.0.0.1        | 10.0.0.2        | \n"
+            ]
+          ],
+          "returned": "|   Destination   |     Netmask     |     Gateway     |    Interface    |\n -------------------------------------------------------------------------\n| 10.0.0.2        | 255.255.255.255 | 127.0.0.1       | 127.0.0.1       | \n| 10.0.0.0        | 255.255.255.0   | 10.0.0.2        | 10.0.0.2        | \n| 127.0.0.0       | 255.0.0.0       | 127.0.0.1       | 127.0.0.1       | \n| 0.0.0.0         | 0.0.0.0         | 10.0.0.1        | 10.0.0.2        | \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "route x",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "route - show routing table\nUsage: route\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "test",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Successfully built!"
+            ]
+          ],
+          "returned": "Successfully built!",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/test.txt",
+              "txt",
+              "blaaa",
+              3
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\ntest.txt................................3\n\nNumber of directories:2\nNumber of files:4"
+            ]
+          ],
+          "returned": "Directory /:\nnotizen.txt.............................6\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\ntest.txt................................3\n\nNumber of directories:2\nNumber of files:4",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ],
+            [
+              "/test.txt",
+              "txt",
+              "blaaa",
+              3
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "help",
+      "steps": [
+        {
+          "typed": "help",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "help ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "dir / ls - show list of files in current directory\nUsage: dir\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "help gibtsnicht",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "help exit",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "window",
+      "steps": [
+        {
+          "typed": "",
+          "window": "blank",
+          "told": [],
+          "returned": null,
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "   ",
+          "window": "blank",
+          "told": [],
+          "returned": null,
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cls",
+          "window": "clear",
+          "told": [],
+          "returned": null,
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "reset",
+          "window": "clear",
+          "told": [],
+          "returned": null,
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "exit",
+          "window": "exit",
+          "told": [],
+          "returned": null,
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "unbekannt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Unknown command!\nType 'help' to get a list of available commands."
+            ]
+          ],
+          "returned": null,
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "LS",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Unknown command!\nType 'help' to get a list of available commands."
+            ]
+          ],
+          "returned": null,
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "move",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "move / mv - move/rename file\nUsage: move <original file> <new file name>\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "setInterrupt x",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Unknown command!\nType 'help' to get a list of available commands."
+            ]
+          ],
+          "returned": null,
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "initUsageInfo",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Unknown command!\nType 'help' to get a list of available commands."
+            ]
+          ],
+          "returned": null,
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "spaces",
+      "steps": [
+        {
+          "typed": "ls    Dokumente",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /Dokumente:\nbrief.txt...............................42\n[Alt]\n\nNumber of directories:1\nNumber of files:1"
+            ]
+          ],
+          "returned": "Directory /Dokumente:\nbrief.txt...............................42\n[Alt]\n\nNumber of directories:1\nNumber of files:1",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd Dokumente/",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "pwd",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "/Dokumente"
+            ]
+          ],
+          "returned": "/Dokumente",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd ./Alt/../Alt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/Dokumente/Alt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "pwd",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "/Dokumente/Alt"
+            ]
+          ],
+          "returned": "/Dokumente/Alt",
+          "directory": "/Dokumente/Alt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "deleteInside",
+      "steps": [
+        {
+          "typed": "cd Dokumente/Alt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/Dokumente/Alt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "rm /Dokumente",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File could not be deleted\n"
+            ]
+          ],
+          "returned": "File could not be deleted\n",
+          "directory": "/Dokumente/Alt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "pwd",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "/Dokumente/Alt"
+            ]
+          ],
+          "returned": "/Dokumente/Alt",
+          "directory": "/Dokumente/Alt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory is empty\n"
+            ]
+          ],
+          "returned": "Directory is empty\n",
+          "directory": "/Dokumente/Alt",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd ..",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "pwd",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "/Dokumente"
+            ]
+          ],
+          "returned": "/Dokumente",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "rm /",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully deleted\n"
+            ]
+          ],
+          "returned": "File successfully deleted\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\nbrief.txt...............................42\n[Alt]\n\nNumber of directories:1\nNumber of files:1"
+            ]
+          ],
+          "returned": "Directory /:\nbrief.txt...............................42\n[Alt]\n\nNumber of directories:1\nNumber of files:1",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "sameName",
+      "steps": [
+        {
+          "typed": "mv notizen.txt notizen.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully moved/renamed\n"
+            ]
+          ],
+          "returned": "File successfully moved/renamed\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cp kurz.txt kurz.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "File successfully copied\n"
+            ]
+          ],
+          "returned": "File successfully copied\n",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /:\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\n\nNumber of directories:2\nNumber of files:2"
+            ]
+          ],
+          "returned": "Directory /:\n[Dokumente]\nbild.png................................70\nkurz.txt................................5\n[leer]\n\nNumber of directories:2\nNumber of files:2",
+          "directory": "/",
+          "files": [
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "usage",
+      "steps": [
+        {
+          "typed": "pwd x",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "pwd - print working directory\nUsage: pwd\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "rm",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "del / rm - delete file/directory\nUsage: del <file | folder> \n <file | folder> relative path to current directory\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "rm a b",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "del / rm - delete file/directory\nUsage: del <file | folder> \n <file | folder> relative path to current directory\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd a b",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "cd - change directory\nUsage: cd <directory path>\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "touch a b",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "touch - create file\nUsage: touch <file name>\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "mkdir a b",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "mkdir - create directory\nUsage: mkdir <directory name> \n <directory name> name of new directory either as absolute path \n or relative path\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cp a b c",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "copy / cp - copy file\nUsage: copy <original file> <new file name>\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "mv a b c",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "move / mv - move/rename file\nUsage: move <original file> <new file name>\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "help type",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "cat / type - show file contents\nUsage: cat <file name>\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "help rm",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "del / rm - delete file/directory\nUsage: del <file | folder> \n <file | folder> relative path to current directory\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "help cp",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "copy / cp - copy file\nUsage: copy <original file> <new file name>\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "help mv",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "move / mv - move/rename file\nUsage: move <original file> <new file name>\n"
+            ]
+          ],
+          "returned": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "\t",
+          "window": "blank",
+          "told": [],
+          "returned": null,
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    },
+    {
+      "name": "paths",
+      "steps": [
+        {
+          "typed": "ls ./Dokumente",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /Dokumente:\nbrief.txt...............................42\n[Alt]\n\nNumber of directories:1\nNumber of files:1"
+            ]
+          ],
+          "returned": "Directory /Dokumente:\nbrief.txt...............................42\n[Alt]\n\nNumber of directories:1\nNumber of files:1",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls notizen.txt",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory is empty\n"
+            ]
+          ],
+          "returned": "Directory is empty\n",
+          "directory": "/",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "cd Dokumente",
+          "window": null,
+          "told": [
+            [
+              "text",
+              ""
+            ]
+          ],
+          "returned": "",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "test",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Successfully built!"
+            ]
+          ],
+          "returned": "Successfully built!",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/test.txt",
+              "txt",
+              "blaaa",
+              3
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        },
+        {
+          "typed": "ls",
+          "window": null,
+          "told": [
+            [
+              "text",
+              "Directory /Dokumente:\nbrief.txt...............................42\n[Alt]\ntest.txt................................3\n\nNumber of directories:1\nNumber of files:2"
+            ]
+          ],
+          "returned": "Directory /Dokumente:\nbrief.txt...............................42\n[Alt]\ntest.txt................................3\n\nNumber of directories:1\nNumber of files:2",
+          "directory": "/Dokumente",
+          "files": [
+            [
+              "/notizen.txt",
+              "txt",
+              "Hallo Welt",
+              6
+            ],
+            [
+              "/Dokumente"
+            ],
+            [
+              "/Dokumente/brief.txt",
+              "txt",
+              "Sehr geehrte Damen und Herren,\nviele Grüße",
+              42
+            ],
+            [
+              "/Dokumente/Alt"
+            ],
+            [
+              "/Dokumente/test.txt",
+              "txt",
+              "blaaa",
+              3
+            ],
+            [
+              "/bild.png",
+              "png",
+              "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+              70
+            ],
+            [
+              "/kurz.txt",
+              "txt",
+              "SGFsbG8=",
+              5
+            ],
+            [
+              "/leer"
+            ]
+          ]
+        }
+      ],
+      "start": [
+        [
+          "/notizen.txt",
+          "txt",
+          "Hallo Welt",
+          6
+        ],
+        [
+          "/Dokumente"
+        ],
+        [
+          "/Dokumente/brief.txt",
+          "txt",
+          "Sehr geehrte Damen und Herren,\nviele Grüße",
+          42
+        ],
+        [
+          "/Dokumente/Alt"
+        ],
+        [
+          "/bild.png",
+          "png",
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9\nawAAAABJRU5ErkJggg==",
+          70
+        ],
+        [
+          "/kurz.txt",
+          "txt",
+          "SGFsbG8=",
+          5
+        ],
+        [
+          "/leer"
+        ]
+      ]
+    }
+  ],
+  "texts": {
+    "sw_terminal_arp": "arp - show or manipulate Address Resolution Protocol (ARP) table",
+    "sw_terminal_arpsend": "arpsend - send an ARP reply",
+    "sw_terminal_cat": "cat / type - show file contents",
+    "sw_terminal_cd": "cd - change directory",
+    "sw_terminal_copy": "copy / cp - copy file",
+    "sw_terminal_del": "del / rm - delete file/directory",
+    "sw_terminal_dir": "dir / ls - show list of files in current directory",
+    "sw_terminal_exit": "exit - exit terminal application",
+    "sw_terminal_help": "help - show the list of commands or info on one command",
+    "sw_terminal_host": "host - resolve hostname to IP address",
+    "sw_terminal_ipconfig": "ipconfig - show network configuration",
+    "sw_terminal_mkdir": "mkdir - create directory",
+    "sw_terminal_move": "move / mv - move/rename file",
+    "sw_terminal_msg1": "Application",
+    "sw_terminal_msg10": "\nNumber of directories:",
+    "sw_terminal_msg11": "\nNumber of files:",
+    "sw_terminal_msg12": "Error in Touch\n",
+    "sw_terminal_msg13": "File  created\n",
+    "sw_terminal_msg14": "File does already exist\n",
+    "sw_terminal_msg15": "Please enter a file name!\n",
+    "sw_terminal_msg16": "Error while creating new folder\n",
+    "sw_terminal_msg17": "Folder is created\n",
+    "sw_terminal_msg18": "Folder does already exist\n",
+    "sw_terminal_msg19": "Please enter folder name!\n",
+    "sw_terminal_msg2": "is already installed.\n",
+    "sw_terminal_msg20": "Directory does not exist\n",
+    "sw_terminal_msg21": "Folder changed! (..)\n",
+    "sw_terminal_msg22": "Folder changed!\n",
+    "sw_terminal_msg23": "Test\n",
+    "sw_terminal_msg24": "Successfully built!",
+    "sw_terminal_msg25": "List of available commands:\n arp           show or manipulate Address Resolution Protocol (ARP) table\n arpsend       send an ARP reply\n cat / type    show file contents \n cd            change directory\n cls           clear screen \n copy / cp     copy file\n del / rm      delete file/directory\n dir / ls      show list of files in current directory\n exit          exit terminal application\n help          show this list of commands\n host          resolve hostname to IP address\n ipconfig      show network configuration\n mkdir         create directory\n move / mv     move/rename file\n netstat       show list of connections\n nslookup      resolve hostname to IP address\n ping          test connection to other computer\n pwd           print working directory\n route         show routing table\n tcpdump       show data exchange\n touch         create file\n traceroute    analyse hops of connecting path \n",
+    "sw_terminal_msg26": "Use command 'help' to show list of available commands \n or 'help <command>' for further information on the command.",
+    "sw_terminal_msg27": "DNS server . . .:",
+    "sw_terminal_msg28": "has the IP address",
+    "sw_terminal_msg29": "Invalid host string!\nOnly correct URLs without paths are allowed.\n",
+    "sw_terminal_msg3": "successfully installed\n",
+    "sw_terminal_msg30": "Hostname could not be resolved!\nPossibly no DNS server is available.\n",
+    "sw_terminal_msg31": "Timeout! No response received during waiting period.",
+    "sw_terminal_msg33": "File successfully copied\n",
+    "sw_terminal_msg34": "File could not be copied\n",
+    "sw_terminal_msg35": "File successfully moved/renamed\n",
+    "sw_terminal_msg36": "File could not be moved/renamed\n",
+    "sw_terminal_msg37": "File successfully deleted\n",
+    "sw_terminal_msg38": "File could not be deleted\n",
+    "sw_terminal_msg39": "<CE: frei>\n",
+    "sw_terminal_msg4": "IP address . . .:",
+    "sw_terminal_msg45": "packet statistics",
+    "sw_terminal_msg46": "packet(s) transmitted",
+    "sw_terminal_msg47": "packet(s) received",
+    "sw_terminal_msg48": "packet loss",
+    "sw_terminal_msg49": "| Proto   | Local Address         | Remote Address        | State        |\n",
+    "sw_terminal_msg5": "Netmask. . . . .:",
+    "sw_terminal_msg50": "| Internet Address | Physical Address  |\n",
+    "sw_terminal_msg52": "Destination not reachable",
+    "sw_terminal_msg53": "Ping to Broadcast is not supported.",
+    "sw_terminal_msg54": "No such file",
+    "sw_terminal_msg55": "Cancel with Ctrl+C",
+    "sw_terminal_msg57": "\n\n                sSSs   .S  S.       .S   .S       S.     sSSs  \n              d%%SP  .SS  SS.     .SS  .SS       SS.   d%%SP   \n              d%S'    S%S  S%S     S%S  S%S       S%S  d%S'    \n              S%S     S%S  S%S     S%S  S%S       S%S  S%|     \n              S&S     S&S  S&S     S&S  S&S       S&S  S&S     \n              S&S_Ss  S&S  S&S     S&S  S&S       S&S  Y&Ss    \n              S&S~SP  S&S  S&S     S&S  S&S       S&S  `S&&S   \n              S&S     S&S  S&S     S&S  S&S       S&S    `S*S  \n              S*b     S*S  S*b     S*S  S*b       d*S     l*S  \n              S*S     S*S  S*S.    S*S  S*S.     .S*S    .S*P  \n              S*S     S*S   SSSbs  S*S   SSSbs_sdSSS   sSS*S   \n              S*S     S*S    YSSP  S*S    YSSP~YSSY    YSS'    \n              SP      SP           SP                          \n              Y       Y            Y                           \n\n",
+    "sw_terminal_msg58": "mail is handled by",
+    "sw_terminal_msg6": "Standard gateway:",
+    "sw_terminal_msg6666": "Physical address:",
+    "sw_terminal_msg7": "|   Destination   |     Netmask     |     Gateway     |    Interface    |\n -------------------------------------------------------------------------\n",
+    "sw_terminal_msg8": "Directory is empty\n",
+    "sw_terminal_msg9": "Directory",
+    "sw_terminal_netstat": "netstat - show list of connections",
+    "sw_terminal_nslookup": "nslookup - resolve hostname to IP address",
+    "sw_terminal_ping": "ping - test connection to other computer",
+    "sw_terminal_pwd": "pwd - print working directory",
+    "sw_terminal_route": "route - show routing table",
+    "sw_terminal_tcpdump": "tcpdump - show data exchange",
+    "sw_terminal_touch": "touch - create file",
+    "sw_terminal_trace_msg10": "Error: response from %s was \"ICMP Destination Unreachable\"",
+    "sw_terminal_trace_msg11": "%s was reached with one hop.",
+    "sw_terminal_trace_msg12": "%s was reached with %s hops.",
+    "sw_terminal_trace_msg13": "Error: next hop could not be processed.",
+    "sw_terminal_trace_msg2": "Error: could not connect to DNS server.",
+    "sw_terminal_trace_msg3": "Error: domain could not be resolved.",
+    "sw_terminal_trace_msg4": "trace route to %s started (max. %s hops).",
+    "sw_terminal_trace_msg5": "trace route to %s (%s) started (max. %s hops).",
+    "sw_terminal_trace_msg6": "%s could not be reached via %s hops.",
+    "sw_terminal_trace_msg7": "Analysis interrupted!",
+    "sw_terminal_trace_msg8": "Error: response from %s was \"ICMP Network Unreachable\"",
+    "sw_terminal_trace_msg9": "Error: response from %s was \"ICMP Host Unreachable\"",
+    "sw_terminal_traceroute": "traceroute - analyse hops of connecting path",
+    "sw_terminal_usage_arp": "Usage: arp [-d [<IP address>]] [-a <IP address>] \n -d \t delete ARP entry for IP address or reset ARP table \n -a \t show ARP entry for specified IP address",
+    "sw_terminal_usage_arpsend": "Usage: arpsend <sender IP address> <target IP address>\n <sender IP address> address to be published for own MAC address\n <target IP address> target the reply must be sent to",
+    "sw_terminal_usage_cat": "Usage: cat <file name>",
+    "sw_terminal_usage_cd": "Usage: cd <directory path>",
+    "sw_terminal_usage_copy": "Usage: copy <original file> <new file name>",
+    "sw_terminal_usage_del": "Usage: del <file | folder> \n <file | folder> relative path to current directory",
+    "sw_terminal_usage_dir": "Usage: dir",
+    "sw_terminal_usage_exit": "Usage: exit",
+    "sw_terminal_usage_help": "Usage: help [<command>]",
+    "sw_terminal_usage_host": "Usage: host <domain> \n <domain> the domain for which to look up A and MX records",
+    "sw_terminal_usage_ipconfig": "Usage: ipconfig",
+    "sw_terminal_usage_mkdir": "Usage: mkdir <directory name> \n <directory name> name of new directory either as absolute path \n or relative path",
+    "sw_terminal_usage_move": "Usage: move <original file> <new file name>",
+    "sw_terminal_usage_netstat": "Usage: netstat",
+    "sw_terminal_usage_nslookup": "Usage: nslookup <domain> \n <domain> the domain for which to look up A (and related NS) records",
+    "sw_terminal_usage_ping": "Usage: ping <remote host> \n <remote host> the remote address as IP address or host name",
+    "sw_terminal_usage_pwd": "Usage: pwd",
+    "sw_terminal_usage_route": "Usage: route",
+    "sw_terminal_usage_tcpdump": "Usage: tcpdump",
+    "sw_terminal_usage_touch": "Usage: touch <file name>",
+    "sw_terminal_usage_traceroute": "Usage: traceroute <remote host> \n <remote host> the remote address as IP address or host name",
+    "terminal_msg1": "root>",
+    "terminal_msg2": "Unknown command!",
+    "terminal_msg3": "Type 'help' to get a list of available commands."
+  }
+}

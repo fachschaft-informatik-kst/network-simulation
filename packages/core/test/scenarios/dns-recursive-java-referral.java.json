@@ -1,0 +1,1122 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000101": [
+      {
+        "time": 727,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 961,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 964,
+        "source": "02:00:00:00:01:11",
+        "destination": "02:00:00:00:01:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 55721,
+        "destinationPort": 53,
+        "payload": "ID=12837 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      },
+      {
+        "time": 1196,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.11"
+      },
+      {
+        "time": 1643,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 55721,
+        "payload": "ID=12837 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      {
+        "time": 849,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 850,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 1077,
+        "source": "02:00:00:00:01:11",
+        "destination": "02:00:00:00:01:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 55721,
+        "destinationPort": 53,
+        "payload": "ID=12837 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      },
+      {
+        "time": 1085,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.11"
+      },
+      {
+        "time": 1308,
+        "source": "02:00:00:00:01:13",
+        "destination": "02:00:00:00:01:12",
+        "arp": 2,
+        "senderIp": "192.168.0.11",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 1308,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:13",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.11",
+        "protocol": 17,
+        "sourcePort": 60866,
+        "destinationPort": 53,
+        "payload": "ID=49931 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      },
+      {
+        "time": 1531,
+        "source": "02:00:00:00:01:13",
+        "destination": "02:00:00:00:01:12",
+        "sourceIp": "192.168.0.11",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 60866,
+        "payload": "ID=49931 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      },
+      {
+        "time": 1532,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 55721,
+        "payload": "ID=12837 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      {
+        "time": 849,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 1196,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.11"
+      },
+      {
+        "time": 1196,
+        "source": "02:00:00:00:01:13",
+        "destination": "02:00:00:00:01:12",
+        "arp": 2,
+        "senderIp": "192.168.0.11",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 1419,
+        "source": "02:00:00:00:01:12",
+        "destination": "02:00:00:00:01:13",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.11",
+        "protocol": 17,
+        "sourcePort": 60866,
+        "destinationPort": 53,
+        "payload": "ID=49931 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      },
+      {
+        "time": 1420,
+        "source": "02:00:00:00:01:13",
+        "destination": "02:00:00:00:01:12",
+        "sourceIp": "192.168.0.11",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 60866,
+        "payload": "ID=49931 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000104": [
+      {
+        "time": 849,
+        "source": "02:00:00:00:01:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 1196,
+        "source": "02:00:00:00:01:12",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.11"
+      }
+    ]
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000101": [
+      [
+        "1",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:01:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:12 [op=REPLY, sender=02:00:00:00:01:12|192.168.0.10, target=02:00:00:00:01:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:11",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "192.168.0.20:55721",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "192.168.0.20:55721",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=12837 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.11",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.11 [op=REQUEST, sender=02:00:00:00:01:12|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.11]"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "192.168.0.10:53",
+        "192.168.0.20:55721",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "192.168.0.10:53",
+        "192.168.0.20:55721",
+        "DNS",
+        "Anwendung",
+        "ID=12837 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      [
+        "1",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:01:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:12 [op=REPLY, sender=02:00:00:00:01:12|192.168.0.10, target=02:00:00:00:01:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:11",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "192.168.0.20:55721",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "192.168.0.20:55721",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=12837 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.11",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.11 [op=REQUEST, sender=02:00:00:00:01:12|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.11]"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:13",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "192.168.0.11",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:13 [op=REPLY, sender=02:00:00:00:01:13|192.168.0.11, target=02:00:00:00:01:12|192.168.0.10]"
+      ],
+      [
+        "6",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.10",
+        "192.168.0.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "192.168.0.10:60866",
+        "192.168.0.11:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "192.168.0.10:60866",
+        "192.168.0.11:53",
+        "DNS",
+        "Anwendung",
+        "ID=49931 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:01:13",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.11",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "192.168.0.11:53",
+        "192.168.0.10:60866",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "192.168.0.11:53",
+        "192.168.0.10:60866",
+        "DNS",
+        "Anwendung",
+        "ID=49931 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      ],
+      [
+        "8",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "8",
+        "192.168.0.10:53",
+        "192.168.0.20:55721",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        "192.168.0.10:53",
+        "192.168.0.20:55721",
+        "DNS",
+        "Anwendung",
+        "ID=12837 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      [
+        "1",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:01:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.11",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.11 [op=REQUEST, sender=02:00:00:00:01:12|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.11]"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:13",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "192.168.0.11",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:13 [op=REPLY, sender=02:00:00:00:01:13|192.168.0.11, target=02:00:00:00:01:12|192.168.0.10]"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "192.168.0.10:60866",
+        "192.168.0.11:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "192.168.0.10:60866",
+        "192.168.0.11:53",
+        "DNS",
+        "Anwendung",
+        "ID=49931 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:13",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.11",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "192.168.0.11:53",
+        "192.168.0.10:60866",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "192.168.0.11:53",
+        "192.168.0.10:60866",
+        "DNS",
+        "Anwendung",
+        "ID=49931 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000104": [
+      [
+        "1",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:01:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.11",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.11 [op=REQUEST, sender=02:00:00:00:01:12|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.11]"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000101": [
+      [
+        "1",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:01:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:12 [op=REPLY, sender=02:00:00:00:01:12|192.168.0.10, target=02:00:00:00:01:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:11",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "55721",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=12837 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.11",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.11 [op=REQUEST, sender=02:00:00:00:01:12|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.11]"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "53",
+        "55721",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=12837 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      [
+        "1",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:01:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:12 [op=REPLY, sender=02:00:00:00:01:12|192.168.0.10, target=02:00:00:00:01:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:11",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "55721",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=12837 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.11",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.11 [op=REQUEST, sender=02:00:00:00:01:12|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.11]"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:13",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "5",
+        "192.168.0.11",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:13 [op=REPLY, sender=02:00:00:00:01:13|192.168.0.11, target=02:00:00:00:01:12|192.168.0.10]"
+      ],
+      [
+        "6",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.10",
+        "192.168.0.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "60866",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=49931 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:01:13",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.11",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "53",
+        "60866",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=49931 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      ],
+      [
+        "8",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "8",
+        "53",
+        "55721",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=12837 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      [
+        "1",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:01:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.11",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.11 [op=REQUEST, sender=02:00:00:00:01:12|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.11]"
+      ],
+      [
+        "3",
+        "02:00:00:00:01:13",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "3",
+        "192.168.0.11",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:01:13 [op=REPLY, sender=02:00:00:00:01:13|192.168.0.11, target=02:00:00:00:01:12|192.168.0.10]"
+      ],
+      [
+        "4",
+        "02:00:00:00:01:12",
+        "02:00:00:00:01:13",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.11",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "60866",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=49931 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A IN\n"
+      ],
+      [
+        "5",
+        "02:00:00:00:01:13",
+        "02:00:00:00:01:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.11",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "53",
+        "60866",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=49931 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.schule.de. A 3600 192.168.0.40\n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000104": [
+      [
+        "1",
+        "02:00:00:00:01:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:01:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:12",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.11",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.11 [op=REQUEST, sender=02:00:00:00:01:12|192.168.0.10, target=FF:FF:FF:FF:FF:FF|192.168.0.11]"
+      ]
+    ]
+  },
+  "events": [
+    [
+      717,
+      "holeIPAdresse www.schule.de called"
+    ],
+    [
+      1643,
+      "holeIPAdresse www.schule.de returned 192.168.0.40"
+    ]
+  ]
+}

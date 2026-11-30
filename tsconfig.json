@@ -1,0 +1,23 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/fls"
+    },
+    {
+      "path": "packages/doc"
+    },
+    {
+      "path": "packages/protocol"
+    },
+    {
+      "path": "packages/sim"
+    },
+    {
+      "path": "packages/server"
+    }
+  ]
+}

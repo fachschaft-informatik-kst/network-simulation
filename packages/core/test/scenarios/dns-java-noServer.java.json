@@ -1,0 +1,362 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000101": [
+      {
+        "time": 852,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      },
+      {
+        "time": 3592,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      {
+        "time": 852,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      },
+      {
+        "time": 3592,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      {
+        "time": 852,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      },
+      {
+        "time": 3592,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000104": [
+      {
+        "time": 730,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      },
+      {
+        "time": 3480,
+        "source": "02:00:00:00:01:14",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.21",
+        "targetIp": "192.168.0.99"
+      }
+    ]
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000101": [
+      [
+        "1",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      [
+        "1",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      [
+        "1",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000104": [
+      [
+        "1",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ]
+    ]
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000101": [
+      [
+        "1",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000102": [
+      [
+        "1",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000103": [
+      [
+        "1",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000104": [
+      [
+        "1",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ],
+      [
+        "2",
+        "02:00:00:00:01:14",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.21",
+        "192.168.0.99",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.99 [op=REQUEST, sender=02:00:00:00:01:14|192.168.0.21, target=FF:FF:FF:FF:FF:FF|192.168.0.99]"
+      ]
+    ]
+  },
+  "events": [
+    [
+      718,
+      "holeIPAdresse web.filius.de called"
+    ],
+    [
+      14477,
+      "holeIPAdresse web.filius.de failed TimeOutException"
+    ]
+  ]
+}

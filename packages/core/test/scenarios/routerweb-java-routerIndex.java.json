@@ -1,0 +1,1661 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000301": [
+      {
+        "time": 521,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.1"
+      },
+      {
+        "time": 758,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "arp": 2,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      },
+      {
+        "time": 760,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "S",
+        "sequence": 2000000,
+        "acknowledgement": 0
+      },
+      {
+        "time": 989,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 64681,
+        "payload": null,
+        "tcpFlags": "SA",
+        "sequence": 1000000,
+        "acknowledgement": 2000001
+      },
+      {
+        "time": 990,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000001,
+        "acknowledgement": 1000001
+      },
+      {
+        "time": 1045,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": "GET / HTTP/1.1\nHost: 10.0.0.1\n",
+        "tcpFlags": "P",
+        "sequence": 2000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1269,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 64681,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1000001,
+        "acknowledgement": 2000031
+      },
+      {
+        "time": 1325,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 64681,
+        "payload": "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>Administration des Vermittlungsrechners</title>\n  </head>\n  <body>\n\n    <h1>Firewall-Administration</h1>\n    <p> <a href=\"konfig\">Konfiguration</a> </p>\n    <p> <a href=\"log\">Log-Eintr&auml;ge anzeigen</a> </p>\n\n    <h1> Weiterleitung/Routing </h1>\n    <p> <a href=\"routes\"> Anzeige des aktuellen Status der Weiterleitungs-/Routing-Tabelle </a></p>\n  </body>\n</html>\n",
+        "tcpFlags": "P",
+        "sequence": 1000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1325,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000031,
+        "acknowledgement": 1000436
+      },
+      {
+        "time": 1381,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 2000031,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1604,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 64681,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1000436,
+        "acknowledgement": 2000032
+      },
+      {
+        "time": 1659,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 64681,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 1000436,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1660,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000032,
+        "acknowledgement": 1000437
+      }
+    ],
+    "00000000-0000-0000-0000-000000000302": [
+      {
+        "time": 644,
+        "source": "02:00:00:00:03:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "10.0.0.2",
+        "targetIp": "10.0.0.1"
+      },
+      {
+        "time": 646,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "arp": 2,
+        "senderIp": "10.0.0.1",
+        "targetIp": "10.0.0.2"
+      },
+      {
+        "time": 873,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "S",
+        "sequence": 2000000,
+        "acknowledgement": 0
+      },
+      {
+        "time": 877,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 64681,
+        "payload": null,
+        "tcpFlags": "SA",
+        "sequence": 1000000,
+        "acknowledgement": 2000001
+      },
+      {
+        "time": 1101,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000001,
+        "acknowledgement": 1000001
+      },
+      {
+        "time": 1157,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": "GET / HTTP/1.1\nHost: 10.0.0.1\n",
+        "tcpFlags": "P",
+        "sequence": 2000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1157,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 64681,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1000001,
+        "acknowledgement": 2000031
+      },
+      {
+        "time": 1213,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 64681,
+        "payload": "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>Administration des Vermittlungsrechners</title>\n  </head>\n  <body>\n\n    <h1>Firewall-Administration</h1>\n    <p> <a href=\"konfig\">Konfiguration</a> </p>\n    <p> <a href=\"log\">Log-Eintr&auml;ge anzeigen</a> </p>\n\n    <h1> Weiterleitung/Routing </h1>\n    <p> <a href=\"routes\"> Anzeige des aktuellen Status der Weiterleitungs-/Routing-Tabelle </a></p>\n  </body>\n</html>\n",
+        "tcpFlags": "P",
+        "sequence": 1000001,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1437,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000031,
+        "acknowledgement": 1000436
+      },
+      {
+        "time": 1492,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 2000031,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1493,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 64681,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 1000436,
+        "acknowledgement": 2000032
+      },
+      {
+        "time": 1548,
+        "source": "02:00:00:00:03:21",
+        "destination": "02:00:00:00:03:11",
+        "sourceIp": "10.0.0.1",
+        "destinationIp": "10.0.0.2",
+        "protocol": 6,
+        "sourcePort": 80,
+        "destinationPort": 64681,
+        "payload": null,
+        "tcpFlags": "F",
+        "sequence": 1000436,
+        "acknowledgement": 0
+      },
+      {
+        "time": 1771,
+        "source": "02:00:00:00:03:11",
+        "destination": "02:00:00:00:03:21",
+        "sourceIp": "10.0.0.2",
+        "destinationIp": "10.0.0.1",
+        "protocol": 6,
+        "sourcePort": 64681,
+        "destinationPort": 80,
+        "payload": null,
+        "tcpFlags": "A",
+        "sequence": 2000032,
+        "acknowledgement": 1000437
+      }
+    ],
+    "00000000-0000-0000-0000-000000000302#1": [],
+    "00000000-0000-0000-0000-000000000303": []
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000301": [
+      [
+        "1",
+        "02:00:00:00:03:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.1 [op=REQUEST, sender=02:00:00:00:03:11|10.0.0.2, target=FF:FF:FF:FF:FF:FF|10.0.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:03:21 [op=REPLY, sender=02:00:00:00:03:21|10.0.0.1, target=02:00:00:00:03:11|10.0.0.2]"
+      ],
+      [
+        "3",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "HTTP",
+        "Anwendung",
+        "GET / HTTP/1.1\nHost: 10.0.0.1\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.031"
+      ],
+      [
+        "8",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>Administration des Vermittlungsrechners</title>\n  </head>\n  <body>\n\n    <h1>Firewall-Administration</h1>\n    <p> <a href=\"konfig\">Konfiguration</a> </p>\n    <p> <a href=\"log\">Log-Eintr&auml;ge anzeigen</a> </p>\n\n    <h1> Weiterleitung/Routing </h1>\n    <p> <a href=\"routes\"> Anzeige des aktuellen Status der Weiterleitungs-/Routing-Tabelle </a></p>\n  </body>\n</html>\n"
+      ],
+      [
+        "9",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.031, ACK: 1.000.436"
+      ],
+      [
+        "10",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.031"
+      ],
+      [
+        "11",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.436, ACK: 2.000.032"
+      ],
+      [
+        "12",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.436"
+      ],
+      [
+        "13",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.032, ACK: 1.000.437"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000302": [
+      [
+        "1",
+        "02:00:00:00:03:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.1 [op=REQUEST, sender=02:00:00:00:03:11|10.0.0.2, target=FF:FF:FF:FF:FF:FF|10.0.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:03:21 [op=REPLY, sender=02:00:00:00:03:21|10.0.0.1, target=02:00:00:00:03:11|10.0.0.2]"
+      ],
+      [
+        "3",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "HTTP",
+        "Anwendung",
+        "GET / HTTP/1.1\nHost: 10.0.0.1\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.031"
+      ],
+      [
+        "8",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>Administration des Vermittlungsrechners</title>\n  </head>\n  <body>\n\n    <h1>Firewall-Administration</h1>\n    <p> <a href=\"konfig\">Konfiguration</a> </p>\n    <p> <a href=\"log\">Log-Eintr&auml;ge anzeigen</a> </p>\n\n    <h1> Weiterleitung/Routing </h1>\n    <p> <a href=\"routes\"> Anzeige des aktuellen Status der Weiterleitungs-/Routing-Tabelle </a></p>\n  </body>\n</html>\n"
+      ],
+      [
+        "9",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.031, ACK: 1.000.436"
+      ],
+      [
+        "10",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.031"
+      ],
+      [
+        "11",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.436, ACK: 2.000.032"
+      ],
+      [
+        "12",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "10.0.0.1:80",
+        "10.0.0.2:64681",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.436"
+      ],
+      [
+        "13",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "10.0.0.2:64681",
+        "10.0.0.1:80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.032, ACK: 1.000.437"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000302#1": [],
+    "00000000-0000-0000-0000-000000000303": []
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000301": [
+      [
+        "1",
+        "02:00:00:00:03:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.1 [op=REQUEST, sender=02:00:00:00:03:11|10.0.0.2, target=FF:FF:FF:FF:FF:FF|10.0.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:03:21 [op=REPLY, sender=02:00:00:00:03:21|10.0.0.1, target=02:00:00:00:03:11|10.0.0.2]"
+      ],
+      [
+        "3",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "80",
+        "64681",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "GET / HTTP/1.1\nHost: 10.0.0.1\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "80",
+        "64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.031"
+      ],
+      [
+        "8",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "80",
+        "64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>Administration des Vermittlungsrechners</title>\n  </head>\n  <body>\n\n    <h1>Firewall-Administration</h1>\n    <p> <a href=\"konfig\">Konfiguration</a> </p>\n    <p> <a href=\"log\">Log-Eintr&auml;ge anzeigen</a> </p>\n\n    <h1> Weiterleitung/Routing </h1>\n    <p> <a href=\"routes\"> Anzeige des aktuellen Status der Weiterleitungs-/Routing-Tabelle </a></p>\n  </body>\n</html>\n"
+      ],
+      [
+        "9",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.031, ACK: 1.000.436"
+      ],
+      [
+        "10",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.031"
+      ],
+      [
+        "11",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "80",
+        "64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.436, ACK: 2.000.032"
+      ],
+      [
+        "12",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "80",
+        "64681",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.436"
+      ],
+      [
+        "13",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.032, ACK: 1.000.437"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000302": [
+      [
+        "1",
+        "02:00:00:00:03:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "10.0.0.2",
+        "10.0.0.1",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 10.0.0.1 [op=REQUEST, sender=02:00:00:00:03:11|10.0.0.2, target=FF:FF:FF:FF:FF:FF|10.0.0.1]"
+      ],
+      [
+        "2",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "10.0.0.1",
+        "10.0.0.2",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:03:21 [op=REPLY, sender=02:00:00:00:03:21|10.0.0.1, target=02:00:00:00:03:11|10.0.0.2]"
+      ],
+      [
+        "3",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "3",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 2.000.000"
+      ],
+      [
+        "4",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "4",
+        "80",
+        "64681",
+        "TCP",
+        "Transport",
+        "SYN, SEQ: 1.000.000, ACK: 2.000.001"
+      ],
+      [
+        "5",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "5",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001, ACK: 1.000.001"
+      ],
+      [
+        "6",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "6",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.001"
+      ],
+      [
+        "6",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "GET / HTTP/1.1\nHost: 10.0.0.1\n"
+      ],
+      [
+        "7",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "7",
+        "80",
+        "64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001, ACK: 2.000.031"
+      ],
+      [
+        "8",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "8",
+        "80",
+        "64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.001"
+      ],
+      [
+        "8",
+        null,
+        null,
+        "HTTP",
+        "Anwendung",
+        "HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>Administration des Vermittlungsrechners</title>\n  </head>\n  <body>\n\n    <h1>Firewall-Administration</h1>\n    <p> <a href=\"konfig\">Konfiguration</a> </p>\n    <p> <a href=\"log\">Log-Eintr&auml;ge anzeigen</a> </p>\n\n    <h1> Weiterleitung/Routing </h1>\n    <p> <a href=\"routes\"> Anzeige des aktuellen Status der Weiterleitungs-/Routing-Tabelle </a></p>\n  </body>\n</html>\n"
+      ],
+      [
+        "9",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "9",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.031, ACK: 1.000.436"
+      ],
+      [
+        "10",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "10",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 2.000.031"
+      ],
+      [
+        "11",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "11",
+        "80",
+        "64681",
+        "TCP",
+        "Transport",
+        "SEQ: 1.000.436, ACK: 2.000.032"
+      ],
+      [
+        "12",
+        "02:00:00:00:03:21",
+        "02:00:00:00:03:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "10.0.0.1",
+        "10.0.0.2",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "12",
+        "80",
+        "64681",
+        "TCP",
+        "Transport",
+        "FIN, SEQ: 1.000.436"
+      ],
+      [
+        "13",
+        "02:00:00:00:03:11",
+        "02:00:00:00:03:21",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "10.0.0.2",
+        "10.0.0.1",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 6, TTL: 64"
+      ],
+      [
+        "13",
+        "64681",
+        "80",
+        "TCP",
+        "Transport",
+        "SEQ: 2.000.032, ACK: 1.000.437"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000302#1": [],
+    "00000000-0000-0000-0000-000000000303": []
+  },
+  "events": [
+    [
+      208,
+      "browser",
+      "update"
+    ],
+    [
+      209,
+      "server",
+      "null"
+    ],
+    [
+      210,
+      "server",
+      "Annahme von Verbindungsanfragen gestartet"
+    ],
+    [
+      500,
+      "browser",
+      "call holeWebseite 10.0.0.1"
+    ],
+    [
+      1118,
+      "server",
+      "Verbindung zu 10.0.0.2:64681 hergestellt"
+    ],
+    [
+      1157,
+      "server",
+      ">>GET / HTTP/1.1\nHost: 10.0.0.1\n"
+    ],
+    [
+      1345,
+      "browser",
+      "page 200 text/html\n<html>\n  <head>\n    <title>Administration des Vermittlungsrechners</title>\n  </head>\n  <body>\n\n    <h1>Firewall-Administration</h1>\n    <p> <a href=\"konfig\">Konfiguration</a> </p>\n    <p> <a href=\"log\">Log-Eintr&auml;ge anzeigen</a> </p>\n\n    <h1> Weiterleitung/Routing </h1>\n    <p> <a href=\"routes\"> Anzeige des aktuellen Status der Weiterleitungs-/Routing-Tabelle </a></p>\n  </body>\n</html>"
+    ],
+    [
+      1437,
+      "server",
+      "<<HTTP/1.1 200 OK\nContent-type: text/html\n\n<html>\n  <head>\n    <title>Administration des Vermittlungsrechners</title>\n  </head>\n  <body>\n\n    <h1>Firewall-Administration</h1>\n    <p> <a href=\"konfig\">Konfiguration</a> </p>\n    <p> <a href=\"log\">Log-Eintr&auml;ge anzeigen</a> </p>\n\n    <h1> Weiterleitung/Routing </h1>\n    <p> <a href=\"routes\"> Anzeige des aktuellen Status der Weiterleitungs-/Routing-Tabelle </a></p>\n  </body>\n</html>\n"
+    ],
+    [
+      1493,
+      "server",
+      "Socket zu 10.0.0.2:64681 geschlossen"
+    ]
+  ]
+}

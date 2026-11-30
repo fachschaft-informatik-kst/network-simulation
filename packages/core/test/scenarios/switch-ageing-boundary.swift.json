@@ -1,0 +1,2502 @@
+{
+  "arp" : {
+    "00000000-0000-0000-0000-000000000501" : {
+      "10.5.0.2" : "0A:1B:2C:3D:4E:5F"
+    },
+    "00000000-0000-0000-0000-000000000502" : {
+      "10.5.0.1" : "02:00:00:00:05:11"
+    }
+  },
+  "devices" : {
+    "00000000-0000-0000-0000-000000000501" : [
+      "10.5.0.1",
+      "255.255.255.0",
+      "",
+      ""
+    ],
+    "00000000-0000-0000-0000-000000000502" : [
+      "10.5.0.2",
+      "255.255.255.0",
+      "",
+      ""
+    ]
+  },
+  "dhcp" : {
+    "blacklist" : {
+
+    },
+    "clients" : {
+
+    },
+    "leases" : [
+
+    ],
+    "offers" : [
+
+    ],
+    "servers" : {
+
+    }
+  },
+  "firewallDecisions" : [
+
+  ],
+  "icmpObservations" : {
+    "00000000-0000-0000-0000-000000000501" : [
+      {
+        "identifier" : 50,
+        "kind" : "echoReply",
+        "sender" : "10.5.0.2",
+        "sequence" : 1
+      }
+    ],
+    "00000000-0000-0000-0000-000000000502" : [
+      {
+        "identifier" : 51,
+        "kind" : "echoReply",
+        "sender" : "10.5.0.1",
+        "sequence" : 1
+      }
+    ]
+  },
+  "pendingEvents" : 0,
+  "results" : [
+    {
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "packet" : 1,
+      "type" : "delivered"
+    },
+    1000,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1005,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1010,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1015,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1020,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1025,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1030,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1035,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1040,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1045,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1050,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1055,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1060,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1065,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1070,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1075,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1080,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1085,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1090,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1095,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1100,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1105,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1110,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1115,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1120,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1125,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1130,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1135,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1140,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1145,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1150,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1155,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1160,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1165,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1170,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1175,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1180,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1185,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1190,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1195,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1200,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1205,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1210,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1215,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1220,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1225,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1230,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1235,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1240,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1245,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1250,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1255,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1260,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1265,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1270,
+    [
+      {
+        "mac" : "02:00:00:00:05:11",
+        "port" : "sw1",
+        "updated" : 275
+      },
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1275,
+    [
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1280,
+    [
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1285,
+    [
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1290,
+    [
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    1295,
+    [
+      {
+        "mac" : "0A:1B:2C:3D:4E:5F",
+        "port" : "sw2",
+        "updated" : 385
+      }
+    ],
+    {
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "packet" : 3,
+      "type" : "delivered"
+    }
+  ],
+  "sockets" : [
+
+  ],
+  "switchTables" : {
+    "00000000-0000-0000-0000-000000000503" : {
+      "0A:1B:2C:3D:4E:5F" : "00000000-0000-0000-0000-000000000522",
+      "02:00:00:00:05:11" : "00000000-0000-0000-0000-000000000521"
+    }
+  },
+  "time" : 1515,
+  "traces" : [
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.5.0.1"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo request",
+      "direction" : "outbound",
+      "id" : 1,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "created",
+      "packet" : 1,
+      "time" : 0
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP request for 10.5.0.2",
+      "direction" : "outbound",
+      "frame" : 1,
+      "id" : 2,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "created",
+      "time" : 0
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 1,
+      "id" : 3,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "sent",
+      "time" : 0
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 1,
+      "id" : 4,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "received",
+      "time" : 55
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "detail" : "switch learned source MAC",
+      "direction" : "inbound",
+      "frame" : 1,
+      "id" : 5,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "accepted",
+      "time" : 55
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "switch broadcast flooding",
+      "direction" : "outbound",
+      "frame" : 1,
+      "id" : 6,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "forwarded",
+      "time" : 55
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 1,
+      "id" : 7,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "sent",
+      "time" : 55
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 1,
+      "id" : 8,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "received",
+      "time" : 110
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "FF:FF:FF:FF:FF:FF"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 1,
+      "id" : 9,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "received",
+      "time" : 110
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "request"
+        ],
+        [
+          "senderMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "senderIP",
+          "10.5.0.1"
+        ],
+        [
+          "targetMAC",
+          "00:00:00:00:00:00"
+        ],
+        [
+          "targetIP",
+          "10.5.0.2"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 1,
+      "id" : 10,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "accepted",
+      "time" : 110
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ARP reply for 10.5.0.2",
+      "direction" : "outbound",
+      "frame" : 2,
+      "id" : 11,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "created",
+      "time" : 110
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 2,
+      "id" : 12,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "sent",
+      "time" : 110
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 2,
+      "id" : 13,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "received",
+      "time" : 165
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "detail" : "switch learned source MAC",
+      "direction" : "inbound",
+      "frame" : 2,
+      "id" : 14,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "accepted",
+      "time" : 165
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "switch learned unicast forwarding",
+      "direction" : "outbound",
+      "frame" : 2,
+      "id" : 15,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "forwarded",
+      "time" : 165
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 2,
+      "id" : 16,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "sent",
+      "time" : 165
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 2,
+      "id" : 17,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "received",
+      "time" : 220
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 2,
+      "id" : 18,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "received",
+      "time" : 220
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "operation",
+          "reply"
+        ],
+        [
+          "senderMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "senderIP",
+          "10.5.0.2"
+        ],
+        [
+          "targetMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "targetIP",
+          "10.5.0.1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 2,
+      "id" : 19,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "accepted",
+      "time" : 220
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.5.0.1"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 3,
+      "id" : 20,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "sent",
+      "packet" : 1,
+      "time" : 220
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 3,
+      "id" : 21,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "created",
+      "packet" : 1,
+      "time" : 220
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 3,
+      "id" : 22,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "sent",
+      "packet" : 1,
+      "time" : 220
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 3,
+      "id" : 23,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 275
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "detail" : "switch learned source MAC",
+      "direction" : "inbound",
+      "frame" : 3,
+      "id" : 24,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "accepted",
+      "packet" : 1,
+      "time" : 275
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "switch learned unicast forwarding",
+      "direction" : "outbound",
+      "frame" : 3,
+      "id" : 25,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "forwarded",
+      "packet" : 1,
+      "time" : 275
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 3,
+      "id" : 26,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "sent",
+      "packet" : 1,
+      "time" : 275
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 3,
+      "id" : 27,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 330
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 3,
+      "id" : 28,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 330
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.5.0.1"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 3,
+      "id" : 29,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "received",
+      "packet" : 1,
+      "time" : 330
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.5.0.2"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.1"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo reply",
+      "direction" : "outbound",
+      "id" : 30,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "created",
+      "packet" : 2,
+      "time" : 330
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.5.0.2"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.1"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 4,
+      "id" : 31,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "sent",
+      "packet" : 2,
+      "time" : 330
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 4,
+      "id" : 32,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "created",
+      "packet" : 2,
+      "time" : 330
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 4,
+      "id" : 33,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "sent",
+      "packet" : 2,
+      "time" : 330
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 4,
+      "id" : 34,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 385
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "detail" : "switch learned source MAC",
+      "direction" : "inbound",
+      "frame" : 4,
+      "id" : 35,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "accepted",
+      "packet" : 2,
+      "time" : 385
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "switch learned unicast forwarding",
+      "direction" : "outbound",
+      "frame" : 4,
+      "id" : 36,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "forwarded",
+      "packet" : 2,
+      "time" : 385
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 4,
+      "id" : 37,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "sent",
+      "packet" : 2,
+      "time" : 385
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 4,
+      "id" : 38,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 440
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 4,
+      "id" : 39,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 440
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.5.0.2"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.1"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 4,
+      "id" : 40,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "received",
+      "packet" : 2,
+      "time" : 440
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "kind",
+          "echoReply"
+        ],
+        [
+          "identifier",
+          "50"
+        ],
+        [
+          "sequence",
+          "1"
+        ]
+      ],
+      "detail" : "ICMP observation queued",
+      "direction" : "local",
+      "id" : 41,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "transport",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "accepted",
+      "packet" : 2,
+      "time" : 440
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.5.0.2"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.1"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo request",
+      "direction" : "outbound",
+      "id" : 42,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "created",
+      "packet" : 3,
+      "time" : 1295
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.5.0.2"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.1"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 5,
+      "id" : 43,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "sent",
+      "packet" : 3,
+      "time" : 1295
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 5,
+      "id" : 44,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "created",
+      "packet" : 3,
+      "time" : 1295
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 5,
+      "id" : 45,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "sent",
+      "packet" : 3,
+      "time" : 1295
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 5,
+      "id" : 46,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "received",
+      "packet" : 3,
+      "time" : 1350
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "detail" : "switch learned source MAC",
+      "direction" : "inbound",
+      "frame" : 5,
+      "id" : 47,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "accepted",
+      "packet" : 3,
+      "time" : 1350
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "switch unknown unicast flooding",
+      "direction" : "outbound",
+      "frame" : 5,
+      "id" : 48,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "forwarded",
+      "packet" : 3,
+      "time" : 1350
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 5,
+      "id" : 49,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "sent",
+      "packet" : 3,
+      "time" : 1350
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 5,
+      "id" : 50,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "received",
+      "packet" : 3,
+      "time" : 1405
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ],
+        [
+          "destinationMAC",
+          "02:00:00:00:05:11"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 5,
+      "id" : 51,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "received",
+      "packet" : 3,
+      "time" : 1405
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.5.0.2"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.1"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 5,
+      "id" : 52,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "received",
+      "packet" : 3,
+      "time" : 1405
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.5.0.1"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "ICMP echo reply",
+      "direction" : "outbound",
+      "id" : 53,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "created",
+      "packet" : 4,
+      "time" : 1405
+    },
+    {
+      "after" : [
+        [
+          "senderIP",
+          "10.5.0.1"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 6,
+      "id" : 54,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "sent",
+      "packet" : 4,
+      "time" : 1405
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 6,
+      "id" : 55,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "created",
+      "packet" : 4,
+      "time" : 1405
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 6,
+      "id" : 56,
+      "interface" : "00000000-0000-0000-0000-000000000511",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000501",
+      "operation" : "sent",
+      "packet" : 4,
+      "time" : 1405
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 6,
+      "id" : 57,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "received",
+      "packet" : 4,
+      "time" : 1460
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "detail" : "switch learned source MAC",
+      "direction" : "inbound",
+      "frame" : 6,
+      "id" : 58,
+      "interface" : "00000000-0000-0000-0000-000000000521",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "accepted",
+      "packet" : 4,
+      "time" : 1460
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "detail" : "switch learned unicast forwarding",
+      "direction" : "outbound",
+      "frame" : 6,
+      "id" : 59,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "forwarded",
+      "packet" : 4,
+      "time" : 1460
+    },
+    {
+      "after" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "before" : [
+
+      ],
+      "direction" : "outbound",
+      "frame" : 6,
+      "id" : 60,
+      "interface" : "00000000-0000-0000-0000-000000000522",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000503",
+      "operation" : "sent",
+      "packet" : 4,
+      "time" : 1460
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 6,
+      "id" : 61,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "physical",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "received",
+      "packet" : 4,
+      "time" : 1515
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "sourceMAC",
+          "02:00:00:00:05:11"
+        ],
+        [
+          "destinationMAC",
+          "0A:1B:2C:3D:4E:5F"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 6,
+      "id" : 62,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "dataLink",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "received",
+      "packet" : 4,
+      "time" : 1515
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "senderIP",
+          "10.5.0.1"
+        ],
+        [
+          "receiverIP",
+          "10.5.0.2"
+        ],
+        [
+          "ttl",
+          "64"
+        ],
+        [
+          "protocol",
+          "1"
+        ]
+      ],
+      "direction" : "inbound",
+      "frame" : 6,
+      "id" : 63,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "network",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "received",
+      "packet" : 4,
+      "time" : 1515
+    },
+    {
+      "after" : [
+
+      ],
+      "before" : [
+        [
+          "kind",
+          "echoReply"
+        ],
+        [
+          "identifier",
+          "51"
+        ],
+        [
+          "sequence",
+          "1"
+        ]
+      ],
+      "detail" : "ICMP observation queued",
+      "direction" : "local",
+      "id" : 64,
+      "interface" : "00000000-0000-0000-0000-000000000512",
+      "layer" : "transport",
+      "node" : "00000000-0000-0000-0000-000000000502",
+      "operation" : "accepted",
+      "packet" : 4,
+      "time" : 1515
+    }
+  ]
+}

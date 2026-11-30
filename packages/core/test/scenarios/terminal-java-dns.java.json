@@ -1,0 +1,5025 @@
+{
+  "frames": {
+    "00000000-0000-0000-0000-000000000401": [
+      {
+        "time": 514,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 752,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 755,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 61430,
+        "destinationPort": 53,
+        "payload": "ID=29672 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 986,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 61430,
+        "payload": "ID=29672 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      },
+      {
+        "time": 987,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 51544,
+        "destinationPort": 53,
+        "payload": "ID=51534 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      },
+      {
+        "time": 1212,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 51544,
+        "payload": "ID=51534 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 2000,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 64101,
+        "destinationPort": 53,
+        "payload": "ID=26495 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      },
+      {
+        "time": 2224,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 64101,
+        "payload": "ID=26495 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      },
+      {
+        "time": 2225,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 55982,
+        "destinationPort": 53,
+        "payload": "ID=56170 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      },
+      {
+        "time": 2449,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 55982,
+        "payload": "ID=56170 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      },
+      {
+        "time": 3500,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 54143,
+        "destinationPort": 53,
+        "payload": "ID=24737 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      },
+      {
+        "time": 3724,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 54143,
+        "payload": "ID=24737 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      },
+      {
+        "time": 3725,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 54865,
+        "destinationPort": 53,
+        "payload": "ID=51251 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. MX IN\n"
+      },
+      {
+        "time": 3948,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 54865,
+        "payload": "ID=51251 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 5001,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 60226,
+        "destinationPort": 53,
+        "payload": "ID=57327 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      },
+      {
+        "time": 5224,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 60226,
+        "payload": "ID=57327 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 5225,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 61576,
+        "destinationPort": 53,
+        "payload": "ID=40063 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. MX IN\n"
+      },
+      {
+        "time": 5449,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 61576,
+        "payload": "ID=40063 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 6501,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 51872,
+        "destinationPort": 53,
+        "payload": "ID=39029 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 6725,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 51872,
+        "payload": "ID=39029 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      },
+      {
+        "time": 8001,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 60627,
+        "destinationPort": 53,
+        "payload": "ID=21765 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      },
+      {
+        "time": 8224,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 60627,
+        "payload": "ID=21765 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      },
+      {
+        "time": 9700,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 58641,
+        "destinationPort": 53,
+        "payload": "ID=4519 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      },
+      {
+        "time": 9923,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 58641,
+        "payload": "ID=4519 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 11901,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 64126,
+        "destinationPort": 53,
+        "payload": "ID=13005 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      },
+      {
+        "time": 12124,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 64126,
+        "payload": "ID=13005 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      },
+      {
+        "time": 12125,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 62369,
+        "destinationPort": 53,
+        "payload": "ID=49574 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. A IN\n"
+      },
+      {
+        "time": 12348,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 62369,
+        "payload": "ID=49574 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 12349,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 57896,
+        "destinationPort": 53,
+        "payload": "ID=26237 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX IN\n"
+      },
+      {
+        "time": 12572,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 57896,
+        "payload": "ID=26237 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      {
+        "time": 639,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      },
+      {
+        "time": 640,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "arp": 2,
+        "senderIp": "192.168.0.10",
+        "targetIp": "192.168.0.20"
+      },
+      {
+        "time": 868,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 61430,
+        "destinationPort": 53,
+        "payload": "ID=29672 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 874,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 61430,
+        "payload": "ID=29672 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      },
+      {
+        "time": 1098,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 51544,
+        "destinationPort": 53,
+        "payload": "ID=51534 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      },
+      {
+        "time": 1100,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 51544,
+        "payload": "ID=51534 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 2112,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 64101,
+        "destinationPort": 53,
+        "payload": "ID=26495 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      },
+      {
+        "time": 2113,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 64101,
+        "payload": "ID=26495 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      },
+      {
+        "time": 2337,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 55982,
+        "destinationPort": 53,
+        "payload": "ID=56170 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      },
+      {
+        "time": 2338,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 55982,
+        "payload": "ID=56170 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      },
+      {
+        "time": 3612,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 54143,
+        "destinationPort": 53,
+        "payload": "ID=24737 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      },
+      {
+        "time": 3613,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 54143,
+        "payload": "ID=24737 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      },
+      {
+        "time": 3836,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 54865,
+        "destinationPort": 53,
+        "payload": "ID=51251 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. MX IN\n"
+      },
+      {
+        "time": 3837,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 54865,
+        "payload": "ID=51251 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 5112,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 60226,
+        "destinationPort": 53,
+        "payload": "ID=57327 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      },
+      {
+        "time": 5113,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 60226,
+        "payload": "ID=57327 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 5336,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 61576,
+        "destinationPort": 53,
+        "payload": "ID=40063 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. MX IN\n"
+      },
+      {
+        "time": 5337,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 61576,
+        "payload": "ID=40063 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 6612,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 51872,
+        "destinationPort": 53,
+        "payload": "ID=39029 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      },
+      {
+        "time": 6613,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 51872,
+        "payload": "ID=39029 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      },
+      {
+        "time": 8112,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 60627,
+        "destinationPort": 53,
+        "payload": "ID=21765 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      },
+      {
+        "time": 8113,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 60627,
+        "payload": "ID=21765 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      },
+      {
+        "time": 9811,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 58641,
+        "destinationPort": 53,
+        "payload": "ID=4519 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      },
+      {
+        "time": 9812,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 58641,
+        "payload": "ID=4519 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 12012,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 64126,
+        "destinationPort": 53,
+        "payload": "ID=13005 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      },
+      {
+        "time": 12013,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 64126,
+        "payload": "ID=13005 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      },
+      {
+        "time": 12236,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 62369,
+        "destinationPort": 53,
+        "payload": "ID=49574 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. A IN\n"
+      },
+      {
+        "time": 12237,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 62369,
+        "payload": "ID=49574 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      },
+      {
+        "time": 12460,
+        "source": "02:00:00:00:04:11",
+        "destination": "02:00:00:00:04:12",
+        "sourceIp": "192.168.0.20",
+        "destinationIp": "192.168.0.10",
+        "protocol": 17,
+        "sourcePort": 57896,
+        "destinationPort": 53,
+        "payload": "ID=26237 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX IN\n"
+      },
+      {
+        "time": 12461,
+        "source": "02:00:00:00:04:12",
+        "destination": "02:00:00:00:04:11",
+        "sourceIp": "192.168.0.10",
+        "destinationIp": "192.168.0.20",
+        "protocol": 17,
+        "sourcePort": 53,
+        "destinationPort": 57896,
+        "payload": "ID=26237 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      {
+        "time": 639,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      {
+        "time": 639,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      {
+        "time": 639,
+        "source": "02:00:00:00:04:11",
+        "destination": "FF:FF:FF:FF:FF:FF",
+        "arp": 1,
+        "senderIp": "192.168.0.20",
+        "targetIp": "192.168.0.10"
+      }
+    ],
+    "00000000-0000-0000-0000-000000000405#1": [],
+    "00000000-0000-0000-0000-000000000406": []
+  },
+  "rows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:12 [op=REPLY, sender=02:00:00:00:04:12|192.168.0.10, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "192.168.0.20:61430",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "192.168.0.20:61430",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=29672 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "192.168.0.10:53",
+        "192.168.0.20:61430",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "192.168.0.10:53",
+        "192.168.0.20:61430",
+        "DNS",
+        "Anwendung",
+        "ID=29672 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "192.168.0.20:51544",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "192.168.0.20:51544",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=51534 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "192.168.0.10:53",
+        "192.168.0.20:51544",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "192.168.0.10:53",
+        "192.168.0.20:51544",
+        "DNS",
+        "Anwendung",
+        "ID=51534 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "192.168.0.20:64101",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "192.168.0.20:64101",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=26495 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "8",
+        "192.168.0.10:53",
+        "192.168.0.20:64101",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        "192.168.0.10:53",
+        "192.168.0.20:64101",
+        "DNS",
+        "Anwendung",
+        "ID=26495 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "9",
+        "192.168.0.20:55982",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        "192.168.0.20:55982",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=56170 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "10",
+        "192.168.0.10:53",
+        "192.168.0.20:55982",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        "192.168.0.10:53",
+        "192.168.0.20:55982",
+        "DNS",
+        "Anwendung",
+        "ID=56170 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "11",
+        "192.168.0.20:54143",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        "192.168.0.20:54143",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=24737 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      ],
+      [
+        "12",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "12",
+        "192.168.0.10:53",
+        "192.168.0.20:54143",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "12",
+        "192.168.0.10:53",
+        "192.168.0.20:54143",
+        "DNS",
+        "Anwendung",
+        "ID=24737 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "13",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "13",
+        "192.168.0.20:54865",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        "192.168.0.20:54865",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=51251 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. MX IN\n"
+      ],
+      [
+        "14",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "14",
+        "192.168.0.10:53",
+        "192.168.0.20:54865",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "14",
+        "192.168.0.10:53",
+        "192.168.0.20:54865",
+        "DNS",
+        "Anwendung",
+        "ID=51251 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "15",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "15",
+        "192.168.0.20:60226",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "15",
+        "192.168.0.20:60226",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=57327 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "16",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "16",
+        "192.168.0.10:53",
+        "192.168.0.20:60226",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "16",
+        "192.168.0.10:53",
+        "192.168.0.20:60226",
+        "DNS",
+        "Anwendung",
+        "ID=57327 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "17",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "17",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "17",
+        "192.168.0.20:61576",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "17",
+        "192.168.0.20:61576",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=40063 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. MX IN\n"
+      ],
+      [
+        "18",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "18",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "18",
+        "192.168.0.10:53",
+        "192.168.0.20:61576",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "18",
+        "192.168.0.10:53",
+        "192.168.0.20:61576",
+        "DNS",
+        "Anwendung",
+        "ID=40063 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "19",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "19",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "19",
+        "192.168.0.20:51872",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "19",
+        "192.168.0.20:51872",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=39029 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "20",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "20",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "20",
+        "192.168.0.10:53",
+        "192.168.0.20:51872",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "20",
+        "192.168.0.10:53",
+        "192.168.0.20:51872",
+        "DNS",
+        "Anwendung",
+        "ID=39029 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "21",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "21",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "21",
+        "192.168.0.20:60627",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "21",
+        "192.168.0.20:60627",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=21765 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      ],
+      [
+        "22",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "22",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "22",
+        "192.168.0.10:53",
+        "192.168.0.20:60627",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "22",
+        "192.168.0.10:53",
+        "192.168.0.20:60627",
+        "DNS",
+        "Anwendung",
+        "ID=21765 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "23",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "23",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "23",
+        "192.168.0.20:58641",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "23",
+        "192.168.0.20:58641",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=4519 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "24",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "24",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "24",
+        "192.168.0.10:53",
+        "192.168.0.20:58641",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "24",
+        "192.168.0.10:53",
+        "192.168.0.20:58641",
+        "DNS",
+        "Anwendung",
+        "ID=4519 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "25",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "25",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "25",
+        "192.168.0.20:64126",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "25",
+        "192.168.0.20:64126",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=13005 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      ],
+      [
+        "26",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "26",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "26",
+        "192.168.0.10:53",
+        "192.168.0.20:64126",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "26",
+        "192.168.0.10:53",
+        "192.168.0.20:64126",
+        "DNS",
+        "Anwendung",
+        "ID=13005 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "27",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "27",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "27",
+        "192.168.0.20:62369",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "27",
+        "192.168.0.20:62369",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=49574 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. A IN\n"
+      ],
+      [
+        "28",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "28",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "28",
+        "192.168.0.10:53",
+        "192.168.0.20:62369",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "28",
+        "192.168.0.10:53",
+        "192.168.0.20:62369",
+        "DNS",
+        "Anwendung",
+        "ID=49574 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "29",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "29",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "29",
+        "192.168.0.20:57896",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "29",
+        "192.168.0.20:57896",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=26237 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX IN\n"
+      ],
+      [
+        "30",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "30",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "30",
+        "192.168.0.10:53",
+        "192.168.0.20:57896",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "30",
+        "192.168.0.10:53",
+        "192.168.0.20:57896",
+        "DNS",
+        "Anwendung",
+        "ID=26237 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:12 [op=REPLY, sender=02:00:00:00:04:12|192.168.0.10, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "192.168.0.20:61430",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        "192.168.0.20:61430",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=29672 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "192.168.0.10:53",
+        "192.168.0.20:61430",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        "192.168.0.10:53",
+        "192.168.0.20:61430",
+        "DNS",
+        "Anwendung",
+        "ID=29672 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "192.168.0.20:51544",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        "192.168.0.20:51544",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=51534 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "192.168.0.10:53",
+        "192.168.0.20:51544",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        "192.168.0.10:53",
+        "192.168.0.20:51544",
+        "DNS",
+        "Anwendung",
+        "ID=51534 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "192.168.0.20:64101",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        "192.168.0.20:64101",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=26495 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "8",
+        "192.168.0.10:53",
+        "192.168.0.20:64101",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        "192.168.0.10:53",
+        "192.168.0.20:64101",
+        "DNS",
+        "Anwendung",
+        "ID=26495 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "9",
+        "192.168.0.20:55982",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        "192.168.0.20:55982",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=56170 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "10",
+        "192.168.0.10:53",
+        "192.168.0.20:55982",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        "192.168.0.10:53",
+        "192.168.0.20:55982",
+        "DNS",
+        "Anwendung",
+        "ID=56170 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "11",
+        "192.168.0.20:54143",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        "192.168.0.20:54143",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=24737 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      ],
+      [
+        "12",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "12",
+        "192.168.0.10:53",
+        "192.168.0.20:54143",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "12",
+        "192.168.0.10:53",
+        "192.168.0.20:54143",
+        "DNS",
+        "Anwendung",
+        "ID=24737 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "13",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "13",
+        "192.168.0.20:54865",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        "192.168.0.20:54865",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=51251 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. MX IN\n"
+      ],
+      [
+        "14",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "14",
+        "192.168.0.10:53",
+        "192.168.0.20:54865",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "14",
+        "192.168.0.10:53",
+        "192.168.0.20:54865",
+        "DNS",
+        "Anwendung",
+        "ID=51251 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "15",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "15",
+        "192.168.0.20:60226",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "15",
+        "192.168.0.20:60226",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=57327 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "16",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "16",
+        "192.168.0.10:53",
+        "192.168.0.20:60226",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "16",
+        "192.168.0.10:53",
+        "192.168.0.20:60226",
+        "DNS",
+        "Anwendung",
+        "ID=57327 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "17",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "17",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "17",
+        "192.168.0.20:61576",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "17",
+        "192.168.0.20:61576",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=40063 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. MX IN\n"
+      ],
+      [
+        "18",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "18",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "18",
+        "192.168.0.10:53",
+        "192.168.0.20:61576",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "18",
+        "192.168.0.10:53",
+        "192.168.0.20:61576",
+        "DNS",
+        "Anwendung",
+        "ID=40063 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "19",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "19",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "19",
+        "192.168.0.20:51872",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "19",
+        "192.168.0.20:51872",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=39029 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "20",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "20",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "20",
+        "192.168.0.10:53",
+        "192.168.0.20:51872",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "20",
+        "192.168.0.10:53",
+        "192.168.0.20:51872",
+        "DNS",
+        "Anwendung",
+        "ID=39029 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "21",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "21",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "21",
+        "192.168.0.20:60627",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "21",
+        "192.168.0.20:60627",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=21765 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      ],
+      [
+        "22",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "22",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "22",
+        "192.168.0.10:53",
+        "192.168.0.20:60627",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "22",
+        "192.168.0.10:53",
+        "192.168.0.20:60627",
+        "DNS",
+        "Anwendung",
+        "ID=21765 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "23",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "23",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "23",
+        "192.168.0.20:58641",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "23",
+        "192.168.0.20:58641",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=4519 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "24",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "24",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "24",
+        "192.168.0.10:53",
+        "192.168.0.20:58641",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "24",
+        "192.168.0.10:53",
+        "192.168.0.20:58641",
+        "DNS",
+        "Anwendung",
+        "ID=4519 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "25",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "25",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "25",
+        "192.168.0.20:64126",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "25",
+        "192.168.0.20:64126",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=13005 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      ],
+      [
+        "26",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "26",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "26",
+        "192.168.0.10:53",
+        "192.168.0.20:64126",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "26",
+        "192.168.0.10:53",
+        "192.168.0.20:64126",
+        "DNS",
+        "Anwendung",
+        "ID=13005 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "27",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "27",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "27",
+        "192.168.0.20:62369",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "27",
+        "192.168.0.20:62369",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=49574 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. A IN\n"
+      ],
+      [
+        "28",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "28",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "28",
+        "192.168.0.10:53",
+        "192.168.0.20:62369",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "28",
+        "192.168.0.10:53",
+        "192.168.0.20:62369",
+        "DNS",
+        "Anwendung",
+        "ID=49574 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "29",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "29",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "29",
+        "192.168.0.20:57896",
+        "192.168.0.10:53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "29",
+        "192.168.0.20:57896",
+        "192.168.0.10:53",
+        "DNS",
+        "Anwendung",
+        "ID=26237 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX IN\n"
+      ],
+      [
+        "30",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "30",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "30",
+        "192.168.0.10:53",
+        "192.168.0.20:57896",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "30",
+        "192.168.0.10:53",
+        "192.168.0.20:57896",
+        "DNS",
+        "Anwendung",
+        "ID=26237 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405#1": [],
+    "00000000-0000-0000-0000-000000000406": []
+  },
+  "layeredRows": {
+    "00000000-0000-0000-0000-000000000401": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:12 [op=REPLY, sender=02:00:00:00:04:12|192.168.0.10, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "61430",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=29672 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "53",
+        "61430",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=29672 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "51544",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=51534 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "53",
+        "51544",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=51534 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "64101",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=26495 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "8",
+        "53",
+        "64101",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=26495 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "9",
+        "55982",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=56170 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "10",
+        "53",
+        "55982",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=56170 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "11",
+        "54143",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=24737 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      ],
+      [
+        "12",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "12",
+        "53",
+        "54143",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "12",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=24737 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "13",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "13",
+        "54865",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=51251 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. MX IN\n"
+      ],
+      [
+        "14",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "14",
+        "53",
+        "54865",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "14",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=51251 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "15",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "15",
+        "60226",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "15",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=57327 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "16",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "16",
+        "53",
+        "60226",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "16",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=57327 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "17",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "17",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "17",
+        "61576",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "17",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=40063 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. MX IN\n"
+      ],
+      [
+        "18",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "18",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "18",
+        "53",
+        "61576",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "18",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=40063 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "19",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "19",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "19",
+        "51872",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "19",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=39029 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "20",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "20",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "20",
+        "53",
+        "51872",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "20",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=39029 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "21",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "21",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "21",
+        "60627",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "21",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=21765 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      ],
+      [
+        "22",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "22",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "22",
+        "53",
+        "60627",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "22",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=21765 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "23",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "23",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "23",
+        "58641",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "23",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=4519 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "24",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "24",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "24",
+        "53",
+        "58641",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "24",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=4519 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "25",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "25",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "25",
+        "64126",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "25",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=13005 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      ],
+      [
+        "26",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "26",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "26",
+        "53",
+        "64126",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "26",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=13005 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "27",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "27",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "27",
+        "62369",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "27",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=49574 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. A IN\n"
+      ],
+      [
+        "28",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "28",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "28",
+        "53",
+        "62369",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "28",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=49574 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "29",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "29",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "29",
+        "57896",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "29",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=26237 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX IN\n"
+      ],
+      [
+        "30",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "30",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "30",
+        "53",
+        "57896",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "30",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=26237 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000402": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ],
+      [
+        "2",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "2",
+        "192.168.0.10",
+        "192.168.0.20",
+        "ARP",
+        "Vermittlung",
+        "MAC ist 02:00:00:00:04:12 [op=REPLY, sender=02:00:00:00:04:12|192.168.0.10, target=02:00:00:00:04:11|192.168.0.20]"
+      ],
+      [
+        "3",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "3",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "3",
+        "61430",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "3",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=29672 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "4",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "4",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "4",
+        "53",
+        "61430",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "4",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=29672 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "5",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "5",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "5",
+        "51544",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "5",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=51534 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. MX IN\n"
+      ],
+      [
+        "6",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "6",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "6",
+        "53",
+        "51544",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "6",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=51534 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "7",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "7",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "7",
+        "64101",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "7",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=26495 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      ],
+      [
+        "8",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "8",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "8",
+        "53",
+        "64101",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "8",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=26495 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "9",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "9",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "9",
+        "55982",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "9",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=56170 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX IN\n"
+      ],
+      [
+        "10",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "10",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "10",
+        "53",
+        "55982",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "10",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=56170 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nfilius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "11",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "11",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "11",
+        "54143",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "11",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=24737 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      ],
+      [
+        "12",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "12",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "12",
+        "53",
+        "54143",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "12",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=24737 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "13",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "13",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "13",
+        "54865",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "13",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=51251 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. MX IN\n"
+      ],
+      [
+        "14",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "14",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "14",
+        "53",
+        "54865",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "14",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=51251 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "15",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "15",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "15",
+        "60226",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "15",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=57327 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "16",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "16",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "16",
+        "53",
+        "60226",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "16",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=57327 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "17",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "17",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "17",
+        "61576",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "17",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=40063 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. MX IN\n"
+      ],
+      [
+        "18",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "18",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "18",
+        "53",
+        "61576",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "18",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=40063 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "19",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "19",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "19",
+        "51872",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "19",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=39029 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A IN\n"
+      ],
+      [
+        "20",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "20",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "20",
+        "53",
+        "51872",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "20",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=39029 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nwww.filius.de. A 3600 192.168.0.30\n"
+      ],
+      [
+        "21",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "21",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "21",
+        "60627",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "21",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=21765 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A IN\n"
+      ],
+      [
+        "22",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "22",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "22",
+        "53",
+        "60627",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "22",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=21765 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \nmulti.filius.de. A 3600 192.168.0.30\nmulti.filius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "23",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "23",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "23",
+        "58641",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "23",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=4519 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \ngibtsnicht.filius.de. A IN\n"
+      ],
+      [
+        "24",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "24",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "24",
+        "53",
+        "58641",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "24",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=4519 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "25",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "25",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "25",
+        "64126",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "25",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=13005 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A IN\n"
+      ],
+      [
+        "26",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "26",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "26",
+        "53",
+        "64126",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "26",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=13005 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=1 NSCOUNT=0 ARCOUNT=0 \nfilius.de. A 3600 192.168.0.31\n"
+      ],
+      [
+        "27",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "27",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "27",
+        "62369",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "27",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=49574 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. A IN\n"
+      ],
+      [
+        "28",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "28",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "28",
+        "53",
+        "62369",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "28",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=49574 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \n"
+      ],
+      [
+        "29",
+        "02:00:00:00:04:11",
+        "02:00:00:00:04:12",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "29",
+        "192.168.0.20",
+        "192.168.0.10",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "29",
+        "57896",
+        "53",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "29",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=26237 QR=0 RCODE=0 QDCOUNT=1 ANCOUNT=0 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX IN\n"
+      ],
+      [
+        "30",
+        "02:00:00:00:04:12",
+        "02:00:00:00:04:11",
+        "",
+        "Netzzugang",
+        "0x800"
+      ],
+      [
+        "30",
+        "192.168.0.10",
+        "192.168.0.20",
+        "IP",
+        "Vermittlung",
+        "Protokoll: 17, TTL: 64"
+      ],
+      [
+        "30",
+        "53",
+        "57896",
+        "UDP",
+        "Transport",
+        ""
+      ],
+      [
+        "30",
+        null,
+        null,
+        "DNS",
+        "Anwendung",
+        "ID=26237 QR=1 RCODE=0 QDCOUNT=0 ANCOUNT=2 NSCOUNT=0 ARCOUNT=0 \npost.filius.de. MX 3600 mail.filius.de.\nmail.filius.de. A 3600 192.168.0.30\n"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000403": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000404": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405": [
+      [
+        "1",
+        "02:00:00:00:04:11",
+        "FF:FF:FF:FF:FF:FF",
+        "",
+        "Netzzugang",
+        "0x806"
+      ],
+      [
+        "1",
+        "192.168.0.20",
+        "192.168.0.10",
+        "ARP",
+        "Vermittlung",
+        "Suche nach MAC für 192.168.0.10 [op=REQUEST, sender=02:00:00:00:04:11|192.168.0.20, target=FF:FF:FF:FF:FF:FF|192.168.0.10]"
+      ]
+    ],
+    "00000000-0000-0000-0000-000000000405#1": [],
+    "00000000-0000-0000-0000-000000000406": []
+  },
+  "acts": [
+    [
+      500,
+      "00000000-0000-0000-0000-000000000401",
+      "host www.filius.de"
+    ],
+    [
+      2000,
+      "00000000-0000-0000-0000-000000000401",
+      "host filius.de"
+    ],
+    [
+      3500,
+      "00000000-0000-0000-0000-000000000401",
+      "host multi.filius.de"
+    ],
+    [
+      5000,
+      "00000000-0000-0000-0000-000000000401",
+      "host gibtsnicht.filius.de"
+    ],
+    [
+      6500,
+      "00000000-0000-0000-0000-000000000401",
+      "nslookup www.filius.de"
+    ],
+    [
+      8000,
+      "00000000-0000-0000-0000-000000000401",
+      "nslookup multi.filius.de"
+    ],
+    [
+      9500,
+      "00000000-0000-0000-0000-000000000401",
+      "nslookup localhost"
+    ],
+    [
+      9700,
+      "00000000-0000-0000-0000-000000000401",
+      "nslookup gibtsnicht.filius.de"
+    ],
+    [
+      11500,
+      "00000000-0000-0000-0000-000000000401",
+      "host"
+    ],
+    [
+      11600,
+      "00000000-0000-0000-0000-000000000401",
+      "nslookup"
+    ],
+    [
+      11700,
+      "00000000-0000-0000-0000-000000000401",
+      "host localhost"
+    ],
+    [
+      11900,
+      "00000000-0000-0000-0000-000000000401",
+      "nslookup filius.de"
+    ],
+    [
+      12100,
+      "00000000-0000-0000-0000-000000000401",
+      "host post.filius.de"
+    ]
+  ],
+  "events": [
+    [
+      500,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "host www.filius.de"
+    ],
+    [
+      501,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      986,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "www.filius.de. hat die IP-Adresse 192.168.0.30\n"
+    ],
+    [
+      1212,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      2000,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "host filius.de"
+    ],
+    [
+      2000,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      2225,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "filius.de. hat die IP-Adresse 192.168.0.31\n"
+    ],
+    [
+      2450,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "filius.de. Mails werden behandelt durch mail.filius.de.\n"
+    ],
+    [
+      2450,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      3500,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "host multi.filius.de"
+    ],
+    [
+      3500,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      3725,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "multi.filius.de. hat die IP-Adresse 192.168.0.30\n"
+    ],
+    [
+      3725,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "multi.filius.de. hat die IP-Adresse 192.168.0.31\n"
+    ],
+    [
+      3948,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      5000,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "host gibtsnicht.filius.de"
+    ],
+    [
+      5000,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      5449,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Hostname konnte nicht aufgelöst werden!\nEventuell ist kein DNS-Server verfügbar.\n"
+    ],
+    [
+      5449,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      6500,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "nslookup www.filius.de"
+    ],
+    [
+      6500,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      6725,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Server:  192.168.0.10\n"
+    ],
+    [
+      6725,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Address: 192.168.0.10\n"
+    ],
+    [
+      6725,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\nNon-authoritative Answer:\n"
+    ],
+    [
+      6725,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Name:    www.filius.de.\n"
+    ],
+    [
+      6725,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Address: 192.168.0.30\n"
+    ],
+    [
+      6725,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      8000,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "nslookup multi.filius.de"
+    ],
+    [
+      8000,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      8224,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Server:  192.168.0.10\n"
+    ],
+    [
+      8224,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Address: 192.168.0.10\n"
+    ],
+    [
+      8224,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\nNon-authoritative Answer:\n"
+    ],
+    [
+      8224,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Name:    multi.filius.de.\n"
+    ],
+    [
+      8224,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Address: 192.168.0.30\n"
+    ],
+    [
+      8224,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Name:    multi.filius.de.\n"
+    ],
+    [
+      8224,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Address: 192.168.0.31\n"
+    ],
+    [
+      8224,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      9500,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "nslookup localhost"
+    ],
+    [
+      9501,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      9501,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Server:  127.0.0.1\n"
+    ],
+    [
+      9501,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Address: 127.0.0.1\n"
+    ],
+    [
+      9501,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\nNon-authoritative Answer:\n"
+    ],
+    [
+      9501,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Name:    localhost.\n"
+    ],
+    [
+      9501,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Address: 127.0.0.1\n"
+    ],
+    [
+      9501,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      9700,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "nslookup gibtsnicht.filius.de"
+    ],
+    [
+      9700,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      9924,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Server:  192.168.0.10\n"
+    ],
+    [
+      9924,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Address: 192.168.0.10\n"
+    ],
+    [
+      9924,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\nNon-authoritative Answer:\n"
+    ],
+    [
+      9924,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      11500,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "host"
+    ],
+    [
+      11500,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      11501,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "host - resolve hostname to IP address\nUsage: host <domain> \n <domain> the domain for which to look up A and MX records\n"
+    ],
+    [
+      11501,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      11600,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "nslookup"
+    ],
+    [
+      11600,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "nslookup - resolve hostname to IP address\nUsage: nslookup <domain> \n <domain> the domain for which to look up A (and related NS) records\n"
+    ],
+    [
+      11700,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "host localhost"
+    ],
+    [
+      11701,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      11701,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "localhost. hat die IP-Adresse 127.0.0.1\n"
+    ],
+    [
+      11701,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      11900,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "nslookup filius.de"
+    ],
+    [
+      11900,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      12101,
+      "00000000-0000-0000-0000-000000000401",
+      "call",
+      "host post.filius.de"
+    ],
+    [
+      12124,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Server:  192.168.0.10\n"
+    ],
+    [
+      12124,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Address: 192.168.0.10\n"
+    ],
+    [
+      12124,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "\nNon-authoritative Answer:\n"
+    ],
+    [
+      12124,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Name:    filius.de.\n"
+    ],
+    [
+      12124,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "Address: 192.168.0.31\n"
+    ],
+    [
+      12124,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ],
+    [
+      12124,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "true"
+    ],
+    [
+      12572,
+      "00000000-0000-0000-0000-000000000401",
+      "text",
+      "post.filius.de. Mails werden behandelt durch mail.filius.de.\n"
+    ],
+    [
+      12572,
+      "00000000-0000-0000-0000-000000000401",
+      "busy",
+      "false"
+    ]
+  ]
+}
