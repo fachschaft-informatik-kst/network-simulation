@@ -47,24 +47,24 @@ export function ClassroomServices({ change, onLaunch, onDhcp, dhcpClient }: {
     <section className="classroom-services" aria-label={t('classroom.services')}>
       <h3>{t('classroom.services')}</h3>
       <p>{t('classroom.servicesHint')}</p>
-      <div className="classroom-service">
+      <div className="classroom-service card">
         <div><strong>{t('sheet.dhcpServer')}</strong><small>UDP 67 / 68</small></div>
-        <button type="button" disabled={dhcpClient} onClick={onDhcp}>{t('classroom.configure')}</button>
+        <button className="btn btn-sm btn-outline-primary" type="button" disabled={dhcpClient} onClick={onDhcp}>{t('classroom.configure')}</button>
       </div>
       {SERVICES.map(({ program, port, server }) => {
         const present = installed.includes(program);
         const active = softwareActive(change.doc, change.id, program) === true;
-        return <div className="classroom-service" key={program}>
+        return <div className="classroom-service card" key={program}>
           <div><strong>{t(`program.${program}`)}</strong>{port && <small>{port}</small>}</div>
           {present
-            ? <button type="button" onClick={() => onLaunch(program)} aria-label={t('classroom.openProgram', { program: t(`program.${program}`) })}>{t('classroom.open')}</button>
-            : <button type="button" onClick={() => install(program)} aria-label={t('classroom.installProgram', { program: t(`program.${program}`) })}>{t('classroom.install')}</button>}
-          {present && server && <label className="classroom-start"><input type="checkbox" checked={active} onChange={event => setActive(program, event.target.checked)} aria-label={t('classroom.startProgram', { program: t(`program.${program}`) })}/>{t('classroom.startOnSimulation')}</label>}
+            ? <button className="btn btn-sm btn-outline-primary" type="button" onClick={() => onLaunch(program)} aria-label={t('classroom.openProgram', { program: t(`program.${program}`) })}>{t('classroom.open')}</button>
+            : <button className="btn btn-sm btn-outline-primary" type="button" onClick={() => install(program)} aria-label={t('classroom.installProgram', { program: t(`program.${program}`) })}>{t('classroom.install')}</button>}
+          {present && server && <label className="classroom-start form-check"><input className="form-check-input" type="checkbox" checked={active} onChange={event => setActive(program, event.target.checked)} aria-label={t('classroom.startProgram', { program: t(`program.${program}`) })}/>{t('classroom.startOnSimulation')}</label>}
           {present && program === 'webServer' && <div className="classroom-html">
-            <button type="button" aria-expanded={editingHtml} onClick={() => setEditingHtml(value => !value)}>{t('classroom.editHtml')}</button>
+            <button className="btn btn-sm btn-outline-primary" type="button" aria-expanded={editingHtml} onClick={() => setEditingHtml(value => !value)}>{t('classroom.editHtml')}</button>
             {editingHtml && (html === undefined ? <p>{t('classroom.htmlUnavailable')}</p> : <>
-              <label><span>{INDEX}</span><textarea aria-label={INDEX} rows={8} value={draft} spellCheck={false} onChange={event => { setDraft(event.target.value); setHtmlMessage(''); }}/></label>
-              <button type="button" disabled={draft === html} onClick={saveHtml}>{t('classroom.saveHtml')}</button>
+              <label><span>{INDEX}</span><textarea className="form-control font-monospace" aria-label={INDEX} rows={8} value={draft} spellCheck={false} onChange={event => { setDraft(event.target.value); setHtmlMessage(''); }}/></label>
+              <button className="btn btn-sm btn-outline-primary" type="button" disabled={draft === html} onClick={saveHtml}>{t('classroom.saveHtml')}</button>
               {draft !== html && <small>{t('classroom.htmlDraft')}</small>}
               {htmlMessage && <p role="status">{htmlMessage}</p>}
             </>)}
