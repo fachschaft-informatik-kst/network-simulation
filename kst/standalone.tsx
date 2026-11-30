@@ -188,7 +188,7 @@ function App() {
         </div>
       </header>
       {message && <div role="status" className="kst-message"><span>{message}</span><button className="kst-button kst-icon-button" aria-label="Hinweis schliessen" onClick={() => setMessage('')}>×</button></div>}
-      <main className="kst-workspace"><Editor key={doc.guid} doc={doc} projectName={project.name}/></main>
+      <main className="kst-workspace"><Editor key={doc.guid} doc={doc} projectName={project.name} classroom/></main>
       {dragging && <div className="kst-drop-overlay" aria-hidden="true"><div><Icon name="open"/><strong>FILIUS-Projekt öffnen</strong><span>.fls-Datei hier ablegen</span></div></div>}
     </div>
   </LanguageProvider>;
