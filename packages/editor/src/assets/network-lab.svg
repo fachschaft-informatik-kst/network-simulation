@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Network Lab">
+  <defs><linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172554"/><stop offset="1" stop-color="#0f172a"/></linearGradient><linearGradient id="line" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#93c5fd"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#background)" stroke="#3b82f6" stroke-width="2"/>
+  <path d="M15 23 32 13 49 23v18L32 51 15 41Z" fill="none" stroke="url(#line)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m15 23 17 10 17-10M32 33v18" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round"/>
+  <g fill="#e0f2fe"><circle cx="15" cy="23" r="4.5"/><circle cx="49" cy="23" r="4.5"/><circle cx="32" cy="51" r="4.5"/></g>
+  <path d="m32 22 9 5v10l-9 5-9-5V27Z" fill="#2563eb" stroke="#dbeafe" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="m27 30 5 3 5-3m-5 3v5" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <circle cx="32" cy="13" r="3.5" fill="#2dd4bf"/>
+</svg>
