@@ -890,6 +890,10 @@ export class SimulationRoom {
 
   /** The address line (open) and the page's links and forms (follow). */
   private actInBrowser(input: Extract<ClientMessage, { kind: 'input' }>): ErrorCode | undefined {
+    if (input.action === 'classroomInterception') {
+      if (this.options.relay !== undefined || typeof input.args.enabled !== 'boolean') return 'badArgs';
+      return this.engine.classroomInterception(input.node,input.args.enabled) ? undefined : 'badArgs';
+    }
     const window = this.browserWindows.get(input.node);
     if (window === undefined || this.engine.webBrowser(input.node) === undefined) return 'unknownApp';
     switch (input.action) {
