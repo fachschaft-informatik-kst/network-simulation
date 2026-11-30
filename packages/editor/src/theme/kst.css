@@ -284,3 +284,38 @@
 .kst-shell .web-server-bar .btn-success { background-color: var(--bs-btn-bg); border-color: var(--bs-btn-border-color); color: var(--bs-btn-color); }
 .kst-shell .web-server-bar .btn-outline-danger { background-color: transparent; border-color: var(--bs-btn-border-color); color: var(--bs-btn-color); }
 .kst-shell .web-server-bar .btn-outline-danger:hover { background-color: var(--bs-btn-hover-bg); color: var(--bs-btn-hover-color); }
+
+/* Hardware keeps the recognizable FILIUS artwork; Bootstrap frames it. */
+.kst-shell .side-bar { width: 184px; }
+.kst-shell .side-bar[data-folded='true'] { width: 52px; }
+.kst-shell .side-bar__items [data-palette] { min-height: 62px !important; touch-action: none; user-select: none; flex-shrink: 0; }
+.kst-shell .side-bar__items [data-palette] img { width: 48px !important; height: 48px !important; max-width: none !important; max-height: none !important; pointer-events: none; }
+.kst-shell .side-bar__items [data-palette]:active { cursor: grabbing; }
+.kst-shell .filius-canvas .devices image { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 18%)); }
+:root[data-theme='dark'] .kst-shell .filius-canvas .devices image { filter: drop-shadow(0 0 1px rgb(255 255 255 / 75%)); }
+.kst-palette-help { padding: 4px 2px 8px; display: grid; gap: 4px; font-size: 13px; }
+.kst-palette-help small { color: var(--text-secondary); font-size: 11px; line-height: 1.35; }
+.kst-shell .kst-workspace { display: flex; flex-direction: column; overflow: hidden; }
+.kst-shell .editor-root { flex: 1 1 0; min-height: 0; height: auto; }
+.kst-canvas-hint { position: absolute; left: 12px; bottom: 14px; max-width: calc(100% - 180px); padding: 6px 10px; font-size: 12px; color: var(--text-secondary); border: 1px solid var(--border-subtle); background: var(--surface-card); border-radius: 8px; pointer-events: none; }
+.kst-tutorial, .kst-live-monitor { flex: 0 0 auto; padding: 10px 16px; background: var(--surface-card); color: var(--text-primary); border-top: 1px solid var(--border-default); font-size: 13px; }
+.kst-tutorial { border-radius: 0; border-left: 4px solid var(--accent); gap: 7px; max-height: 34vh; overflow: auto; }
+.kst-tutorial .progress { height: 5px; }
+.kst-tutorial-copy { display: grid; gap: 3px; }
+.kst-tutorial-copy small { color: var(--text-secondary); }
+.kst-tutorial-launch { white-space: nowrap; }
+.kst-live-monitor { display: grid; gap: 8px; max-height: 27vh; overflow: auto; }
+.kst-layer-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+.kst-layer { padding: 6px 9px; border: 1px solid var(--border-default); background: var(--surface-sunken); min-width: 0; }
+.kst-layer strong { font-size: 11px; }
+.kst-layer small { color: var(--text-secondary); font-size: 10px; }
+.kst-layer-protocol { font: 600 15px ui-monospace, monospace; overflow-wrap: anywhere; }
+.kst-layer-observed { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-on-soft); }
+.kst-shell .kst-live-monitor .text-body-secondary, .kst-shell .kst-tutorial .text-body-secondary { color: var(--text-secondary) !important; }
+@media (max-width: 639px) {
+  .kst-shell .side-bar { width: 105px; }
+  .kst-shell .side-bar[data-folded='true'] { width: 44px; }
+  .kst-canvas-hint { display: none; }
+  .kst-tutorial, .kst-live-monitor { padding: 8px; }
+  .kst-layer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
