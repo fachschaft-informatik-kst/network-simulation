@@ -62,6 +62,8 @@ import { DocumentationText } from './design/DocumentationText.js';
 import { networkImage } from './design/exportImage.js';
 import { exportNames } from './canvas/networkImage.js';
 import { saveFile } from './download.js';
+import { ClassroomTutorial } from './design/ClassroomTutorial.js';
+import { LiveProtocolMonitor } from './simulation/LiveProtocolMonitor.js';
 import { Palette, type PaletteKind } from './design/Palette.js';
 import { useBarFolded } from './design/SideBar.js';
 import { RouterDialog } from './design/RouterDialog.js';
@@ -188,6 +190,8 @@ export interface EditorProps {
   readonly project?: string;
   /** Classroom shortcuts in the standalone app. */
   readonly classroom?: boolean;
+  readonly tutorial?: boolean;
+  readonly onTutorialClose?: () => void;
 }
 
 /** How a modem's standing reads under it: good news, a wait, or trouble. */
@@ -201,7 +205,7 @@ const MODEM_TONES: Readonly<Record<ModemStatus, DeviceNote['tone']>> = {
   unavailable: 'trouble',
 };
 
-export function Editor({ doc, createSimHost, projectName, readOnly = false, frozen = false, presence, project, classroom = false }: EditorProps) {
+export function Editor({ doc, createSimHost, projectName, readOnly = false, frozen = false, presence, project, classroom = false, tutorial = false, onTutorialClose }: EditorProps) {
   const t = useTranslate();
   const language = useLanguage();
   const view = useTopologyView(doc);
@@ -337,6 +341,8 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
     const name = t(`device.${kind}`);
     const corner = at === null ? canvas.current?.placeInView(kind, name) : canvas.current?.placeAt(kind, name, at.clientX, at.clientY);
     if (corner === null || corner === undefined) return;
+    setCableTool(false);
+    setCableFrom(null);
     if (kind === 'router') setRouterAt(corner);
     else place(kind, corner);
   };
@@ -489,7 +495,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
     return () => window.removeEventListener('keydown', key);
   }, [manager, selection, menu, routerAt, remove, simulating, readOnly]);
 
-  return (
+  return (<>
     <div className="editor-root">
       {simulating ? null : documenting ? (
         <DocumentationSidebar onItem={onDocumentationItem} onExport={exportImage} onReport={makeReport} readOnly={readOnly} folded={barFolded} onFold={foldBar} />
@@ -557,6 +563,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
               setMenu({ target, at });
             }}
           />
+          {classroom && !simulating && !documenting && <div className="kst-canvas-hint" role="status">{cableTool ? (cableFrom ? 'Jetzt das Zielgerät auswählen' : 'Kabelmodus · Erstes Gerät auswählen') : view.nodes.length === 0 ? 'Geräte links anklicken oder hierher ziehen' : 'Gerät anklicken: Einstellungen · Ziehen: Verschieben'}</div>}
           <div role="toolbar" className="editor-toolbar" ref={toolbar}>
             <ModeBar classroom={classroom} mode={editorMode} speed={simulation.speed} onMode={changeMode} onSpeed={simulation.setSpeed} canRun={!readOnly} />
             <PeopleRow people={people} />
@@ -720,5 +727,8 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
         )}
       </div>
     </div>
+    {classroom && simulating && <LiveProtocolMonitor doc={doc} view={view} simulation={simulation} onCapture={openCapture}/>}
+    {classroom && tutorial && <ClassroomTutorial doc={doc} view={view} simulation={simulation} onSelect={id => { setCableTool(false); setCableFrom(null); setSelection({ kind: 'device', id }); }} onClose={() => onTutorialClose?.()}/>}
+    </>
   );
 }
