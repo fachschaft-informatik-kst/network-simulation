@@ -26,6 +26,10 @@ export function ClassroomServices({ change, onLaunch, onDhcp, dhcpClient }: {
   const t = useTranslate();
   const language = useLanguage();
   const installed = installedSoftware(change.doc, change.id) ?? [];
+  const share = fileText(change.doc, change.id, '/networklab-share/accounts.json')?.toString();
+  const [shareDraft,setShareDraft] = useState(share ?? '');
+  const [shareMessage,setShareMessage] = useState('');
+  useEffect(()=>setShareDraft(share ?? ''),[share,change.id]);
   const html = fileText(change.doc, change.id, INDEX)?.toString();
   const [draft, setDraft] = useState(html ?? '');
   const [htmlMessage, setHtmlMessage] = useState('');
@@ -36,6 +40,18 @@ export function ClassroomServices({ change, onLaunch, onDhcp, dhcpClient }: {
     setSoftware(change.doc, change.id, { install: [program], remove: [] }, language, change.origin));
   const setActive = (program: Software, active: boolean) => change.run(() =>
     writeRunState(change.doc, new Map([[change.id, { active: { [program]: active } }]]), change.origin));
+  function saveShare() {
+    try {
+      const accounts = JSON.parse(shareDraft);
+      if (!Array.isArray(accounts) || !accounts.length || accounts.length > 32 || !accounts.every(a=>a && typeof a.user==='string' && /^[a-zA-Z0-9_-]{1,32}$/.test(a.user) && typeof a.password==='string' && a.password.length>0 && a.password.length<=64 && ['reader','editor'].includes(a.role)) || new Set(accounts.map(a=>a.user)).size!==accounts.length) throw new Error('Ungültige Konten oder Rollen.');
+      change.run(()=>changeFiles(change.doc,change.id,change.origin,files=>{
+        if(!files.contains('/networklab-share')) files.createDirectory('/networklab-share');
+        files.writeTextFile('/networklab-share/accounts.json',JSON.stringify(accounts,null,2));
+        if(!files.contains('/networklab-share/notes.txt')) files.writeTextFile('/networklab-share/notes.txt','Virtuelle gemeinsame Notiz');
+      }));
+      setShareMessage('Dateidienst konfiguriert.');
+    } catch(error) { setShareMessage(String(error)); }
+  }
   function saveHtml() {
     try {
       if (html === undefined) throw new Error(t('classroom.htmlUnavailable'));
@@ -60,6 +76,16 @@ export function ClassroomServices({ change, onLaunch, onDhcp, dhcpClient }: {
             ? <button className="btn btn-sm btn-outline-primary" type="button" onClick={() => onLaunch(program)} aria-label={t('classroom.openProgram', { program: t(`program.${program}`) })}>{t('classroom.open')}</button>
             : <button className="btn btn-sm btn-outline-primary" type="button" onClick={() => install(program)} aria-label={t('classroom.installProgram', { program: t(`program.${program}`) })}>{t('classroom.install')}</button>}
           {present && server && <label className="classroom-start form-check"><input className="form-check-input" type="checkbox" checked={active} onChange={event => setActive(program, event.target.checked)} aria-label={t('classroom.startProgram', { program: t(`program.${program}`) })}/>{t('classroom.startOnSimulation')}</label>}
+          {present && program === 'webServer' && <div className="classroom-html">
+            <details><summary>Zentraler Dateidienst (HTTP)</summary>
+              <p className="small">Virtuelle Textdatei mit Lese- und Schreibrechten. Nur fiktive Zugangsdaten verwenden.</p>
+              <button type="button" className="btn btn-sm btn-outline-primary" onClick={()=>setShareDraft(JSON.stringify([{user:'gast',password:'lesen',role:'reader'},{user:'team',password:'schreiben',role:'editor'}],null,2))}>Beispielkonten einsetzen</button>
+              <label><span>Konten und Rollen (JSON)</span><textarea className="form-control font-monospace" rows={6} value={shareDraft} onChange={e=>setShareDraft(e.target.value)}/></label>
+              <button type="button" className="btn btn-sm btn-primary" onClick={saveShare} disabled={!shareDraft.trim()}>Dateidienst konfigurieren</button>
+              <small>Nach Webserver-Start: /networklab-share.html im virtuellen Browser aufrufen.</small>
+              {shareMessage && <p role="status">{shareMessage}</p>}
+            </details>
+          </div>}
           {present && program === 'webServer' && <div className="classroom-html">
             <button className="btn btn-sm btn-outline-primary" type="button" aria-expanded={editingHtml} onClick={() => setEditingHtml(value => !value)}>{t('classroom.editHtml')}</button>
             {editingHtml && (html === undefined ? <p>{t('classroom.htmlUnavailable')}</p> : <>
