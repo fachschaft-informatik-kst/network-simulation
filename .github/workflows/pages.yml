@@ -1,0 +1,60 @@
+name: Build static preview
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish experimental preview (Pages must use GitHub Actions)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check upstream import
+        run: |
+          test -f package-lock.json || { echo 'Run Import FILIUS upstream first'; exit 1; }
+          test -f LICENSE
+          test -f NOTICE
+      - run: npm ci
+      - name: Install local-only entry point
+        run: cp kst/standalone.tsx packages/editor/src/main.tsx
+      - name: Typecheck editor and dependencies
+        run: npx tsc -p packages/editor
+      - name: Test simulation and FLS codec
+        run: npm test -- packages/core packages/fls packages/doc packages/sim
+      - name: Build static editor
+        run: npm run build -w @mdg-filius/editor
+      - name: Include licensing and project information
+        run: |
+          cp LICENSE NOTICE KST-PROJECT.md packages/editor/dist/
+          touch packages/editor/dist/.nojekyll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: network-simulation-preview
+          path: packages/editor/dist
+      - uses: actions/upload-pages-artifact@v3
+        if: inputs.deploy
+        with:
+          path: packages/editor/dist
+  deploy:
+    if: inputs.deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment
