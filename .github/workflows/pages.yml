@@ -11,6 +11,9 @@ on:
         default: false
 permissions:
   contents: read
+concurrency:
+  group: network-simulation-pages
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -59,7 +62,7 @@ jobs:
           name: network-simulation-preview
           path: packages/editor/dist
       - uses: actions/upload-pages-artifact@v3
-        if: inputs.deploy
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.deploy == true)
         with:
           path: packages/editor/dist
   deploy:
