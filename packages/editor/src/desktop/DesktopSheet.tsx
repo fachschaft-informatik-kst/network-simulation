@@ -117,7 +117,7 @@ export function DesktopSheet({ classroom = false, frame, doc, id, simulation, ac
       <div className="desktop-screen" style={{ backgroundImage: `url(${background})` }}>
         <ul className="desktop-icons">
           <li>
-            <button type="button" className="desktop-icon" data-program="installation" title={t('desktop.installation')} onClick={() => setOpen('installation')}>
+            <button type="button" className={classroom ? "desktop-icon btn btn-outline-light" : "desktop-icon"} data-program="installation" title={t('desktop.installation')} onClick={() => setOpen('installation')}>
               <img src={installationIcon} alt="" />
               <span>{t('desktop.installation')}</span>
             </button>
@@ -126,7 +126,7 @@ export function DesktopSheet({ classroom = false, frame, doc, id, simulation, ac
             <li key={program}>
               <button
                 type="button"
-                className="desktop-icon"
+                className={classroom ? "desktop-icon btn btn-outline-light" : "desktop-icon"}
                 data-program={program}
                 aria-disabled={WITH_WINDOW.has(program) ? undefined : 'true'}
                 title={t(`program.${program}`)}
@@ -189,7 +189,7 @@ export function DesktopSheet({ classroom = false, frame, doc, id, simulation, ac
         <span />
         <button
           type="button"
-          className="desktop-home"
+          className={classroom ? "desktop-home btn btn-outline-light" : "desktop-home"}
           onClick={() => {
             setInfo(false);
             setOpen(null);
