@@ -291,8 +291,9 @@ test('hardware pointer gestures create exactly one device and cancelled drops do
 });
 
 test('tutorial builds a real LAN and monitors the successful ping', async ({ page }) => {
+  await page.getByRole('button', { name: 'Tutorials', exact: true }).click();
   page.once('dialog', dialog => dialog.accept());
-  await page.getByRole('button', { name: 'Tutorial starten' }).click();
+  await page.getByRole('button', { name: /Mein erstes Netzwerk/ }).click();
   const guide = page.getByRole('region', { name: 'Geführtes Tutorial' });
   const step = async (number: number) => expect(guide).toHaveAttribute('data-tutorial-step', String(number));
   await step(1);
@@ -338,5 +339,81 @@ test('tutorial builds a real LAN and monitors the successful ping', async ({ pag
   await expect(page.locator('[data-capture]')).toBeVisible();
   await expect(page.locator('[data-capture] tbody')).toContainText('ICMP');
   await guide.getByRole('button', { name: 'Tutorial abschliessen' }).click();
+  await expect(guide).toHaveCount(0);
+});
+
+
+test('Network Lab favicon and tutorial library are bundled locally', async ({ page }) => {
+  await expect(page).toHaveTitle('Network Lab – Informatik KST');
+  const favicon = page.locator('link[rel="icon"]');
+  await expect(favicon).toHaveAttribute('type','image/svg+xml');
+  const href = await favicon.getAttribute('href');
+  expect(href).toBeTruthy();
+  if (!href!.startsWith('data:')) {
+    const response = await page.request.get(new URL(href!,page.url()).href);
+    expect(response.ok()).toBe(true);
+    expect(await response.text()).toContain('<svg');
+  }
+  await expect(page.locator('img.kst-logo')).toBeVisible();
+  await page.getByRole('button',{name:'Tutorials',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Network Lab · Lernpfad'})).toBeVisible();
+  await expect(page.locator('.kst-lesson-card')).toHaveCount(8);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog',{name:'Network Lab · Lernpfad'})).toBeHidden();
+});
+
+for (const [id,title] of [
+  ['routing','Zwei Subnetze verbinden'],
+  ['dhcp','Automatische IP-Konfiguration'],
+  ['dns','Vom Domainnamen zur IP-Adresse'],
+  ['http','Meine erste Webseite'],
+  ['p2p','Dateien im Netzwerk teilen'],
+  ['privacy','Wer liest meine Daten mit?'],
+  ['firewall','Ein Netzwerk absichern'],
+] as const) {
+  test('tutorial starter opens: '+id, async ({page}) => {
+    await page.getByRole('button',{name:'Tutorials',exact:true}).click();
+    page.once('dialog',dialog=>dialog.accept());
+    await page.locator('.kst-lesson-card').filter({hasText:title}).click();
+    const guide=page.getByRole('region',{name:'Geführtes Tutorial'});
+    await expect(guide).toHaveAttribute('data-lesson',id);
+    await expect(guide).toContainText(title);
+    await expect(nameField(page)).toHaveValue('tutorial-'+id+'.fls');
+    expect(await nodes(page).count()).toBeGreaterThan(1);
+    await expect(guide).toHaveAttribute('data-lesson-step','1');
+    await guide.getByRole('button',{name:'Tutorial beenden'}).click();
+    await expect(guide).toHaveCount(0);
+  });
+}
+
+test('DNS lesson verifies actual name resolution before advancing', async ({page}) => {
+  await page.getByRole('button',{name:'Tutorials',exact:true}).click();
+  page.once('dialog',dialog=>dialog.accept());
+  await page.locator('.kst-lesson-card').filter({hasText:'Vom Domainnamen zur IP-Adresse'}).click();
+  const guide=page.getByRole('region',{name:'Geführtes Tutorial'});
+  await expect(guide).toHaveAttribute('data-lesson','dns');
+  const next=guide.getByRole('button',{name:'Weiter',exact:true});
+  await expect(next).toBeDisabled();
+  await start(page);
+  await next.click();
+  await guide.getByRole('button',{name:'DNS-Server öffnen'}).click();
+  const panel=page.locator('[data-program-window="dnsServer"]');
+  await panel.getByRole('textbox',{name:'Host-/Domainname:'}).fill('lab.schule.test');
+  await panel.getByRole('textbox',{name:'IP-Adresse:'}).fill('10.0.0.2');
+  await panel.getByRole('button',{name:'Hinzufügen'}).click();
+  await guide.getByRole('button',{name:'Beobachtung abgeschlossen'}).click();
+  await expect(next).toBeDisabled();
+  await guide.getByRole('button',{name:'Befehlszeile öffnen'}).click();
+  const input=page.locator('input[name="terminalInput"]');
+  await input.fill('host lab.schule.test');
+  await input.press('Enter');
+  await expect(next).toBeEnabled({timeout:30000});
+  await next.click();
+  await guide.getByRole('button',{name:'Beobachtung abgeschlossen'}).click();
+  const finish=guide.getByRole('button',{name:'Tutorial abschliessen'});
+  await expect(finish).toBeDisabled();
+  await guide.getByRole('button',{name:'Er ordnet einem Namen eine IPv4-Adresse zu.'}).click();
+  await expect(finish).toBeEnabled();
+  await finish.click();
   await expect(guide).toHaveCount(0);
 });
