@@ -10,7 +10,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Locator } from '@playwright/test';
 import { drawing, onDevice, serveEditor, showDesktop } from './editorPage.js';
 
 let server: { readonly base: string; readonly close: () => Promise<void> };
@@ -47,6 +47,22 @@ async function menuOf(page: Page, name: string) {
   await page.waitForTimeout(700);
   await page.mouse.up();
   return page.getByRole('menuitem');
+}
+
+/** The last HTTP response is not the last Ethernet frame: ACK/FIN and
+ * image requests can still arrive. Wait for an idle capture before asserting
+ * an empty table or comparing a snapshot export with the live table. */
+async function waitForQuietCapture(rows: Locator): Promise<void> {
+  let previous = -1;
+  let lastChange = Date.now();
+  await expect.poll(async () => {
+    const count = await rows.count();
+    if (count !== previous) {
+      previous = count;
+      lastChange = Date.now();
+    }
+    return Date.now() - lastChange;
+  }, { timeout: 20_000, intervals: [100, 200, 250] }).toBeGreaterThanOrEqual(2500);
 }
 
 test("shows a card's frames as Java's data exchange window does, with their details, as a text file, and empties every card's", async ({ page }) => {
@@ -89,6 +105,7 @@ test("shows a card's frames as Java's data exchange window does, with their deta
   const syn = rows.filter({ hasText: /^.*SYN, SEQ: [\d.]+$/ }).first();
   await expect(syn).toHaveClass(/capture-transport/);
   expect(await syn.evaluate((row) => getComputedStyle(row).backgroundColor)).toBe('rgb(244, 177, 131)');
+  await waitForQuietCapture(rows);
   const numbers = await rows.locator('td:first-child').allTextContents();
   expect(numbers).toEqual(numbers.map((_, index) => String(index + 1)));
   // A line break in a comment shows as a space (LauscherTableCellRenderer).
@@ -142,7 +159,11 @@ test("shows a card's frames as Java's data exchange window does, with their deta
   // The router's card heard the ARP broadcast.
   await expect(rows.first().locator('td').nth(4)).toHaveText('ARP');
 
-  // "Tabellen löschen": every card's list, numbered anew.
+  // "Tabellen löschen": every card's list, numbered anew. Clear only after
+  // the browser's traffic is idle; clearing does not stop packets in flight.
+  await window.getByRole('tab', { name: 'Browser - 192.168.0.10' }).click();
+  await waitForQuietCapture(rows);
+  await window.getByRole('tab', { name: 'Router - 192.168.0.1' }).click();
   await window.getByRole('button', { name: 'Tabellen löschen' }).click();
   await expect(rows).toHaveCount(0);
   await window.getByRole('tab', { name: 'Browser - 192.168.0.10' }).click();
@@ -153,13 +174,14 @@ test("shows a card's frames as Java's data exchange window does, with their deta
   await window.getByLabel('Automatisches Scrollen').uncheck();
   await showDesktop(page, await idOf(page, 'Browser'));
   await desktop.locator('[data-program="webBrowser"]').click();
+  await expect(address).toHaveValue('http://192.168.0.20/');
   await address.fill('192.168.0.20');
-  await address.press('Enter');
-  await page.waitForTimeout(6_000);
+  await desktop.getByRole('button', { name: 'Start', exact: true }).click();
   await desktop.locator('.simulation-sheet__close').click();
   await (await menuOf(page, 'Browser')).filter({ hasText: 'Datenaustausch' }).click();
   await expect(window.getByLabel('Automatisches Scrollen')).not.toBeChecked();
-  await expect.poll(() => rows.count()).toBeGreaterThan(15);
+  await expect.poll(() => rows.count(), { timeout: 30_000 }).toBeGreaterThan(15);
+  await waitForQuietCapture(rows);
   await expect(rows.first().locator('td').first()).toHaveText('1');
   await expect(window.locator('tbody tr[aria-selected="true"]')).toHaveCount(0);
   expect(await scrolled()).toMatchObject({ overflows: true, top: 0 });
@@ -176,12 +198,14 @@ test("shows a card's frames as Java's data exchange window does, with their deta
   await window.locator('.simulation-sheet__close').click();
   await showDesktop(page, await idOf(page, 'Browser'));
   await desktop.locator('[data-program="webBrowser"]').click();
-  await address.fill('192.168.0.20');
-  await address.press('Enter');
-  await page.waitForTimeout(6_000);
+  await expect(address).toHaveValue('http://', { timeout: 15_000 });
+  await address.fill('192.168.0.20/ordner/drei.html');
+  await desktop.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(desktop.locator('.program-titlebar h3')).toHaveText('Drei', { timeout: 30_000 });
   await desktop.locator('.simulation-sheet__close').click();
   await (await menuOf(page, 'Browser')).filter({ hasText: 'Datenaustausch' }).click();
-  await expect.poll(() => rows.count()).toBeGreaterThan(3);
+  await expect.poll(() => rows.count(), { timeout: 30_000 }).toBeGreaterThan(3);
+  await expect(rows.filter({ hasText: 'GET /ordner/drei.html HTTP/1.1' }).first()).toBeVisible();
   await expect(rows.first().locator('td').first()).toHaveText('1');
   await expect(window.locator('tbody tr[aria-selected="true"]')).toHaveCount(0);
 
