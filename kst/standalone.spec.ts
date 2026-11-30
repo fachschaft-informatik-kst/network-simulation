@@ -46,17 +46,23 @@ test.beforeEach(async ({ page }) => {
   await expect(canvas(page)).toBeVisible();
 });
 
-test('all original FILIUS example files can be opened from the bundled selector', async ({ page }) => {
-  expect(files.length).toBeGreaterThan(10);
-  for (const name of files) {
-    await test.step(name, async () => {
-      // A fresh page prevents discarding dirty state from the previous project.
-      await page.goto('./');
-      const select = page.getByLabel('Beispiele');
-      await select.selectOption({ label: name });
-      await expect(nameField(page)).toHaveValue(name);
-      await expect(nodes(page).first()).toBeAttached();
-    });
+// Separate browser contexts identify the exact input if a browser crashes.
+for (const name of files) {
+  test('example opens: ' + name, async ({ page }) => {
+    await page.getByLabel('Beispiele').selectOption({ label: name });
+    await expect(nameField(page)).toHaveValue(name);
+    await expect(nodes(page).first()).toBeAttached();
+  });
+}
+
+test('switches multiple projects in the same tab without reloading', async ({ page }) => {
+  page.on('dialog', dialog => dialog.accept());
+  for (const name of ['einfaches_rechnernetz_komplett.fls', 'dns_server.fls', 'webserver.fls', 'einfaches_rechnernetz_komplett.fls']) {
+    await page.getByLabel('Beispiele').selectOption({ label: name });
+    await expect(nameField(page)).toHaveValue(name);
+    await expect(nodes(page).first()).toBeAttached();
+    await start(page);
+    await stop(page);
   }
 });
 
@@ -131,4 +137,57 @@ test('virtual HTTP returns the actual page without using the real network', asyn
   await expect(frame.locator('h1')).toHaveText('Start');
   await expect(frame.locator('script')).toHaveCount(0);
   expect(external).toEqual([]);
+});
+
+test('project keyboard save and cancellation protect unsaved changes', async ({ page }) => {
+  await nameField(page).fill('unterricht.fls');
+  await expect(page.getByText('Ungespeichert', { exact: true })).toBeVisible();
+  page.once('dialog', dialog => dialog.dismiss());
+  await page.getByRole('button', { name: 'Neu', exact: true }).click();
+  await expect(nameField(page)).toHaveValue('unterricht.fls');
+  const pending = page.waitForEvent('download');
+  await page.keyboard.press('Control+s');
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe('unterricht.fls');
+  await expect(page.getByText('Lokales Projekt', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Neu', exact: true }).click();
+  await expect(nameField(page)).toHaveValue('netzwerk.fls');
+});
+
+test('file drop imports a local project and invalid drops do not replace it', async ({ page }) => {
+  const name = 'dns_server.fls';
+  const bytes = Array.from((await import('node:fs')).readFileSync(join(corpus, name)));
+  await page.locator('.kst-shell').evaluate((element, data) => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([new Uint8Array(data.bytes)], data.name));
+    element.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+  }, { bytes, name });
+  await expect(nameField(page)).toHaveValue(name);
+  await expect(nodes(page).first()).toBeAttached();
+  const count = await nodes(page).count();
+  await page.locator('.kst-shell').evaluate(element => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File(['hello'], 'not-a-project.txt'));
+    element.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+  });
+  await expect(page.getByText('Bitte genau eine .fls-Projektdatei ablegen.')).toBeVisible();
+  await expect(nameField(page)).toHaveValue(name);
+  await expect(nodes(page)).toHaveCount(count);
+});
+
+test('dark theme persists and compact project controls remain reachable', async ({ page }) => {
+  const theme = page.getByRole('button', { name: 'Dunkles Design' });
+  await theme.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(theme).toHaveAttribute('aria-pressed', 'true');
+  await theme.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole('button', { name: 'Speichern (.fls)', exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(nameField(page)).toBeInViewport({ ratio: 1 });
+  await expect(page.getByLabel('Beispiele')).toBeInViewport({ ratio: 1 });
+  await expect(canvas(page)).toBeVisible();
+  const width = await page.locator('.kst-header').evaluate(el => ({ scroll: el.scrollWidth, client: el.clientWidth }));
+  expect(width.scroll).toBeLessThanOrEqual(width.client + 1);
 });
