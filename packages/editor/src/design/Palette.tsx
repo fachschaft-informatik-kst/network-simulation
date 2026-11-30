@@ -84,6 +84,7 @@ export function Palette({ classroom = false, cableTool, onCableTool, onDevice, f
     <SideBar label={t('design.palette')} folded={folded} onFold={onFold}>
       <button
         type="button"
+        className={classroom ? `btn ${cableTool ? 'btn-primary' : 'btn-outline-secondary'}` : undefined}
         style={{ ...item, cursor: 'pointer', borderColor: cableTool ? 'var(--accent)' : 'transparent', background: cableTool ? 'var(--accent-soft)' : 'transparent' }}
         aria-pressed={cableTool}
         onClick={() => onCableTool(!cableTool)}
@@ -96,6 +97,7 @@ export function Palette({ classroom = false, cableTool, onCableTool, onDevice, f
         <button
           key={kind}
           type="button"
+          className={classroom ? 'btn btn-outline-secondary' : undefined}
           style={item}
           data-palette={kind}
           onPointerDown={onPointerDown(kind)}
