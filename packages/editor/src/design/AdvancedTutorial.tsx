@@ -15,7 +15,8 @@ const QUIZZES: Record<Exclude<LessonId,'lan'>, Quiz> = {
   dns: { question:'Wozu dient ein DNS-A-Eintrag?', answers:['Er ordnet einem Namen eine IPv4-Adresse zu.','Er verschlüsselt die Verbindung.','Er vergibt automatisch IP-Adressen.'], correct:0, explanation:'DNS löst Namen auf. Der eigentliche Datenverkehr verwendet anschliessend IP-Adressen.' },
   http: { question:'Welche Protokolle tragen einen normalen HTTP/1.1-Aufruf?', answers:['Nur HTTP.','HTTP, TCP, IP und das jeweilige Netzzugangsprotokoll.','Ausschliesslich DHCP und DNS.'], correct:1, explanation:'HTTP ist ein Anwendungsprotokoll, das hier über TCP/IP transportiert wird.' },
   p2p: { question:'Was unterscheidet dieses Peer-to-Peer-Netz von einem zentralen Dateiserver?', answers:['Jeder Peer kann Dateien anbieten und beziehen.','Nur ein zentraler Server besitzt alle Dateien.','Dateien werden ohne Netzwerk übertragen.'], correct:0, explanation:'Peers können zugleich Client und Server sein; das bedeutet nicht automatisch sichere Freigaben.' },
-  privacy: { question:'Was schützt vor dem unbemerkten Mitlesen oder Verändern einer HTTP-Verbindung?', answers:['Eine grössere Subnetzmaske.','Ein anderer DNS-Name allein.','Authentifiziertes HTTPS mit geprüften Zertifikaten.'], correct:2, explanation:'TLS schützt Vertraulichkeit und Integrität und authentifiziert den Server. Ein MITM ist hier ein Konzept, keine implementierte Angriffsfunktion.' },
+  share: { question:'Wo muss die Berechtigungsprüfung erfolgen?', answers:['Nur im Browser.','Auf dem Server bei jedem Zugriff.','Ausschliesslich am Switch.'], correct:1, explanation:'Ein Client kann sich nicht selbst Schreibrechte erteilen. Der Dateidienst prüft Identität und Rolle bei jedem Zugriff.' },
+  privacy: { question:'Was schützt vor dem unbemerkten Mitlesen oder Verändern einer HTTP-Verbindung?', answers:['Eine grössere Subnetzmaske.','Ein anderer DNS-Name allein.','Authentifiziertes HTTPS mit geprüften Zertifikaten.'], correct:2, explanation:'TLS schützt Vertraulichkeit und Integrität und authentifiziert den Server. Im isolierten Labor wurde der Pfad mit falschen ARP-Zuordnungen verändert.' },
   firewall: { question:'Was beweist ein blockierter Ping bei weiterhin erreichbarer Webseite?', answers:['Der Server ist ausgeschaltet.','Die Firewall kann Protokolle und Dienste unterschiedlich behandeln.','HTTP verwendet ICMP.'], correct:1, explanation:'ICMP und TCP-Port 80 können unabhängig gefiltert werden. Ein nicht beantworteter Ping allein beweist keinen Ausfall.' },
 };
 export function AdvancedTutorial({ lesson, doc, view, simulation, onSelect, onOpen, onCapture, onClose }: {
@@ -27,8 +28,13 @@ export function AdvancedTutorial({ lesson, doc, view, simulation, onSelect, onOp
   const [answer, setAnswer] = useState<number | null>(null);
   const running = simulation.mode === 'simulation';
   const named = (name: string) => view.nodes.find(node => node.name === name);
-  const client = named(lesson === 'routing' ? 'Notebook 1.10' : lesson === 'dns' ? 'Web-Server' : lesson === 'http' || lesson === 'privacy' ? 'Browser' : 'Rechner 1');
-  const server = named(lesson === 'dns' ? 'DNS-Server' : lesson === 'http' || lesson === 'privacy' ? 'Server' : lesson === 'p2p' ? 'Rechner 2' : 'Web-Server');
+  const client = named(lesson === 'routing' ? 'Notebook 1.10' : lesson === 'dns' ? 'Web-Server' : lesson === 'http' || lesson === 'privacy' || lesson === 'share' ? 'Browser' : 'Rechner 1');
+  const server = named(lesson === 'dns' ? 'DNS-Server' : lesson === 'http' || lesson === 'privacy' || lesson === 'share' ? 'Server' : lesson === 'p2p' ? 'Rechner 2' : 'Web-Server');
+  const observer = named('Beobachter');
+  const observerPorts = observer ? captureCards(doc,observer.id).map(card=>card.portId) : [];
+  const intercepted = observerPorts.some(port=>simulation.traces.get(port)?.some(frame=>frame.layeredRows.some(row=>row.protocol.toUpperCase().includes('HTTP'))));
+  const [relayRequested,setRelayRequested] = useState(false);
+  const [restored,setRestored] = useState(false);
   const dhcpClients = view.nodes.filter(node => { const sheet = deviceSheet(doc,node.id); return sheet && (sheet.kind === 'pc' || sheet.kind === 'notebook') && sheet.dhcpClient; });
   const topicKey = JSON.stringify([
     ...view.nodes.flatMap(node => captureCards(doc,node.id).map(card => 'trace:' + card.portId)),
@@ -45,6 +51,7 @@ export function AdvancedTutorial({ lesson, doc, view, simulation, onSelect, onOp
   const goodPing = (address: string) => /4 Paket\(e\) gesendet, 4 Paket\(e\) empfangen/.test(output('ping ' + address));
   const browser = simulation.views.get(getTopic(client?.id,'webBrowser')) as BrowserView | undefined;
   const pageLoaded = !!browser?.arrived && browser.page.kind === 'html';
+  const shareResult = pageLoaded && browser?.page.kind==='html' ? browser.page.html : '';
   const gnutella = simulation.views.get(getTopic(client?.id,'gnutella')) as GnutellaView | undefined;
   const firewall = simulation.views.get(getTopic(server?.id,'firewall')) as FirewallView | undefined;
   const seen = (protocol: string) => [...simulation.traces.values()].some(frames => frames.some(frame => frame.layeredRows.some(row => row.protocol.toUpperCase().includes(protocol))));
@@ -85,11 +92,19 @@ export function AdvancedTutorial({ lesson, doc, view, simulation, onSelect, onOp
       {title:'Datei suchen',text:'Wechsle in den Tab Suche, gib lab-notiz ein und klicke Suchen.',why:'Die Suchanfrage wird über das Peer-to-Peer-Netz verbreitet.',done:gnutella?.results.some(row=>row[1]==='lab-notiz.txt')??false,actions:open(client,'gnutella','Gnutella öffnen')},
       {title:'Datei herunterladen',text:'Wähle lab-notiz.txt in der Ergebnisliste, klicke Herunterladen und überprüfe den Tab Dateien.',why:'Die Datei wird tatsächlich über das virtuelle Netzwerk übertragen.',done:gnutella?.files.some(row=>row[0]==='lab-notiz.txt')??false,actions:open(client,'gnutella','Gnutella öffnen')},
     ]; break;
-    case 'privacy': tasks = [
-      {title:'Beobachtungslabor',text:'Dieses Labor untersucht normales, unverschlüsseltes HTTP. Eine aktive Man-in-the-Middle-Manipulation ist noch nicht implementiert.',why:'Ein MITM platziert sich logisch zwischen Kommunikationspartnern; ungeschützte Inhalte können dadurch offengelegt oder verändert werden.'},
+    case 'share': tasks = [
+      {title:'Benutzerrechte prüfen',text:'Wähle Server und öffne unter Webserver den zentralen Dateidienst. Die vorbereiteten Konten gast / lesen (reader) und team / schreiben (editor) haben unterschiedliche Rechte.',why:'Die gemeinsame Datei liegt zentral auf dem Server, ausserhalb des öffentlichen Webverzeichnisses.',actions:select(server,'Server auswählen')},
       start,
-      {title:'Unverschlüsselte Seite abrufen',text:'Öffne den virtuellen Browser. Besuche 192.168.0.20. Verwende ausschliesslich die vorbereiteten Beispieldaten.',why:'HTTP ohne TLS verschlüsselt den Anwendungsinhalt nicht.',done:pageLoaded,actions:open(client,'webBrowser','Webbrowser öffnen')},
-      {title:'Sichtbare Informationen untersuchen',text:'Öffne den HTTP-Paketmitschnitt. Suche die GET-Anfrage und vergleiche Quelle, Ziel und Protokoll. Überlege, welche Informationen ein Beobachter am Kommunikationsweg erkennen könnte.',why:'Der Paketmitschnitt ist eine legitime Beobachtung an einem Endpunkt; er simuliert keinen erfolgreichen Angriff. TLS schützt Inhalte, nicht alle Metadaten.',done:seen('HTTP'),actions:capture('HTTP')},
+      {title:'Als Gast lesen',text:'Öffne den Browser und besuche 192.168.77.20/networklab-share.html. Melde dich mit gast / lesen an und klicke Lesen.',why:'Leserechte erlauben den Zugriff auf den vorhandenen Inhalt.',done:shareResult.includes('<h2>Datei gelesen</h2>'),actions:open(client,'webBrowser','Webbrowser öffnen')},
+      {title:'Schreibzugriff verweigern',text:'Versuche mit gast / lesen die Datei zu überschreiben. Der Server muss den Schreibzugriff verweigern.',why:'Die Zugriffsprüfung erfolgt auf dem Server, nicht bloss durch deaktivierte Schaltflächen.',done:shareResult.includes('<h2>Zugriff verweigert</h2>')},
+      {title:'Mit Schreibrechten ändern',text:'Verwende team / schreiben, gib eine neue Notiz ein und klicke Schreiben.',why:'Ein Editor kann die zentrale Datei verändern. Andere Clients können den neuen Inhalt lesen.',done:shareResult.includes('<h2>Datei gespeichert</h2>')},
+    ]; break;
+    case 'privacy': tasks = [
+      {title:'Isoliertes Sicherheitslabor',text:'Drei virtuelle Rechner sind über einen Switch verbunden. Der Beobachter ist zunächst nicht am HTTP-Verkehr beteiligt. Dieses Experiment bleibt vollständig in diesem Browser-Netz.',why:'ARP ordnet IPv4-Adressen den MAC-Adressen im lokalen Netz zu.'},
+      start,
+      {title:'Normalen HTTP-Aufruf beobachten',text:'Öffne den virtuellen Browser und rufe 192.168.77.20 auf. Vergleiche den Verkehr vor der Manipulation.',why:'HTTP ohne TLS verschlüsselt die Inhalte nicht.',done:pageLoaded,actions:open(client,'webBrowser','Webbrowser öffnen')},
+      {title:'ARP-Manipulation im Labor einschalten',text:'Aktiviere das vorbereitete Szenario und lade die Seite erneut. Öffne anschliessend den Mitschnitt des Beobachters.',why:'Falsche ARP-Zuordnungen verändern den virtuellen Ethernet-Pfad; der Beobachter leitet die Frames weiter.',done:relayRequested && intercepted,actions:[...(client?[{label:'Labor-Manipulation aktivieren',run:()=>{simulation.act(client.id,'webBrowser','classroomInterception',{enabled:true});setRelayRequested(true);}}]:[]),...open(client,'webBrowser','Webbrowser öffnen'),...(observer && observerPorts[0]?[{label:'Mitschnitt des Beobachters',run:()=>onCapture(observer.id,observerPorts[0]!)}]:[])]},
+      {title:'Normalen Pfad wiederherstellen',text:'Beende die Manipulation, damit die Endgeräte ihre ARP-Zuordnungen neu lernen. Lade die Seite erneut und diskutiere Schutzmassnahmen.',why:'Authentifiziertes TLS schützt den Inhalt vor einem MITM. Das Labor simuliert keine TLS-Verbindung.',done:restored,actions:client?[{label:'Manipulation beenden',run:()=>{simulation.act(client.id,'webBrowser','classroomInterception',{enabled:false});setRestored(true);}}]:[]},
     ]; break;
     case 'firewall': tasks = [
       start,
