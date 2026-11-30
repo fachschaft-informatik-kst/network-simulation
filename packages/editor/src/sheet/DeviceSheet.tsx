@@ -27,6 +27,7 @@ import {
   type ModemConnection,
   type ModemSheet,
   type SwitchSheet,
+  type Software,
   type WirelessError,
 } from '@mdg-filius/doc';
 import { iconOf } from '../canvas/layout.js';
@@ -40,6 +41,7 @@ import { DhcpServerPanel, PortForwardingPanel } from './ServicePanels.js';
 import { SheetCheck, SheetField } from './SheetField.js';
 import { SheetLock, SheetLocked } from './SheetLock.js';
 import './sheet.css';
+import { ClassroomServices } from './ClassroomServices.js';
 
 /** The device's sheet, read anew after every change of the document. */
 function useDeviceSheet(doc: Y.Doc, id: string): Sheet | undefined {
@@ -69,6 +71,7 @@ export interface DeviceSheetProps {
   readonly readOnly?: boolean;
   /** The project on F (a modem's code is derived from it); none on the development page. */
   readonly project?: string;
+  readonly onLaunchProgram?: (program: Software) => void;
 }
 
 /** A page of the sheet that Java opens as a dialog. */
@@ -76,7 +79,7 @@ export type SheetPage = 'dhcp' | 'forwarding' | 'firewall' | 'connections';
 
 const PAGE_TITLES: Readonly<Record<SheetPage, string>> = { dhcp: 'sheet.dhcpServer', forwarding: 'sheet.portForwarding', firewall: 'sheet.firewall', connections: 'sheet.connections' };
 
-export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false, project }: DeviceSheetProps) {
+export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false, project, onLaunchProgram }: DeviceSheetProps) {
   const t = useTranslate();
   const sheet = useDeviceSheet(doc, id);
   // The page open, if any; the editor makes a sheet per device, so another device starts at its fields.
@@ -115,6 +118,7 @@ export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onCl
         {sheet.kind === 'pc' || sheet.kind === 'notebook' ? (
           <SheetLock>
             <HostFields sheet={sheet} label={label} change={change} onMessage={onMessage} onOpen={onOpen} />
+            {onLaunchProgram !== undefined && <ClassroomServices change={change} onLaunch={onLaunchProgram} onDhcp={() => onOpen('dhcp')} dhcpClient={sheet.dhcpClient} />}
           </SheetLock>
         ) : sheet.kind === 'networkSwitch' ? (
           <SheetLock>
