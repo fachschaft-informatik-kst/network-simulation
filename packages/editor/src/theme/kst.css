@@ -52,17 +52,10 @@
 .kst-logo { width: 34px; height: 34px; padding: 4px; box-sizing: border-box; border-radius: 9px; background: var(--kst-navy); color: #93c5fd; }
 .kst-actions, .kst-utilities { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
 .kst-utilities { margin-left: auto; }
-.kst-button, .kst-field input, .kst-field select {
-  box-sizing: border-box; min-height: 36px;
-  font: inherit; color: var(--text-primary); background: var(--surface-raised);
-  border: 1px solid var(--border-default); border-radius: 7px;
-}
-.kst-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; font-weight: 550; cursor: pointer; white-space: nowrap; }
-.kst-button:hover:not(:disabled) { background: var(--surface-hover); }
+.kst-button, .kst-field input, .kst-field select { min-height: 36px; font-size: 13px; }
+.kst-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
 .kst-button:disabled { opacity: .55; cursor: not-allowed; }
 .kst-button:focus-visible, .kst-field :focus-visible, .kst-source:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
-.kst-primary { background: var(--kst-brand); border-color: var(--kst-brand); color: white; }
-.kst-primary:hover:not(:disabled) { background: #1d4ed8; }
 .kst-icon-button { width: 36px; padding: 0; }
 .kst-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .kst-field > span { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
@@ -100,8 +93,7 @@
 .classroom-service { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px; align-items: center; border: 1px solid var(--border-default); border-radius: 8px; margin: 6px 0; padding: 8px; }
 .classroom-service strong { display: block; font-size: 13px; }
 .classroom-service small { display: block; font-size: 11px; color: var(--text-secondary); }
-.classroom-service button { font: inherit; font-size: 12px; min-height: 36px; padding: 5px 9px; border: 1px solid var(--border-default); color: var(--text-primary); background: var(--surface-raised); border-radius: 6px; cursor: pointer; }
-.classroom-service button:hover:not(:disabled) { background: var(--accent-soft); }
+.classroom-service button { font-size: 12px; min-height: 36px; }
 .classroom-service button:disabled { opacity: .5; cursor: not-allowed; }
 .classroom-service button:focus-visible, .classroom-service textarea:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
 .classroom-start { grid-column: 1 / -1; font-size: 12px; display: flex; gap: 5px; align-items: center; }
@@ -178,11 +170,8 @@
 .kst-shell .kst-header .kst-logo { background: #2563eb; color: white; border-radius: 9px; }
 .kst-shell .kst-brand small, .kst-shell .kst-header .kst-field > span,
 .kst-shell .kst-header .kst-status, .kst-shell .kst-source { color: #cbd5e1; }
-.kst-shell .kst-header .kst-button:not(.kst-primary),
-.kst-shell .kst-header input, .kst-shell .kst-header select {
-  background: #1e293b; color: #f8fafc; border-color: #475569;
-}
-.kst-shell .kst-header .kst-button:not(.kst-primary):hover:not(:disabled) { background: #334155; }
+.kst-shell .kst-header { --bs-body-bg: #1e293b; --bs-body-color: #f8fafc; --bs-border-color: #475569; }
+.kst-shell .kst-header .btn-outline-light { --bs-btn-color: #e2e8f0; --bs-btn-border-color: #64748b; --bs-btn-hover-bg: #334155; --bs-btn-hover-color: white; --bs-btn-hover-border-color: #94a3b8; }
 .kst-shell .kst-header .kst-button:focus-visible, .kst-shell .kst-header :is(input, select, a):focus-visible { outline-color: #93c5fd; }
 .kst-shell .kst-header .kst-source:hover { color: white; }
 .kst-shell .kst-workspace { background: var(--canvas-bg); }
@@ -214,16 +203,9 @@
 }
 /* Mode buttons are text-labelled actions instead of ambiguous raster icons. */
 .kst-shell .editor-toolbar { gap: 6px; }
-.kst-shell .editor-toolbar > .mode-button {
-  min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  padding: 0 12px; border: 1px solid var(--border-default); border-radius: 8px;
-  background: var(--surface-raised); color: var(--text-primary);
-  font: 600 13px system-ui, sans-serif; cursor: pointer; box-shadow: var(--kst-shadow);
-}
-.kst-shell .editor-toolbar > .mode-button:hover:not(:disabled) { background: var(--surface-hover); }
-.kst-shell .editor-toolbar > .mode-button[aria-pressed='true'] {
-  border-color: var(--accent) !important; background: var(--accent) !important; color: var(--text-on-accent) !important;
-}
+.kst-shell .editor-toolbar > .mode-button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 600; box-shadow: var(--kst-shadow); }
+.kst-shell .editor-toolbar > .btn-outline-secondary { --bs-btn-bg: var(--surface-raised); --bs-btn-color: var(--text-primary); --bs-btn-border-color: var(--border-default); --bs-btn-hover-bg: var(--surface-hover); --bs-btn-hover-color: var(--text-primary); --bs-btn-hover-border-color: var(--accent); background: var(--bs-btn-bg); }
+.kst-shell .editor-toolbar > .mode-button[aria-pressed='true'] { background: var(--bs-btn-bg) !important; color: var(--bs-btn-color) !important; border-color: var(--bs-btn-border-color) !important; }
 .kst-shell .editor-toolbar > .mode-button:disabled { opacity: .5; cursor: not-allowed; }
 .kst-shell .editor-toolbar > label { min-height: 44px !important; box-shadow: var(--kst-shadow); }
 .kst-shell .editor-toolbar > button:not(.mode-button) { box-shadow: var(--kst-shadow); }
@@ -241,7 +223,7 @@
 .kst-shell .sheet-buttons button:hover:not(:disabled) { background: var(--accent-soft); }
 .kst-shell .classroom-services { margin-top: 20px; }
 .kst-shell .classroom-service { background: var(--surface-sunken); }
-.kst-shell .classroom-service > button { background: var(--accent-soft); color: var(--accent-on-soft); border-color: transparent; font-weight: 600; }
+.kst-shell .classroom-service > button { font-weight: 600; }
 /* Virtual desktop: a local app launcher rather than the FILIUS wallpaper. */
 .kst-shell .simulation-sheet { border: 1px solid var(--border-default); border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: var(--kst-shadow); }
 .kst-shell .simulation-sheet__head { min-height: 48px; background: var(--surface-card); }
@@ -289,3 +271,16 @@
   .kst-shell .desktop-icons { padding: 10px; gap: 8px; }
   .kst-shell .desktop-icon { width: 100px; }
 }
+
+/* Bootstrap theme customization through its documented component variables. */
+.kst-shell { --bs-primary: #2563eb; --bs-primary-rgb: 37,99,235; --bs-border-radius: .5rem; --bs-body-color: var(--text-primary); --bs-body-bg: var(--surface-card); --bs-border-color: var(--border-default); }
+.kst-shell .btn-primary { --bs-btn-bg: #2563eb; --bs-btn-border-color: #2563eb; --bs-btn-hover-bg: #1d4ed8; --bs-btn-hover-border-color: #1d4ed8; --bs-btn-active-bg: #1e40af; --bs-btn-active-border-color: #1e40af; --bs-btn-disabled-bg: #2563eb; --bs-btn-disabled-border-color: #2563eb; --bs-btn-focus-shadow-rgb: 96,165,250; }
+.kst-shell .btn-outline-primary { --bs-btn-color: var(--accent-on-soft); --bs-btn-border-color: var(--accent); --bs-btn-hover-bg: #2563eb; --bs-btn-hover-border-color: #2563eb; --bs-btn-active-bg: #1d4ed8; --bs-btn-active-border-color: #1d4ed8; }
+.kst-shell .form-check-input:checked { background-color: #2563eb; border-color: #2563eb; }
+.kst-shell .classroom-start { padding-left: 0; margin-bottom: 0; }
+.kst-shell .classroom-start .form-check-input { margin: 0; flex: none; }
+.kst-shell .kst-message .btn-close { flex: none; }
+.kst-shell .kst-field select.form-select { padding-right: 2rem; }
+.kst-shell .web-server-bar .btn-success { background-color: var(--bs-btn-bg); border-color: var(--bs-btn-border-color); color: var(--bs-btn-color); }
+.kst-shell .web-server-bar .btn-outline-danger { background-color: transparent; border-color: var(--bs-btn-border-color); color: var(--bs-btn-color); }
+.kst-shell .web-server-bar .btn-outline-danger:hover { background-color: var(--bs-btn-hover-bg); color: var(--bs-btn-hover-color); }
