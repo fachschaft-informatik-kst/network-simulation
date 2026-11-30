@@ -5,7 +5,7 @@ import { useLanguage, useTranslate } from '../i18n/i18n.js';
 import type { Change } from './NameField.js';
 
 const SERVICES = [
-  { program: 'webServer', port: 'TCP 80', server: true },
+  { program: 'webServer', port: 'HTTP · TCP 80 (Standard)', server: true },
   { program: 'dnsServer', port: 'UDP 53', server: true },
   { program: 'emailServer', port: 'SMTP / POP3', server: true },
   { program: 'echoServer', port: 'TCP 55555 (Standard)', server: true },
@@ -30,7 +30,7 @@ export function ClassroomServices({ change, onLaunch, onDhcp, dhcpClient }: {
   const [draft, setDraft] = useState(html ?? '');
   const [htmlMessage, setHtmlMessage] = useState('');
   const [editingHtml, setEditingHtml] = useState(false);
-  useEffect(() => { setDraft(html ?? ''); setHtmlMessage(''); }, [html, change.id]);
+  useEffect(() => { setDraft(html ?? ''); }, [html, change.id]);
 
   const install = (program: Software) => change.run(() =>
     setSoftware(change.doc, change.id, { install: [program], remove: [] }, language, change.origin));
