@@ -2,7 +2,7 @@ name: Build static preview
 on:
   push:
     branches: [main]
-    paths: ['kst/**', 'packages/**', '.github/workflows/pages.yml', 'package-lock.json']
+    paths: ['kst/**', 'packages/**', 'corpus/**', 'playwright.config.ts', 'package.json', '.github/workflows/pages.yml', 'package-lock.json']
   workflow_dispatch:
     inputs:
       deploy:
@@ -15,6 +15,48 @@ concurrency:
   group: network-simulation-pages
   cancel-in-progress: false
 jobs:
+  functional:
+    name: Functional regression (${{ matrix.suite }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: simulation
+            browsers: chromium
+            args: --project=chromium packages/sim/browser/m9.spec.ts packages/editor/browser/simulation.spec.ts packages/editor/browser/viewers.spec.ts packages/editor/browser/capture.spec.ts
+          - suite: applications
+            browsers: chromium
+            args: --project=chromium packages/editor/browser/dns.spec.ts packages/editor/browser/web.spec.ts packages/editor/browser/mail.spec.ts packages/editor/browser/echo.spec.ts packages/editor/browser/firewall.spec.ts packages/editor/browser/gnutella.spec.ts packages/editor/browser/files.spec.ts
+          - suite: editor
+            browsers: chromium
+            args: --project=chromium packages/editor/browser/design.spec.ts packages/editor/browser/sheet.spec.ts packages/editor/browser/canvas.spec.ts packages/editor/browser/documentation.spec.ts packages/editor/browser/report.spec.ts packages/editor/browser/text.spec.ts
+          - suite: touch
+            browsers: chromium webkit
+            args: packages/editor/browser/touch.spec.ts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browsers }}
+      # These upstream tests use the original development entry and its test hooks.
+      - run: npx playwright test ${{ matrix.args }} --reporter=list,html --trace retain-on-failure
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: functional-${{ matrix.suite }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -36,11 +78,11 @@ jobs:
       - name: Typecheck editor and dependencies
         run: npx tsc -p packages/editor
       - name: Test simulation and FLS codec
-        run: npm test -- packages/core packages/fls packages/doc packages/sim
+        run: npm test -- packages/core packages/fls packages/doc packages/sim packages/protocol packages/editor
       - name: Build static editor
         run: npm run build -w @mdg-filius/editor
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install browser engines
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Test FLS download and reopen at GitHub Pages subpath
         run: |
           mkdir -p /tmp/kst-preview
@@ -53,6 +95,15 @@ jobs:
             sleep 1
           done
           timeout 90s node kst/smoke.mjs
+          npx playwright test --config=kst/playwright.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: standalone-functional-report
+          path: |
+            kst/standalone-report/
+            kst/standalone-results/
+          if-no-files-found: ignore
       - name: Include licensing and project information
         run: |
           cp LICENSE NOTICE KST-PROJECT.md packages/editor/dist/
@@ -67,7 +118,7 @@ jobs:
           path: packages/editor/dist
   deploy:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.deploy == true)
-    needs: build
+    needs: [build, functional]
     runs-on: ubuntu-latest
     permissions:
       pages: write
