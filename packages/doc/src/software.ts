@@ -142,3 +142,11 @@ export function setSoftware(
     }
   }, origin);
 }
+
+/** Saved run-on-start state of an installed program (undefined when absent). */
+export function softwareActive(doc: Y.Doc, id: string, program: Software): boolean | undefined {
+  if (installedSoftware(doc, id) === undefined) return undefined;
+  const programs = nodes(doc).get(id)?.get('programs') as Y.Map<Y.Map<unknown>> | undefined;
+  const entry = programs?.get(program);
+  return entry === undefined ? undefined : entry.get('active') === true;
+}
