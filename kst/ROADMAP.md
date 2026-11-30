@@ -29,3 +29,7 @@
 - Keine Backend-Pflicht, keine Projektdateien an externe Dienste, keine zusätzlichen Laufzeit-CDNs.
 - Bedienung per Maus, Tastatur und Touch; Fehler nicht nur durch Farbe darstellen.
 - Schweizer Hochdeutsch in neuen Unterrichtstexten, bestehende FILIUS-Bezeichnungen für vorhandene Arbeitsblätter beibehalten.
+
+## Phase 1b: Direkte Netzwerkdienste (separater PR)
+
+Im Standalone-Editor können PC und Notebook direkt über die Geräteeigenschaften Programme installieren, vorhandene Programme mit Wechsel in den Aktionsmodus öffnen, Server beim Simulationsstart aktivieren sowie die vorhandene HTML-Startseite bearbeiten. DHCP verwendet den vorhandenen Konfigurationsdialog. DNS-Einträge, Mailkonten und virtuelle Hosts werden in den bestehenden Programmfenstern konfiguriert. Keine zusätzlichen realen Dienste, HTTPS/SMB oder externe Verbindungen in diesem PR. Neue Tests prüfen FLS-Roundtrip und HTTP-Abruf vom virtuellen Client; die CI muss vor dem Merge erfolgreich sein.

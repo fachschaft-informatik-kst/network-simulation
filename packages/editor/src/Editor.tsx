@@ -50,6 +50,7 @@ import {
   setDocumentationFont,
   topologyView,
   type TopologyView,
+  type Software,
 } from '@mdg-filius/doc';
 import { DOCUMENTATION_NEW_SIZE, type DocumentationItemKind } from '@mdg-filius/core';
 import { Canvas, type CanvasHandle, type DeviceNote, type Selection, type Side } from './canvas/Canvas.js';
@@ -185,6 +186,8 @@ export interface EditorProps {
   readonly presence?: Presence;
   /** The project on F, whose modems offer codes to other projects; none on the development page. */
   readonly project?: string;
+  /** Classroom shortcuts in the standalone app. */
+  readonly classroom?: boolean;
 }
 
 /** How a modem's standing reads under it: good news, a wait, or trouble. */
@@ -198,7 +201,7 @@ const MODEM_TONES: Readonly<Record<ModemStatus, DeviceNote['tone']>> = {
   unavailable: 'trouble',
 };
 
-export function Editor({ doc, createSimHost, projectName, readOnly = false, frozen = false, presence, project }: EditorProps) {
+export function Editor({ doc, createSimHost, projectName, readOnly = false, frozen = false, presence, project, classroom = false }: EditorProps) {
   const t = useTranslate();
   const language = useLanguage();
   const view = useTopologyView(doc);
@@ -703,6 +706,11 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
             onHighlight={setHighlightedLink}
             onClose={() => setSelection(null)}
             readOnly={readOnly}
+            {...(classroom && !readOnly && !documenting ? { onLaunchProgram: (program: Software) => {
+              setSheet({ id: selected.id, program });
+              setMenu(null);
+              changeMode('simulation');
+            } } : {})}
             {...(project === undefined ? {} : { project })}
           />
         )}
