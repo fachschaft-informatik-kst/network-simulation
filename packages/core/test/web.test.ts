@@ -314,3 +314,26 @@ describe('the web browser', () => {
     expect(browser.log.all.map((line) => line.kind)).toEqual(['unreachable']);
   });
 });
+
+
+it('central classroom file service enforces read/write roles over actual TCP and HTTP', () => {
+  const fs = files({
+    '/networklab-share/accounts.json': JSON.stringify([{user:'gast',password:'lesen',role:'reader'},{user:'team',password:'schreiben',role:'editor'}]),
+    '/networklab-share/notes.txt': 'Original',
+  });
+  const engine = startedEngine(network(fs));
+  const post = (data: string) => 'POST /networklab-share.html HTTP/1.1\n\n'+data;
+  const answers = ask(engine,
+    post('user=gast&password=lesen&operation=read'),
+    post('user=gast&password=lesen&operation=write&content=Unzulassig'),
+    post('user=team&password=falsch&operation=write&content=Unzulassig'),
+    post('user=team&password=schreiben&operation=write&content=Neue+Notiz'),
+    post('user=gast&password=lesen&operation=read'),
+    'GET /../networklab-share/accounts.json HTTP/1.1');
+  expect(answers[0]).toContain('Original');
+  expect(answers[1]).toContain('Zugriff verweigert');
+  expect(answers[2]).toContain('Zugriff verweigert');
+  expect(answers[3]).toContain('Datei gespeichert');
+  expect(answers[4]).toContain('Neue Notiz');
+  expect(answers[5]).toContain('404');
+});
