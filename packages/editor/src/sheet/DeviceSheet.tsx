@@ -32,7 +32,6 @@ import {
 } from '@mdg-filius/doc';
 import { iconOf } from '../canvas/layout.js';
 import { ICON_URLS } from '../canvas/icons.js';
-import { BRAND_HARDWARE } from '../theme/brandIcons.js';
 import { useTranslate } from '../i18n/i18n.js';
 import { NameField, type Change } from './NameField.js';
 import { HomeRouterFields, RouterFields } from './RouterSheets.js';
@@ -81,7 +80,7 @@ export type SheetPage = 'dhcp' | 'forwarding' | 'firewall' | 'connections';
 
 const PAGE_TITLES: Readonly<Record<SheetPage, string>> = { dhcp: 'sheet.dhcpServer', forwarding: 'sheet.portForwarding', firewall: 'sheet.firewall', connections: 'sheet.connections' };
 
-export function DeviceSheet({ classroom = false, doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false, project, onLaunchProgram }: DeviceSheetProps) {
+export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false, project, onLaunchProgram }: DeviceSheetProps) {
   const t = useTranslate();
   const sheet = useDeviceSheet(doc, id);
   // The page open, if any; the editor makes a sheet per device, so another device starts at its fields.
@@ -104,7 +103,7 @@ export function DeviceSheet({ classroom = false, doc, id, label, origin, onChang
     <aside className="device-sheet" aria-label={t('sheet.title')} data-device={id}>
       <header>
         {open === null ? (
-          <img src={(classroom ? BRAND_HARDWARE : ICON_URLS)[iconOf(sheet.kind, sheet.kind === 'networkSwitch' && sheet.cloud)]} alt="" />
+          <img src={ICON_URLS[iconOf(sheet.kind, sheet.kind === 'networkSwitch' && sheet.cloud)]} alt="" />
         ) : (
           <button type="button" className="sheet-close" onClick={() => setOpen(null)} aria-label={t('sheet.back')} title={t('sheet.back')}>
             ‹
