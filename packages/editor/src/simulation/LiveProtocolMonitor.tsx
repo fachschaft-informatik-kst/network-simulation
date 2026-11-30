@@ -67,7 +67,7 @@ export function LiveProtocolMonitor({ doc, view, simulation, onCapture }: {
       </div>
       <div className="d-flex flex-wrap align-items-center gap-2 small">
         <span>{last ? [last.source, last.destination].filter(Boolean).join(' → ') : 'Starte z. B. einen Ping oder öffne eine Webseite.'}</span>
-        {card && <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => onCapture(card.node, card.port)}>Paketdetails · {card.title}</button>}
+        {card && <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => onCapture(card.node, card.portId)}>Paketdetails · {card.title}</button>}
         <span className="text-body-secondary">TCP/IP-Modell · Schichten des zuletzt erfassten Frames, nicht exklusive Aktivität.</span>
       </div>
       {recent.length > 0 && <div className="d-flex flex-wrap align-items-center gap-1 small" aria-label="Kürzlich beobachtete Protokolle"><span className="text-body-secondary">Kürzlich beobachtet:</span>{[...new Set(recent.map(row => row.protocol))].map(protocol => <span key={protocol} className="badge text-bg-light border">{protocol}</span>)}</div>}
