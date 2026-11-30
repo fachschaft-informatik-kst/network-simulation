@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as Y from 'yjs';
-import { attachBlobs, docArchive, emptyProject, memoryBlobSide, writeProject } from '@mdg-filius/doc';
+import { docArchive, emptyProject, writeProject } from '@mdg-filius/doc';
 import { openProjectArchive } from '@mdg-filius/fls';
 import { Editor } from './Editor.js';
 import { LanguageProvider } from './i18n/i18n.js';
@@ -14,7 +14,6 @@ const examples = import.meta.glob('../../../corpus/java-examples/*.fls', { query
 
 function makeDoc(bytes?: Uint8Array) {
   const doc = new Y.Doc();
-  attachBlobs(doc, memoryBlobSide());
   try {
     const project = bytes ? openProjectArchive(bytes, () => crypto.randomUUID()) : emptyProject();
     writeProject(doc, project);
