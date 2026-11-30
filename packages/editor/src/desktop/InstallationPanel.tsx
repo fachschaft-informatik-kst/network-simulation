@@ -34,7 +34,7 @@ function ProgramList({
   return (
     <div className="installation-column">
       <span id={`${name}-label`}>{label}</span>
-      <ul className="installation-list" role="listbox" aria-multiselectable="true" aria-labelledby={`${name}-label`} data-list={name}>
+      <ul className="installation-list list-group" role="listbox" aria-multiselectable="true" aria-labelledby={`${name}-label`} data-list={name}>
         {programs.map((program) => (
           <li key={program} role="option" aria-selected={chosen.has(program)} tabIndex={0} onClick={() => onChoose(program)} onDoubleClick={() => onMove(program)} onKeyDown={(event) => (event.key === ' ' || event.key === 'Enter') && (event.preventDefault(), onChoose(program))}>
             {t(`program.${program}`)}
@@ -80,16 +80,16 @@ export function InstallationPanel({ doc, node, installed, origin, onDone }: { re
       <div className="installation-lists">
         <ProgramList name="installed" label={t('installation.installed')} programs={left} chosen={chosen} onChoose={choose} onMove={(program) => move(false, [program])} />
         <div className="installation-arrows">
-          <button type="button" aria-label={t('installation.add')} title={t('installation.add')} onClick={() => move(true, right.filter((program) => chosen.has(program)))}>
+          <button className="btn btn-outline-secondary" type="button" aria-label={t('installation.add')} title={t('installation.add')} onClick={() => move(true, right.filter((program) => chosen.has(program)))}>
             <img src={arrowLeft} alt="" />
           </button>
-          <button type="button" aria-label={t('installation.remove')} title={t('installation.remove')} onClick={() => move(false, left.filter((program) => chosen.has(program)))}>
+          <button className="btn btn-outline-secondary" type="button" aria-label={t('installation.remove')} title={t('installation.remove')} onClick={() => move(false, left.filter((program) => chosen.has(program)))}>
             <img src={arrowRight} alt="" />
           </button>
         </div>
         <ProgramList name="available" label={t('installation.available')} programs={right} chosen={chosen} onChoose={choose} onMove={(program) => move(true, [program])} />
       </div>
-      <button type="button" className="installation-apply" onClick={apply}>
+      <button type="button" className="installation-apply btn btn-primary" onClick={apply}>
         {t('installation.apply')}
       </button>
     </div>
