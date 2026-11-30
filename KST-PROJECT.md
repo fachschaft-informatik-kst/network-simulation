@@ -25,4 +25,41 @@ npm run dev -w @mdg-filius/editor
 
 Für den statischen Build: `npm run build -w @mdg-filius/editor`. Die GitHub Actions prüfen Typen, Protokolle, FLS und einen Browser-Roundtrip. Die lokale Startoberfläche bietet Neu, Öffnen, Speichern, Beispiele und Warnungen. Für GitHub Pages unter Settings → Pages als Source GitHub Actions wählen; dann unter Actions → Build static preview → Run workflow die Option deploy aktivieren. Die Veröffentlichung ist eine Vorschau, keine Freigabe für den Unterricht. Vollständige FLS-Kompatibilität, Simulation und Funktionsgleichheit müssen weiter geprüft werden. Verbindungen zwischen getrennten Browsern bzw. Projekten können ohne Vermittlung nicht vollständig wie der Desktopclient funktionieren.
 
-Geplante URL: https://fachschaft-informatik-kst.github.io/network-simulation/ (noch nicht veröffentlicht).
+Webversion: https://fachschaft-informatik-kst.github.io/network-simulation/
+
+## Funktionale Regressionstests
+
+GitHub Actions: [Build static preview](https://github.com/fachschaft-informatik-kst/network-simulation/actions). Ein Deployment von main setzt jetzt voraus, dass alle Testgruppen erfolgreich sind.
+
+| Testebene | Abdeckung |
+| --- | --- |
+| Vitest | core, fls, doc, sim, protocol, editor; Protokolle, Java-Referenzaufzeichnungen, Anwendungen, Dateicodec und Dokumentmodell |
+| Playwright – Simulation | Vergleich von Node und Browser für die Beispielprojekte (Modembeispiel ausgenommen), echter Worker, Betriebsmodi, Paketmitschnitt, NAT/Switch-Tabellen und Paketverlust |
+| Playwright – Anwendungen | DNS, HTTP, Mail, Echo, Firewall, Gnutella, virtuelle Dateien |
+| Playwright – Editor | Geräte, Kabel, Konfiguration, Canvas, Undo/Redo, Dokumentation und Berichte |
+| Playwright – Touch | Chromium und emulierte iPad-Ansichten in WebKit; Netzwerkaufbau und Ping |
+| Playwright – KST-Standalone | Gebaute statische Seite unter /network-simulation/ in Chromium, Firefox, WebKit: alle Originalbeispiele öffnen, nichtleere FLS exportieren und wieder öffnen (sichtbare Topologie), ungültige Datei abweisen, gerouteter Ping durch NAT, virtueller HTTP-Abruf ohne externe Netzwerkrequests |
+
+Die ursprünglichen Editor-Browsertests verwenden den Upstream-Entwicklungseinstieg mit Test-Hooks; die KST-Tests verwenden dagegen exakt das statische Build-Artefakt. Fehlerberichte, Traces und Screenshots stehen als GitHub-Actions-Artefakte zur Verfügung. Der erste Lauf der erweiterten Tests ist noch nicht als erfolgreich bestätigt.
+
+### Grenzen
+
+- Die Java-Referenztests vergleichen mit gespeicherten Aufzeichnungen, nicht mit einer bei jedem Build gestarteten aktuellen Desktop-Version.
+- Sichtbare Topologie beim FLS-Roundtrip ist keine Garantie, dass alle Anwendungsdaten, Dokumentation und unbekannten Felder verlustfrei sind.
+- Modemverbindungen zwischen getrennten Browsern, Dashboard, Anmeldung, serverseitige Speicherung und Kollaboration sind nicht Teil des statischen Betriebs. Sie werden in dieser CI nicht als unterstützt bewertet.
+- Browser-Engines und Geräteemulation ersetzen keine Tests auf jedem physischen Gerät. Vollständige Desktop-Funktionsgleichheit erfordert eine versionierte Abnahmematrix und zusätzliche Szenarien.
+
+### Lokal ausführen
+
+```bash
+npm ci
+npm test -- packages/core packages/fls packages/doc packages/sim packages/protocol packages/editor
+npx playwright install chromium firefox webkit
+npx playwright test --project=chromium packages/sim/browser/m9.spec.ts packages/editor/browser/simulation.spec.ts
+```
+
+Für die Standalone-Tests nach dem Upstream-Browsertest die KST-Startdatei kopieren und bauen (siehe oben). Das Build-Verzeichnis unter dem URL-Pfad `/network-simulation/` auf Port 4173 bereitstellen, dann:
+
+```bash
+npx playwright test --config=kst/playwright.config.ts
+```
