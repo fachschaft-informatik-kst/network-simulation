@@ -179,6 +179,7 @@ test('dark theme persists and compact project controls remain reachable', async 
   const theme = page.getByRole('button', { name: 'Dunkles Design' });
   await theme.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
   await page.reload();
   await expect(theme).toHaveAttribute('aria-pressed', 'true');
   await theme.click();
@@ -243,6 +244,10 @@ test('classroom service controls install software, edit HTML and serve it after 
 test('visual identity is applied to the canvas, controls and virtual desktop', async ({ page }) => {
   await openFile(page, join(root, 'packages/editor/browser/fixtures/web-pages.fls'), 'web-pages.fls');
   await expect(page.locator('.kst-brand')).toContainText('Network Lab');
+  await expect(page.getByRole('button', { name: 'Speichern (.fls)', exact: true })).toHaveClass(/btn-primary/);
+  await expect(nameField(page)).toHaveClass(/form-control/);
+  await expect(page.getByLabel('Beispiele')).toHaveClass(/form-select/);
+  expect(await page.locator('html').evaluate(el => getComputedStyle(el).getPropertyValue('--bs-body-font-family').trim())).not.toBe('');
   await expect(page.locator('header.kst-header')).toHaveCSS('background-color', 'rgb(15, 23, 42)');
   await expect(canvas(page)).toHaveCSS('background-image', /radial-gradient/);
   await expect(page.locator('[name="designMode"]')).toContainText('Entwurf');
