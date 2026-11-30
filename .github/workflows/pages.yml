@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['kst/**', 'packages/**', 'corpus/**', 'playwright.config.ts', 'package.json', '.github/workflows/pages.yml', 'package-lock.json']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       deploy:
@@ -12,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: network-simulation-pages
+  group: network-simulation-pages-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 jobs:
   functional:
@@ -59,7 +61,7 @@ jobs:
           if-no-files-found: ignore
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -113,11 +115,11 @@ jobs:
           name: network-simulation-preview
           path: packages/editor/dist
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.deploy == true)
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
         with:
           path: packages/editor/dist
   deploy:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.deploy == true)
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
     needs: [build, functional]
     runs-on: ubuntu-latest
     permissions:
