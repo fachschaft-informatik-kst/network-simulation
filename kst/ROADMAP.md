@@ -1,0 +1,31 @@
+# Network Lab — Unterricht am Gymnasium
+
+## Phase 0/1: Stabilität und Projektbedienung (dieser PR)
+
+- Bestehenden FILIUS-Kern, SVG-Editor, Dateicodec und GPL-Lizenz erhalten.
+- Konsistente Projektleiste, thematisch geordnete Originalbeispiele, lokale Statusanzeige, Hell/Dunkel, responsive Bedienung.
+- Strg/Cmd+S und Strg/Cmd+O, FLS-Drag-and-drop, Schutz vor versehentlichem Projektwechsel.
+- CSS-Tokens und lokal eingebettete SVG-Symbole statt zusätzlicher Framework-Abhängigkeiten; Tailwind/shadcn/ui später mit einem gezielten Komponentenpilot evaluieren.
+- Ein Test pro Originalbeispiel und zusätzlicher Test für Projektwechsel im selben Tab. Firefox-Absturz aus dem früheren kombinierten Test noch nicht als behoben deklarieren, bis die CI erfolgreich ist.
+- Regressionen auf Pull Requests ausführen; keine Veröffentlichung aus PRs.
+
+## Nächste Phasen
+
+| Priorität | Thema | Abnahmekriterium |
+| --- | --- | --- |
+| P1 | Geräteeigenschaften und Schnellaktionen | IP-Konfiguration, Terminal, Ping, Serverdienste und Paketmonitor direkt erreichbar; bestehende vollständige Bedienung weiterhin verfügbar |
+| P1 | Subnetz-Explorer | CIDR, Maske, Netz-/Broadcastadresse und Hostbereich korrekt; /31 und /32 explizit behandeln; Netzzugehörigkeit aus Konfiguration ableiten, nicht aus Kabeln allein |
+| P1 | Paketmonitor | Nach Protokoll und Gerät filtern; Paketdetails, tatsächlicher Pfad, Ursache verworfener Pakete; keine erfundenen Simulationsergebnisse |
+| P1 | DHCP/DNS | DORA und DNS-Auflösung aus echten Simulatorereignissen erklären; Fehlerfälle und Gegenbeispiele |
+| P2 | Unterrichtsaufträge | Vorlagen, abschaltbare Hinweise und lösungsunabhängige Kriterien; Aufgaben-Metadaten separat versionieren, FLS-Kompatibilität erhalten |
+| P2 | Serverdienste | Zentraler virtueller Dateiserver mit Rollen, Berechtigungen, Upload/Download; P2P als Kontrast; spätere Dienste separat evaluieren |
+| P2 | Cybersecurity | Ausschliesslich isolierte virtuelle Szenarien für MITM, manipulierte Adress-/Namensauflösung, unverschlüsselten Datenverkehr, Firewall und Segmentierung; Erkennung und Schutzmassnahmen; keine realen Netzwerkzugriffe |
+| P3 | Weitere Infrastruktur | Virtuelle REST-Dienste, Reverse Proxy, Load Balancing, Datenbank-Client-Server-Konzepte |
+
+## Qualitätsanforderungen
+
+- Funktionsgleichheit mit FILIUS 2.14 als explizite Referenz prüfen; bekannte Einschränkungen bei Modemverbindungen über getrennte Browser und FLS-Roundtrips transparent halten.
+- Neue Funktionen mit fachlichen Unit-Tests und echten Browser-Szenarien prüfen.
+- Keine Backend-Pflicht, keine Projektdateien an externe Dienste, keine zusätzlichen Laufzeit-CDNs.
+- Bedienung per Maus, Tastatur und Touch; Fehler nicht nur durch Farbe darstellen.
+- Schweizer Hochdeutsch in neuen Unterrichtstexten, bestehende FILIUS-Bezeichnungen für vorhandene Arbeitsblätter beibehalten.
