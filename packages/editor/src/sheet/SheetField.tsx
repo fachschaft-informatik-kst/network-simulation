@@ -64,6 +64,7 @@ export function SheetField({ label, value, rule, onCommit, disabled = false, rea
     <label className="sheet-field" htmlFor={id}>
       <span>{label}</span>
       <input
+        className={`form-control${marked ? ' is-invalid' : ''}`}
         id={id}
         name={name}
         value={shown}
@@ -105,7 +106,7 @@ export function SheetCheck({
 }) {
   return (
     <label className={disabled ? 'sheet-check disabled' : 'sheet-check'}>
-      <input type="checkbox" name={name} checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
+      <input className="form-check-input" type="checkbox" name={name} checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
       {label}
     </label>
   );
