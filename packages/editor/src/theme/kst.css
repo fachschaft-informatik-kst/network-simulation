@@ -1,0 +1,94 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Classroom skin: scoped to the standalone shell; the upstream editor and
+   its development page retain their original appearance and semantics. */
+.kst-shell {
+  --kst-navy: #0f172a;
+  --kst-brand: #2563eb;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-on-soft: #1d4ed8;
+  --border-focus: #2563eb;
+  --text-primary: #172033;
+  --text-secondary: #475569;
+  --surface-page: #f1f5f9;
+  --surface-card: #fff;
+  --border-default: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:root[data-theme='dark'] .kst-shell {
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: #172f52;
+  --accent-on-soft: #bfdbfe;
+  --border-focus: #93c5fd;
+  --text-primary: #e2e8f0;
+  --text-secondary: #a7b0bf;
+  --surface-page: #111827;
+  --surface-card: #1e293b;
+  --border-default: #475569;
+}
+.kst-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--surface-card);
+  flex: 0 0 auto;
+  font-size: 13px;
+}
+.kst-brand { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+.kst-brand strong { display: block; font-size: 17px; letter-spacing: -.025em; line-height: 1.2; }
+.kst-brand small { display: block; color: var(--text-secondary); font-size: 11px; }
+.kst-logo { width: 34px; height: 34px; padding: 4px; box-sizing: border-box; border-radius: 9px; background: var(--kst-navy); color: #93c5fd; }
+.kst-actions, .kst-utilities { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+.kst-utilities { margin-left: auto; }
+.kst-button, .kst-field input, .kst-field select {
+  box-sizing: border-box; min-height: 36px;
+  font: inherit; color: var(--text-primary); background: var(--surface-raised);
+  border: 1px solid var(--border-default); border-radius: 7px;
+}
+.kst-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; font-weight: 550; cursor: pointer; white-space: nowrap; }
+.kst-button:hover:not(:disabled) { background: var(--surface-hover); }
+.kst-button:disabled { opacity: .55; cursor: not-allowed; }
+.kst-button:focus-visible, .kst-field :focus-visible, .kst-source:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.kst-primary { background: var(--kst-brand); border-color: var(--kst-brand); color: white; }
+.kst-primary:hover:not(:disabled) { background: #1d4ed8; }
+.kst-icon-button { width: 36px; padding: 0; }
+.kst-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kst-field > span { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+.kst-field input, .kst-field select { width: 100%; min-width: 0; padding: 0 8px; }
+.kst-project { flex: 1 1 135px; max-width: 240px; }
+.kst-examples { flex: 1 1 145px; max-width: 240px; }
+.kst-status { color: var(--text-secondary); font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+.kst-status > span { width: 8px; height: 8px; background: #0d9488; border-radius: 50%; }
+.kst-status[data-dirty='true'] > span { background: #d97706; }
+.kst-source { color: var(--text-secondary); padding: 6px; font-size: 11px; }
+.kst-message { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 4px 14px; background: var(--accent-soft); color: var(--accent-on-soft); font-size: 13px; overflow-wrap: anywhere; max-height: 20vh; overflow-y: auto; }
+.kst-message .kst-button { flex: 0 0 36px; }
+.kst-workspace { flex: 1 1 auto; min-height: 0; min-width: 0; }
+.kst-drop-overlay { position: fixed; inset: 0; z-index: 9999; pointer-events: none; display: grid; place-items: center; background: rgb(15 23 42 / 65%); }
+.kst-drop-overlay > div { display: grid; justify-items: center; gap: 12px; padding: 28px 48px; border: 2px dashed #93c5fd; border-radius: 16px; background: var(--surface-card); color: var(--text-primary); }
+.kst-drop-overlay svg { width: 36px; height: 36px; color: var(--accent); }
+/* Touch targets and wrapping, while retaining as much canvas as possible. */
+@media (pointer: coarse) { .kst-button, .kst-field input, .kst-field select { min-height: 44px; } .kst-icon-button { width: 44px; } }
+@media (max-width: 680px) {
+  .kst-header { gap: 6px 8px; padding: 6px 8px; }
+  .kst-brand { flex: 1 1 50%; }
+  .kst-utilities { order: 1; margin-left: 0; }
+  .kst-status { font-size: 11px; }
+  .kst-actions { order: 2; flex: 1 1 100%; }
+  .kst-actions > button { flex: 1 1 auto; }
+  .kst-project, .kst-examples { order: 3; flex: 1 1 40%; max-width: none; }
+  .kst-source { display: none; }
+  .kst-drop-overlay > div { padding: 20px; }
+}
