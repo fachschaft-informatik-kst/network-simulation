@@ -319,3 +319,17 @@
   .kst-tutorial, .kst-live-monitor { padding: 8px; }
   .kst-layer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* Non-modal tutorial spotlight: never cover the action the learner must take. */
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='1']) [data-palette='pc'],
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='1']) [data-palette='notebook'],
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='2']) [data-palette='networkSwitch'],
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='3']) [data-palette='cable'],
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='4']) .device-sheet input:is([name='ipAddress'],[name='subnetMask']),
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='5']) .device-sheet input:is([name='ipAddress'],[name='subnetMask']),
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='6']) .classroom-services,
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='7']) [name='simulationMode'],
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='8']) .terminal-input,
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='9']) .kst-live-monitor {
+  outline: 2px solid var(--accent); outline-offset: -2px;
+}
