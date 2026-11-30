@@ -9,6 +9,7 @@ import { PALETTE } from '@mdg-filius/doc';
 import type { NodeKind } from '@mdg-filius/core';
 import { useTranslate } from '../i18n/i18n.js';
 import { ICON_URLS } from '../canvas/icons.js';
+import { BRAND_CABLE, BRAND_HARDWARE } from '../theme/brandIcons.js';
 import { iconOf } from '../canvas/layout.js';
 import cableIcon from '../assets/hardware/kabel.png';
 import { DRAG_THRESHOLD } from '../canvas/Canvas.js';
@@ -17,6 +18,7 @@ import { SideBar } from './SideBar.js';
 export type PaletteKind = (typeof PALETTE)[number];
 
 export interface PaletteProps {
+  readonly classroom?: boolean;
   readonly cableTool: boolean;
   readonly onCableTool: (on: boolean) => void;
   /** A device dropped at a point of the screen, or tapped (no point). */
@@ -44,8 +46,9 @@ const item: CSSProperties = {
   touchAction: 'none',
 };
 
-export function Palette({ cableTool, onCableTool, onDevice, folded, onFold }: PaletteProps) {
+export function Palette({ classroom = false, cableTool, onCableTool, onDevice, folded, onFold }: PaletteProps) {
   const t = useTranslate();
+  const icons = classroom ? BRAND_HARDWARE : ICON_URLS;
   const [ghost, setGhost] = useState<{ kind: PaletteKind; x: number; y: number } | null>(null);
   const press = useRef<{ kind: PaletteKind; x: number; y: number; dragging: boolean } | null>(null);
   /** The click the browser sends after a drag ends on the button: not a tap. */
@@ -86,7 +89,7 @@ export function Palette({ cableTool, onCableTool, onDevice, folded, onFold }: Pa
         onClick={() => onCableTool(!cableTool)}
         data-palette="cable"
       >
-        <img src={cableIcon} alt="" width={56} height={39} draggable={false} />
+        <img src={classroom ? BRAND_CABLE : cableIcon} alt="" width={56} height={39} draggable={false} />
         {t('device.cable')}
       </button>
       {PALETTE.map((kind) => (
@@ -108,13 +111,13 @@ export function Palette({ cableTool, onCableTool, onDevice, folded, onFold }: Pa
             else onDevice(kind, null);
           }}
         >
-          <img src={ICON_URLS[iconOf(kind as NodeKind, false)]} alt="" style={{ maxWidth: 56, maxHeight: 44 }} draggable={false} />
+          <img src={icons[iconOf(kind as NodeKind, false)]} alt="" style={{ maxWidth: 56, maxHeight: 44 }} draggable={false} />
           {t(`device.${kind}`)}
         </button>
       ))}
       {ghost === null ? null : (
         <img
-          src={ICON_URLS[iconOf(ghost.kind as NodeKind, false)]}
+          src={icons[iconOf(ghost.kind as NodeKind, false)]}
           alt=""
           data-ghost
           style={{ position: 'fixed', left: ghost.x, top: ghost.y, transform: 'translate(-50%, -50%)', opacity: 0.7, pointerEvents: 'none', zIndex: 10 }}
