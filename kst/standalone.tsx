@@ -8,6 +8,7 @@ import { docArchive, emptyProject, writeProject } from '@mdg-filius/doc';
 import { openProjectArchive } from '@mdg-filius/fls';
 import { Editor } from './Editor.js';
 import { LanguageProvider } from './i18n/i18n.js';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import './theme/tokens.css';
 import './theme/kst.css';
 
@@ -68,6 +69,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.bsTheme = dark ? 'dark' : 'light';
     try { localStorage.setItem('kst.theme', dark ? 'dark' : 'light'); } catch { /* storage may be blocked */ }
   }, [dark]);
 
@@ -168,26 +170,26 @@ function App() {
         }
         void load(files[0]);
       }}>
-      <header className="kst-header">
-        <div className="kst-brand">
+      <header className="kst-header navbar" data-bs-theme="dark">
+        <div className="kst-brand navbar-brand m-0">
           <svg className="kst-logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8 23 8 16 24 9 8" fill="none" stroke="currentColor" strokeWidth="2"/><g fill="currentColor"><circle cx="9" cy="8" r="4"/><circle cx="23" cy="8" r="4"/><circle cx="16" cy="24" r="4"/></g></svg>
           <div><strong>Network Lab</strong><small>Informatik · KST</small></div>
         </div>
         <div className="kst-actions" role="group" aria-label="Projektaktionen">
-          <button className="kst-button" disabled={busy} onClick={() => { if(!operation.current && mayReplace()) replace(undefined,'netzwerk.fls'); }}><Icon name="new"/>Neu</button>
-          <button className="kst-button" disabled={busy} title="Strg+O / Cmd+O" onClick={() => input.current?.click()}><Icon name="open"/>Öffnen …</button>
+          <button className="kst-button btn btn-outline-light" disabled={busy} onClick={() => { if(!operation.current && mayReplace()) replace(undefined,'netzwerk.fls'); }}><Icon name="new"/>Neu</button>
+          <button className="kst-button btn btn-outline-light" disabled={busy} title="Strg+O / Cmd+O" onClick={() => input.current?.click()}><Icon name="open"/>Öffnen …</button>
           <input ref={input} hidden type="file" accept=".fls" onChange={event => { const file=event.target.files?.[0]; event.target.value=''; if(file) void load(file); }}/>
-          <button className="kst-button kst-primary" disabled={busy} title="Strg+S / Cmd+S" onClick={() => void save()}><Icon name="save"/>Speichern (.fls)</button>
+          <button className="kst-button btn btn-primary" disabled={busy} title="Strg+S / Cmd+S" onClick={() => void save()}><Icon name="save"/>Speichern (.fls)</button>
         </div>
-        <label className="kst-field kst-project"><span>Projektname</span><input value={project.name} disabled={busy} onChange={event => { const name = event.target.value; setProject(previous => ({ ...previous, name })); setDirty(true); version.current++; }}/></label>
-        <label className="kst-field kst-examples"><span>Beispiele</span><select disabled={busy} value="" onChange={event => void loadExample(event.target.value)}><option value="">Auswählen …</option>{allGroups.map(group => <optgroup key={group.label} label={group.label}>{group.paths.map(path => <option key={path} value={path}>{exampleName(path)}</option>)}</optgroup>)}</select></label>
+        <label className="kst-field kst-project"><span className="form-label mb-0">Projektname</span><input className="form-control form-control-sm" value={project.name} disabled={busy} onChange={event => { const name = event.target.value; setProject(previous => ({ ...previous, name })); setDirty(true); version.current++; }}/></label>
+        <label className="kst-field kst-examples"><span className="form-label mb-0">Beispiele</span><select className="form-select form-select-sm" disabled={busy} value="" onChange={event => void loadExample(event.target.value)}><option value="">Auswählen …</option>{allGroups.map(group => <optgroup key={group.label} label={group.label}>{group.paths.map(path => <option key={path} value={path}>{exampleName(path)}</option>)}</optgroup>)}</select></label>
         <div className="kst-utilities">
-          <span className="kst-status" data-dirty={dirty} role="status"><span aria-hidden="true"/> {busy ? 'Bitte warten …' : dirty ? 'Ungespeichert' : 'Lokales Projekt'}</span>
-          <button className="kst-button kst-icon-button" aria-label="Dunkles Design" aria-pressed={dark} title="Helles / dunkles Design" onClick={() => setDark(value => !value)}><Icon name={dark ? 'sun' : 'moon'}/></button>
+          <span className="kst-status badge rounded-pill" data-dirty={dirty} role="status"><span aria-hidden="true"/> {busy ? 'Bitte warten …' : dirty ? 'Ungespeichert' : 'Lokales Projekt'}</span>
+          <button className="kst-button kst-icon-button btn btn-outline-light" aria-label="Dunkles Design" aria-pressed={dark} title="Helles / dunkles Design" onClick={() => setDark(value => !value)}><Icon name={dark ? 'sun' : 'moon'}/></button>
           <a className="kst-source" href="https://github.com/fachschaft-informatik-kst/network-simulation" title="Quellcode / GPL-3.0">GPL-3.0</a>
         </div>
       </header>
-      {message && <div role="status" className="kst-message"><span>{message}</span><button className="kst-button kst-icon-button" aria-label="Hinweis schliessen" onClick={() => setMessage('')}>×</button></div>}
+      {message && <div role="status" className="kst-message alert alert-info rounded-0 mb-0"><span>{message}</span><button className="btn-close" aria-label="Hinweis schliessen" onClick={() => setMessage('')}/></div>}
       <main className="kst-workspace"><Editor key={doc.guid} doc={doc} projectName={project.name} classroom/></main>
       {dragging && <div className="kst-drop-overlay" aria-hidden="true"><div><Icon name="open"/><strong>FILIUS-Projekt öffnen</strong><span>.fls-Datei hier ablegen</span></div></div>}
     </div>
