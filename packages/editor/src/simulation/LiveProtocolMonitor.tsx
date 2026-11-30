@@ -8,8 +8,8 @@ import type { Simulation } from './useSimulation.js';
 const layers = [
   { key: 'application', label: '4 · Anwendung', examples: 'HTTP, DNS, DHCP' },
   { key: 'transport', label: '3 · Transport', examples: 'TCP, UDP' },
-  { key: 'internet', label: '2 · Internet', examples: 'IPv4, ICMP' },
-  { key: 'networkAccess', label: '1 · Netzzugang', examples: 'Ethernet, ARP' },
+  { key: 'internet', label: '2 · Internet', examples: 'IPv4, ICMP, ARP' },
+  { key: 'networkAccess', label: '1 · Netzzugang', examples: 'Ethernet' },
 ] as const;
 
 export function latestObserved(traces: ReadonlyMap<string, readonly TraceFrame[]>, ports: readonly string[]) {
@@ -35,6 +35,18 @@ export function LiveProtocolMonitor({ doc, view, simulation, onCapture }: {
   const rows = latest?.frame.layeredRows ?? [];
   const card = cards.find(each => each.portId === latest?.port);
   const last = latest?.frame.rows.at(-1);
+  // Last few actual captures, including earlier application messages that
+  // would otherwise be hidden by the final TCP acknowledgements.
+  const recent = useMemo(() => {
+    const observed = new Map<string, { protocol: string; time: number }>();
+    for (const port of ports) for (const frame of simulation.traces.get(port)?.slice(-16) ?? []) {
+      for (const row of frame.layeredRows) {
+        const key = row.layer + ':' + row.protocol;
+        if ((observed.get(key)?.time ?? -1) <= row.timeMilliseconds) observed.set(key, { protocol: row.protocol, time: row.timeMilliseconds });
+      }
+    }
+    return [...observed.values()].sort((a,b) => b.time - a.time).slice(0, 12);
+  }, [simulation.traces, ports]);
   return <section className="kst-live-monitor" aria-label="Live-Protokollmonitor">
     <div className="d-flex align-items-center flex-wrap gap-2">
       <strong>Live-Protokollmonitor</strong>
@@ -58,6 +70,7 @@ export function LiveProtocolMonitor({ doc, view, simulation, onCapture }: {
         {card && <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => onCapture(card.node, card.port)}>Paketdetails · {card.title}</button>}
         <span className="text-body-secondary">TCP/IP-Modell · Schichten des zuletzt erfassten Frames, nicht exklusive Aktivität.</span>
       </div>
+      {recent.length > 0 && <div className="d-flex flex-wrap align-items-center gap-1 small" aria-label="Kürzlich beobachtete Protokolle"><span className="text-body-secondary">Kürzlich beobachtet:</span>{[...new Set(recent.map(row => row.protocol))].map(protocol => <span key={protocol} className="badge text-bg-light border">{protocol}</span>)}</div>}
     </>}
   </section>;
 }
