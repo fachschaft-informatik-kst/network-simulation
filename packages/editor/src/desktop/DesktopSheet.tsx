@@ -27,6 +27,7 @@ import background from '../assets/desktop/hintergrundbild.png';
 import networkOff from '../assets/desktop/netzwek_aus.png';
 import networkOn from '../assets/desktop/netzwek_c.png';
 import { ICON_URLS } from '../canvas/icons.js';
+import { BRAND_HARDWARE, BRAND_INSTALLATION, BRAND_PROGRAM } from '../theme/brandIcons.js';
 import { useLanguage, useTranslate } from '../i18n/i18n.js';
 import type { Simulation } from '../simulation/useSimulation.js';
 import { ProgramFrame } from './ProgramFrame.js';
@@ -49,6 +50,7 @@ import './desktop.css';
 import { SimulationSheet, type SheetFrame } from '../simulation/SimulationSheet.js';
 
 export interface DesktopSheetProps {
+  readonly classroom?: boolean;
   /** The sheet's place, its see-through and close, who else has it open. */
   readonly frame: SheetFrame;
   readonly doc: Y.Doc;
@@ -82,8 +84,10 @@ function useDesktopView(doc: Y.Doc, id: string) {
   return view;
 }
 
-export function DesktopSheet({ frame, doc, id, simulation, active, program: open, onProgram: setOpen, origin }: DesktopSheetProps) {
+export function DesktopSheet({ classroom = false, frame, doc, id, simulation, active, program: open, onProgram: setOpen, origin }: DesktopSheetProps) {
   const t = useTranslate();
+  const icon = (program: DesktopProgram) => classroom ? BRAND_PROGRAM[program] : JAVA_PROGRAMS[program].icon;
+  const installationIcon = classroom ? BRAND_INSTALLATION : INSTALLATION_ICON;
   const language = useLanguage();
   const view = useDesktopView(doc, id);
   const textEditor = useTextEditorWindow(doc, id);
@@ -109,12 +113,12 @@ export function DesktopSheet({ frame, doc, id, simulation, active, program: open
   ];
 
   return (
-    <SimulationSheet frame={frame} title={title} icon={ICON_URLS[view.kind === 'notebook' ? 'laptop' : 'server']} attributes={{ 'data-desktop': id }}>
+    <SimulationSheet frame={frame} title={title} icon={(classroom ? BRAND_HARDWARE : ICON_URLS)[view.kind === 'notebook' ? 'laptop' : 'server']} attributes={{ 'data-desktop': id }}>
       <div className="desktop-screen" style={{ backgroundImage: `url(${background})` }}>
         <ul className="desktop-icons">
           <li>
-            <button type="button" className="desktop-icon" data-program="installation" title={t('desktop.installation')} onClick={() => setOpen('installation')}>
-              <img src={INSTALLATION_ICON} alt="" />
+            <button type="button" className={classroom ? "desktop-icon btn btn-outline-light" : "desktop-icon"} data-program="installation" title={t('desktop.installation')} onClick={() => setOpen('installation')}>
+              <img src={installationIcon} alt="" />
               <span>{t('desktop.installation')}</span>
             </button>
           </li>
@@ -122,25 +126,25 @@ export function DesktopSheet({ frame, doc, id, simulation, active, program: open
             <li key={program}>
               <button
                 type="button"
-                className="desktop-icon"
+                className={classroom ? "desktop-icon btn btn-outline-light" : "desktop-icon"}
                 data-program={program}
                 aria-disabled={WITH_WINDOW.has(program) ? undefined : 'true'}
                 title={t(`program.${program}`)}
                 onClick={() => WITH_WINDOW.has(program) && setOpen(program)}
               >
-                <img src={JAVA_PROGRAMS[program].icon} alt="" />
+                <img src={icon(program)} alt="" />
                 <span>{t(`program.${program}`)}</span>
               </button>
             </li>
           ))}
         </ul>
         {shown === 'installation' ? (
-          <ProgramFrame icon={INSTALLATION_ICON} title={t('desktop.installation')} program="installation">
+          <ProgramFrame icon={installationIcon} title={t('desktop.installation')} program="installation">
             <InstallationPanel doc={doc} node={id} installed={view.programs} origin={origin} onDone={home} />
           </ProgramFrame>
         ) : shown === null ? null : (
           <ProgramFrame
-            icon={JAVA_PROGRAMS[shown].icon}
+            icon={icon(shown)}
             title={
               shown === 'webBrowser'
                 ? browserTitle(browserView(simulation, id), t('program.webBrowser'), (page) => pageTitle(page, t))
@@ -185,7 +189,7 @@ export function DesktopSheet({ frame, doc, id, simulation, active, program: open
         <span />
         <button
           type="button"
-          className="desktop-home"
+          className={classroom ? "desktop-home btn btn-outline-light" : "desktop-home"}
           onClick={() => {
             setInfo(false);
             setOpen(null);

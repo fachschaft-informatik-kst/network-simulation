@@ -15,6 +15,7 @@
     "@mdg-filius/fls": "0.0.0",
     "@mdg-filius/protocol": "0.0.0",
     "@mdg-filius/sim": "0.0.0",
+    "bootstrap": "5.3.9",
     "pdf-lib": "^1.17.1",
     "react": "18.3.1",
     "react-dom": "18.3.1",

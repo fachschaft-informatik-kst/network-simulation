@@ -33,3 +33,7 @@
 ## Phase 1b: Direkte Netzwerkdienste (separater PR)
 
 Im Standalone-Editor können PC und Notebook direkt über die Geräteeigenschaften Programme installieren, vorhandene Programme mit Wechsel in den Aktionsmodus öffnen, Server beim Simulationsstart aktivieren sowie die vorhandene HTML-Startseite bearbeiten. DHCP verwendet den vorhandenen Konfigurationsdialog. DNS-Einträge, Mailkonten und virtuelle Hosts werden in den bestehenden Programmfenstern konfiguriert. Keine zusätzlichen realen Dienste, HTTPS/SMB oder externe Verbindungen in diesem PR. Neue Tests prüfen FLS-Roundtrip und HTTP-Abruf vom virtuellen Client; die CI muss vor dem Merge erfolgreich sein.
+
+## Corporate Design: Bootstrap 5.3.9
+
+Bootstrap is the standard CSS component library for Network Lab. Use its navbar, buttons, form controls, cards, badges, alerts, tables, utility classes and native color modes for new UI. The pinned npm package is bundled by Vite; no runtime CDN is required. React manages interactions; Bootstrap's DOM-manipulating JavaScript plugins are not loaded. Corporate colors use Bootstrap CSS variables and the existing semantic tokens. Retain application-specific CSS for the SVG canvas, pointer gestures, virtual desktop geometry and protocol visualization. Existing program windows are migrated incrementally. The local environment could not resolve registry.npmjs.org; npm ci in GitHub Actions must validate the lockfile and the browser regression suite must pass before publication.

@@ -52,17 +52,10 @@
 .kst-logo { width: 34px; height: 34px; padding: 4px; box-sizing: border-box; border-radius: 9px; background: var(--kst-navy); color: #93c5fd; }
 .kst-actions, .kst-utilities { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
 .kst-utilities { margin-left: auto; }
-.kst-button, .kst-field input, .kst-field select {
-  box-sizing: border-box; min-height: 36px;
-  font: inherit; color: var(--text-primary); background: var(--surface-raised);
-  border: 1px solid var(--border-default); border-radius: 7px;
-}
-.kst-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; font-weight: 550; cursor: pointer; white-space: nowrap; }
-.kst-button:hover:not(:disabled) { background: var(--surface-hover); }
+.kst-button, .kst-field input, .kst-field select { min-height: 36px; font-size: 13px; }
+.kst-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
 .kst-button:disabled { opacity: .55; cursor: not-allowed; }
 .kst-button:focus-visible, .kst-field :focus-visible, .kst-source:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
-.kst-primary { background: var(--kst-brand); border-color: var(--kst-brand); color: white; }
-.kst-primary:hover:not(:disabled) { background: #1d4ed8; }
 .kst-icon-button { width: 36px; padding: 0; }
 .kst-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .kst-field > span { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
@@ -100,8 +93,7 @@
 .classroom-service { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px; align-items: center; border: 1px solid var(--border-default); border-radius: 8px; margin: 6px 0; padding: 8px; }
 .classroom-service strong { display: block; font-size: 13px; }
 .classroom-service small { display: block; font-size: 11px; color: var(--text-secondary); }
-.classroom-service button { font: inherit; font-size: 12px; min-height: 36px; padding: 5px 9px; border: 1px solid var(--border-default); color: var(--text-primary); background: var(--surface-raised); border-radius: 6px; cursor: pointer; }
-.classroom-service button:hover:not(:disabled) { background: var(--accent-soft); }
+.classroom-service button { font-size: 12px; min-height: 36px; }
 .classroom-service button:disabled { opacity: .5; cursor: not-allowed; }
 .classroom-service button:focus-visible, .classroom-service textarea:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
 .classroom-start { grid-column: 1 / -1; font-size: 12px; display: flex; gap: 5px; align-items: center; }
@@ -110,3 +102,185 @@
 .classroom-html textarea { box-sizing: border-box; width: 100%; min-width: 0; resize: vertical; font: 12px/1.5 monospace; color: var(--text-primary); background: var(--surface-sunken); border: 1px solid var(--border-default); border-radius: 5px; padding: 7px; }
 .classroom-html p { font-size: 12px; margin: 0; overflow-wrap: anywhere; }
 @media (pointer: coarse) { .classroom-service button { min-height: 44px; } }
+
+
+/* Network Lab visual system: the workspace, not just the header. The
+   simulator's protocol-layer colours and geometry remain untouched. */
+.kst-shell {
+  --surface-raised: #fff;
+  --surface-sunken: #f8fafc;
+  --surface-hover: #eef3fa;
+  --surface-selected: #e8efff;
+  --border-subtle: #e2e8f0;
+  --canvas-bg: #f7f9fc;
+  --canvas-cable: #64748b;
+  --canvas-cable-active: #059669;
+  --canvas-label: #172033;
+  --java-panel: #f1f5f9;
+  --java-field: #fff;
+  --java-text: #172033;
+  --java-border: #cbd5e1;
+  --java-border-strong: #94a3b8;
+  --java-grid: #e2e8f0;
+  --java-line: #e2e8f0;
+  --java-button: #fff;
+  --java-head: #e8eff7;
+  --java-tab: #e2e8f0;
+  --java-selected: #dbeafe;
+  --java-focus: #2563eb;
+  --java-taskbar: #0f172a;
+  --text-on-accent: white;
+  --kst-radius: 10px;
+  --kst-shadow: 0 3px 14px rgb(15 23 42 / 9%);
+  --kst-grid: #cbd5e1;
+  accent-color: var(--accent);
+}
+:root[data-theme='dark'] .kst-shell {
+  --surface-raised: #1e293b;
+  --surface-sunken: #0f172a;
+  --surface-hover: #26354b;
+  --surface-selected: #223b60;
+  --border-subtle: #334155;
+  --canvas-bg: #111b2d;
+  --canvas-cable: #94a3b8;
+  --canvas-cable-active: #34d399;
+  --canvas-label: #f1f5f9;
+  --java-panel: #182235;
+  --java-field: #111b2d;
+  --java-text: #e2e8f0;
+  --java-border: #475569;
+  --java-border-strong: #64748b;
+  --java-grid: #334155;
+  --java-line: #334155;
+  --java-button: #243247;
+  --java-head: #26354b;
+  --java-tab: #1e293b;
+  --java-selected: #233f66;
+  --java-focus: #93c5fd;
+  --java-taskbar: #0f172a;
+  --text-on-accent: #0f172a;
+  --kst-grid: #334155;
+  --kst-shadow: 0 3px 14px rgb(0 0 0 / 28%);
+}
+/* Navigation: dark, full-width identity, separate from the light workspace. */
+.kst-shell .kst-header {
+  background: #0f172a; color: #f8fafc; border-bottom: 1px solid #334155;
+  padding: 10px 16px;
+}
+.kst-shell .kst-header .kst-logo { background: #2563eb; color: white; border-radius: 9px; }
+.kst-shell .kst-brand small, .kst-shell .kst-header .kst-field > span,
+.kst-shell .kst-header .kst-status, .kst-shell .kst-source { color: #cbd5e1; }
+.kst-shell .kst-header { --bs-body-bg: #1e293b; --bs-body-color: #f8fafc; --bs-border-color: #475569; }
+.kst-shell .kst-header .btn-outline-light { --bs-btn-color: #e2e8f0; --bs-btn-border-color: #64748b; --bs-btn-hover-bg: #334155; --bs-btn-hover-color: white; --bs-btn-hover-border-color: #94a3b8; }
+.kst-shell .kst-header .kst-button:focus-visible, .kst-shell .kst-header :is(input, select, a):focus-visible { outline-color: #93c5fd; }
+.kst-shell .kst-header .kst-source:hover { color: white; }
+.kst-shell .kst-workspace { background: var(--canvas-bg); }
+.kst-shell .filius-canvas {
+  background-image: radial-gradient(circle, var(--kst-grid) .9px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+}
+.kst-shell .filius-canvas .devices image { filter: none; }
+.kst-shell .filius-canvas path[data-active='true'] { stroke-width: 3; }
+.kst-shell .filius-canvas .device[data-selected='true'] > rect { rx: 9px; }
+/* Component library. The palette continues to support click and pointer drag. */
+.kst-shell .side-bar { box-sizing: border-box; width: 148px; padding: 8px; gap: 6px; }
+.kst-shell .side-bar[data-folded='true'] { width: 52px; }
+.kst-shell .side-bar__fold { width: 36px; height: 36px; }
+.kst-shell .side-bar__items { gap: 5px; }
+.kst-shell .side-bar__items [data-palette] {
+  min-height: 50px !important; flex-direction: row !important;
+  justify-content: flex-start; text-align: left !important; gap: 8px !important;
+  padding: 5px 6px !important; font-size: 12px !important; font-weight: 550 !important;
+  border: 1px solid var(--border-subtle) !important; border-radius: 8px !important;
+  background: var(--surface-raised) !important;
+}
+.kst-shell .side-bar__items [data-palette] img {
+  flex: none; width: 32px !important; height: 32px !important; object-fit: contain;
+}
+.kst-shell .side-bar__items [data-palette]:hover { background: var(--accent-soft) !important; border-color: var(--accent) !important; }
+.kst-shell .side-bar__items [data-palette][aria-pressed='true'] {
+  background: var(--accent-soft) !important; border-color: var(--accent) !important; color: var(--accent-on-soft) !important;
+}
+/* Mode buttons are text-labelled actions instead of ambiguous raster icons. */
+.kst-shell .editor-toolbar { gap: 6px; }
+.kst-shell .editor-toolbar > .mode-button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 600; box-shadow: var(--kst-shadow); }
+.kst-shell .editor-toolbar > .btn-outline-secondary { --bs-btn-bg: var(--surface-raised); --bs-btn-color: var(--text-primary); --bs-btn-border-color: var(--border-default); --bs-btn-hover-bg: var(--surface-hover); --bs-btn-hover-color: var(--text-primary); --bs-btn-hover-border-color: var(--accent); background: var(--bs-btn-bg); }
+.kst-shell .editor-toolbar > .mode-button[aria-pressed='true'] { background: var(--bs-btn-bg) !important; color: var(--bs-btn-color) !important; border-color: var(--bs-btn-border-color) !important; }
+.kst-shell .editor-toolbar > .mode-button:disabled { opacity: .5; cursor: not-allowed; }
+.kst-shell .editor-toolbar > label { min-height: 44px !important; box-shadow: var(--kst-shadow); }
+.kst-shell .editor-toolbar > button:not(.mode-button) { box-shadow: var(--kst-shadow); }
+.kst-shell .editor-root button:focus-visible, .kst-shell .editor-root :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--border-focus); outline-offset: 2px;
+}
+/* Inspector: consistent, compact control design, headings and separators. */
+.kst-shell .device-sheet { padding: 14px 16px 22px; }
+.kst-shell .device-sheet > header { padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); }
+.kst-shell .device-sheet h2 { font-size: 16px; letter-spacing: -.015em; }
+.kst-shell .device-sheet header img { object-fit: contain; }
+.kst-shell .sheet-field > span { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.kst-shell .sheet-field :is(input, select) { border-radius: 7px; background: var(--surface-raised); }
+.kst-shell .sheet-buttons button { border-radius: 7px; font-weight: 550; }
+.kst-shell .sheet-buttons button:hover:not(:disabled) { background: var(--accent-soft); }
+.kst-shell .classroom-services { margin-top: 20px; }
+.kst-shell .classroom-service { background: var(--surface-sunken); }
+.kst-shell .classroom-service > button { font-weight: 600; }
+/* Virtual desktop: a local app launcher rather than the FILIUS wallpaper. */
+.kst-shell .simulation-sheet { border: 1px solid var(--border-default); border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: var(--kst-shadow); }
+.kst-shell .simulation-sheet__head { min-height: 48px; background: var(--surface-card); }
+.kst-shell .simulation-sheet__head h2 { font-size: 15px; font-weight: 650; }
+.kst-shell .desktop-screen {
+  background-image: linear-gradient(145deg, #172554, #0f172a 72%) !important;
+}
+.kst-shell .desktop-icons { gap: 10px; padding: 16px; }
+.kst-shell .desktop-icon {
+  width: 116px; height: 100px; background: rgb(255 255 255 / 7%);
+  border: 1px solid rgb(255 255 255 / 17%); border-radius: 12px; font: 550 12px system-ui, sans-serif;
+}
+.kst-shell .desktop-icon:hover:not([aria-disabled='true']) { background: rgb(255 255 255 / 16%); border-color: #93c5fd; }
+.kst-shell .desktop-icon img { width: 48px; height: 48px; }
+.kst-shell .desktop-taskbar { border-top: 1px solid #334155; background: #0f172a; }
+.kst-shell :is(.desktop-home,.desktop-network-icon) { color: #f1f5f9; font: 600 13px system-ui, sans-serif; }
+.kst-shell .desktop-home:hover { background: #334155; border-radius: 8px; }
+.kst-shell .desktop-network { border: 1px solid var(--java-border); border-radius: 10px; box-shadow: var(--kst-shadow); }
+.kst-shell .program-titlebar { background: #1e293b; height: 40px; grid-template-columns: 40px 1fr 40px; }
+.kst-shell .program-titlebar img { width: 24px; height: 24px; }
+.kst-shell .program-titlebar h3 { color: #f1f5f9; font: 600 14px system-ui, sans-serif; }
+.kst-shell .program-content :is(.installation,.browser,.web-server,.mail-client,.mail-server,.dns-server,.personal-firewall,.echo-server,.simple-client,.gnutella,.text-editor,.file-explorer) {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.kst-shell .program-content :is(button, input, select, textarea):not(.terminal-input input) { font-family: inherit; }
+.kst-shell .program-content button:not(:disabled):hover { filter: brightness(.96); }
+.kst-shell .program-content :is(.browser-address button,.installation-apply,.web-server-bar button) {
+  background: var(--accent); color: var(--text-on-accent); border-color: var(--accent); font-weight: 600;
+}
+.kst-shell .program-content :is(.browser-address input,.installation-list,.web-server-log,.mail-preview,.mail-log,.text-editor-text) { border-radius: 8px; }
+.kst-shell .browser-address { padding: 10px; }
+.kst-shell .browser-page { margin: 0 10px 10px; border-radius: 8px; overflow: hidden; }
+.kst-shell .web-server { padding: 12px; }
+.kst-shell .terminal { background: #0b1220; }
+.kst-shell .terminal-screen { padding: 12px; color: #e2e8f0; }
+.kst-shell .terminal-prompt { color: #6ee7b7; }
+.kst-shell .terminal-keys { background: #172033; }
+.kst-shell .terminal-chip { background: #1e293b; border-color: #475569; }
+@media (max-width: 639px) {
+  .kst-shell .side-bar { width: 100px; padding: 5px; }
+  .kst-shell .side-bar[data-folded='true'] { width: 44px; }
+  .kst-shell .side-bar__items [data-palette] { flex-direction: column !important; gap: 2px !important; text-align: center !important; }
+  .kst-shell .editor-toolbar > .mode-button { padding: 0 8px; min-width: 44px; font-size: 12px; }
+  .kst-shell .editor-toolbar > .mode-button span { display: none; }
+  .kst-shell .desktop-icons { padding: 10px; gap: 8px; }
+  .kst-shell .desktop-icon { width: 100px; }
+}
+
+/* Bootstrap theme customization through its documented component variables. */
+.kst-shell { --bs-primary: #2563eb; --bs-primary-rgb: 37,99,235; --bs-border-radius: .5rem; --bs-body-color: var(--text-primary); --bs-body-bg: var(--surface-card); --bs-border-color: var(--border-default); }
+.kst-shell .btn-primary { --bs-btn-bg: #2563eb; --bs-btn-border-color: #2563eb; --bs-btn-hover-bg: #1d4ed8; --bs-btn-hover-border-color: #1d4ed8; --bs-btn-active-bg: #1e40af; --bs-btn-active-border-color: #1e40af; --bs-btn-disabled-bg: #2563eb; --bs-btn-disabled-border-color: #2563eb; --bs-btn-focus-shadow-rgb: 96,165,250; }
+.kst-shell .btn-outline-primary { --bs-btn-color: var(--accent-on-soft); --bs-btn-border-color: var(--accent); --bs-btn-hover-bg: #2563eb; --bs-btn-hover-border-color: #2563eb; --bs-btn-active-bg: #1d4ed8; --bs-btn-active-border-color: #1d4ed8; }
+.kst-shell .form-check-input:checked { background-color: #2563eb; border-color: #2563eb; }
+.kst-shell .classroom-start { padding-left: 0; margin-bottom: 0; }
+.kst-shell .classroom-start .form-check-input { margin: 0; flex: none; }
+.kst-shell .kst-message .btn-close { flex: none; }
+.kst-shell .kst-field select.form-select { padding-right: 2rem; }
+.kst-shell .web-server-bar .btn-success { background-color: var(--bs-btn-bg); border-color: var(--bs-btn-border-color); color: var(--bs-btn-color); }
+.kst-shell .web-server-bar .btn-outline-danger { background-color: transparent; border-color: var(--bs-btn-border-color); color: var(--bs-btn-color); }
+.kst-shell .web-server-bar .btn-outline-danger:hover { background-color: var(--bs-btn-hover-bg); color: var(--bs-btn-hover-color); }

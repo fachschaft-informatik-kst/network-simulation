@@ -59,7 +59,7 @@ export function SimulationSheet({
         <WindowWatchers watchers={frame.watchers} />
         <button
           type="button"
-          className="simulation-sheet__see-through"
+          className="simulation-sheet__see-through btn btn-outline-secondary"
           aria-pressed={frame.seeThrough}
           aria-label={t("sheet.seeThrough")}
           title={t("sheet.seeThrough")}
@@ -69,7 +69,7 @@ export function SimulationSheet({
         </button>
         <button
           type="button"
-          className="simulation-sheet__close"
+          className="simulation-sheet__close btn btn-outline-secondary"
           aria-label={t("sheet.close")}
           title={t("sheet.close")}
           onClick={frame.onClose}

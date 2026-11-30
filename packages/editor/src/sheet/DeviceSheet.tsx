@@ -32,6 +32,7 @@ import {
 } from '@mdg-filius/doc';
 import { iconOf } from '../canvas/layout.js';
 import { ICON_URLS } from '../canvas/icons.js';
+import { BRAND_HARDWARE } from '../theme/brandIcons.js';
 import { useTranslate } from '../i18n/i18n.js';
 import { NameField, type Change } from './NameField.js';
 import { HomeRouterFields, RouterFields } from './RouterSheets.js';
@@ -56,6 +57,7 @@ function useDeviceSheet(doc: Y.Doc, id: string): Sheet | undefined {
 }
 
 export interface DeviceSheetProps {
+  readonly classroom?: boolean;
   readonly doc: Y.Doc;
   readonly id: string;
   /** What the surface writes under the icon (a host's address or MAC address, when it shows them). */
@@ -79,7 +81,7 @@ export type SheetPage = 'dhcp' | 'forwarding' | 'firewall' | 'connections';
 
 const PAGE_TITLES: Readonly<Record<SheetPage, string>> = { dhcp: 'sheet.dhcpServer', forwarding: 'sheet.portForwarding', firewall: 'sheet.firewall', connections: 'sheet.connections' };
 
-export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false, project, onLaunchProgram }: DeviceSheetProps) {
+export function DeviceSheet({ classroom = false, doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false, project, onLaunchProgram }: DeviceSheetProps) {
   const t = useTranslate();
   const sheet = useDeviceSheet(doc, id);
   // The page open, if any; the editor makes a sheet per device, so another device starts at its fields.
@@ -102,7 +104,7 @@ export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onCl
     <aside className="device-sheet" aria-label={t('sheet.title')} data-device={id}>
       <header>
         {open === null ? (
-          <img src={ICON_URLS[iconOf(sheet.kind, sheet.kind === 'networkSwitch' && sheet.cloud)]} alt="" />
+          <img src={(classroom ? BRAND_HARDWARE : ICON_URLS)[iconOf(sheet.kind, sheet.kind === 'networkSwitch' && sheet.cloud)]} alt="" />
         ) : (
           <button type="button" className="sheet-close" onClick={() => setOpen(null)} aria-label={t('sheet.back')} title={t('sheet.back')}>
             ‹
@@ -208,17 +210,17 @@ function HostFields({
       <SheetField name="dnsServer" label={t('sheet.dnsServer')} value={sheet.dnsServer} rule="ipAddressOrEmpty" inputMode="decimal" disabled={sheet.dhcpClient} onCommit={address('dnsServer')} />
       <fieldset className="sheet-group" role="radiogroup" aria-label={t('sheet.connection')}>
         <label className="sheet-check">
-          <input type="radio" name="connection" value="cable" checked={!sheet.wireless} onChange={() => wireless(false, chosen)} />
+          <input className="form-check-input" type="radio" name="connection" value="cable" checked={!sheet.wireless} onChange={() => wireless(false, chosen)} />
           {t('sheet.cable')}
         </label>
         <label className={sheet.wirelessPossible ? 'sheet-check' : 'sheet-check disabled'}>
-          <input type="radio" name="connection" value="wireless" checked={sheet.wireless} disabled={!sheet.wirelessPossible} onChange={() => wireless(true, chosen)} />
+          <input className="form-check-input" type="radio" name="connection" value="wireless" checked={sheet.wireless} disabled={!sheet.wirelessPossible} onChange={() => wireless(true, chosen)} />
           {t('sheet.wireless')}
         </label>
       </fieldset>
       <label className="sheet-field">
         <span>{t('sheet.network')}</span>
-        <select name="ssid" value={chosen} disabled={!sheet.wireless} onChange={(event) => wireless(sheet.wireless, event.target.value)}>
+        <select className="form-select" name="ssid" value={chosen} disabled={!sheet.wireless} onChange={(event) => wireless(sheet.wireless, event.target.value)}>
           <option value="">{t('sheet.chooseNetwork')}</option>
           {sheet.networks.map((network) => (
             <option key={network} value={network}>
@@ -243,7 +245,7 @@ function HostFields({
       <SheetCheck name="dhcpClient" label={t('sheet.dhcpClient')} checked={sheet.dhcpClient} onChange={(on) => change.run(() => setDhcpClient(change.doc, change.id, on, change.origin))} />
       {/* Java closes the server's dialog while DHCP configures the card. */}
       <div className="sheet-buttons">
-        <button type="button" disabled={sheet.dhcpClient} onClick={() => onOpen('dhcp')}>
+        <button className="btn btn-outline-primary" type="button" disabled={sheet.dhcpClient} onClick={() => onOpen('dhcp')}>
           {t('sheet.dhcpServer')}
         </button>
       </div>

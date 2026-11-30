@@ -109,6 +109,7 @@ jobs:
       - name: Include licensing and project information
         run: |
           cp LICENSE NOTICE KST-PROJECT.md packages/editor/dist/
+          cp node_modules/bootstrap/LICENSE packages/editor/dist/LICENSE-bootstrap.txt
           touch packages/editor/dist/.nojekyll
       - uses: actions/upload-artifact@v4
         with:

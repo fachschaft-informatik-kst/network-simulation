@@ -75,8 +75,9 @@ export function BrowserPanel({ node, simulation }: { readonly node: string; read
 
   return (
     <div className="browser">
-      <form className="browser-address" onSubmit={open}>
+      <form className="browser-address input-group" onSubmit={open}>
         <input
+          className="form-control"
           name="address"
           value={typed}
           aria-label={t('browser.address')}
@@ -88,7 +89,7 @@ export function BrowserPanel({ node, simulation }: { readonly node: string; read
           enterKeyHint="go"
           onChange={(event) => setTyped(event.target.value)}
         />
-        <button type="submit">{t('browser.go')}</button>
+        <button className="btn btn-primary" type="submit">{t('browser.go')}</button>
       </form>
       <div className="browser-page">
         {document === undefined ? (
