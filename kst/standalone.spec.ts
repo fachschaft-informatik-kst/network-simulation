@@ -191,3 +191,48 @@ test('dark theme persists and compact project controls remain reachable', async 
   const width = await page.locator('.kst-header').evaluate(el => ({ scroll: el.scrollWidth, client: el.clientWidth }));
   expect(width.scroll).toBeLessThanOrEqual(width.client + 1);
 });
+
+test('classroom service controls install software, edit HTML and serve it after FLS roundtrip', async ({ page }, info) => {
+  await openFile(page, join(root, 'packages/editor/browser/fixtures/web-pages.fls'), 'web-pages.fls');
+  async function selectDevice(name: string) {
+    const device = nodes(page).filter({ has: page.getByText(name, { exact: true }) });
+    await expect(device).toHaveCount(1);
+    await device.locator('rect').first().click();
+    const services = page.getByRole('region', { name: 'Netzwerkdienste und Programme' });
+    await expect(services).toBeAttached();
+    return services;
+  }
+  const services = await selectDevice('Server');
+  await services.getByRole('button', { name: 'Befehlszeile installieren', exact: true }).click();
+  await expect(services.getByRole('button', { name: 'Befehlszeile öffnen', exact: true })).toBeVisible();
+  const active = services.getByRole('checkbox', { name: 'Webserver beim Simulationsstart aktivieren' });
+  await expect(active).toBeChecked();
+  await active.uncheck();
+  await expect(active).not.toBeChecked();
+  await active.check();
+  await services.getByRole('button', { name: 'HTML-Startseite bearbeiten' }).click();
+  const html = '<html><head><title>Network Lab Test</title></head><body><h1>Hallo KST</h1></body></html>';
+  await services.getByRole('textbox', { name: '/webserver/index.html' }).fill(html);
+  await services.getByRole('button', { name: 'HTML übernehmen' }).click();
+  await expect(services.getByRole('button', { name: 'HTML übernehmen' })).toBeDisabled();
+  page.on('dialog', dialog => dialog.accept());
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Speichern (.fls)', exact: true }).click();
+  const path = info.outputPath('classroom-services.fls');
+  await (await pending).saveAs(path);
+  await openFile(page, path, 'classroom-services.fls');
+  const reopened = await selectDevice('Server');
+  await expect(reopened.getByRole('button', { name: 'Befehlszeile öffnen', exact: true })).toBeVisible();
+  await expect(reopened.getByRole('checkbox', { name: 'Webserver beim Simulationsstart aktivieren' })).toBeChecked();
+  await reopened.getByRole('button', { name: 'Webserver öffnen', exact: true }).click();
+  await expect(canvas(page)).toHaveAttribute('data-mode', 'simulation');
+  await expect(page.locator('[data-program-window="webServer"]')).toBeVisible();
+  await expect(page.locator('[data-program-window="webServer"]').getByRole('button', { name: 'Anhalten' })).toBeVisible();
+  const desktop = await desktopNamed(page, 'Browser');
+  await desktop.locator('[data-program="webBrowser"]').click();
+  const browser = desktop.locator('[data-program-window="webBrowser"]');
+  const address = browser.getByRole('textbox', { name: 'Adresse' });
+  await address.fill('192.168.0.20');
+  await address.press('Enter');
+  await expect(browser.frameLocator('iframe[title="Seite"]').locator('h1')).toHaveText('Hallo KST', { timeout: 45_000 });
+});
