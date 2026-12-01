@@ -39,11 +39,11 @@ export function LiveProtocolMonitor({ doc, view, simulation, onCapture }: {
   // Last few actual captures, including earlier application messages that
   // would otherwise be hidden by the final TCP acknowledgements.
   const recent = useMemo(() => {
-    const observed = new Map<string, { protocol: string; time: number }>();
+    const observed = new Map<string, { protocol: string; time: number; layer: string }>();
     for (const port of ports) for (const frame of simulation.traces.get(port)?.slice(-16) ?? []) {
       for (const row of frame.layeredRows) {
         const key = row.layer + ':' + row.protocol;
-        if ((observed.get(key)?.time ?? -1) <= row.timeMilliseconds) observed.set(key, { protocol: row.protocol || (row.layer === 'networkAccess' ? 'Ethernet' : 'Daten'), time: row.timeMilliseconds });
+        if ((observed.get(key)?.time ?? -1) <= row.timeMilliseconds) observed.set(key, { protocol: row.protocol || (row.layer === 'networkAccess' ? 'Ethernet' : 'Daten'), time: row.timeMilliseconds, layer: row.layer });
       }
     }
     return [...observed.values()].sort((a,b) => b.time - a.time).slice(0, 12);
@@ -71,7 +71,7 @@ export function LiveProtocolMonitor({ doc, view, simulation, onCapture }: {
         {card && <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => onCapture(card.node, card.portId)}>Paketdetails · {card.title}</button>}
         <span className="text-body-secondary">TCP/IP-Modell · Kabelfarbe: höchste beobachtete Schicht; Karten: Schichten des letzten Frames.</span>
       </div>
-      {recent.length > 0 && <div className="d-flex flex-wrap align-items-center gap-1 small" aria-label="Kürzlich beobachtete Protokolle"><span className="text-body-secondary">Kürzlich beobachtet:</span>{[...new Set(recent.map(row => row.protocol))].map(protocol => <span key={protocol} className="badge text-bg-light border">{protocol}</span>)}</div>}
+      {recent.length > 0 && <div className="d-flex flex-wrap align-items-center gap-1 small" aria-label="Kürzlich beobachtete Protokolle"><span className="text-body-secondary">Kürzlich beobachtet:</span>{recent.map(row => <span key={row.layer + ':' + row.protocol} data-layer={row.layer} className="kst-protocol-chip">{row.protocol}</span>)}</div>}
     </>}
   </section>;
 }
