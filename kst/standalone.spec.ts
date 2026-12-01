@@ -343,13 +343,13 @@ test('tutorial builds a real LAN and monitors the successful ping', async ({ pag
   await step(8);
   const monitor = page.getByRole('region', { name: 'Live-Protokollmonitor' });
   await expect(monitor).toBeVisible();
-  await expect(monitor.locator('[data-layer]')).toHaveCount(4);
+  await expect(monitor.locator('.kst-layer[data-layer]')).toHaveCount(4);
   const input = page.locator('input[name="terminalInput"]');
   await input.fill('ping 192.168.1.20'); await input.press('Enter');
   await expect(page.locator('path[data-traffic-layer="internet"]').first()).toBeAttached({timeout: 15000});
   await expect(page.locator('[data-traffic-protocol="ARP"], [data-traffic-protocol="ICMP"]').first()).toBeAttached({timeout:15000});
   await step(9);
-  await expect(monitor.locator('[data-layer="internet"]')).toContainText('ICMP');
+  await expect(monitor.locator('.kst-layer[data-layer="internet"]')).toContainText('ICMP');
   await expect(monitor.getByRole('button', { name: /Paketdetails/ })).toBeVisible();
   await monitor.getByRole('button', { name: /Paketdetails/ }).click();
   await expect(page.locator('[data-capture]')).toBeVisible();
@@ -409,6 +409,12 @@ test('DNS lesson verifies actual name resolution before advancing', async ({page
   await page.locator('.kst-lesson-card').filter({hasText:'Vom Domainnamen zur IP-Adresse'}).click();
   const guide=page.getByRole('region',{name:'Geführtes Tutorial'});
   await expect(guide).toHaveAttribute('data-lesson','dns');
+  await expect(guide).toContainText('DNS-Konfiguration prüfen');
+  await guide.getByRole('button',{name:'Client-Einstellungen öffnen'}).click();
+  await expect(page.locator('.device-sheet input[name="dnsServer"]')).toBeVisible();
+  await guide.getByRole('button',{name:'DNS-Server auswählen'}).click();
+  await expect(page.locator('.device-sheet input[name="ipAddress"]')).toBeVisible();
+  await guide.getByRole('button',{name:'Beobachtung abgeschlossen'}).click();
   const next=guide.getByRole('button',{name:'Weiter',exact:true});
   await expect(next).toBeDisabled();
   await start(page);
