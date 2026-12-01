@@ -38,10 +38,10 @@ jobs:
             browsers: chromium webkit
             args: packages/editor/browser/touch.spec.ts
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: npm
@@ -51,7 +51,7 @@ jobs:
       - run: npx playwright test ${{ matrix.args }} --reporter=list,html --trace retain-on-failure
         env:
           PLAYWRIGHT_HTML_OPEN: never
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: functional-${{ matrix.suite }}
@@ -63,10 +63,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: Check upstream import
@@ -98,7 +98,7 @@ jobs:
           done
           timeout 90s node kst/smoke.mjs
           npx playwright test --config=kst/playwright.config.ts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: standalone-functional-report
@@ -111,11 +111,11 @@ jobs:
           cp LICENSE NOTICE KST-PROJECT.md packages/editor/dist/
           cp node_modules/bootstrap/LICENSE packages/editor/dist/LICENSE-bootstrap.txt
           touch packages/editor/dist/.nojekyll
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: network-simulation-preview
           path: packages/editor/dist
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
         with:
           path: packages/editor/dist
@@ -130,6 +130,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/configure-pages@v5
-      - uses: actions/deploy-pages@v4
+      - uses: actions/configure-pages@v6
+      - uses: actions/deploy-pages@v5
         id: deployment
