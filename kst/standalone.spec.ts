@@ -252,6 +252,11 @@ test('visual identity is applied to the canvas, controls and virtual desktop', a
   await expect(canvas(page)).toHaveCSS('background-image', /radial-gradient/);
   await expect(page.locator('[name="designMode"]')).toContainText('Entwurf');
   await expect(page.locator('[name="simulationMode"]')).toContainText('Simulation');
+  for (const mode of ['designMode', 'simulationMode']) {
+    const picture = page.locator(`[name="${mode}"] .mode-picture:visible`);
+    await expect(picture).toBeVisible();
+    await expect(picture).toHaveAttribute('src', /(?:data:image\/png|\.png$)/);
+  }
   await expect(nodes(page).first().locator('image')).toHaveAttribute('href', /(?:data:image\/png|\.png$)/);
   await expect(page.locator('[data-palette="cable"] img')).toHaveAttribute('src', /(?:data:image\/png|\.png$)/);
   for (const kind of ['pc', 'notebook']) {

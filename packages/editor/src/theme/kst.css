@@ -348,3 +348,7 @@
 .kst-lesson-card .text-body-secondary,.kst-lesson-dialog .text-body-secondary { color:var(--text-secondary)!important; }
 .kst-advanced-tutorial .kst-tutorial-copy { grid-template-columns:1fr; }
 @media(max-width:575px){.kst-lesson-grid{grid-template-columns:1fr}.kst-lesson-dialog .modal-header,.kst-lesson-dialog .modal-body,.kst-lesson-dialog .modal-footer{padding:10px}}
+
+/* Restore FILIUS's familiar design and simulation pictures, keeping the labelled Bootstrap buttons. */
+.kst-shell .mode-button .mode-picture { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
+.kst-shell .editor-toolbar > :is([name='designMode'], [name='simulationMode']) { padding-block: 2px; }

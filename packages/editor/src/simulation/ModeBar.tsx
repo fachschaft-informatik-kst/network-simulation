@@ -80,10 +80,12 @@ export function ModeBar({
         {classroom ? <><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h9l4 4v14H6z M15 3v5h4 M9 12h7m-7 4h7"/></svg><span>{de ? 'Dokumentation' : 'Documentation'}</span></> : <ModePicture light={mode === 'documentation' ? documentationOn : documentation} dark={mode === 'documentation' ? documentationOnDark : documentationDark} />}
       </button>
       <button type="button" name="designMode" className={classroom ? `mode-button btn ${mode === 'design' ? 'btn-primary' : 'btn-outline-secondary'}` : "mode-button"} style={classroom ? undefined : modeButton} aria-pressed={mode === 'design'} aria-label={t('mode.design')} title={t('mode.design')} disabled={!canRun && mode === 'simulation'} onClick={() => onMode('design')}>
-        {classroom ? <><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h6v6H4z M14 14h6v6h-6z M10 7h7v7"/></svg><span>{de ? 'Entwurf' : 'Design'}</span></> : <ModePicture light={mode === 'design' ? designOn : design} dark={mode === 'design' ? designOnDark : designDark} />}
+        <ModePicture light={mode === 'design' ? designOn : design} dark={mode === 'design' ? designOnDark : designDark} />
+        {classroom && <span>{de ? 'Entwurf' : 'Design'}</span>}
       </button>
       <button type="button" name="simulationMode" className={classroom ? `mode-button btn ${mode === 'simulation' ? 'btn-primary' : 'btn-outline-secondary'}` : "mode-button"} style={classroom ? undefined : modeButton} aria-pressed={mode === 'simulation'} aria-label={t('mode.simulation')} title={t('mode.simulation')} disabled={!canRun} onClick={() => onMode('simulation')}>
-        {classroom ? <><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 4v16l13-8z"/></svg><span>{de ? 'Simulation' : 'Simulation'}</span></> : <ModePicture light={mode === 'simulation' ? simulationOn : simulation} dark={mode === 'simulation' ? simulationOnDark : simulationDark} />}
+        <ModePicture light={mode === 'simulation' ? simulationOn : simulation} dark={mode === 'simulation' ? simulationOnDark : simulationDark} />
+        {classroom && <span>Simulation</span>}
       </button>
       {mode === 'simulation' ? (
         <label style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '0 8px', minHeight: 52, borderRadius: 8, background: 'var(--surface-raised)', border: '1px solid var(--border-default)' }}>
