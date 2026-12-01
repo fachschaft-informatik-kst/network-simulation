@@ -333,10 +333,10 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
       const id = crypto.randomUUID();
       addDevice(doc, { kind, id, name: t(`device.${kind}`), x: at.x, y: at.y, newId: () => crypto.randomUUID(), ...(interfaces === undefined ? {} : { interfaces }) }, origin);
       manager?.stopCapturing();
-      // Java selects the new device.
-      setSelection({ kind: 'device', id });
+      // In Network Lab, placement and configuration are separate actions.
+      setSelection(classroom ? null : { kind: 'device', id });
     },
-    [doc, origin, manager, t],
+    [doc, origin, manager, t, classroom],
   );
 
   const onDevice = (kind: PaletteKind, at: { readonly clientX: number; readonly clientY: number } | null) => {
@@ -548,6 +548,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
               );
             }}
             activeLinks={simulation.activeLinks}
+            {...(classroom && simulation.traffic ? { traffic: simulation.traffic } : {})}
             notes={modemNotes}
             onMenu={(target, at) => {
               if (readOnly && !simulating) return;
@@ -713,6 +714,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
             doc={doc}
             id={selected.id}
             label={selected.label}
+            {...(classroom && tutorial === 'lan' ? { lanGuide: view.nodes.filter(node => node.kind === 'pc' || node.kind === 'notebook').slice(0, 2).map((node,index)=>({id:node.id, ip:index===0?'192.168.1.10':'192.168.1.20', first:index===0})).find(node=>node.id===selected.id) ?? null } : {})}
             origin={origin}
             onChanged={() => manager?.stopCapturing()}
             onMessage={setMessage}
