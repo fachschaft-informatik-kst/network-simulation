@@ -63,18 +63,20 @@ export function AdvancedTutorial({ lesson, doc, view, simulation, onSelect, onOp
   let tasks: Task[];
   switch (lesson) {
     case 'routing': tasks = [
-      {title:'Netzgrenzen erkennen', text:'Untersuche Notebook 1.10 und die Router. Vergleiche die IP-Adressen, Netzmasken und das Standardgateway. Wo endet das lokale Netz?', why:'Die Netzmaske entscheidet, ob ein Ziel direkt oder über einen Router erreicht wird.',actions:select(client,'Notebook auswählen')},
+      {title:'Netzgrenzen erkennen', text:'Untersuche Notebook 1.10 und die Router. Vergleiche die IP-Adressen, Netzmasken und das Standardgateway. Wo endet das lokale Netz?', why:'Die Netzmaske entscheidet, ob ein Ziel direkt oder über einen Router erreicht wird.',actions:[...select(client,'Notebook auswählen'),...select(view.nodes.find(node=>node.kind==='router'),'Router-Einstellungen öffnen')]},
       start,
       {title:'Ping über mehrere Netze',text:'Öffne die Befehlszeile des Notebooks und führe ping 141.99.5.10 aus.',why:'Ein erfolgreicher Ping zeigt die Erreichbarkeit über die Router, nicht bloss eine Kabelverbindung.',done:goodPing('141.99.5.10'),actions:open(client,'commandPrompt','Befehlszeile öffnen')},
       {title:'Paketweg untersuchen',text:'Beobachte ICMP im Live-Monitor. Öffne den Datenaustausch eines Routers und vergleiche MAC- und IP-Adressen auf verschiedenen Teilstrecken.',why:'Router ändern den Ethernet-Header für den nächsten Hop; die Ziel-IP bleibt beim normalen Routing erhalten.',actions:capture('ICMP')},
     ]; break;
     case 'dhcp': tasks = [
       {title:'Automatische Konfiguration erkennen',text:'Im vorbereiteten Netz gibt es DHCP-Clients. Wähle einen Rechner und prüfe, ob die automatische IP-Konfiguration aktiviert ist.',why:'Der DHCP-Server vergibt IP-Adresse und weitere Netzwerkeinstellungen.',actions:select(dhcpClients[0],'DHCP-Client auswählen')},
+      {title:'DHCP-Server untersuchen',text:'Wähle den DHCP-Server oder den Heimrouter. Öffne den DHCP-Server in den Einstellungen und prüfe Adressbereich, Netzmaske, Gateway und DNS. Vergleiche sie mit dem DHCP-Client.',why:'Der Server bestimmt, welche Adressen und Zusatzinformationen verteilt werden.',actions:select(view.nodes.find(node=>{const config=deviceSheet(doc,node.id);return !!config && (config.kind==='pc'||config.kind==='notebook'||config.kind==='gateway') && config.dhcpServer.isActive;}),'DHCP-Server auswählen')},
       start,
       {title:'Adressvergabe beobachten',text:'Warte, bis ein DHCP-Client eine IP-Adresse erhalten hat. Öffne den Paketmitschnitt und suche Discover, Offer, Request und ACK (DORA).',why:'Die initiale Anfrage nutzt Broadcast, weil der Client noch keine gültige IP-Konfiguration besitzt.',done:seen('DHCP') && dhcpClients.some(node=>{const ip=simulation.nodes.get(node.id)?.ipAddress;return !!ip && ip!=='0.0.0.0';}),actions:capture('DHCP')},
       {title:'Ergebnis vergleichen',text:'Öffne bei einem Client den Desktop und dort Netzwerk. Vergleiche die zugeteilte IP-Adresse mit der eines zweiten Clients. Welche Angaben sind gleich, welche unterschiedlich?',why:'Die IP-Adresse muss im selben Netz eindeutig sein; Netzmaske und DNS-Server können gleich sein.'},
     ]; break;
     case 'dns': tasks = [
+      {title:'DNS-Konfiguration prüfen',text:'Wähle den Web-Server. Prüfe die eingetragene DNS-Server-Adresse und vergleiche sie mit der IP-Adresse des DNS-Servers. Öffne dazu beide Geräteeinstellungen.',why:'Ein Client muss wissen, welchen DNS-Server er befragt.',actions:[...select(client,'Client-Einstellungen öffnen'),...select(server,'DNS-Server auswählen')]},
       start,
       {title:'A-Eintrag hinzufügen',text:'Öffne den DNS-Server. Unter Adressen (A) trägst du lab.schule.test und 10.0.0.2 ein. Klicke Hinzufügen; falls der Server nicht läuft, starte ihn.',why:'Ein A-Eintrag verknüpft einen Domainnamen mit einer IPv4-Adresse.',actions:open(server,'dnsServer','DNS-Server öffnen')},
       {title:'Namensauflösung prüfen',text:'Öffne die Befehlszeile auf dem Web-Server. Führe host lab.schule.test aus. Erwartet wird 10.0.0.2.',why:'DNS-Auflösung ist unabhängig davon, ob unter der zurückgegebenen Adresse ein Webserver erreichbar ist.',done:output('host lab.schule.test').includes('10.0.0.2'),actions:open(client,'commandPrompt','Befehlszeile öffnen')},

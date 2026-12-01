@@ -187,6 +187,29 @@ describe('a simulation room', () => {
     expect(ofKind(quiet, 'activity')).toEqual([]);
   });
 
+  it('reports actual outgoing traffic by cable and highest protocol layer only to subscribers', () => {
+    const doc = exampleDoc();
+    const { room, got, send, node, run } = setUp(doc);
+    const quiet: HostMessage[] = [];
+    room.connect(message => quiet.push(message));
+    send({ kind: 'sub', topics: ['traffic'] });
+    send({ kind: 'start' });
+    run(1000);
+    send({ kind: 'input', node: node('Notebook 1.10').id, app: 'terminal', action: 'enter', args: { line: 'ping 141.99.5.10' }, reqId: 'traffic-ping' });
+    run(10000);
+    const packets = ofKind(got, 'traffic').flatMap(event => event.packets);
+    const links = new Set(docSnapshot(doc).links.map(link => link.id));
+    expect(packets.some(packet => packet.protocol === 'ICMP' && packet.layer === 'internet')).toBe(true);
+    expect(new Set(packets.map(packet => packet.link)).size).toBeGreaterThan(1);
+    expect(packets.every(packet => links.has(packet.link))).toBe(true);
+    expect(ofKind(quiet, 'traffic')).toEqual([]);
+    send({ kind: 'unsub', topics: ['traffic'] });
+    const previous = ofKind(got, 'traffic').length;
+    send({ kind: 'input', node: node('Notebook 1.10').id, app: 'terminal', action: 'enter', args: { line: 'ping 141.99.5.10' }, reqId: 'traffic-ping-2' });
+    run(10000);
+    expect(ofKind(got, 'traffic')).toHaveLength(previous);
+  });
+
   it('stops sending a card it no longer watches', () => {
     const { got, send, node, run } = setUp();
     const notebook = node('Notebook 1.10');

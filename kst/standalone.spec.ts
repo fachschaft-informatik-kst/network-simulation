@@ -286,12 +286,16 @@ test('hardware pointer gestures create exactly one device and cancelled drops do
   const b = (await canvas(page).boundingBox())!;
   await drag(page, await centre(), { x: b.x + b.width * .25, y: b.y + b.height * .4 });
   await expect(nodes(page)).toHaveCount(1);
+  await expect(page.locator('.device-sheet')).toHaveCount(0);
+  const placed = await onDevice(page, (await nodes(page).first().getAttribute('data-node'))!);
+  await page.mouse.click(placed.x, placed.y);
+  await expect(page.locator('.device-sheet')).toBeVisible();
   await page.locator('.device-sheet .sheet-close').click();
   await drag(page, await centre(), { x: 20, y: 20 });
   await expect(nodes(page)).toHaveCount(1);
   await item.click();
   await expect(nodes(page)).toHaveCount(2);
-  await page.locator('.device-sheet .sheet-close').click();
+  await expect(page.locator('.device-sheet')).toHaveCount(0);
   await item.focus();
   await page.keyboard.press('Enter');
   await expect(nodes(page)).toHaveCount(3);
@@ -312,8 +316,8 @@ test('tutorial builds a real LAN and monitors the successful ping', async ({ pag
   await step(2);
   await page.locator('[data-palette="networkSwitch"]').click();
   await step(3);
-  // Close the inspector so its resizing cannot shift the second cable endpoint.
-  await page.locator('.device-sheet .sheet-close').click();
+  // Placement must leave the inspector closed and the canvas stable.
+  await expect(page.locator('.device-sheet')).toHaveCount(0);
   const id = async (name: string) => (await nodes(page).filter({ has: page.getByText(name, { exact: true }) }).getAttribute('data-node'))!;
   const first = await id('Rechner'), second = await id('Notebook'), hub = await id('Switch / WLAN');
   await page.locator('[data-palette="cable"]').click();
@@ -325,6 +329,7 @@ test('tutorial builds a real LAN and monitors the successful ping', async ({ pag
   await step(4);
   for (const address of ['192.168.1.10','192.168.1.20']) {
     await guide.getByRole('button', { name: 'Rechner auswählen' }).click();
+    await expect(page.locator('.kst-settings-guide')).toContainText(address);
     const ip = page.locator('.device-sheet input[name="ipAddress"]');
     await ip.fill(address); await ip.press('Enter');
     const mask = page.locator('.device-sheet input[name="subnetMask"]');
@@ -338,11 +343,13 @@ test('tutorial builds a real LAN and monitors the successful ping', async ({ pag
   await step(8);
   const monitor = page.getByRole('region', { name: 'Live-Protokollmonitor' });
   await expect(monitor).toBeVisible();
-  await expect(monitor.locator('[data-layer]')).toHaveCount(4);
+  await expect(monitor.locator('.kst-layer[data-layer]')).toHaveCount(4);
   const input = page.locator('input[name="terminalInput"]');
   await input.fill('ping 192.168.1.20'); await input.press('Enter');
+  await expect(page.locator('path[data-traffic-layer="internet"]').first()).toBeAttached({timeout: 15000});
+  await expect(page.locator('[data-traffic-protocol="ARP"], [data-traffic-protocol="ICMP"]').first()).toBeAttached({timeout:15000});
   await step(9);
-  await expect(monitor.locator('[data-layer="internet"]')).toContainText('ICMP');
+  await expect(monitor.locator('.kst-layer[data-layer="internet"]')).toContainText('ICMP');
   await expect(monitor.getByRole('button', { name: /Paketdetails/ })).toBeVisible();
   await monitor.getByRole('button', { name: /Paketdetails/ }).click();
   await expect(page.locator('[data-capture]')).toBeVisible();
@@ -402,6 +409,12 @@ test('DNS lesson verifies actual name resolution before advancing', async ({page
   await page.locator('.kst-lesson-card').filter({hasText:'Vom Domainnamen zur IP-Adresse'}).click();
   const guide=page.getByRole('region',{name:'Geführtes Tutorial'});
   await expect(guide).toHaveAttribute('data-lesson','dns');
+  await expect(guide).toContainText('DNS-Konfiguration prüfen');
+  await guide.getByRole('button',{name:'Client-Einstellungen öffnen'}).click();
+  await expect(page.locator('.device-sheet input[name="dnsServer"]')).toBeVisible();
+  await guide.getByRole('button',{name:'DNS-Server auswählen'}).click();
+  await expect(page.locator('.device-sheet input[name="ipAddress"]')).toBeVisible();
+  await guide.getByRole('button',{name:'Beobachtung abgeschlossen'}).click();
   const next=guide.getByRole('button',{name:'Weiter',exact:true});
   await expect(next).toBeDisabled();
   await start(page);

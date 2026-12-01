@@ -970,6 +970,7 @@ export class NetworkRuntimeEngine {
   private readonly wallClock: () => number;
   /** Where a modem of another project's frames go (the constructor's `relay`). */
   private readonly relay: ((nodeId: Id, frame: EthernetFrame) => void) | undefined;
+  private readonly onLinkDeparture: ((portId: Id, frame: EthernetFrame) => void) | undefined;
   /** Each node's firewall log; it outlives a stop and a new start, as Java's log page does. */
   private readonly firewallLogsByNodeId = new Map<Id, LogLine<FirewallLogEntry>[]>();
   /** Accepted connections a program has taken (acceptTcpSteps). */
@@ -1007,10 +1008,13 @@ export class NetworkRuntimeEngine {
       readonly captureRetention?: CaptureRetentionPolicy;
       readonly wallClock?: () => number;
       readonly relay?: (nodeId: Id, frame: EthernetFrame) => void;
+      /** Observation only: fires when a frame actually leaves on an attached cable. */
+      readonly onLinkDeparture?: (portId: Id, frame: EthernetFrame) => void;
     } = {},
   ) {
     this.wallClock = options.wallClock ?? Date.now;
     this.relay = options.relay;
+    this.onLinkDeparture = options.onLinkDeparture;
     this.packetCapture = new PacketCapture(options.captureRetention ?? PRODUCTION_CAPTURE_RETENTION);
     this.cablesCarryOneFrameAtATime = options.swiftCables !== true;
     this.swiftArp = options.swiftArp === true;
@@ -4547,6 +4551,7 @@ export class NetworkRuntimeEngine {
     }
     if (this.cablesCarryOneFrameAtATime) this.cableBusyUntilByPort.set(portKey(fromNodeId, outgoingPortId), deadlineMilliseconds);
 
+    this.onLinkDeparture?.(outgoingPortId, frame);
     this.schedule(deadlineMilliseconds, {
       kind: 'ethernetLinkDelivery',
       sourceNodeId: fromNodeId,

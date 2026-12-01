@@ -352,3 +352,56 @@
 /* Restore FILIUS's familiar design and simulation pictures, keeping the labelled Bootstrap buttons. */
 .kst-shell .mode-button .mode-picture { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
 .kst-shell .editor-toolbar > :is([name='designMode'], [name='simulationMode']) { padding-block: 2px; }
+
+
+/* Shared TCP/IP palette. Dark enough for white labels; protocol names and
+   packet icons provide a second cue independent of colour. */
+.kst-shell {
+  --kst-layer-networkAccess: #475569;
+  --kst-layer-internet: #1d4ed8;
+  --kst-layer-transport: #b45309;
+  --kst-layer-application: #087f5b;
+}
+.kst-shell [data-layer='networkAccess'] { --kst-layer-color: var(--kst-layer-networkAccess); }
+.kst-shell [data-layer='internet'] { --kst-layer-color: var(--kst-layer-internet); }
+.kst-shell [data-layer='transport'] { --kst-layer-color: var(--kst-layer-transport); }
+.kst-shell [data-layer='application'] { --kst-layer-color: var(--kst-layer-application); }
+.kst-shell .filius-canvas path[data-traffic-layer] { stroke-width: 4; }
+.kst-shell .kst-layer { border-top: 3px solid var(--kst-layer-color); border-radius: 8px; }
+.kst-shell .kst-layer-observed { background: color-mix(in srgb,var(--kst-layer-color) 10%,var(--surface-card)); color: var(--text-primary); border-color: var(--kst-layer-color); }
+.kst-layer-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--kst-layer-color); margin-right: 5px; }
+.kst-settings-guide { display: grid; gap: 6px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 9px; padding: 10px; margin: 12px 0; font-size: 12px; }
+.kst-settings-guide strong { font-size: 13px; }
+.kst-settings-guide small { color: var(--text-secondary); }
+.kst-settings-guide [data-done='true'] { color: var(--text-primary); font-weight: 600; }
+.kst-settings-guide code { color: inherit; font-size: 12px; }
+.kst-inspector-heading { margin: 15px 0 8px; padding-top: 9px; border-top: 1px solid var(--border-subtle); font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--text-secondary); }
+/* Compact, delineated toolbar, less card chrome and readable tutorial. */
+.kst-network-surface { width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.kst-shell .editor-toolbar { padding: 5px; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--surface-card); box-shadow: var(--kst-shadow); width: max-content; max-width: calc(100% - 24px); }
+.kst-shell .editor-toolbar > * { box-shadow: none !important; }
+.kst-shell .kst-palette-help { padding-bottom: 7px; border-bottom: 1px solid var(--border-subtle); }
+.kst-shell .kst-tutorial { border-left-width: 3px; }
+.kst-shell .kst-live-monitor { gap: 6px; padding-block: 8px; }
+.kst-shell .kst-layer { padding: 5px 8px; }
+@media (min-width: 1000px) {
+  /* The desktop no longer hides the entire network while a ping/browser
+     request is running. Keep the normal full-width packet capture view. */
+  .kst-shell .editor-area[data-program-docked='true'] > .kst-network-surface { width: 48%; }
+  .kst-shell .editor-area[data-program-docked='true'] > .simulation-sheet[data-desktop] { left: 48%; right: 0; bottom: 0; border-radius: 10px 0 0 0; }
+}
+@media (max-width: 999px) {
+  /* Small screens keep the existing full-size virtual desktop and the
+     persistent live protocol monitor beneath it. */
+  .kst-shell .editor-toolbar { gap: 4px; padding: 3px; }
+}
+
+.kst-protocol-chip { padding: 2px 7px; border-radius: 5px; border: 1px solid var(--kst-layer-color); color: var(--text-primary); background: color-mix(in srgb,var(--kst-layer-color) 9%,var(--surface-card)); font-weight: 600; }
+
+/* Match the packet inspector to the same legend, retaining its selected-row styling. */
+.kst-shell .capture-networkAccess { --kst-layer-color: var(--kst-layer-networkAccess); }
+.kst-shell .capture-internet { --kst-layer-color: var(--kst-layer-internet); }
+.kst-shell .capture-transport { --kst-layer-color: var(--kst-layer-transport); }
+.kst-shell .capture-application { --kst-layer-color: var(--kst-layer-application); }
+.kst-shell .capture-row:not([aria-selected='true']) { background: color-mix(in srgb,var(--kst-layer-color) 13%,var(--surface-card)); color: var(--text-primary); }
+.kst-shell .capture-row td:first-child { border-left: 3px solid var(--kst-layer-color); }
