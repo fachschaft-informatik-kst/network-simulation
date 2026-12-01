@@ -27,7 +27,7 @@ import background from '../assets/desktop/hintergrundbild.png';
 import networkOff from '../assets/desktop/netzwek_aus.png';
 import networkOn from '../assets/desktop/netzwek_c.png';
 import { ICON_URLS } from '../canvas/icons.js';
-import { BRAND_HARDWARE, BRAND_INSTALLATION, BRAND_PROGRAM } from '../theme/brandIcons.js';
+import { BRAND_INSTALLATION, BRAND_PROGRAM } from '../theme/brandIcons.js';
 import { useLanguage, useTranslate } from '../i18n/i18n.js';
 import type { Simulation } from '../simulation/useSimulation.js';
 import { ProgramFrame } from './ProgramFrame.js';
@@ -113,7 +113,7 @@ export function DesktopSheet({ classroom = false, frame, doc, id, simulation, ac
   ];
 
   return (
-    <SimulationSheet frame={frame} title={title} icon={(classroom ? BRAND_HARDWARE : ICON_URLS)[view.kind === 'notebook' ? 'laptop' : 'server']} attributes={{ 'data-desktop': id }}>
+    <SimulationSheet frame={frame} title={title} icon={ICON_URLS[view.kind === 'notebook' ? 'laptop' : 'server']} attributes={{ 'data-desktop': id }}>
       <div className="desktop-screen" style={{ backgroundImage: `url(${background})` }}>
         <ul className="desktop-icons">
           <li>

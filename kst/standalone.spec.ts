@@ -254,8 +254,12 @@ test('visual identity is applied to the canvas, controls and virtual desktop', a
   await expect(page.locator('[name="simulationMode"]')).toContainText('Simulation');
   await expect(nodes(page).first().locator('image')).toHaveAttribute('href', /(?:data:image\/png|\.png$)/);
   await expect(page.locator('[data-palette="cable"] img')).toHaveAttribute('src', /(?:data:image\/png|\.png$)/);
+  for (const kind of ['pc', 'notebook']) {
+    await expect(page.locator(`[data-palette="${kind}"] img`)).toHaveAttribute('src', /(?:data:image\/png|\.png$)/);
+  }
   await start(page);
   const desktop = await desktopNamed(page, 'Browser');
+  await expect(desktop.locator('.simulation-sheet__head > img')).toHaveAttribute('src', /(?:data:image\/png|\.png$)/);
   await expect(desktop.locator('.desktop-screen')).toHaveCSS('background-image', /linear-gradient/);
   await expect(desktop.locator('[data-program="webBrowser"] img')).toHaveAttribute('src', /^data:image\/svg\+xml,/);
   await desktop.locator('[data-program="webBrowser"]').click();
