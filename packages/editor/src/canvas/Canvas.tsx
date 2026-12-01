@@ -343,6 +343,15 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
     if (viewport === null && size.width > 0 && size.height > 0) setViewport(fitted(content, size));
   }, [viewport, size, content]);
 
+  // Docking/undocking the virtual desktop changes the available canvas width.
+  // Refit once on this change, not on every packet or document update.
+  const lastCanvasWidth = useRef(0);
+  useEffect(() => {
+    const before = lastCanvasWidth.current;
+    lastCanvasWidth.current = size.width;
+    if (classroom && mode === 'simulation' && before > 0 && size.width > 0 && size.height > 0 && before !== size.width) setViewport(fitted(content, size));
+  }, [classroom, mode, size, content]);
+
   const current = viewport ?? { scale: 1, x: 0, y: 0 };
   const currentRef = useRef(current);
   currentRef.current = current;
