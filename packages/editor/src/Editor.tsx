@@ -515,8 +515,8 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
         />
       )}
       <div className="editor-work">
-        <div className="editor-area">
-          <Canvas
+        <div className="editor-area" data-program-docked={classroom && simulating && sheet !== null && sheet.viewer === undefined ? "true" : undefined}>
+          <div className="kst-network-surface"><Canvas
             classroom={classroom}
             ref={canvas}
             view={shown}
@@ -565,7 +565,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
               setSelection(target);
               setMenu({ target, at });
             }}
-          />
+          /></div>
           {classroom && !simulating && !documenting && <div className="kst-canvas-hint" role="status">{cableTool ? (cableFrom ? 'Jetzt das Zielgerät auswählen' : 'Kabelmodus · Erstes Gerät auswählen') : view.nodes.length === 0 ? 'Geräte links anklicken oder hierher ziehen' : 'Gerät anklicken: Einstellungen · Ziehen: Verschieben'}</div>}
           <div role="toolbar" className="editor-toolbar" ref={toolbar}>
             <ModeBar classroom={classroom} mode={editorMode} speed={simulation.speed} onMode={changeMode} onSpeed={simulation.setSpeed} canRun={!readOnly} />
