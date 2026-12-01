@@ -57,6 +57,7 @@ function useDeviceSheet(doc: Y.Doc, id: string): Sheet | undefined {
 
 export interface DeviceSheetProps {
   readonly classroom?: boolean;
+  readonly lanGuide?: { readonly ip: string; readonly first: boolean } | null;
   readonly doc: Y.Doc;
   readonly id: string;
   /** What the surface writes under the icon (a host's address or MAC address, when it shows them). */
@@ -80,7 +81,7 @@ export type SheetPage = 'dhcp' | 'forwarding' | 'firewall' | 'connections';
 
 const PAGE_TITLES: Readonly<Record<SheetPage, string>> = { dhcp: 'sheet.dhcpServer', forwarding: 'sheet.portForwarding', firewall: 'sheet.firewall', connections: 'sheet.connections' };
 
-export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false, project, onLaunchProgram }: DeviceSheetProps) {
+export function DeviceSheet({ classroom = false, lanGuide, doc, id, label, origin, onChanged, onMessage, onClose, onHighlight, readOnly = false, project, onLaunchProgram }: DeviceSheetProps) {
   const t = useTranslate();
   const sheet = useDeviceSheet(doc, id);
   // The page open, if any; the editor makes a sheet per device, so another device starts at its fields.
@@ -118,7 +119,15 @@ export function DeviceSheet({ doc, id, label, origin, onChanged, onMessage, onCl
       <div key={id} hidden={open !== null}>
         {sheet.kind === 'pc' || sheet.kind === 'notebook' ? (
           <SheetLock>
-            <HostFields sheet={sheet} label={label} change={change} onMessage={onMessage} onOpen={onOpen} />
+            {lanGuide && <div className="kst-settings-guide" aria-label="Tutorial · Netzwerkkonfiguration">
+              <strong>{lanGuide.first ? 'Rechner 1' : 'Rechner 2'} · Netzwerkkonfiguration</strong>
+              <small>Trage die folgenden Werte selbst in die Felder ein. Enter übernimmt die Eingabe.</small>
+              <div data-done={!sheet.dhcpClient}>{!sheet.dhcpClient ? '✓' : '○'} DHCP deaktivieren</div>
+              <div data-done={sheet.ipAddress === lanGuide.ip}> {sheet.ipAddress === lanGuide.ip ? '✓' : '○'} IP-Adresse: <code>{lanGuide.ip}</code></div>
+              <div data-done={sheet.subnetMask === '255.255.255.0'}>{sheet.subnetMask === '255.255.255.0' ? '✓' : '○'} Netzmaske: <code>255.255.255.0</code></div>
+              <small>Gateway und DNS werden für dieses lokale Netz nicht benötigt.</small>
+            </div>}
+            <HostFields sheet={sheet} label={label} change={change} onMessage={onMessage} onOpen={onOpen} classroom={classroom} />
             {onLaunchProgram !== undefined && <ClassroomServices change={change} onLaunch={onLaunchProgram} onDhcp={() => onOpen('dhcp')} dhcpClient={sheet.dhcpClient} />}
           </SheetLock>
         ) : sheet.kind === 'networkSwitch' ? (
@@ -171,7 +180,9 @@ function HostFields({
   change,
   onMessage,
   onOpen,
+  classroom = false,
 }: {
+  readonly classroom?: boolean;
   readonly sheet: HostSheet;
   readonly label: string;
   readonly change: Change;
@@ -194,6 +205,7 @@ function HostFields({
     <>
       {/* Java's name field shows what the surface writes, and is closed while that is the address. */}
       <NameField name={sheet.name} shown={labelled ? label : sheet.name} disabled={labelled} change={change} />
+      {classroom && <h3 className="kst-inspector-heading">Netzwerkadresse</h3>}
       <SheetField name="macAddress" label={t('sheet.macAddress')} value={sheet.macAddress} rule="name" readOnly onCommit={() => ({ invalid: true })} />
       <SheetField name="ipAddress" label={t('sheet.ipAddress')} value={sheet.ipAddress} rule="ipAddress" inputMode="decimal" disabled={sheet.dhcpClient} onCommit={address('ipAddress')} />
       <SheetField name="subnetMask" label={t('sheet.subnetMask')} value={sheet.subnetMask} rule="subnetMask" inputMode="decimal" disabled={sheet.dhcpClient} onCommit={address('subnetMask')} />
@@ -207,6 +219,7 @@ function HostFields({
         onCommit={address('defaultGateway')}
       />
       <SheetField name="dnsServer" label={t('sheet.dnsServer')} value={sheet.dnsServer} rule="ipAddressOrEmpty" inputMode="decimal" disabled={sheet.dhcpClient} onCommit={address('dnsServer')} />
+      {classroom && <h3 className="kst-inspector-heading">Verbindung</h3>}
       <fieldset className="sheet-group" role="radiogroup" aria-label={t('sheet.connection')}>
         <label className="sheet-check">
           <input className="form-check-input" type="radio" name="connection" value="cable" checked={!sheet.wireless} onChange={() => wireless(false, chosen)} />
