@@ -397,3 +397,11 @@
 }
 
 .kst-protocol-chip { padding: 2px 7px; border-radius: 5px; border: 1px solid var(--kst-layer-color); color: var(--text-primary); background: color-mix(in srgb,var(--kst-layer-color) 9%,var(--surface-card)); font-weight: 600; }
+
+/* Match the packet inspector to the same legend, retaining its selected-row styling. */
+.kst-shell .capture-networkAccess { --kst-layer-color: var(--kst-layer-networkAccess); }
+.kst-shell .capture-internet { --kst-layer-color: var(--kst-layer-internet); }
+.kst-shell .capture-transport { --kst-layer-color: var(--kst-layer-transport); }
+.kst-shell .capture-application { --kst-layer-color: var(--kst-layer-application); }
+.kst-shell .capture-row:not([aria-selected='true']) { background: color-mix(in srgb,var(--kst-layer-color) 13%,var(--surface-card)); color: var(--text-primary); }
+.kst-shell .capture-row td:first-child { border-left: 3px solid var(--kst-layer-color); }
