@@ -395,3 +395,5 @@
      persistent live protocol monitor beneath it. */
   .kst-shell .editor-toolbar { gap: 4px; padding: 3px; }
 }
+
+.kst-protocol-chip { padding: 2px 7px; border-radius: 5px; border: 1px solid var(--kst-layer-color); color: var(--text-primary); background: color-mix(in srgb,var(--kst-layer-color) 9%,var(--surface-card)); font-weight: 600; }
