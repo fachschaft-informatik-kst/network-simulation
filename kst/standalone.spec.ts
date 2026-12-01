@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { onDevice, showDesktop } from '../packages/editor/browser/editorPage.js';
+import { drag, onDevice, showDesktop } from '../packages/editor/browser/editorPage.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const corpus = join(root, 'corpus/java-examples');
@@ -252,8 +252,8 @@ test('visual identity is applied to the canvas, controls and virtual desktop', a
   await expect(canvas(page)).toHaveCSS('background-image', /radial-gradient/);
   await expect(page.locator('[name="designMode"]')).toContainText('Entwurf');
   await expect(page.locator('[name="simulationMode"]')).toContainText('Simulation');
-  await expect(nodes(page).first().locator('image')).toHaveAttribute('href', /^data:image\/svg\+xml,/);
-  await expect(page.locator('[data-palette="cable"] img')).toHaveAttribute('src', /^data:image\/svg\+xml,/);
+  await expect(nodes(page).first().locator('image')).toHaveAttribute('href', /(?:data:image\/png|\.png$)/);
+  await expect(page.locator('[data-palette="cable"] img')).toHaveAttribute('src', /(?:data:image\/png|\.png$)/);
   await start(page);
   const desktop = await desktopNamed(page, 'Browser');
   await expect(desktop.locator('.desktop-screen')).toHaveCSS('background-image', /linear-gradient/);
@@ -268,4 +268,153 @@ test('visual identity is applied to the canvas, controls and virtual desktop', a
   for (const mode of ['designMode', 'simulationMode', 'documentationMode']) {
     await expect(page.locator('[name="' + mode + '"]')).toBeInViewport({ ratio: 1 });
   }
+});
+
+
+test('hardware pointer gestures create exactly one device and cancelled drops do not poison the next click', async ({ page }) => {
+  const item = page.locator('[data-palette="pc"]');
+  const centre = async () => { const b = (await item.boundingBox())!; return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+  const b = (await canvas(page).boundingBox())!;
+  await drag(page, await centre(), { x: b.x + b.width * .25, y: b.y + b.height * .4 });
+  await expect(nodes(page)).toHaveCount(1);
+  await page.locator('.device-sheet .sheet-close').click();
+  await drag(page, await centre(), { x: 20, y: 20 });
+  await expect(nodes(page)).toHaveCount(1);
+  await item.click();
+  await expect(nodes(page)).toHaveCount(2);
+  await page.locator('.device-sheet .sheet-close').click();
+  await item.focus();
+  await page.keyboard.press('Enter');
+  await expect(nodes(page)).toHaveCount(3);
+  const positions = await nodes(page).evaluateAll(elements => elements.map(e => e.getAttribute('data-box')?.split(' ').slice(0,2).join(' ')));
+  expect(new Set(positions).size).toBe(3);
+});
+
+test('tutorial builds a real LAN and monitors the successful ping', async ({ page }) => {
+  await page.getByRole('button', { name: 'Tutorials', exact: true }).click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: /Mein erstes Netzwerk/ }).click();
+  const guide = page.getByRole('region', { name: 'Geführtes Tutorial' });
+  const step = async (number: number) => expect(guide).toHaveAttribute('data-tutorial-step', String(number));
+  await step(1);
+  await page.locator('[data-palette="pc"]').click();
+  await step(1);
+  await page.locator('[data-palette="notebook"]').click();
+  await step(2);
+  await page.locator('[data-palette="networkSwitch"]').click();
+  await step(3);
+  // Close the inspector so its resizing cannot shift the second cable endpoint.
+  await page.locator('.device-sheet .sheet-close').click();
+  const id = async (name: string) => (await nodes(page).filter({ has: page.getByText(name, { exact: true }) }).getAttribute('data-node'))!;
+  const first = await id('Rechner'), second = await id('Notebook'), hub = await id('Switch / WLAN');
+  await page.locator('[data-palette="cable"]').click();
+  for (const host of [first, second]) {
+    const a = await onDevice(page, host), b = await onDevice(page, hub);
+    await page.mouse.click(a.x, a.y); await page.mouse.click(b.x, b.y);
+  }
+  await expect(cables(page)).toHaveCount(2);
+  await step(4);
+  for (const address of ['192.168.1.10','192.168.1.20']) {
+    await guide.getByRole('button', { name: 'Rechner auswählen' }).click();
+    const ip = page.locator('.device-sheet input[name="ipAddress"]');
+    await ip.fill(address); await ip.press('Enter');
+    const mask = page.locator('.device-sheet input[name="subnetMask"]');
+    await mask.fill('255.255.255.0'); await mask.press('Enter');
+  }
+  await step(6);
+  await guide.getByRole('button', { name: 'Rechner auswählen' }).click();
+  await page.getByRole('button', { name: 'Befehlszeile installieren' }).click();
+  await step(7);
+  await page.getByRole('button', { name: 'Befehlszeile öffnen' }).click();
+  await step(8);
+  const monitor = page.getByRole('region', { name: 'Live-Protokollmonitor' });
+  await expect(monitor).toBeVisible();
+  await expect(monitor.locator('[data-layer]')).toHaveCount(4);
+  const input = page.locator('input[name="terminalInput"]');
+  await input.fill('ping 192.168.1.20'); await input.press('Enter');
+  await step(9);
+  await expect(monitor.locator('[data-layer="internet"]')).toContainText('ICMP');
+  await expect(monitor.getByRole('button', { name: /Paketdetails/ })).toBeVisible();
+  await monitor.getByRole('button', { name: /Paketdetails/ }).click();
+  await expect(page.locator('[data-capture]')).toBeVisible();
+  await expect(page.locator('[data-capture] tbody')).toContainText('ICMP');
+  await guide.getByRole('button', { name: 'Tutorial abschliessen' }).click();
+  await expect(guide).toHaveCount(0);
+});
+
+
+test('Network Lab favicon and tutorial library are bundled locally', async ({ page }) => {
+  await expect(page).toHaveTitle('Network Lab – Informatik KST');
+  const favicon = page.locator('link[rel="icon"]');
+  await expect(favicon).toHaveAttribute('type','image/svg+xml');
+  const href = await favicon.getAttribute('href');
+  expect(href).toBeTruthy();
+  if (!href!.startsWith('data:')) {
+    const response = await page.request.get(new URL(href!,page.url()).href);
+    expect(response.ok()).toBe(true);
+    expect(await response.text()).toContain('<svg');
+  }
+  await expect(page.locator('img.kst-logo')).toBeVisible();
+  await page.getByRole('button',{name:'Tutorials',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Network Lab · Lernpfad'})).toBeVisible();
+  await expect(page.locator('.kst-lesson-card')).toHaveCount(9);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog',{name:'Network Lab · Lernpfad'})).toBeHidden();
+});
+
+for (const [id,title] of [
+  ['routing','Zwei Subnetze verbinden'],
+  ['dhcp','Automatische IP-Konfiguration'],
+  ['dns','Vom Domainnamen zur IP-Adresse'],
+  ['http','Meine erste Webseite'],
+  ['p2p','Dateien im Netzwerk teilen'],
+  ['share','Zentraler Dateidienst und Rechte'],
+  ['privacy','Wer liest meine Daten mit?'],
+  ['firewall','Ein Netzwerk absichern'],
+] as const) {
+  test('tutorial starter opens: '+id, async ({page}) => {
+    await page.getByRole('button',{name:'Tutorials',exact:true}).click();
+    page.once('dialog',dialog=>dialog.accept());
+    await page.locator('.kst-lesson-card').filter({hasText:title}).click();
+    const guide=page.getByRole('region',{name:'Geführtes Tutorial'});
+    await expect(guide).toHaveAttribute('data-lesson',id);
+    await expect(guide).toContainText(title);
+    await expect(nameField(page)).toHaveValue('tutorial-'+id+'.fls');
+    expect(await nodes(page).count()).toBeGreaterThan(1);
+    await expect(guide).toHaveAttribute('data-lesson-step','1');
+    await guide.getByRole('button',{name:'Tutorial beenden'}).click();
+    await expect(guide).toHaveCount(0);
+  });
+}
+
+test('DNS lesson verifies actual name resolution before advancing', async ({page}) => {
+  await page.getByRole('button',{name:'Tutorials',exact:true}).click();
+  page.once('dialog',dialog=>dialog.accept());
+  await page.locator('.kst-lesson-card').filter({hasText:'Vom Domainnamen zur IP-Adresse'}).click();
+  const guide=page.getByRole('region',{name:'Geführtes Tutorial'});
+  await expect(guide).toHaveAttribute('data-lesson','dns');
+  const next=guide.getByRole('button',{name:'Weiter',exact:true});
+  await expect(next).toBeDisabled();
+  await start(page);
+  await next.click();
+  await guide.getByRole('button',{name:'DNS-Server öffnen'}).click();
+  const panel=page.locator('[data-program-window="dnsServer"]');
+  await panel.getByRole('textbox',{name:'Host-/Domainname:'}).fill('lab.schule.test');
+  await panel.getByRole('textbox',{name:'IP-Adresse:'}).fill('10.0.0.2');
+  await panel.getByRole('button',{name:'Hinzufügen'}).click();
+  await guide.getByRole('button',{name:'Beobachtung abgeschlossen'}).click();
+  await expect(next).toBeDisabled();
+  await guide.getByRole('button',{name:'Befehlszeile öffnen'}).click();
+  const input=page.locator('input[name="terminalInput"]');
+  await input.fill('host lab.schule.test');
+  await input.press('Enter');
+  await expect(next).toBeEnabled({timeout:30000});
+  await next.click();
+  await guide.getByRole('button',{name:'Beobachtung abgeschlossen'}).click();
+  const finish=guide.getByRole('button',{name:'Tutorial abschliessen'});
+  await expect(finish).toBeDisabled();
+  await guide.getByRole('button',{name:'Er ordnet einem Namen eine IPv4-Adresse zu.'}).click();
+  await expect(finish).toBeEnabled();
+  await finish.click();
+  await expect(guide).toHaveCount(0);
 });

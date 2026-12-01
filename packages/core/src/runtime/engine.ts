@@ -915,6 +915,8 @@ export class NetworkRuntimeEngine {
   /** Draws Gnutella packet ids (PeerToPeerPaket.guidErstellen: new Random()). */
   private gnutellaGuidRandom: JavaCompatibleRandom;
   /** Nodes whose ARP table lost its broadcast row (arp -d 255.255.255.255), until the table is reset. */
+  // Dedicated classroom lab only: never connected to real network interfaces.
+  private classroomRelay: { observer: Id; client: NetworkInterface; server: NetworkInterface; clientId: Id; serverId: Id } | undefined;
   private readonly arpBroadcastRowRemoved = new Set<Id>();
   private runtimeSpeed: RuntimeSpeed;
   private readonly packetTraceRetentionPolicy: TraceRetentionPolicy;
@@ -1078,6 +1080,7 @@ export class NetworkRuntimeEngine {
         this.dnsIdRandom = new JavaCompatibleRandom(seed ^ 0x444e_5349n);
         this.icmpIdentifierRandom = new JavaCompatibleRandom(seed ^ 0x4943_4d50n);
         this.gnutellaGuidRandom = new JavaCompatibleRandom(seed ^ 0x474e_5554n);
+        this.classroomRelay = undefined;
         this.arpBroadcastRowRemoved.clear();
         this.isProcessingScheduledEvents = false;
         this.applicationThreads.clear();
@@ -1114,6 +1117,7 @@ export class NetworkRuntimeEngine {
         this.dnsQueriesBySocketId.clear();
         state.pendingEvents = [];
         state.arpCachesByNodeId.clear();
+        this.classroomRelay = undefined;
         this.arpBroadcastRowRemoved.clear();
         state.switchForwardingTablesByNodeId.clear();
         state.switchForwardingUpdatedAtMillisecondsByNodeId.clear();
@@ -4649,9 +4653,20 @@ export class NetworkRuntimeEngine {
       case 'arp':
         this.receiveArpPacket(frame.payload.packet, frame.identity, nodeId, networkInterface);
         return;
-      case 'ipv4':
-        this.receiveIPv4Packet(frame.payload.packet, frame.identity, nodeId, networkInterface, true);
+      case 'ipv4': {
+        const relay = this.classroomRelay;
+        const packet = frame.payload.packet;
+        if (relay?.observer === nodeId && destination === networkInterface.macAddress.toUpperCase()) {
+          const target = packet.senderIPAddress === relay.client.ipAddress && packet.receiverIPAddress === relay.server.ipAddress ? relay.server :
+            packet.senderIPAddress === relay.server.ipAddress && packet.receiverIPAddress === relay.client.ipAddress ? relay.client : undefined;
+          if (target) {
+            this.sendEthernetFrame(nodeId,networkInterface.portId,{...frame,identity:this.allocateFrameIdentity(),sourceMacAddress:networkInterface.macAddress,destinationMacAddress:target.macAddress});
+            return;
+          }
+        }
+        this.receiveIPv4Packet(packet, frame.identity, nodeId, networkInterface, true);
         return;
+      }
     }
   }
 
@@ -4949,6 +4964,35 @@ export class NetworkRuntimeEngine {
     if (state.switchForwardingUpdatedAtMillisecondsByNodeId.get(nodeId)?.size === 0) {
       state.switchForwardingUpdatedAtMillisecondsByNodeId.delete(nodeId);
     }
+  }
+
+  /** Activate a fixed three-host classroom experiment, only on its isolated
+   * four-device topology. There are no user-supplied packet fields, external
+   * interfaces or remote modems. The relay forwards only between the two lab
+   * participants and is discarded on stop/restart. */
+  classroomInterception(clientId: Id, enabled: boolean): boolean {
+    const topology = this.stateValue.topologySnapshot;
+    if (this.stateValue.phase !== 'running' || topology.nodes.length !== 4 || topology.links.length !== 3) return false;
+    const hosts = topology.nodes.filter(node => node.kind === 'pc');
+    const hub = topology.nodes.find(node => node.kind === 'networkSwitch');
+    if (hosts.length !== 3 || !hub || !hosts.every(host => topology.links.some(link => (link.sourceNodeId === host.id && link.targetNodeId === hub.id) || (link.targetNodeId === host.id && link.sourceNodeId === hub.id)))) return false;
+    const byIp = (ip: string) => hosts.find(host => this.networkInterfaces(host.id).some(card => card.ipAddress === ip && card.subnetMask === '255.255.255.0'));
+    const client = byIp('192.168.77.10'), server = byIp('192.168.77.20'), observer = byIp('192.168.77.30');
+    if (!client || !server || !observer || client.id !== clientId || new Set([client.id, server.id, observer.id]).size !== 3) return false;
+    const a = this.networkInterfaces(client.id)[0]!, b = this.networkInterfaces(server.id)[0]!, o = this.networkInterfaces(observer.id)[0]!;
+    if (!enabled) {
+      this.classroomRelay = undefined;
+      this.clearArpCache(client.id); this.clearArpCache(server.id);
+      return true;
+    }
+    this.classroomRelay = { observer: observer.id, client: a, server: b, clientId: client.id, serverId: server.id };
+    for (const [recipient, claimed] of [[a,b],[b,a]] as const) {
+      this.sendEthernetFrame(observer.id,o.portId,{
+        identity:this.allocateFrameIdentity(), sourceMacAddress:o.macAddress,destinationMacAddress:recipient.macAddress,
+        payload:{kind:'arp',packet:{operation:'reply',senderMacAddress:o.macAddress,senderIPAddress:claimed.ipAddress,targetMacAddress:recipient.macAddress,targetIPAddress:recipient.ipAddress}},
+      });
+    }
+    return true;
   }
 
   // ── ARP ──────────────────────────────────────────────────────────────────

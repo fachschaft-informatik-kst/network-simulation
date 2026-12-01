@@ -7,6 +7,10 @@ import * as Y from 'yjs';
 import { docArchive, emptyProject, writeProject } from '@mdg-filius/doc';
 import { openProjectArchive } from '@mdg-filius/fls';
 import { Editor } from './Editor.js';
+import { LESSONS, type LessonId } from './design/lessonCatalog.js';
+import { prepareLesson } from './design/lessonStarter.js';
+import logo from './assets/network-lab.svg';
+import webPages from '../browser/fixtures/web-pages.fls?url';
 import { LanguageProvider } from './i18n/i18n.js';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './theme/tokens.css';
@@ -42,6 +46,8 @@ function makeDoc(bytes?: Uint8Array) {
 
 function App() {
   const [project, setProject] = useState(() => ({ ...makeDoc(), name: 'netzwerk.fls' }));
+  const [tutorial, setTutorial] = useState<LessonId | false>(false);
+  const lessonDialog = useRef<HTMLDialogElement>(null);
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -77,11 +83,36 @@ function App() {
     return !dirty || window.confirm('Ungespeicherte Änderungen verwerfen?');
   }
 
-  function replace(bytes: Uint8Array | undefined, name: string) {
+  function replace(bytes: Uint8Array | undefined, name: string, lesson?: LessonId) {
     const next = makeDoc(bytes);
+    try { if (lesson) prepareLesson(next.doc, lesson); } catch (error) { next.doc.destroy(); throw error; }
     setProject({ ...next, name });
+    setTutorial(false);
     setDirty(false);
     setMessage(next.warnings?.join(' | ') || '');
+  }
+
+  async function startTutorial(id: LessonId) {
+    if (operation.current) return;
+    if (!mayReplace()) return;
+    if (!dirty && !window.confirm('Tutorial mit einem neuen Projekt starten?')) return;
+    lessonDialog.current?.close();
+    operation.current = true;
+    setBusy(true);
+    try {
+      const lesson = LESSONS.find(item => item.id === id)!;
+      let bytes: Uint8Array | undefined;
+      if (lesson.file) {
+        const url = lesson.file === 'web-pages.fls' ? webPages : Object.entries(examples).find(([path]) => exampleName(path) === lesson.file)?.[1];
+        if (!url) throw new Error('Startprojekt fehlt: ' + lesson.file);
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        bytes = new Uint8Array(await response.arrayBuffer());
+      }
+      replace(bytes, id === 'lan' ? 'erstes-netzwerk.fls' : 'tutorial-' + id + '.fls', id);
+      setTutorial(id);
+    } catch (error) { setMessage('Tutorial konnte nicht gestartet werden: ' + String(error)); }
+    finally { operation.current = false; setBusy(false); }
   }
 
   async function load(file: File) {
@@ -172,7 +203,7 @@ function App() {
       }}>
       <header className="kst-header navbar" data-bs-theme="dark">
         <div className="kst-brand navbar-brand m-0">
-          <svg className="kst-logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8 23 8 16 24 9 8" fill="none" stroke="currentColor" strokeWidth="2"/><g fill="currentColor"><circle cx="9" cy="8" r="4"/><circle cx="23" cy="8" r="4"/><circle cx="16" cy="24" r="4"/></g></svg>
+          <img className="kst-logo" src={logo} alt="" width="42" height="42"/>
           <div><strong>Network Lab</strong><small>Informatik · KST</small></div>
         </div>
         <div className="kst-actions" role="group" aria-label="Projektaktionen">
@@ -184,13 +215,24 @@ function App() {
         <label className="kst-field kst-project"><span className="form-label mb-0">Projektname</span><input className="form-control form-control-sm" value={project.name} disabled={busy} onChange={event => { const name = event.target.value; setProject(previous => ({ ...previous, name })); setDirty(true); version.current++; }}/></label>
         <label className="kst-field kst-examples"><span className="form-label mb-0">Beispiele</span><select className="form-select form-select-sm" disabled={busy} value="" onChange={event => void loadExample(event.target.value)}><option value="">Auswählen …</option>{allGroups.map(group => <optgroup key={group.label} label={group.label}>{group.paths.map(path => <option key={path} value={path}>{exampleName(path)}</option>)}</optgroup>)}</select></label>
         <div className="kst-utilities">
+          <button type="button" className="btn btn-outline-light btn-sm kst-tutorial-launch" disabled={busy} onClick={() => lessonDialog.current?.showModal()}>Tutorials</button>
           <span className="kst-status badge rounded-pill" data-dirty={dirty} role="status"><span aria-hidden="true"/> {busy ? 'Bitte warten …' : dirty ? 'Ungespeichert' : 'Lokales Projekt'}</span>
           <button className="kst-button kst-icon-button btn btn-outline-light" aria-label="Dunkles Design" aria-pressed={dark} title="Helles / dunkles Design" onClick={() => setDark(value => !value)}><Icon name={dark ? 'sun' : 'moon'}/></button>
           <a className="kst-source" href="https://github.com/fachschaft-informatik-kst/network-simulation" title="Quellcode / GPL-3.0">GPL-3.0</a>
         </div>
       </header>
+      <dialog ref={lessonDialog} className="kst-lesson-dialog" aria-labelledby="kst-lessons-title" onClick={event => { if (event.target === event.currentTarget) lessonDialog.current?.close(); }}>
+        <div className="modal-content">
+          <div className="modal-header"><div className="d-flex align-items-center gap-3"><img src={logo} alt="" width="48" height="48"/><div><h2 className="h5 mb-1" id="kst-lessons-title">Network Lab · Lernpfad</h2><p className="small text-body-secondary mb-0">Wähle ein interaktives Labor.</p></div></div><button type="button" className="btn-close" aria-label="Tutorial-Auswahl schliessen" onClick={() => lessonDialog.current?.close()}/></div>
+          <div className="modal-body">
+            <p className="small mb-3">Das erste Tutorial beginnt mit einem leeren Netz. Die Vertiefungen verwenden vorbereitete virtuelle Netzwerke. Du kannst jedes Projekt als .fls speichern.</p>
+            {['Grundlagen','Netzwerkdienste','Sicherheit'].map(level => <section className="mb-3" key={level}><h3 className="h6 text-body-secondary">{level}</h3><div className="kst-lesson-grid">{LESSONS.filter(lesson=>lesson.level===level).map(lesson=><button key={lesson.id} type="button" className="kst-lesson-card card text-start" onClick={()=>void startTutorial(lesson.id)}><span className="badge text-bg-primary align-self-start">{lesson.minutes} min · Richtwert</span><strong>{lesson.title}</strong><span className="small text-body-secondary">{lesson.description}</span><span className="small fw-semibold text-primary">Tutorial starten →</span></button>)}</div></section>)}
+          </div>
+          <div className="modal-footer">{tutorial && <button type="button" className="btn btn-outline-secondary" onClick={()=>{setTutorial(false);lessonDialog.current?.close();}}>Laufendes Tutorial beenden</button>}<button type="button" className="btn btn-secondary" onClick={()=>lessonDialog.current?.close()}>Schliessen</button></div>
+        </div>
+      </dialog>
       {message && <div role="status" className="kst-message alert alert-info rounded-0 mb-0"><span>{message}</span><button className="btn-close" aria-label="Hinweis schliessen" onClick={() => setMessage('')}/></div>}
-      <main className="kst-workspace"><Editor key={doc.guid} doc={doc} projectName={project.name} classroom/></main>
+      <main className="kst-workspace"><Editor key={doc.guid} doc={doc} projectName={project.name} classroom tutorial={tutorial} onTutorialClose={() => setTutorial(false)}/></main>
       {dragging && <div className="kst-drop-overlay" aria-hidden="true"><div><Icon name="open"/><strong>FILIUS-Projekt öffnen</strong><span>.fls-Datei hier ablegen</span></div></div>}
     </div>
   </LanguageProvider>;

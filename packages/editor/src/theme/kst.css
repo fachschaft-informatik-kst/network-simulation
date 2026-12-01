@@ -284,3 +284,67 @@
 .kst-shell .web-server-bar .btn-success { background-color: var(--bs-btn-bg); border-color: var(--bs-btn-border-color); color: var(--bs-btn-color); }
 .kst-shell .web-server-bar .btn-outline-danger { background-color: transparent; border-color: var(--bs-btn-border-color); color: var(--bs-btn-color); }
 .kst-shell .web-server-bar .btn-outline-danger:hover { background-color: var(--bs-btn-hover-bg); color: var(--bs-btn-hover-color); }
+
+/* Hardware keeps the recognizable FILIUS artwork; Bootstrap frames it. */
+.kst-shell .side-bar { width: 184px; }
+.kst-shell .side-bar[data-folded='true'] { width: 52px; }
+.kst-shell .side-bar__items [data-palette] { min-height: 62px !important; touch-action: none; user-select: none; flex-shrink: 0; }
+.kst-shell .side-bar__items [data-palette] img { width: 48px !important; height: 48px !important; max-width: none !important; max-height: none !important; pointer-events: none; }
+.kst-shell .side-bar__items [data-palette]:active { cursor: grabbing; }
+.kst-shell .filius-canvas .devices image { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 18%)); }
+:root[data-theme='dark'] .kst-shell .filius-canvas .devices image { filter: drop-shadow(0 0 1px rgb(255 255 255 / 75%)); }
+.kst-palette-help { padding: 4px 2px 8px; display: grid; gap: 4px; font-size: 13px; }
+.kst-palette-help small { color: var(--text-secondary); font-size: 11px; line-height: 1.35; }
+.kst-shell .kst-workspace { display: flex; flex-direction: column; overflow: hidden; }
+.kst-shell .editor-root { flex: 1 1 0; min-height: 0; height: auto; }
+.kst-canvas-hint { position: absolute; left: 12px; bottom: 14px; max-width: calc(100% - 180px); padding: 6px 10px; font-size: 12px; color: var(--text-secondary); border: 1px solid var(--border-subtle); background: var(--surface-card); border-radius: 8px; pointer-events: none; }
+.kst-tutorial, .kst-live-monitor { flex: 0 0 auto; padding: 10px 16px; background: var(--surface-card); color: var(--text-primary); border-top: 1px solid var(--border-default); font-size: 13px; }
+.kst-tutorial { border-radius: 0; border-left: 4px solid var(--accent); gap: 7px; max-height: 34vh; overflow: auto; }
+.kst-tutorial .progress { height: 5px; }
+.kst-tutorial-copy { display: grid; gap: 3px; }
+.kst-tutorial-copy small { color: var(--text-secondary); }
+.kst-tutorial-launch { white-space: nowrap; }
+.kst-live-monitor { display: grid; gap: 8px; max-height: 27vh; overflow: auto; }
+.kst-layer-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+.kst-layer { padding: 6px 9px; border: 1px solid var(--border-default); background: var(--surface-sunken); min-width: 0; }
+.kst-layer strong { font-size: 11px; }
+.kst-layer small { color: var(--text-secondary); font-size: 10px; }
+.kst-layer-protocol { font: 600 15px ui-monospace, monospace; overflow-wrap: anywhere; }
+.kst-layer-observed { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-on-soft); }
+.kst-shell .kst-live-monitor .text-body-secondary, .kst-shell .kst-tutorial .text-body-secondary { color: var(--text-secondary) !important; }
+@media (max-width: 639px) {
+  .kst-shell .side-bar { width: 105px; }
+  .kst-shell .side-bar[data-folded='true'] { width: 44px; }
+  .kst-canvas-hint { display: none; }
+  .kst-tutorial, .kst-live-monitor { padding: 8px; }
+  .kst-layer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* Non-modal tutorial spotlight: never cover the action the learner must take. */
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='1']) [data-palette='pc'],
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='1']) [data-palette='notebook'],
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='2']) [data-palette='networkSwitch'],
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='3']) [data-palette='cable'],
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='4']) .device-sheet input:is([name='ipAddress'],[name='subnetMask']),
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='5']) .device-sheet input:is([name='ipAddress'],[name='subnetMask']),
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='6']) .classroom-services,
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='7']) [name='simulationMode'],
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='8']) .terminal-input,
+.kst-workspace:has(.kst-tutorial[data-tutorial-step='9']) .kst-live-monitor {
+  outline: 2px solid var(--accent); outline-offset: -2px;
+}
+
+/* Network Lab brand and accessible native-dialog tutorial catalog. */
+.kst-shell .kst-header .kst-logo { width:42px;height:42px;padding:0;background:none;border-radius:11px; }
+.kst-lesson-dialog { width:min(780px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--border-default);border-radius:14px;background:var(--surface-card);color:var(--text-primary);box-shadow:0 24px 70px rgb(0 0 0 / 35%); }
+.kst-lesson-dialog::backdrop { background:rgb(15 23 42 / 65%); }
+.kst-lesson-dialog .modal-content { background:var(--surface-card);color:var(--text-primary);border:0; }
+.kst-lesson-dialog .modal-body { overflow:auto; }
+.kst-lesson-dialog .modal-header,.kst-lesson-dialog .modal-footer { padding:14px 18px; }
+.kst-lesson-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+.kst-lesson-card { display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:12px;border:1px solid var(--border-default);background:var(--surface-sunken);color:var(--text-primary);border-radius:10px;cursor:pointer; }
+.kst-lesson-card:hover { border-color:var(--accent);background:var(--accent-soft); }
+.kst-lesson-card:focus-visible { outline:3px solid var(--accent);outline-offset:2px; }
+.kst-lesson-card .text-body-secondary,.kst-lesson-dialog .text-body-secondary { color:var(--text-secondary)!important; }
+.kst-advanced-tutorial .kst-tutorial-copy { grid-template-columns:1fr; }
+@media(max-width:575px){.kst-lesson-grid{grid-template-columns:1fr}.kst-lesson-dialog .modal-header,.kst-lesson-dialog .modal-body,.kst-lesson-dialog .modal-footer{padding:10px}}
