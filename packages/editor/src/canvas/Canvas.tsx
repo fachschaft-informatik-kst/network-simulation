@@ -32,10 +32,11 @@
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { resizedFrame, type NodeKind } from '@mdg-filius/core';
+import type { LinkTraffic } from '@mdg-filius/protocol';
 import type { DocumentationView, NodeView, TopologyView } from '@mdg-filius/doc';
 import { useTranslate } from '../i18n/i18n.js';
 import { ICON_URLS } from './icons.js';
-import { bounds, cablePath, deviceBox, ICONS, iconOf, JAVA_LABEL_FONT, type DeviceBox } from './layout.js';
+import { bounds, cableControl, cablePath, deviceBox, ICONS, iconOf, JAVA_LABEL_FONT, type DeviceBox } from './layout.js';
 import { fitted, middle, shifted, spread, toScreen, toSurface, zoomedAt, zoomIn, zoomOut, type Point, type Size, type Viewport } from './viewport.js';
 import { ZoomBar } from './ZoomBar.js';
 import { gripPlace, handlePlace, HANDLES, menuPlace, NO_EDGE, shownHandles, TARGET, type Edges } from './handles.js';
@@ -108,6 +109,7 @@ export interface CanvasProps {
   readonly renderDocText?: (item: DocumentationView, frame: ScreenFrame) => React.ReactNode;
   /** The cables that carry a frame now, drawn as Java draws them then (JCablePanel.farbeBlinken). */
   readonly activeLinks?: ReadonlySet<string>;
+  readonly traffic?: ReadonlyMap<string, LinkTraffic>;
   /** A line under a device's label, by node (how a modem stands while the simulation runs). */
   readonly notes?: ReadonlyMap<string, DeviceNote>;
 }
@@ -310,6 +312,7 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
     locked = false,
     chosenBy = NO_CHOICES,
     activeLinks = NO_LINKS,
+    traffic,
     notes = NO_NOTES,
     onDocFrame,
     renderDocText,
@@ -748,17 +751,28 @@ export const Canvas = forwardRef<CanvasHandle, CanvasProps>(function Canvas(
               const d = cablePath(source.center, target.center);
               const selected = selection?.kind === 'link' && selection.id === link.id;
               const active = simulating ? activeLinks.has(link.id) : highlightedLink === link.id;
+              const packet = simulating && classroom ? traffic?.get(link.id) : undefined;
+              const control = cableControl(source.center, target.center);
+              const midpoint = { x: (source.center.x + 2*control.x + target.center.x)/4, y: (source.center.y + 2*control.y + target.center.y)/4 };
+              const label = packet?.protocol.slice(0, 18) ?? '';
               return (
                 <g key={link.id}>
                   <path
                     data-link={link.id}
                     data-selected={selected ? 'true' : undefined}
-                    data-active={active ? 'true' : undefined}
+                    data-active={active || packet ? 'true' : undefined}
+                    data-traffic-layer={packet?.layer}
                     d={d}
-                    strokeWidth={selected ? 4 : 2}
-                    stroke={selected ? 'var(--accent)' : active ? 'var(--canvas-cable-active)' : link.wireless ? 'var(--canvas-cable-wireless)' : 'var(--canvas-cable)'}
+                    strokeWidth={selected || packet ? 4 : 2}
+                    stroke={packet ? `var(--kst-layer-${packet.layer})` : selected ? 'var(--accent)' : active ? 'var(--canvas-cable-active)' : link.wireless ? 'var(--canvas-cable-wireless)' : 'var(--canvas-cable)'}
                     strokeDasharray={link.wireless ? '10' : undefined}
                   />
+                  {packet && <g className="kst-packet-label" data-traffic-protocol={packet.protocol} data-layer={packet.layer} pointerEvents="none" transform={`translate(${midpoint.x} ${midpoint.y}) scale(${1/current.scale})`}>
+                    <title>{packet.protocol}</title>
+                    <rect x={-Math.max(32,label.length*3.8+14)} y={-12} width={Math.max(64,label.length*7.6+28)} height={24} rx={8} fill={`var(--kst-layer-${packet.layer})`} stroke="var(--surface-card)" strokeWidth={1.5}/>
+                    <g transform={`translate(${-Math.max(32,label.length*3.8+14)+7} -6)`} stroke="white" strokeWidth={1.4} strokeLinecap="round" fill="none"><rect width={12} height={12} rx={2}/><path d="M3 4h6M3 8h4"/></g>
+                    <text x={8} y={4} textAnchor="middle" fill="white" fontSize={11} fontWeight={650}>{label}</text>
+                  </g>}
                   {/* A wide, invisible line to tap: 2 px is no target for a finger. */}
                   <path data-link-hit={link.id} d={d} stroke="transparent" strokeWidth={16 / current.scale} style={{ cursor: 'pointer' }} />
                 </g>
