@@ -8,7 +8,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type * as Y from 'yjs';
-import type { AppKind, DroppedUnit, ModemStatus, NodeSettings, SimHost, SimMode, Topic, TraceFrame } from '@mdg-filius/protocol';
+import type { AppKind, DroppedUnit, LinkTraffic, ModemStatus, NodeSettings, SimHost, SimMode, Topic, TraceFrame } from '@mdg-filius/protocol';
 import { LocalSimHost } from '@mdg-filius/sim';
 import SimWorker from '@mdg-filius/sim/worker?worker';
 import type { Language } from '../i18n/i18n.js';
@@ -34,6 +34,7 @@ export interface Simulation {
   readonly speed: number;
   /** The cables that carried a frame at the last tick. */
   readonly activeLinks: ReadonlySet<string>;
+  readonly traffic?: ReadonlyMap<string, LinkTraffic>;
   /** Each watched computer's network as the simulation runs it. */
   readonly nodes: ReadonlyMap<string, NodeSettings>;
   /** Each watched program window's lines, by its topic. */
@@ -83,6 +84,8 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
   const [mode, setMode] = useState<SimMode>('design');
   const [speed, setSpeedState] = useState(100);
   const [activeLinks, setActiveLinks] = useState<ReadonlySet<string>>(NO_LINKS);
+  const [traffic, setTraffic] = useState<ReadonlyMap<string, LinkTraffic>>(new Map());
+  const trafficTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const [nodes, setNodes] = useState<ReadonlyMap<string, NodeSettings>>(new Map());
   const [failed, setFailed] = useState(false);
   const [startedBy, setStartedBy] = useState<string | undefined>(undefined);
@@ -104,10 +107,25 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
           setSpeedState(message.speed);
           setClock(message.clock);
           setStartedBy(message.startedBy);
-          if (message.mode === 'design') setActiveLinks(NO_LINKS);
+          if (message.mode === 'design') {
+            setActiveLinks(NO_LINKS);
+            for (const timer of trafficTimers.current.values()) clearTimeout(timer);
+            trafficTimers.current.clear();
+            setTraffic(new Map());
+          }
           return;
         case 'activity':
           setActiveLinks(new Set(message.links));
+          return;
+        case 'traffic':
+          setTraffic(before => { const next = new Map(before); for (const packet of message.packets) next.set(packet.link, packet); return next; });
+          for (const packet of message.packets) {
+            clearTimeout(trafficTimers.current.get(packet.link));
+            trafficTimers.current.set(packet.link, setTimeout(() => {
+              trafficTimers.current.delete(packet.link);
+              setTraffic(before => { const next = new Map(before); next.delete(packet.link); return next; });
+            }, 1100));
+          }
           return;
         case 'node':
           setNodes((before) => new Map(before).set(message.node, message.settings));
@@ -151,9 +169,11 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
           return;
       }
     });
-    made.send({ v: 1, kind: 'sub', topics: ['activity', ...watched.current.keys()] });
+    made.send({ v: 1, kind: 'sub', topics: ['activity', 'traffic', ...watched.current.keys()] });
     return () => {
       stop();
+      for (const timer of trafficTimers.current.values()) clearTimeout(timer);
+      trafficTimers.current.clear();
       made.close();
       host.current = null;
     };
@@ -224,5 +244,5 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     host.current?.send({ v: 1, kind: 'input', node, app, action, args, reqId: crypto.randomUUID() });
   }, []);
 
-  return { mode, speed, activeLinks, nodes, apps, views, failed, startedBy, refusal, clock, dropped, traces, modems, start, stop, restart, setSpeed, drop, clearCapture, watch, captures, act };
+  return { mode, speed, activeLinks, traffic, nodes, apps, views, failed, startedBy, refusal, clock, dropped, traces, modems, start, stop, restart, setSpeed, drop, clearCapture, watch, captures, act };
 }
