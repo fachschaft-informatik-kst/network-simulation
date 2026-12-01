@@ -97,6 +97,7 @@ import {
   type SatView,
   type SimpleClientView,
   type TraceFrame,
+  type LinkTraffic,
   type WebServerView,
 } from '@mdg-filius/protocol';
 import { BrowserWindow } from './browserWindow.js';
@@ -173,6 +174,7 @@ export class SimulationRoom {
   /** Per card, how many frames it held at the last tick. */
   private framesSeen = new Map<Id, number>();
   private lastActivity: string[] = [];
+  private pendingTraffic = new Map<string, LinkTraffic>();
   /** The clients holding "Pakete verwerfen": every cable drops while there is one. */
   private readonly dropping = new Set<Client>();
   /** Each computer's command line window, kept over stops. */
@@ -200,6 +202,17 @@ export class SimulationRoom {
   ) {
     this.engine = new NetworkRuntimeEngine(options.seed(), undefined, {
       wallClock: options.now,
+      onLinkDeparture: (portId, frame) => {
+        const link = this.linkOfPort.get(portId);
+        if (link === undefined) return;
+        const row = captureRows([{ number: 0, timeMilliseconds: 0, frame }], { withAddresses: false }).at(-1);
+        if (!row) return;
+        const layers = ['networkAccess', 'internet', 'transport', 'application'];
+        const previous = this.pendingTraffic.get(link);
+        if (!previous || layers.indexOf(row.layer) >= layers.indexOf(previous.layer)) {
+          this.pendingTraffic.set(link, { link, layer: row.layer, protocol: row.protocol || (row.layer === 'application' ? 'Daten' : 'Ethernet') });
+        }
+      },
       ...(options.relay === undefined ? {} : { relay: (node: Id, frame: EthernetFrame) => options.relay!.frame(node, frame) }),
     });
     doc.on('update', () => {
@@ -487,9 +500,10 @@ export class SimulationRoom {
     if (this.mode === 'simulation') return;
     this.language = language;
     const snapshot = this.snapshot();
+    this.pendingTraffic.clear();
+    this.linkOfPort = new Map(snapshot.links.flatMap((link) => [[link.sourcePortId, link.id] as const, [link.targetPortId, link.id] as const]));
     this.engine.setSimulationSpeed(this.speed);
     if (!this.guarded(() => this.engine.handle({ type: 'start', snapshot, seed: this.options.seed(), initialTimeMilliseconds: this.engine.state.currentTimeMilliseconds }))) return;
-    this.linkOfPort = new Map(snapshot.links.flatMap((link) => [[link.sourcePortId, link.id] as const, [link.targetPortId, link.id] as const]));
     // Java's SimulationControl begins its list of dropped frames anew with each simulation.
     this.engine.capture.clearDropped();
     for (const client of this.clients.values()) client.droppedSent = undefined;
@@ -516,6 +530,7 @@ export class SimulationRoom {
     if (!this.guarded(() => this.writeBack())) return;
     this.engine.handle({ type: 'stop' });
     this.dropping.clear();
+    this.pendingTraffic.clear();
     this.mode = 'design';
     this.startedBy = undefined;
     this.lastWall = undefined;
@@ -1037,7 +1052,14 @@ export class SimulationRoom {
 
   /** What the clients are owed: the cables' activity, new frames of the cards and new lines of the windows they watch. */
   private flush(clients: readonly Client[], subscribing: boolean): void {
-    if (!subscribing) this.updateActivity();
+    if (!subscribing) {
+      this.updateActivity();
+      if (this.pendingTraffic.size) {
+        const packets = [...this.pendingTraffic.values()];
+        this.pendingTraffic.clear();
+        for (const client of clients) if (client.topics.has('traffic')) client.send(message({ kind: 'traffic', packets }));
+      }
+    }
     for (const window of this.terminalWindows.values()) window.pull();
     for (const window of this.browserWindows.values()) window.pull();
     const rowsCache = new Map<Id, TraceFrame[]>();
@@ -1053,6 +1075,9 @@ export class SimulationRoom {
       for (const topic of client.topics) {
         if (topic === 'activity') {
           if (subscribing) client.send(message({ kind: 'activity', links: this.lastActivity }));
+        } else if (topic === 'traffic') {
+          // Live events are never replayed to newly subscribed clients.
+          continue;
         } else if (topic === 'dropped') {
           const reset = client.droppedSent === undefined;
           const frames = this.engine.capture.droppedFrames().filter((each) => each.number > (client.droppedSent ?? 0));
