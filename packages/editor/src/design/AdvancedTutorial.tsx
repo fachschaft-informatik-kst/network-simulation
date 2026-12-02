@@ -10,7 +10,8 @@ import { commandOutput, hasDhcpExchange } from './tutorialEvidence.js';
 type Action = { label: string; run: () => void };
 type Task = { title: string; text: string; why: string; done?: boolean; actions?: Action[] };
 type Quiz = { question: string; answers: readonly string[]; correct: number; explanation: string };
-const QUIZZES: Record<Exclude<LessonId,'lan'>, Quiz> = {
+type AdvancedLesson = Exclude<LessonId, 'lan' | 'troubleshoot'>;
+const QUIZZES: Record<AdvancedLesson, Quiz> = {
   routing: { question:'Warum benötigt ein Host ein Gateway für ein fremdes Subnetz?', answers:['Der Switch kennt keine MAC-Adressen.','Ein Router leitet IP-Pakete zwischen Netzen weiter.','Jedes Subnetz benötigt einen DNS-Namen.'], correct:1, explanation:'Der Host sendet das Paket zum nächsten Router, wenn das Ziel ausserhalb seines eigenen Subnetzes liegt.' },
   dhcp: { question:'Was bestätigt der DHCP-ACK?', answers:['Die DNS-Auflösung ist fertig.','Das Ethernet-Kabel wurde angeschlossen.','Der Server bestätigt die Adresszuweisung.'], correct:2, explanation:'DHCP vermittelt IP-Konfigurationen; die Adresse wird für eine bestimmte Lease vergeben.' },
   dns: { question:'Wozu dient ein DNS-A-Eintrag?', answers:['Er ordnet einem Namen eine IPv4-Adresse zu.','Er verschlüsselt die Verbindung.','Er vergibt automatisch IP-Adressen.'], correct:0, explanation:'DNS löst Namen auf. Der eigentliche Datenverkehr verwendet anschliessend IP-Adressen.' },
@@ -21,7 +22,7 @@ const QUIZZES: Record<Exclude<LessonId,'lan'>, Quiz> = {
   firewall: { question:'Was beweist ein blockierter Ping bei weiterhin erreichbarer Webseite?', answers:['Der Server ist ausgeschaltet.','Die Firewall kann Protokolle und Dienste unterschiedlich behandeln.','HTTP verwendet ICMP.'], correct:1, explanation:'ICMP und TCP-Port 80 können unabhängig gefiltert werden. Ein nicht beantworteter Ping allein beweist keinen Ausfall.' },
 };
 export function AdvancedTutorial({ lesson, doc, view, simulation, onSelect, onOpen, onCapture, onClose }: {
-  lesson: Exclude<LessonId,'lan'>; doc: Y.Doc; view: TopologyView; simulation: Simulation;
+  lesson: AdvancedLesson; doc: Y.Doc; view: TopologyView; simulation: Simulation;
   onSelect: (id: string) => void; onOpen: (id: string, program: Software) => void;
   onCapture: (id: string, port: string) => void; onClose: () => void;
 }) {

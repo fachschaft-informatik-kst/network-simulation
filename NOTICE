@@ -17,5 +17,8 @@ GPL-3.0 is the version chosen out of that "2 or 3".
 This project is independent. It is published, run and endorsed by neither the
 original Filius project (Universität Siegen) nor `filius-project`.
 
-Nothing third-party is redistributed in this repository. The npm packages in
-the `package.json` files are fetched at build time and keep their own licenses.
+The Java FILIUS resources in `packages/editor/test/fixtures/java-reference/`
+are unmodified test fixtures from `filius1/filius`, revision
+`6640354cfc50adca645033015ac2ff728cd555e8`, under the GNU GPL version 2 or 3.
+The npm packages in the `package.json` files are fetched at build time and
+keep their own licenses.

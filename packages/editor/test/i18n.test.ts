@@ -1,13 +1,14 @@
 // The catalogs: the same keys in both languages, placeholders filled, and —
 // where Java FILIUS names a thing — Java's word in its bundle (M11).
 
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { CATALOGS, translate } from '../src/i18n/i18n.js';
 
-const bundles = join(dirname(fileURLToPath(import.meta.url)), '../../../tools/java-oracle/.upstream/src/main/resources/filius/messages');
+const reference = join(dirname(fileURLToPath(import.meta.url)), 'fixtures/java-reference');
+const bundles = join(reference, 'filius/messages');
 
 /** A Java .properties file: ISO-8859-1, \uXXXX escapes, `key = value`, a backslash at a line's end going on in the next without its indent. */
 function properties(file: string): Map<string, string> {
@@ -445,7 +446,7 @@ const FROM_JAVA_PAGE: Readonly<Record<string, readonly [string, RegExp]>> = {
   'browser.unreachable': ['sw_webbrowser_msg1', /<h1>(.*)<\/h1>/],
 };
 
-const templates = join(dirname(fileURLToPath(import.meta.url)), '../../../tools/java-oracle/.upstream/src/main/resources/tmpl');
+const templates = join(reference, 'tmpl');
 
 describe('the catalogs', () => {
   it('have the same keys in German and English, each with a text', () => {
@@ -465,7 +466,7 @@ describe('the catalogs', () => {
     expect([CATALOGS.de['device.remoteLink'], CATALOGS.en['device.remoteLink']]).toEqual(['Modem', 'Modem']);
   });
 
-  it.skipIf(!existsSync(bundles))("use Java's words where Java has them (M11)", () => {
+  it("use Java's words where Java has them (M11)", () => {
     const [de, en] = [properties('MessagesBundle_de_DE.properties'), properties('MessagesBundle_en_GB.properties')];
     for (const [key, javaKey] of Object.entries(FROM_JAVA)) {
       expect(CATALOGS.de[key], key).toBe(de.get(javaKey));
@@ -489,7 +490,7 @@ describe('the catalogs', () => {
     }
   });
 
-  it.skipIf(!existsSync(templates))("write the browser's error page as Java's template does (tmpl/http_fehler)", () => {
+  it("write the browser's error page as Java's template does (tmpl/http_fehler)", () => {
     for (const [language, file] of [['de', 'http_fehler_de_DE.txt'], ['en', 'http_fehler_en_GB.txt']] as const) {
       const template = readFileSync(join(templates, file), 'utf8').replaceAll(':meldung:', '{message}').replaceAll(':code:', '{code}');
       expect(CATALOGS[language]['browser.errorTitle']).toBe(/<title>(.*)<\/title>/.exec(template)![1]);

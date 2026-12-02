@@ -31,6 +31,12 @@ Nach Änderungen legt die Standalone-Version mit kurzer Verzögerung eine Wieder
 
 Die Kopien werden nicht an einen Server übertragen, sind aber für andere Personen mit Zugriff auf dasselbe Browserprofil möglicherweise zugänglich. Sie können durch Browser-Einstellungen, Speicherbereinigung oder einen Ausfall verloren gehen. Eine Kopie ersetzt daher **nicht** das regelmässige Speichern als `.fls`; auch ein gestarteter Download ist noch keine Bestätigung, dass die Datei dauerhaft gespeichert wurde. Ist der lokale Speicher gesperrt oder voll, zeigt die Anwendung eine Warnung. Auf gemeinsam genutzten Geräten sollten Wiederherstellungskopien nach Gebrauch gelöscht werden.
 
+### Lernlabore
+
+Im Einstiegslabor sind die angezeigten IP-Adressen Beispiele: Akzeptiert werden zwei verschiedene gültige Hostadressen im selben Subnetz mit identischer Netzmaske und deaktiviertem DHCP. Für diese Einstiegsaufgabe sind Masken von `/1` bis `/30` vorgesehen; `/31` und `/32` werden hier bewusst nicht behandelt. Der abschliessende Ping verwendet die tatsächlich konfigurierte Zieladresse.
+
+Das Labor «Warum erreicht der Ping sein Ziel nicht?» enthält ein vorbereitetes Netz mit einer fehlerhaften Konfiguration. Die Lernenden beobachten zunächst einen fehlgeschlagenen Ping, halten eine eigene Vermutung fest und können stufenweise Hinweise einblenden. Die Reparatur wird nicht auf einen bestimmten Wert festgelegt; zum Abschluss muss nach der Reparatur ein neuer Ping erfolgreich sein. Die Vermutung und der Tutorialfortschritt werden nicht in der `.fls`-Datei gespeichert.
+
 Webversion: https://fachschaft-informatik-kst.github.io/network-simulation/
 
 ## Funktionale Regressionstests
@@ -47,6 +53,8 @@ GitHub Actions: [Build static preview](https://github.com/fachschaft-informatik-
 | Playwright – KST-Standalone | Gebaute statische Seite unter /network-simulation/ in Chromium, Firefox, WebKit: alle Originalbeispiele öffnen, nichtleere FLS exportieren und wieder öffnen (sichtbare Topologie), ungültige Datei abweisen, gerouteter Ping durch NAT, virtueller HTTP-Abruf ohne externe Netzwerkrequests |
 
 Die ursprünglichen Editor-Browsertests verwenden den Upstream-Entwicklungseinstieg mit Test-Hooks; die KST-Tests verwenden dagegen exakt das statische Build-Artefakt. Fehlerberichte, Traces und Screenshots stehen als GitHub-Actions-Artefakte zur Verfügung. Der erste Lauf der erweiterten Tests ist noch nicht als erfolgreich bestätigt.
+
+Die Editor-Tests vergleichen Übersetzungen, Desktop-Programme und Fehlerseiten mit den eingecheckten Java-FILIUS-Referenzdateien in `packages/editor/test/fixtures/java-reference/`. Sie benötigen dafür keinen separaten Java-Checkout; fehlen die Dateien, schlagen die Tests fehl, statt übersprungen zu werden.
 
 ### Grenzen
 

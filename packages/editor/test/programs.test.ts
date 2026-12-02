@@ -1,18 +1,18 @@
 // The desktop's programs against Java's lists (config/Desktop_<language>.txt):
 // the same programs, in each language's order, with Java's names and icons.
 
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { desktopPrograms, DESKTOP_ORDER, JAVA_PROGRAMS } from '../src/desktop/programs.js';
 import { CATALOGS, type Language } from '../src/i18n/i18n.js';
 
-const config = join(dirname(fileURLToPath(import.meta.url)), '../../../tools/java-oracle/.upstream/src/main/resources/config');
+const config = join(dirname(fileURLToPath(import.meta.url)), 'fixtures/java-reference/config');
 const FILES: Readonly<Record<Language, string>> = { de: 'Desktop_de_DE.txt', en: 'Desktop_en_GB.txt' };
 
 describe("the desktop's programs", () => {
-  it.skipIf(!existsSync(config))("are Java's, in the order of each language's list, with Java's names and icons", () => {
+  it("are Java's, in the order of each language's list, with Java's names and icons", () => {
     for (const language of ['de', 'en'] as const) {
       const lines = readFileSync(join(config, FILES[language]), 'utf8')
         .split(/\r?\n/)

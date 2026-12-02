@@ -65,6 +65,7 @@ import { saveFile } from './download.js';
 import { AdvancedTutorial } from './design/AdvancedTutorial.js';
 import type { LessonId } from './design/lessonCatalog.js';
 import { ClassroomTutorial } from './design/ClassroomTutorial.js';
+import { TroubleshootingTutorial } from './design/TroubleshootingTutorial.js';
 import { LiveProtocolMonitor } from './simulation/LiveProtocolMonitor.js';
 import { Palette, type PaletteKind } from './design/Palette.js';
 import { useBarFolded } from './design/SideBar.js';
@@ -714,7 +715,7 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
             doc={doc}
             id={selected.id}
             label={selected.label}
-            {...(classroom && tutorial === 'lan' ? { lanGuide: view.nodes.filter(node => node.kind === 'pc' || node.kind === 'notebook').slice(0, 2).map((node,index)=>({id:node.id, ip:index===0?'192.168.1.10':'192.168.1.20', first:index===0})).find(node=>node.id===selected.id) ?? null } : {})}
+            {...(classroom && tutorial === 'lan' ? { lanGuide: view.nodes.filter(node => node.kind === 'pc' || node.kind === 'notebook').slice(0, 2).map((node,index,hosts)=>({id:node.id, ip:index===0?'192.168.1.10':'192.168.1.20', first:index===0, otherId:hosts[1-index]?.id})).find(node=>node.id===selected.id) ?? null } : {})}
             origin={origin}
             onChanged={() => manager?.stopCapturing()}
             onMessage={setMessage}
@@ -733,7 +734,8 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
     </div>
     {classroom && simulating && <LiveProtocolMonitor doc={doc} view={view} simulation={simulation} onCapture={openCapture}/>}
     {classroom && tutorial === 'lan' && <ClassroomTutorial doc={doc} view={view} simulation={simulation} onSelect={id => { setCableTool(false); setCableFrom(null); setSelection({ kind: 'device', id }); }} onClose={() => onTutorialClose?.()}/>}
-    {classroom && tutorial && tutorial !== 'lan' && <AdvancedTutorial key={tutorial} lesson={tutorial} doc={doc} view={view} simulation={simulation} onSelect={id => { if (!simulating) { setCableTool(false); setCableFrom(null); setSelection({ kind: 'device', id }); } }} onOpen={(id, program) => { if (simulating) { setMenu(null); setSheet({ id, program }); } }} onCapture={openCapture} onClose={() => onTutorialClose?.()}/>}
+    {classroom && tutorial === 'troubleshoot' && <TroubleshootingTutorial doc={doc} view={view} simulation={simulation} onSelect={id => { if (!simulating) { setCableTool(false); setCableFrom(null); setSelection({ kind: 'device', id }); } }} onOpen={(id, program) => { if (simulating) { setMenu(null); setSheet({ id, program }); } }} onClose={() => onTutorialClose?.()}/>}
+    {classroom && tutorial && tutorial !== 'lan' && tutorial !== 'troubleshoot' && <AdvancedTutorial key={tutorial} lesson={tutorial} doc={doc} view={view} simulation={simulation} onSelect={id => { if (!simulating) { setCableTool(false); setCableFrom(null); setSelection({ kind: 'device', id }); } }} onOpen={(id, program) => { if (simulating) { setMenu(null); setSheet({ id, program }); } }} onCapture={openCapture} onClose={() => onTutorialClose?.()}/>}
     </>
   );
 }

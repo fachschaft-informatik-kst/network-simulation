@@ -42,6 +42,7 @@ import { SheetCheck, SheetField } from './SheetField.js';
 import { SheetLock, SheetLocked } from './SheetLock.js';
 import './sheet.css';
 import { ClassroomServices } from './ClassroomServices.js';
+import { compatibleLanHosts, validLanHost } from '../design/lanConfiguration.js';
 
 /** The device's sheet, read anew after every change of the document. */
 function useDeviceSheet(doc: Y.Doc, id: string): Sheet | undefined {
@@ -57,7 +58,7 @@ function useDeviceSheet(doc: Y.Doc, id: string): Sheet | undefined {
 
 export interface DeviceSheetProps {
   readonly classroom?: boolean;
-  readonly lanGuide?: { readonly ip: string; readonly first: boolean } | null;
+  readonly lanGuide?: { readonly ip: string; readonly first: boolean; readonly otherId: string | undefined } | null;
   readonly doc: Y.Doc;
   readonly id: string;
   /** What the surface writes under the icon (a host's address or MAC address, when it shows them). */
@@ -99,6 +100,8 @@ export function DeviceSheet({ classroom = false, lanGuide, doc, id, label, origi
     },
   };
   const title = t(`device.${sheet.kind}`);
+  const other = lanGuide?.otherId ? deviceSheet(doc, lanGuide.otherId) : undefined;
+  const otherHost = other?.kind === 'pc' || other?.kind === 'notebook' ? other : undefined;
   return (
     <SheetLocked.Provider value={readOnly}>
     <aside className="device-sheet" aria-label={t('sheet.title')} data-device={id}>
@@ -121,10 +124,11 @@ export function DeviceSheet({ classroom = false, lanGuide, doc, id, label, origi
           <SheetLock>
             {lanGuide && <div className="kst-settings-guide" aria-label="Tutorial · Netzwerkkonfiguration">
               <strong>{lanGuide.first ? 'Rechner 1' : 'Rechner 2'} · Netzwerkkonfiguration</strong>
-              <small>Trage die folgenden Werte selbst in die Felder ein. Enter übernimmt die Eingabe.</small>
+              <small>Trage die Werte selbst ein. Enter übernimmt die Eingabe. Die angegebenen Adressen sind Beispiele.</small>
               <div data-done={!sheet.dhcpClient}>{!sheet.dhcpClient ? '✓' : '○'} DHCP deaktivieren</div>
-              <div data-done={sheet.ipAddress === lanGuide.ip}> {sheet.ipAddress === lanGuide.ip ? '✓' : '○'} IP-Adresse: <code>{lanGuide.ip}</code></div>
-              <div data-done={sheet.subnetMask === '255.255.255.0'}>{sheet.subnetMask === '255.255.255.0' ? '✓' : '○'} Netzmaske: <code>255.255.255.0</code></div>
+              <div data-done={validLanHost(sheet)}>{validLanHost(sheet) ? '✓' : '○'} Gültige Hostadresse und Netzmaske, z. B. <code>{lanGuide.ip}</code> / <code>255.255.255.0</code></div>
+              {!lanGuide.first && <div data-done={!!otherHost && compatibleLanHosts(otherHost, sheet)}>{otherHost && compatibleLanHosts(otherHost, sheet) ? '✓' : '○'} Unterschiedliche Adressen im selben Subnetz mit gleicher Maske</div>}
+              <small>Für diese Einstiegsaufgabe sind Netzmasken von /1 bis /30 vorgesehen.</small>
               <small>Gateway und DNS werden für dieses lokale Netz nicht benötigt.</small>
             </div>}
             <HostFields sheet={sheet} label={label} change={change} onMessage={onMessage} onOpen={onOpen} classroom={classroom} />

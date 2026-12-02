@@ -14,6 +14,20 @@ export function prepareLesson(doc: Y.Doc, lesson: LessonId): void {
     if (missing.length) setSoftware(doc, host.id, { install: missing, remove: [] }, 'de', origin);
     return host.id;
   };
+  if (lesson === 'troubleshoot') {
+    const newId = () => crypto.randomUUID();
+    const first = newId(), second = newId(), hub = newId();
+    addDevice(doc, { kind: 'pc', id: first, name: 'Rechner 1', x: 100, y: 120, newId }, origin);
+    addDevice(doc, { kind: 'pc', id: second, name: 'Rechner 2', x: 440, y: 120, newId }, origin);
+    addDevice(doc, { kind: 'networkSwitch', id: hub, name: 'Switch', x: 270, y: 300, newId }, origin);
+    for (const [id, address, mask] of [[first, '192.168.10.10', '255.255.255.0'], [second, '192.168.10.130', '255.255.255.128']] as const) {
+      setHostAddress(doc, id, 'ipAddress', address, origin);
+      setHostAddress(doc, id, 'subnetMask', mask, origin);
+      const link = connect(doc, { node: id }, { node: hub }, newId(), origin);
+      if ('error' in link) throw new Error(link.error);
+    }
+    install('Rechner 1', ['commandPrompt']);
+  }
   if (lesson === 'privacy' || lesson === 'share') {
     const newId = () => crypto.randomUUID();
     const add = (kind: 'pc'|'networkSwitch', name: string, x: number,y: number) => {

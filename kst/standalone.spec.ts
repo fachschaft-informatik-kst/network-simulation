@@ -393,7 +393,10 @@ test('hardware pointer gestures create exactly one device and cancelled drops do
   expect(new Set(positions).size).toBe(3);
 });
 
-test('tutorial builds a real LAN and monitors the successful ping', async ({ page }) => {
+for (const [firstAddress, secondAddress, subnetMask] of [
+  ['192.168.1.10', '192.168.1.20', '255.255.255.0'],
+  ['10.20.30.5', '10.20.30.62', '255.255.255.192'],
+] as const) test(`tutorial builds a real LAN with ${firstAddress} and ${secondAddress}`, async ({ page }) => {
   await page.getByRole('button', { name: 'Tutorials', exact: true }).click();
   page.once('dialog', dialog => dialog.accept());
   await page.getByRole('button', { name: /Mein erstes Netzwerk/ }).click();
@@ -417,13 +420,18 @@ test('tutorial builds a real LAN and monitors the successful ping', async ({ pag
   }
   await expect(cables(page)).toHaveCount(2);
   await step(4);
-  for (const address of ['192.168.1.10','192.168.1.20']) {
+  for (const [index, address] of [firstAddress, secondAddress].entries()) {
     await guide.getByRole('button', { name: 'Rechner auswählen' }).click();
-    await expect(page.locator('.kst-settings-guide')).toContainText(address);
+    await expect(page.locator('.kst-settings-guide')).toContainText(index === 0 ? '192.168.1.10' : '192.168.1.20');
     const ip = page.locator('.device-sheet input[name="ipAddress"]');
+    if (index === 1) {
+      await ip.fill(firstAddress); await ip.press('Enter');
+      await step(5);
+    }
     await ip.fill(address); await ip.press('Enter');
     const mask = page.locator('.device-sheet input[name="subnetMask"]');
-    await mask.fill('255.255.255.0'); await mask.press('Enter');
+    await mask.fill(subnetMask); await mask.press('Enter');
+    if (index === 0) await guide.getByRole('button', { name: 'Konfiguration bestätigen' }).click();
   }
   await step(6);
   await guide.getByRole('button', { name: 'Rechner auswählen' }).click();
@@ -435,7 +443,7 @@ test('tutorial builds a real LAN and monitors the successful ping', async ({ pag
   await expect(monitor).toBeVisible();
   await expect(monitor.locator('.kst-layer[data-layer]')).toHaveCount(4);
   const input = page.locator('input[name="terminalInput"]');
-  await input.fill('ping 192.168.1.20'); await input.press('Enter');
+  await input.fill('ping ' + secondAddress); await input.press('Enter');
   await expect(page.locator('path[data-traffic-layer="internet"]').first()).toBeAttached({timeout: 15000});
   await expect(page.locator('[data-traffic-protocol="ARP"], [data-traffic-protocol="ICMP"]').first()).toBeAttached({timeout:15000});
   await step(9);
@@ -463,9 +471,57 @@ test('Network Lab favicon and tutorial library are bundled locally', async ({ pa
   await expect(page.locator('img.kst-logo')).toBeVisible();
   await page.getByRole('button',{name:'Tutorials',exact:true}).click();
   await expect(page.getByRole('dialog',{name:'Network Lab · Lernpfad'})).toBeVisible();
-  await expect(page.locator('.kst-lesson-card')).toHaveCount(9);
+  await expect(page.locator('.kst-lesson-card')).toHaveCount(10);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog',{name:'Network Lab · Lernpfad'})).toBeHidden();
+});
+
+for (const repair of ['mask', 'address'] as const) test(`troubleshooting lab accepts ${repair} repair only after a new successful ping`, async ({ page }) => {
+  await page.getByRole('button', { name: 'Tutorials', exact: true }).click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: /Warum erreicht der Ping sein Ziel nicht/ }).click();
+  const guide = page.getByRole('region', { name: 'Geführtes Tutorial' });
+  await expect(guide).toHaveAttribute('data-lesson-step', '1');
+  const next = guide.getByRole('button', { name: 'Weiter', exact: true });
+  await expect(next).toBeDisabled();
+  await start(page);
+  await guide.getByRole('button', { name: 'Befehlszeile öffnen' }).click();
+  const input = page.locator('input[name="terminalInput"]');
+  await input.fill('ping 192.168.10.130');
+  await input.press('Enter');
+  await expect(next).toBeEnabled({ timeout: 45_000 });
+  await next.click();
+  await expect(guide).toHaveAttribute('data-lesson-step', '2');
+  await expect(guide.getByText('Vergleiche IP-Adressen', { exact: false })).toHaveCount(0);
+  await expect(next).toBeDisabled();
+  await guide.getByRole('button', { name: 'Hinweis anzeigen' }).click();
+  await expect(guide.getByText('Vergleiche IP-Adressen', { exact: false })).toBeVisible();
+  await guide.getByRole('textbox').fill('Die Netzmasken könnten nicht zusammenpassen.');
+  await next.click();
+  const verify = guide.getByRole('button', { name: 'Lösung testen' });
+  await expect(verify).toBeDisabled();
+  await stop(page);
+  await guide.getByRole('button', { name: repair === 'mask' ? 'Rechner 2 auswählen' : 'Rechner 1 auswählen' }).click();
+  const field = page.locator(`.device-sheet input[name="${repair === 'mask' ? 'subnetMask' : 'ipAddress'}"]`);
+  await field.fill(repair === 'mask' ? '255.255.255.0' : '192.168.10.129');
+  await field.press('Enter');
+  await start(page);
+  await expect(verify).toBeEnabled();
+  await verify.click();
+  if (repair === 'mask') {
+    await stop(page);
+    await expect(guide).toHaveAttribute('data-lesson-step', '3');
+    await start(page);
+    await verify.click();
+  }
+  const finish = guide.getByRole('button', { name: 'Tutorial abschliessen' });
+  await expect(finish).toBeDisabled();
+  await guide.getByRole('button', { name: 'Befehlszeile öffnen' }).click();
+  await page.locator('input[name="terminalInput"]').fill('ping 192.168.10.130');
+  await page.locator('input[name="terminalInput"]').press('Enter');
+  await expect(finish).toBeEnabled({ timeout: 45_000 });
+  await finish.click();
+  await expect(guide).toHaveCount(0);
 });
 
 for (const [id,title] of [

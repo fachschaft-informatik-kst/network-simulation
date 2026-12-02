@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 export const LESSONS = [
   { id: 'lan', title: 'Mein erstes Netzwerk', level: 'Grundlagen', minutes: 15, file: null, description: 'Zwei Rechner, Switch, IP-Adressen und Ping selbst aufbauen.' },
+  { id: 'troubleshoot', title: 'Warum erreicht der Ping sein Ziel nicht?', level: 'Grundlagen', minutes: 20, file: null, description: 'Ein defektes LAN untersuchen, eine Vermutung festhalten und die Verbindung reparieren.' },
   { id: 'routing', title: 'Zwei Subnetze verbinden', level: 'Grundlagen', minutes: 20, file: 'internetwork_komplett.fls', description: 'Netzmaske, Gateway und Routing über mehrere Netze verstehen.' },
   { id: 'dhcp', title: 'Automatische IP-Konfiguration', level: 'Netzwerkdienste', minutes: 15, file: 'dhcp_test_scenario.fls', description: 'Adressvergabe beobachten und Discover, Offer, Request, ACK untersuchen.' },
   { id: 'dns', title: 'Vom Domainnamen zur IP-Adresse', level: 'Netzwerkdienste', minutes: 20, file: 'email_komplett.fls', description: 'Einen DNS-Eintrag anlegen und auf einem Client auflösen.' },
