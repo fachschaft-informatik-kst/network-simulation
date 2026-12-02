@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { useEffect, useMemo, useState } from 'react';
 import { deviceSheet, fileText, captureCards, type TopologyView, type Software } from '@mdg-filius/doc';
-import { terminalScreen, type TerminalLine, type Topic, type BrowserView, type FirewallView, type GnutellaView } from '@mdg-filius/protocol';
+import { type TerminalLine, type Topic, type BrowserView, type FirewallView, type GnutellaView } from '@mdg-filius/protocol';
 import type * as Y from 'yjs';
 import type { Simulation } from '../simulation/useSimulation.js';
 import { LESSONS, type LessonId } from './lessonCatalog.js';
+import { commandOutput, hasDhcpExchange } from './tutorialEvidence.js';
 
 type Action = { label: string; run: () => void };
 type Task = { title: string; text: string; why: string; done?: boolean; actions?: Action[] };
@@ -32,9 +33,15 @@ export function AdvancedTutorial({ lesson, doc, view, simulation, onSelect, onOp
   const server = named(lesson === 'dns' ? 'DNS-Server' : lesson === 'http' || lesson === 'privacy' || lesson === 'share' ? 'Server' : lesson === 'p2p' ? 'Rechner 2' : 'Web-Server');
   const observer = named('Beobachter');
   const observerPorts = observer ? captureCards(doc,observer.id).map(card=>card.portId) : [];
-  const intercepted = observerPorts.some(port=>simulation.traces.get(port)?.some(frame=>frame.layeredRows.some(row=>row.protocol.toUpperCase().includes('HTTP'))));
-  const [relayRequested,setRelayRequested] = useState(false);
+  const [relayBaseline,setRelayBaseline] = useState<ReadonlyMap<string, number> | null>(null);
+  const intercepted = relayBaseline !== null && observerPorts.some(port=>simulation.traces.get(port)?.some(frame=>frame.number > (relayBaseline.get(port) ?? 0) && frame.layeredRows.some(row=>row.protocol.toUpperCase().includes('HTTP'))));
   const [restored,setRestored] = useState(false);
+  useEffect(() => {
+    if (!running) {
+      setRelayBaseline(null);
+      setRestored(false);
+    }
+  }, [running]);
   const dhcpClients = view.nodes.filter(node => { const sheet = deviceSheet(doc,node.id); return sheet && (sheet.kind === 'pc' || sheet.kind === 'notebook') && sheet.dhcpClient; });
   const topicKey = JSON.stringify([
     ...view.nodes.flatMap(node => captureCards(doc,node.id).map(card => 'trace:' + card.portId)),
@@ -47,14 +54,17 @@ export function AdvancedTutorial({ lesson, doc, view, simulation, onSelect, onOp
   useEffect(() => running ? watch(topics) : undefined, [running, watch, topics]);
   const getTopic = (id: string | undefined, app: string) => 'app:' + (id ?? '') + '/' + app;
   const lines = (simulation.apps.get(getTopic(client?.id,'terminal'))?.lines ?? []) as readonly TerminalLine[];
-  const output = (command: string) => { const screen = terminalScreen(lines).text; const at = screen.lastIndexOf(command); return at < 0 ? '' : screen.slice(at + command.length); };
+  const output = (command: string) => commandOutput(lines, command);
   const goodPing = (address: string) => /4 Paket\(e\) gesendet, 4 Paket\(e\) empfangen/.test(output('ping ' + address));
   const browser = simulation.views.get(getTopic(client?.id,'webBrowser')) as BrowserView | undefined;
   const pageLoaded = !!browser?.arrived && browser.page.kind === 'html';
   const shareResult = pageLoaded && browser?.page.kind==='html' ? browser.page.html : '';
   const gnutella = simulation.views.get(getTopic(client?.id,'gnutella')) as GnutellaView | undefined;
   const firewall = simulation.views.get(getTopic(server?.id,'firewall')) as FirewallView | undefined;
-  const seen = (protocol: string) => [...simulation.traces.values()].some(frames => frames.some(frame => frame.layeredRows.some(row => row.protocol.toUpperCase().includes(protocol))));
+  const dhcpComplete = dhcpClients.some(node => {
+    const settings = simulation.nodes.get(node.id);
+    return !!settings && settings.ipAddress !== '0.0.0.0' && captureCards(doc, node.id).some(card => hasDhcpExchange(simulation.traces.get(card.portId) ?? [], settings.ipAddress, settings.macAddress));
+  });
   const captured = (protocol: string) => view.nodes.flatMap(node => captureCards(doc,node.id).map(card => ({ node:node.id, port:card.portId }))).find(card => simulation.traces.get(card.port)?.some(frame => frame.layeredRows.some(row => row.protocol.toUpperCase().includes(protocol))));
   const open = (node: typeof client, program: Software, label: string): Action[] => node ? [{ label, run: () => onOpen(node.id,program) }] : [];
   const select = (node: typeof client, label: string): Action[] => node ? [{ label, run: () => onSelect(node.id) }] : [];
@@ -72,7 +82,7 @@ export function AdvancedTutorial({ lesson, doc, view, simulation, onSelect, onOp
       {title:'Automatische Konfiguration erkennen',text:'Im vorbereiteten Netz gibt es DHCP-Clients. Wähle einen Rechner und prüfe, ob die automatische IP-Konfiguration aktiviert ist.',why:'Der DHCP-Server vergibt IP-Adresse und weitere Netzwerkeinstellungen.',actions:select(dhcpClients[0],'DHCP-Client auswählen')},
       {title:'DHCP-Server untersuchen',text:'Wähle den DHCP-Server oder den Heimrouter. Öffne den DHCP-Server in den Einstellungen und prüfe Adressbereich, Netzmaske, Gateway und DNS. Vergleiche sie mit dem DHCP-Client.',why:'Der Server bestimmt, welche Adressen und Zusatzinformationen verteilt werden.',actions:select(view.nodes.find(node=>{const config=deviceSheet(doc,node.id);return !!config && (config.kind==='pc'||config.kind==='notebook'||config.kind==='gateway') && config.dhcpServer.isActive;}),'DHCP-Server auswählen')},
       start,
-      {title:'Adressvergabe beobachten',text:'Warte, bis ein DHCP-Client eine IP-Adresse erhalten hat. Öffne den Paketmitschnitt und suche Discover, Offer, Request und ACK (DORA).',why:'Die initiale Anfrage nutzt Broadcast, weil der Client noch keine gültige IP-Konfiguration besitzt.',done:seen('DHCP') && dhcpClients.some(node=>{const ip=simulation.nodes.get(node.id)?.ipAddress;return !!ip && ip!=='0.0.0.0';}),actions:capture('DHCP')},
+      {title:'Adressvergabe beobachten',text:'Warte, bis ein DHCP-Client eine IP-Adresse erhalten hat. Öffne den Paketmitschnitt und suche Discover, Offer, Request und ACK (DORA).',why:'Die initiale Anfrage nutzt Broadcast, weil der Client noch keine gültige IP-Konfiguration besitzt.',done:dhcpComplete,actions:capture('DHCP')},
       {title:'Ergebnis vergleichen',text:'Öffne bei einem Client den Desktop und dort Netzwerk. Vergleiche die zugeteilte IP-Adresse mit der eines zweiten Clients. Welche Angaben sind gleich, welche unterschiedlich?',why:'Die IP-Adresse muss im selben Netz eindeutig sein; Netzmaske und DNS-Server können gleich sein.'},
     ]; break;
     case 'dns': tasks = [
@@ -105,8 +115,8 @@ export function AdvancedTutorial({ lesson, doc, view, simulation, onSelect, onOp
       {title:'Isoliertes Sicherheitslabor',text:'Drei virtuelle Rechner sind über einen Switch verbunden. Der Beobachter ist zunächst nicht am HTTP-Verkehr beteiligt. Dieses Experiment bleibt vollständig in diesem Browser-Netz.',why:'ARP ordnet IPv4-Adressen den MAC-Adressen im lokalen Netz zu.'},
       start,
       {title:'Normalen HTTP-Aufruf beobachten',text:'Öffne den virtuellen Browser und rufe 192.168.77.20 auf. Vergleiche den Verkehr vor der Manipulation.',why:'HTTP ohne TLS verschlüsselt die Inhalte nicht.',done:pageLoaded,actions:open(client,'webBrowser','Webbrowser öffnen')},
-      {title:'ARP-Manipulation im Labor einschalten',text:'Aktiviere das vorbereitete Szenario und lade die Seite erneut. Öffne anschliessend den Mitschnitt des Beobachters.',why:'Falsche ARP-Zuordnungen verändern den virtuellen Ethernet-Pfad; der Beobachter leitet die Frames weiter.',done:relayRequested && intercepted,actions:[...(client?[{label:'Labor-Manipulation aktivieren',run:()=>{simulation.act(client.id,'webBrowser','classroomInterception',{enabled:true});setRelayRequested(true);}}]:[]),...open(client,'webBrowser','Webbrowser öffnen'),...(observer && observerPorts[0]?[{label:'Mitschnitt des Beobachters',run:()=>onCapture(observer.id,observerPorts[0]!)}]:[])]},
-      {title:'Normalen Pfad wiederherstellen',text:'Beende die Manipulation, damit die Endgeräte ihre ARP-Zuordnungen neu lernen. Lade die Seite erneut und diskutiere Schutzmassnahmen.',why:'Authentifiziertes TLS schützt den Inhalt vor einem MITM. Das Labor simuliert keine TLS-Verbindung.',done:restored,actions:client?[{label:'Manipulation beenden',run:()=>{simulation.act(client.id,'webBrowser','classroomInterception',{enabled:false});setRestored(true);}}]:[]},
+      {title:'ARP-Manipulation im Labor einschalten',text:'Aktiviere das vorbereitete Szenario und lade die Seite erneut. Öffne anschliessend den Mitschnitt des Beobachters.',why:'Falsche ARP-Zuordnungen verändern den virtuellen Ethernet-Pfad; der Beobachter leitet die Frames weiter.',done:intercepted,actions:[...(client?[{label:'Labor-Manipulation aktivieren',run:()=>{setRelayBaseline(new Map(observerPorts.map(port=>[port, simulation.traces.get(port)?.at(-1)?.number ?? 0])));simulation.act(client.id,'webBrowser','classroomInterception',{enabled:true});}}]:[]),...open(client,'webBrowser','Webbrowser öffnen'),...(observer && observerPorts[0]?[{label:'Mitschnitt des Beobachters',run:()=>onCapture(observer.id,observerPorts[0]!)}]:[])]},
+      {title:'Normalen Pfad wiederherstellen',text:'Beende die Manipulation, damit die Endgeräte ihre ARP-Zuordnungen neu lernen. Lade die Seite erneut und diskutiere Schutzmassnahmen. Überprüfe den normalen Pfad selbst.',why:'Authentifiziertes TLS schützt den Inhalt vor einem MITM. Das Labor simuliert keine TLS-Verbindung.',...(restored ? {} : {done:false}),actions:client?[{label:'Manipulation beenden',run:()=>{simulation.act(client.id,'webBrowser','classroomInterception',{enabled:false});setRestored(true);}}]:[]},
     ]; break;
     case 'firewall': tasks = [
       start,

@@ -25,6 +25,12 @@ npm run dev -w @mdg-filius/editor
 
 Für den statischen Build: `npm run build -w @mdg-filius/editor`. Die GitHub Actions prüfen Typen, Protokolle, FLS und einen Browser-Roundtrip. Die lokale Startoberfläche bietet Neu, Öffnen, Speichern, Beispiele und Warnungen. Für GitHub Pages unter Settings → Pages als Source GitHub Actions wählen; dann unter Actions → Build static preview → Run workflow die Option deploy aktivieren. Die Veröffentlichung ist eine Vorschau, keine Freigabe für den Unterricht. Vollständige FLS-Kompatibilität, Simulation und Funktionsgleichheit müssen weiter geprüft werden. Verbindungen zwischen getrennten Browsern bzw. Projekten können ohne Vermittlung nicht vollständig wie der Desktopclient funktionieren.
 
+### Lokale Wiederherstellung
+
+Nach Änderungen legt die Standalone-Version mit kurzer Verzögerung eine Wiederherstellungskopie im lokalen Browser-Speicher (IndexedDB) an. Beim nächsten Öffnen können vorhandene Kopien einzeln wiederhergestellt oder gelöscht werden. Beim Wiederherstellen bleibt die ursprüngliche Kopie erhalten; das geöffnete Projekt gilt als ungespeichert. Der Tutorialfortschritt wird nicht wiederhergestellt.
+
+Die Kopien werden nicht an einen Server übertragen, sind aber für andere Personen mit Zugriff auf dasselbe Browserprofil möglicherweise zugänglich. Sie können durch Browser-Einstellungen, Speicherbereinigung oder einen Ausfall verloren gehen. Eine Kopie ersetzt daher **nicht** das regelmässige Speichern als `.fls`; auch ein gestarteter Download ist noch keine Bestätigung, dass die Datei dauerhaft gespeichert wurde. Ist der lokale Speicher gesperrt oder voll, zeigt die Anwendung eine Warnung. Auf gemeinsam genutzten Geräten sollten Wiederherstellungskopien nach Gebrauch gelöscht werden.
+
 Webversion: https://fachschaft-informatik-kst.github.io/network-simulation/
 
 ## Funktionale Regressionstests

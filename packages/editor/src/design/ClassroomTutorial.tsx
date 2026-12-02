@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { useEffect, useMemo } from 'react';
 import { deviceSheet, installedSoftware, type TopologyView } from '@mdg-filius/doc';
-import { terminalScreen, type TerminalLine } from '@mdg-filius/protocol';
+import type { TerminalLine } from '@mdg-filius/protocol';
 import type * as Y from 'yjs';
 import type { Simulation } from '../simulation/useSimulation.js';
+import { commandOutput } from './tutorialEvidence.js';
 
 export function ClassroomTutorial({ doc, view, simulation, onSelect, onClose }: {
   doc: Y.Doc; view: TopologyView; simulation: Simulation;
@@ -22,10 +23,7 @@ export function ClassroomTutorial({ doc, view, simulation, onSelect, onClose }: 
   useEffect(() => topic && simulation.mode === 'simulation' ? watch([topic]) : undefined, [topic, simulation.mode, watch]);
   const lines = simulation.apps.get(topic ?? '')?.lines as readonly TerminalLine[] | undefined;
   const passed = useMemo(() => {
-    const screen = terminalScreen(lines ?? []);
-    // Only count the result after the requested command, not an earlier successful ping.
-    const index = screen.text.lastIndexOf('ping 192.168.1.20');
-    return index >= 0 && /4 Paket\(e\) gesendet, 4 Paket\(e\) empfangen/.test(screen.text.slice(index));
+    return /4 Paket\(e\) gesendet, 4 Paket\(e\) empfangen/.test(commandOutput(lines ?? [], 'ping 192.168.1.20'));
   }, [lines]);
 
   let step = 1, title = '', instruction = '', why = '', focus: string | undefined;

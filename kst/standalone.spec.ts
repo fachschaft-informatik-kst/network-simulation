@@ -154,6 +154,96 @@ test('project keyboard save and cancellation protect unsaved changes', async ({ 
   await expect(nameField(page)).toHaveValue('netzwerk.fls');
 });
 
+test('local recovery restores unsaved topology without replacing the FLS export', async ({ page }) => {
+  await nameField(page).fill('wiederherstellen.fls');
+  await page.locator('[data-palette="pc"]').click();
+  await expect(nodes(page)).toHaveCount(1);
+  await expect(page.getByText('Lokale Wiederherstellungskopie aktuell', { exact: false })).toBeVisible();
+  page.once('dialog', dialog => dialog.accept());
+  await page.reload();
+  const copies = page.getByRole('region', { name: 'Lokale Wiederherstellungskopien' });
+  await expect(copies).toContainText('wiederherstellen.fls');
+  await copies.getByRole('button', { name: 'Wiederherstellen' }).click();
+  await expect(nameField(page)).toHaveValue('wiederherstellen.fls');
+  await expect(nodes(page)).toHaveCount(1);
+  await expect(page.getByText('Ungespeichert', { exact: true })).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Speichern (.fls)', exact: true }).click();
+  expect((await pending).suggestedFilename()).toBe('wiederherstellen.fls');
+  await copies.getByRole('button', { name: 'Kopie löschen' }).click();
+  await expect(copies).toHaveCount(0);
+});
+
+test('unavailable browser storage is reported and does not prevent editing', async ({ context }) => {
+  await context.addInitScript(() => {
+    Object.defineProperty(window, 'indexedDB', { get: () => { throw new Error('Speicher gesperrt'); } });
+  });
+  const page = await context.newPage();
+  await page.goto('./');
+  await expect(page.getByRole('alert')).toContainText('Lokale Wiederherstellung nicht verfügbar');
+  await page.locator('[data-palette="pc"]').click();
+  await expect(nodes(page)).toHaveCount(1);
+  await expect(page.getByRole('alert')).toContainText('Bitte das Projekt als .fls speichern');
+});
+
+test('a failed recovery write is reported without disabling FLS export', async ({ context }) => {
+  await context.addInitScript(() => {
+    IDBObjectStore.prototype.put = () => { throw new Error('Speicher voll'); };
+  });
+  const page = await context.newPage();
+  await page.goto('./');
+  await nameField(page).fill('exportierbar.fls');
+  await expect(page.getByRole('alert')).toContainText('Lokale Wiederherstellung fehlgeschlagen');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Speichern (.fls)', exact: true }).click();
+  expect((await pending).suggestedFilename()).toBe('exportierbar.fls');
+});
+
+test('continuous changes do not indefinitely postpone local recovery', async ({ page }) => {
+  for (let i = 0; i < 16; i++) {
+    await nameField(page).fill(`laufend-${i}.fls`);
+    await page.waitForTimeout(250);
+  }
+  const count = await page.evaluate(() => new Promise<number>((resolve, reject) => {
+    const request = indexedDB.open('network-lab-recovery', 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      const transaction = database.transaction('projects', 'readonly');
+      const countRequest = transaction.objectStore('projects').count();
+      transaction.oncomplete = () => { database.close(); resolve(countRequest.result); };
+      transaction.onerror = () => { database.close(); reject(transaction.error); };
+    };
+  }));
+  expect(count).toBeGreaterThan(0);
+});
+
+test('recovered FLS retains virtual web content through export and reopen', async ({ page }, info) => {
+  await openFile(page, join(root, 'packages/editor/browser/fixtures/web-pages.fls'), 'web-pages.fls');
+  const nodeCount = await nodes(page).count();
+  const linkCount = await cables(page).count();
+  await nameField(page).fill('web-recovery.fls');
+  await expect(page.getByText('Lokale Wiederherstellungskopie aktuell', { exact: false })).toBeVisible();
+  page.once('dialog', dialog => dialog.accept());
+  await page.reload();
+  const copies = page.getByRole('region', { name: 'Lokale Wiederherstellungskopien' });
+  await copies.getByRole('button', { name: 'Wiederherstellen' }).click();
+  await expect(nodes(page)).toHaveCount(nodeCount);
+  await expect(cables(page)).toHaveCount(linkCount);
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Speichern (.fls)', exact: true }).click();
+  const path = info.outputPath('web-recovery.fls');
+  await (await pending).saveAs(path);
+  await openFile(page, path, 'web-recovery.fls');
+  await start(page);
+  const desktop = await desktopNamed(page, 'Browser');
+  await desktop.locator('[data-program="webBrowser"]').click();
+  const browser = desktop.locator('[data-program-window="webBrowser"]');
+  await browser.getByRole('textbox', { name: 'Adresse' }).fill('192.168.0.20');
+  await browser.getByRole('textbox', { name: 'Adresse' }).press('Enter');
+  await expect(browser.frameLocator('iframe[title="Seite"]').locator('h1')).toHaveText('Start', { timeout: 45_000 });
+});
+
 test('file drop imports a local project and invalid drops do not replace it', async ({ page }) => {
   const name = 'dns_server.fls';
   const bytes = Array.from((await import('node:fs')).readFileSync(join(corpus, name)));
@@ -439,4 +529,46 @@ test('DNS lesson verifies actual name resolution before advancing', async ({page
   await expect(finish).toBeEnabled();
   await finish.click();
   await expect(guide).toHaveCount(0);
+});
+
+test('DHCP lesson verifies the complete exchange on a configured client', async ({ page }) => {
+  await page.getByRole('button', { name: 'Tutorials', exact: true }).click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.locator('.kst-lesson-card').filter({ hasText: 'Automatische IP-Konfiguration' }).click();
+  const guide = page.getByRole('region', { name: 'Geführtes Tutorial' });
+  await guide.getByRole('button', { name: 'Beobachtung abgeschlossen' }).click();
+  await guide.getByRole('button', { name: 'Beobachtung abgeschlossen' }).click();
+  await start(page);
+  await guide.getByRole('button', { name: 'Weiter', exact: true }).click();
+  await expect(guide).toContainText('Adressvergabe beobachten');
+  await expect(guide.getByRole('button', { name: 'Weiter', exact: true })).toBeEnabled({ timeout: 45_000 });
+  await guide.getByRole('button', { name: 'Weiter', exact: true }).click();
+  await expect(guide).toContainText('Ergebnis vergleichen');
+});
+
+test('privacy lesson requires newly observed traffic after interception is enabled', async ({ page }) => {
+  await page.getByRole('button', { name: 'Tutorials', exact: true }).click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.locator('.kst-lesson-card').filter({ hasText: 'Wer liest meine Daten mit?' }).click();
+  const guide = page.getByRole('region', { name: 'Geführtes Tutorial' });
+  await guide.getByRole('button', { name: 'Beobachtung abgeschlossen' }).click();
+  await start(page);
+  const next = guide.getByRole('button', { name: 'Weiter', exact: true });
+  await next.click();
+  await guide.getByRole('button', { name: 'Webbrowser öffnen' }).click();
+  const browser = page.locator('[data-program-window="webBrowser"]');
+  const address = browser.getByRole('textbox', { name: 'Adresse' });
+  await address.fill('192.168.77.20');
+  await address.press('Enter');
+  await expect(next).toBeEnabled({ timeout: 45_000 });
+  await next.click();
+  await guide.getByRole('button', { name: 'Labor-Manipulation aktivieren' }).click();
+  await expect(next).toBeDisabled();
+  await address.fill('192.168.77.20');
+  await address.press('Enter');
+  await expect(next).toBeEnabled({ timeout: 45_000 });
+  await next.click();
+  await expect(next).toBeDisabled();
+  await guide.getByRole('button', { name: 'Manipulation beenden' }).click();
+  await expect(guide.getByRole('button', { name: 'Beobachtung abgeschlossen' })).toBeEnabled();
 });

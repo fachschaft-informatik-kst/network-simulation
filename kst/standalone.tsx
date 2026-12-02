@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as Y from 'yjs';
-import { docArchive, emptyProject, writeProject } from '@mdg-filius/doc';
+import { docArchive, emptyProject, SCHEMA_VERSION, writeProject } from '@mdg-filius/doc';
 import { openProjectArchive } from '@mdg-filius/fls';
 import { Editor } from './Editor.js';
 import { LESSONS, type LessonId } from './design/lessonCatalog.js';
@@ -12,6 +12,7 @@ import { prepareLesson } from './design/lessonStarter.js';
 import logo from './assets/network-lab.svg';
 import webPages from '../browser/fixtures/web-pages.fls?url';
 import { LanguageProvider } from './i18n/i18n.js';
+import { deleteRecoveryCopy, listRecoveryCopies, writeRecoveryCopy, type RecoveryCopy } from './recovery.js';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './theme/tokens.css';
 import './theme/kst.css';
@@ -51,18 +52,77 @@ function App() {
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [recoveries, setRecoveries] = useState<RecoveryCopy[]>([]);
+  const [recoveryStatus, setRecoveryStatus] = useState('Lokale Wiederherstellung wird vorbereitet …');
+  const [recoveryError, setRecoveryError] = useState('');
   const [dragging, setDragging] = useState(false);
   const [dark, setDark] = useState(() => { try { return localStorage.getItem('kst.theme') === 'dark'; } catch { return false; } });
   const dragDepth = useRef(0);
   const operation = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const version = useRef(0);
+  const recoveryId = useRef(crypto.randomUUID());
+  const recoveryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const recoveryFirstChange = useRef<number | null>(null);
+  const recoveryQueue = useRef<Promise<void>>(Promise.resolve());
+  const recoveryVersion = useRef(0);
+  const projectName = useRef(project.name);
+  projectName.current = project.name;
   const doc = project.doc;
 
+  function scheduleRecovery(currentDoc: Y.Doc, name: string) {
+    if (recoveryTimer.current !== null) clearTimeout(recoveryTimer.current);
+    const now = Date.now();
+    recoveryFirstChange.current ??= now;
+    const delay = Math.min(500, Math.max(0, 3000 - (now - recoveryFirstChange.current)));
+    const revision = ++recoveryVersion.current;
+    const id = recoveryId.current;
+    setRecoveryStatus('Lokale Wiederherstellungskopie wird aktualisiert …');
+    recoveryTimer.current = setTimeout(() => {
+      recoveryTimer.current = null;
+      recoveryFirstChange.current = null;
+      const copy: RecoveryCopy = { id, name, updatedAt: Date.now(), update: Y.encodeStateAsUpdate(currentDoc) };
+      recoveryQueue.current = recoveryQueue.current.then(async () => {
+        await writeRecoveryCopy(copy);
+        if (revision === recoveryVersion.current) {
+          setRecoveryError('');
+          setRecoveryStatus('Lokale Wiederherstellungskopie aktuell');
+        }
+      }).catch(error => {
+        setRecoveryError('Lokale Wiederherstellung fehlgeschlagen: ' + String(error) + '. Bitte das Projekt als .fls speichern.');
+        setRecoveryStatus('Keine aktuelle Wiederherstellungskopie garantiert');
+      });
+    }, delay);
+  }
+
   useEffect(() => {
-    const changed = () => { version.current += 1; setDirty(true); };
+    let active = true;
+    const revision = recoveryVersion.current;
+    void listRecoveryCopies().then(copies => {
+      if (active) {
+        setRecoveries(copies);
+        if (revision === recoveryVersion.current) setRecoveryStatus('Lokale Wiederherstellung bereit');
+      }
+    }).catch(error => {
+      if (active) {
+        setRecoveryError('Lokale Wiederherstellung nicht verfügbar: ' + String(error) + '. Bitte das Projekt als .fls speichern.');
+        setRecoveryStatus('Lokale Wiederherstellung nicht verfügbar');
+      }
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    const changed = () => { version.current += 1; setDirty(true); scheduleRecovery(doc, projectName.current); };
     doc.on('update', changed);
-    return () => { doc.off('update', changed); doc.destroy(); };
+    if (dirty) scheduleRecovery(doc, projectName.current);
+    return () => {
+      doc.off('update', changed);
+      if (recoveryTimer.current !== null) clearTimeout(recoveryTimer.current);
+      recoveryTimer.current = null;
+      recoveryFirstChange.current = null;
+      doc.destroy();
+    };
   }, [doc]);
 
   useEffect(() => {
@@ -86,10 +146,41 @@ function App() {
   function replace(bytes: Uint8Array | undefined, name: string, lesson?: LessonId) {
     const next = makeDoc(bytes);
     try { if (lesson) prepareLesson(next.doc, lesson); } catch (error) { next.doc.destroy(); throw error; }
+    recoveryVersion.current++;
+    recoveryId.current = crypto.randomUUID();
+    setRecoveryStatus('Noch keine Wiederherstellungskopie für dieses Projekt');
     setProject({ ...next, name });
     setTutorial(false);
     setDirty(false);
     setMessage(next.warnings?.join(' | ') || '');
+  }
+
+  function restore(copy: RecoveryCopy) {
+    if (operation.current || !mayReplace()) return;
+    const restored = new Y.Doc();
+    try {
+      Y.applyUpdate(restored, copy.update);
+      if (restored.getMap('meta').get('schema') !== SCHEMA_VERSION) throw new Error('Das Dokumentformat wird nicht unterstützt.');
+      recoveryVersion.current++;
+      recoveryId.current = crypto.randomUUID();
+      version.current++;
+      setProject({ doc: restored, name: copy.name, warnings: [] });
+      setTutorial(false);
+      setDirty(true);
+      setMessage('Wiederherstellungskopie geöffnet. Bitte das Projekt als .fls speichern; der Tutorialfortschritt wird nicht wiederhergestellt.');
+    } catch (error) {
+      restored.destroy();
+      setMessage('Wiederherstellung fehlgeschlagen: ' + String(error));
+    }
+  }
+
+  async function discardRecovery(id: string) {
+    try {
+      await deleteRecoveryCopy(id);
+      setRecoveries(previous => previous.filter(copy => copy.id !== id));
+    } catch (error) {
+      setRecoveryError('Wiederherstellungskopie konnte nicht gelöscht werden: ' + String(error));
+    }
   }
 
   async function startTutorial(id: LessonId) {
@@ -212,7 +303,7 @@ function App() {
           <input ref={input} hidden type="file" accept=".fls" onChange={event => { const file=event.target.files?.[0]; event.target.value=''; if(file) void load(file); }}/>
           <button className="kst-button btn btn-primary" disabled={busy} title="Strg+S / Cmd+S" onClick={() => void save()}><Icon name="save"/>Speichern (.fls)</button>
         </div>
-        <label className="kst-field kst-project"><span className="form-label mb-0">Projektname</span><input className="form-control form-control-sm" value={project.name} disabled={busy} onChange={event => { const name = event.target.value; setProject(previous => ({ ...previous, name })); setDirty(true); version.current++; }}/></label>
+        <label className="kst-field kst-project"><span className="form-label mb-0">Projektname</span><input className="form-control form-control-sm" value={project.name} disabled={busy} onChange={event => { const name = event.target.value; projectName.current = name; setProject(previous => ({ ...previous, name })); setDirty(true); version.current++; scheduleRecovery(doc, name); }}/></label>
         <label className="kst-field kst-examples"><span className="form-label mb-0">Beispiele</span><select className="form-select form-select-sm" disabled={busy} value="" onChange={event => void loadExample(event.target.value)}><option value="">Auswählen …</option>{allGroups.map(group => <optgroup key={group.label} label={group.label}>{group.paths.map(path => <option key={path} value={path}>{exampleName(path)}</option>)}</optgroup>)}</select></label>
         <div className="kst-utilities">
           <button type="button" className="btn btn-outline-light btn-sm kst-tutorial-launch" disabled={busy} onClick={() => lessonDialog.current?.showModal()}>Tutorials</button>
@@ -232,6 +323,19 @@ function App() {
         </div>
       </dialog>
       {message && <div role="status" className="kst-message alert alert-info rounded-0 mb-0"><span>{message}</span><button className="btn-close" aria-label="Hinweis schliessen" onClick={() => setMessage('')}/></div>}
+      <div className="alert alert-secondary rounded-0 mb-0 py-1 small" role="status">
+        {recoveryStatus}. Die Kopie bleibt in diesem Browser und ersetzt keinen FLS-Export. Browserdaten können gelöscht werden.
+      </div>
+      {recoveryError && <div className="alert alert-warning rounded-0 mb-0" role="alert">{recoveryError}</div>}
+      {recoveries.length > 0 && <section className="alert alert-info rounded-0 mb-0" aria-label="Lokale Wiederherstellungskopien">
+        <strong>Lokale Wiederherstellungskopien</strong>
+        <p className="mb-1">Diese Projekte liegen nur in diesem Browser. Prüfe auf gemeinsam genutzten Geräten, ob du sie löschen möchtest.</p>
+        {recoveries.map(copy => <div key={copy.id} className="d-flex flex-wrap align-items-center gap-2">
+          <span>{copy.name} · {new Date(copy.updatedAt).toLocaleString('de-CH')}</span>
+          <button type="button" className="btn btn-sm btn-primary" onClick={() => restore(copy)}>Wiederherstellen</button>
+          <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => void discardRecovery(copy.id)}>Kopie löschen</button>
+        </div>)}
+      </section>}
       <main className="kst-workspace"><Editor key={doc.guid} doc={doc} projectName={project.name} classroom tutorial={tutorial} onTutorialClose={() => setTutorial(false)}/></main>
       {dragging && <div className="kst-drop-overlay" aria-hidden="true"><div><Icon name="open"/><strong>FILIUS-Projekt öffnen</strong><span>.fls-Datei hier ablegen</span></div></div>}
     </div>
