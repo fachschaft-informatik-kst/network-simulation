@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { expect, test, type Page } from '@playwright/test';
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { drag, onDevice, showDesktop } from '../packages/editor/browser/editorPage.js';
@@ -137,6 +137,45 @@ test('virtual HTTP returns the actual page without using the real network', asyn
   await expect(frame.locator('h1')).toHaveText('Start');
   await expect(frame.locator('script')).toHaveCount(0);
   expect(external).toEqual([]);
+  await desktop.locator('.simulation-sheet__close').click();
+  const monitor = page.getByRole('region', { name: 'Live-Protokollmonitor' });
+  await expect(monitor.getByRole('combobox', { name: /^Protokoll/ }).locator('option', { hasText: 'HTTP' })).toHaveCount(1, { timeout: 30_000 });
+  await monitor.getByRole('combobox', { name: /^Protokoll/ }).selectOption({ label: 'HTTP' });
+  const observations = monitor.locator('.kst-monitor-frame');
+  await expect(observations.first()).toContainText('HTTP');
+  await monitor.getByLabel('Quell- oder Zieladresse').fill('does-not-exist');
+  await expect(monitor).toContainText('Keine passenden Frames beobachtet.');
+  await monitor.getByLabel('Quell- oder Zieladresse').fill('192.168.0.20');
+  await expect(observations.first()).toContainText('192.168.0.20');
+  const port = await observations.first().getAttribute('data-port');
+  expect(port).toBeTruthy();
+  await monitor.getByLabel('Gerät / Netzwerkkarte').selectOption(port!);
+  expect(await observations.evaluateAll(buttons => buttons.every(button => button.getAttribute('data-port') === buttons[0]?.getAttribute('data-port')))).toBe(true);
+  await monitor.getByLabel('Ab Simulationszeit (s)').fill('1000000000');
+  await expect(monitor).toContainText('Keine passenden Frames beobachtet.');
+  await monitor.getByLabel('Ab Simulationszeit (s)').fill('');
+  const label = await observations.first().innerText();
+  const number = label.match(/#(\d+)/)?.[1];
+  expect(number).toBeTruthy();
+  await observations.first().focus();
+  await page.keyboard.press('Enter');
+  const capture = page.locator('[data-capture]');
+  await expect(capture.locator('tbody tr[aria-selected="true"] td:first-child')).toHaveText(number!);
+  await expect(capture.getByRole('list', { name: 'Bemerkungen / Details' })).toContainText('HTTP');
+  await expect(capture.locator('tbody tr').filter({ hasText: 'ARP' }).first()).toBeAttached();
+  const [download] = await Promise.all([page.waitForEvent('download'), capture.getByRole('button', { name: 'Als Textdatei exportieren' }).click()]);
+  expect(readFileSync((await download.path())!, 'utf8')).toContain('ARP');
+  await capture.locator('.simulation-sheet__close').click();
+  await monitor.getByRole('button', { name: 'Filter zurücksetzen' }).click();
+  await expect(monitor.getByRole('combobox', { name: /^Protokoll/ })).toHaveValue('');
+  await monitor.getByText('Simulatorereignisse und beobachteter Weg').click();
+  const eventList = monitor.locator('.kst-event-list');
+  await expect(eventList.locator('li').first()).toBeVisible();
+  await eventList.getByRole('button', { name: /^Paket-ID/ }).last().click();
+  await expect(monitor.getByRole('button', { name: 'Alle Simulatorereignisse anzeigen' })).toBeVisible();
+  const packetLabels = await eventList.getByRole('button', { name: /^Paket-ID/ }).allInnerTexts();
+  expect(packetLabels.length).toBeGreaterThan(0);
+  expect(packetLabels.every(value => value === packetLabels[0])).toBe(true);
 });
 
 test('project keyboard save and cancellation protect unsaved changes', async ({ page }) => {
@@ -577,6 +616,11 @@ test('DNS lesson verifies actual name resolution before advancing', async ({page
   await input.fill('host lab.schule.test');
   await input.press('Enter');
   await expect(next).toBeEnabled({timeout:30000});
+  const monitor = page.getByRole('region', { name: 'Live-Protokollmonitor' });
+  await expect(monitor.getByRole('combobox', { name: /^Protokoll/ }).locator('option', { hasText: 'DNS' })).toHaveCount(1);
+  await monitor.getByRole('combobox', { name: /^Protokoll/ }).selectOption({ label: 'DNS' });
+  await expect(monitor.locator('.kst-monitor-frame').filter({ hasText: 'DNS Anfrage' }).first()).toContainText('lab.schule.test');
+  await expect(monitor.locator('.kst-monitor-frame').filter({ hasText: 'DNS Antwort' }).first()).toContainText('RCODE 0');
   await next.click();
   await guide.getByRole('button',{name:'Beobachtung abgeschlossen'}).click();
   const finish=guide.getByRole('button',{name:'Tutorial abschliessen'});
@@ -598,6 +642,11 @@ test('DHCP lesson verifies the complete exchange on a configured client', async 
   await guide.getByRole('button', { name: 'Weiter', exact: true }).click();
   await expect(guide).toContainText('Adressvergabe beobachten');
   await expect(guide.getByRole('button', { name: 'Weiter', exact: true })).toBeEnabled({ timeout: 45_000 });
+  const monitor = page.getByRole('region', { name: 'Live-Protokollmonitor' });
+  await monitor.getByRole('combobox', { name: /^Protokoll/ }).selectOption({ label: 'DHCP' });
+  for (const type of ['DHCPDISCOVER', 'DHCPOFFER', 'DHCPREQUEST', 'DHCPACK']) {
+    await expect(monitor.locator('.kst-monitor-frame').filter({ hasText: type }).first()).toBeAttached();
+  }
   await guide.getByRole('button', { name: 'Weiter', exact: true }).click();
   await expect(guide).toContainText('Ergebnis vergleichen');
 });

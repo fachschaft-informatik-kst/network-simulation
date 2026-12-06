@@ -8,10 +8,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type * as Y from 'yjs';
+import type { TraceEvent } from '@mdg-filius/core';
 import type { AppKind, DroppedUnit, LinkTraffic, ModemStatus, NodeSettings, SimHost, SimMode, Topic, TraceFrame } from '@mdg-filius/protocol';
 import { LocalSimHost } from '@mdg-filius/sim';
 import SimWorker from '@mdg-filius/sim/worker?worker';
 import type { Language } from '../i18n/i18n.js';
+import { mergeTraceFrames } from './traceFrames.js';
 
 /** Makes the room of a document. */
 export type SimHostFactory = (doc: Y.Doc) => SimHost;
@@ -53,6 +55,9 @@ export interface Simulation {
   readonly dropped: readonly DroppedUnit[];
   /** Each watched card's frames as the data exchange window shows them, by its port. */
   readonly traces: ReadonlyMap<string, readonly TraceFrame[]>;
+  readonly events: readonly TraceEvent[];
+  readonly discardedEvents: number;
+  readonly eventsRevision: number;
   /** How each modem stands while the simulation runs, by node; empty in the design. */
   readonly modems: ReadonlyMap<string, ModemStatus>;
   /** Starts in the language the person runs FILIUS in: the routers' pages come in it, as Java's in its locale. */
@@ -95,6 +100,9 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
   const [clock, setClock] = useState(0);
   const [dropped, setDropped] = useState<readonly DroppedUnit[]>([]);
   const [traces, setTraces] = useState<ReadonlyMap<string, readonly TraceFrame[]>>(new Map());
+  const [events, setEvents] = useState<readonly TraceEvent[]>([]);
+  const [discardedEvents, setDiscardedEvents] = useState(0);
+  const [eventsRevision, setEventsRevision] = useState(0);
   const [modems, setModems] = useState<ReadonlyMap<string, ModemStatus>>(NO_MODEMS);
 
   useEffect(() => {
@@ -147,10 +155,19 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
               if (each.got.size === each.wanted.size) each.done();
             }
           }
-          setTraces((before) => new Map(before).set(message.portId, message.reset ? message.frames : (before.get(message.portId) ?? []).concat(message.frames)));
+          setTraces((before) => new Map(before).set(message.portId, mergeTraceFrames(before.get(message.portId) ?? [], message.frames, message.reset, message.firstRetained)));
           return;
         case 'dropped':
           setDropped((before) => (message.reset ? message.units : [...before, ...message.units]));
+          return;
+        case 'events':
+          if (message.reset) setEventsRevision(revision => revision + 1);
+          setEvents(before => {
+            const combined = message.reset ? message.events : [...before, ...message.events];
+            const first = message.firstRetained;
+            return first === undefined ? combined : combined.filter(event => event.id >= first);
+          });
+          setDiscardedEvents(message.discarded);
           return;
         case 'view':
           setViews((before) => new Map(before).set(`app:${message.node}/${message.app}`, message.view));
@@ -244,5 +261,5 @@ export function useSimulation(doc: Y.Doc, createHost: SimHostFactory = localSimH
     host.current?.send({ v: 1, kind: 'input', node, app, action, args, reqId: crypto.randomUUID() });
   }, []);
 
-  return { mode, speed, activeLinks, traffic, nodes, apps, views, failed, startedBy, refusal, clock, dropped, traces, modems, start, stop, restart, setSpeed, drop, clearCapture, watch, captures, act };
+  return { mode, speed, activeLinks, traffic, nodes, apps, views, failed, startedBy, refusal, clock, dropped, traces, events, discardedEvents, eventsRevision, modems, start, stop, restart, setSpeed, drop, clearCapture, watch, captures, act };
 }

@@ -4,7 +4,7 @@
 // 6.1). The room runs on F (RemoteSimHost, F5) or in a web worker
 // (LocalSimHost); the messages are the same.
 
-import type { CaptureLayer, CaptureRow, PageLanguage } from '@mdg-filius/core';
+import type { CaptureLayer, CaptureRow, PageLanguage, TraceEvent } from '@mdg-filius/core';
 
 export const SIM_PROTOCOL_VERSION = 1;
 
@@ -19,7 +19,7 @@ export type AppKind = (typeof APP_KINDS)[number];
  * (`node:<nodeId>`: its desktop's title and network info), the frames
  * "Pakete verwerfen" dropped (`dropped`).
  */
-export type Topic = 'activity' | 'traffic' | 'dropped' | `trace:${string}` | `app:${string}/${AppKind}` | `node:${string}`;
+export type Topic = 'activity' | 'traffic' | 'dropped' | 'events' | `trace:${string}` | `app:${string}/${AppKind}` | `node:${string}`;
 
 export const CLIENT_MESSAGE_KINDS = ['sub', 'unsub', 'start', 'stop', 'restart', 'speed', 'drop', 'clearCapture', 'input'] as const;
 export type ClientMessageKind = (typeof CLIENT_MESSAGE_KINDS)[number];
@@ -61,7 +61,7 @@ export type ClientMessage =
       readonly reqId: string;
     };
 
-export const HOST_MESSAGE_KINDS = ['state', 'activity', 'traffic', 'trace', 'dropped', 'app', 'view', 'node', 'modems', 'ack', 'error'] as const;
+export const HOST_MESSAGE_KINDS = ['state', 'activity', 'traffic', 'trace', 'events', 'dropped', 'app', 'view', 'node', 'modems', 'ack', 'error'] as const;
 export type HostMessageKind = (typeof HOST_MESSAGE_KINDS)[number];
 
 export type SimMode = 'design' | 'simulation';
@@ -113,7 +113,9 @@ export type HostMessage =
   /** Highest observed layer of frames departing each cable in this update. */
   | { readonly v: 1; readonly kind: 'traffic'; readonly packets: readonly LinkTraffic[] }
   /** A card's new frames; on subscribing, all it holds (`reset`). */
-  | { readonly v: 1; readonly kind: 'trace'; readonly portId: string; readonly frames: readonly TraceFrame[]; readonly reset: boolean }
+  | { readonly v: 1; readonly kind: 'trace'; readonly portId: string; readonly frames: readonly TraceFrame[]; readonly reset: boolean; readonly firstRetained?: number }
+  /** Runtime trace events in the current run; identifiers are not stable across runs. */
+  | { readonly v: 1; readonly kind: 'events'; readonly events: readonly TraceEvent[]; readonly reset: boolean; readonly firstRetained?: number; readonly discarded: number }
   /** The frames "Pakete verwerfen" dropped since the start, new ones; on subscribing, all (`reset`): each its number, time and Java's text. */
   | { readonly v: 1; readonly kind: 'dropped'; readonly units: readonly DroppedUnit[]; readonly reset: boolean }
   /** A program's new window lines from line `from` on; on subscribing, all (from 0). */
@@ -167,7 +169,7 @@ const bad = (code: ErrorCode, detail: string) => ({ error: { code, detail } });
 
 /** Whether a topic is one the room knows. */
 export function isTopic(value: unknown): value is Topic {
-  if (value === 'activity' || value === 'traffic' || value === 'dropped') return true;
+  if (value === 'activity' || value === 'traffic' || value === 'dropped' || value === 'events') return true;
   if (typeof value !== 'string') return false;
   if (value.startsWith('trace:')) return value.length > 'trace:'.length;
   if (value.startsWith('node:')) return /^node:[^/]+$/.test(value);

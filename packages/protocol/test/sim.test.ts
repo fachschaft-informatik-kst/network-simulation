@@ -7,7 +7,7 @@ import { BROWSER_START, browserTitle, CLIENT_MESSAGE_KINDS, HOST_MESSAGE_KINDS, 
 describe("a client's messages", () => {
   it('reads each kind', () => {
     const messages = [
-      { v: 1, kind: 'sub', topics: ['activity', 'trace:port-1', 'app:node-1/terminal'] },
+      { v: 1, kind: 'sub', topics: ['activity', 'events', 'trace:port-1', 'app:node-1/terminal'] },
       { v: 1, kind: 'unsub', topics: ['activity'] },
       { v: 1, kind: 'start' },
       { v: 1, kind: 'stop' },
@@ -47,7 +47,7 @@ describe("a client's messages", () => {
   });
 
   it('knows its topics', () => {
-    expect(['activity', 'trace:x', 'app:n/gnutella', 'app:n/webBrowser', 'node:n'].every(isTopic)).toBe(true);
+    expect(['activity', 'events', 'trace:x', 'app:n/gnutella', 'app:n/webBrowser', 'node:n'].every(isTopic)).toBe(true);
     expect(['', 'trace:', 'app:/terminal', 'app:n/', 'app:n/terminal/x', 'node:', 'node:n/x', 'nodes:n', 7].some(isTopic)).toBe(false);
   });
 });

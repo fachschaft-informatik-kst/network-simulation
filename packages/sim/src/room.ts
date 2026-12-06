@@ -145,6 +145,7 @@ interface Client {
   readonly topics: Set<Topic>;
   /** Per card, the number of the last frame sent. */
   readonly traceSent: Map<Id, number>;
+  eventsSent: number | undefined;
   /** The number of the last dropped frame sent; none before the first message (or after a start). */
   droppedSent: number | undefined;
   /** Per program window, how many of its program's lines it has; none while the program does not run (a stop empties it). */
@@ -386,7 +387,7 @@ export class SimulationRoom {
   /** A new client, by name on F; it gets the room's state at once. */
   connect(send: (message: HostMessage) => void, name?: string): number {
     const id = this.nextClient++;
-    this.clients.set(id, { send, name, topics: new Set(), traceSent: new Map(), droppedSent: undefined, appSent: new Map(), nodeSent: new Map(), viewSent: new Map() });
+    this.clients.set(id, { send, name, topics: new Set(), traceSent: new Map(), eventsSent: undefined, droppedSent: undefined, appSent: new Map(), nodeSent: new Map(), viewSent: new Map() });
     send(this.state());
     if (this.modemsSent !== '{}') send(message({ kind: 'modems', modems: JSON.parse(this.modemsSent) as Record<Id, ModemStatus> }));
     return id;
@@ -427,6 +428,7 @@ export class SimulationRoom {
           client.topics.add(topic);
           if (topic.startsWith('trace:')) client.traceSent.delete(topic.slice('trace:'.length));
           if (topic === 'dropped') client.droppedSent = undefined;
+          if (topic === 'events') client.eventsSent = undefined;
           if (topic.startsWith('app:')) {
             client.appSent.delete(topic);
             client.viewSent.delete(topic);
@@ -506,7 +508,10 @@ export class SimulationRoom {
     if (!this.guarded(() => this.engine.handle({ type: 'start', snapshot, seed: this.options.seed(), initialTimeMilliseconds: this.engine.state.currentTimeMilliseconds }))) return;
     // Java's SimulationControl begins its list of dropped frames anew with each simulation.
     this.engine.capture.clearDropped();
-    for (const client of this.clients.values()) client.droppedSent = undefined;
+    for (const client of this.clients.values()) {
+      client.droppedSent = undefined;
+      client.eventsSent = undefined;
+    }
     this.software = this.documentSoftware();
     this.syncWindows();
     this.mode = 'simulation';
@@ -1084,6 +1089,14 @@ export class SimulationRoom {
           if (frames.length === 0 && !reset) continue;
           client.droppedSent = frames.at(-1)?.number ?? client.droppedSent ?? 0;
           client.send(message({ kind: 'dropped', units: frames.map((each) => ({ number: each.number, timeMilliseconds: each.timeMilliseconds, text: javaFrameText(each.frame) })), reset }));
+        } else if (topic === 'events') {
+          const reset = client.eventsSent === undefined;
+          const retained = this.engine.state.packetTraces;
+          const events = retained.filter(event => event.id > (client.eventsSent ?? 0));
+          if (events.length === 0 && !reset) continue;
+          client.eventsSent = events.at(-1)?.id ?? client.eventsSent ?? 0;
+          const firstRetained = retained[0]?.id;
+          client.send(message({ kind: 'events', events, reset, discarded: this.engine.state.discardedPacketTraceCount, ...(firstRetained === undefined ? {} : { firstRetained }) }));
         } else if (topic.startsWith('node:')) {
           const node = topic.slice('node:'.length);
           const settings = this.nodeSettings(node);
@@ -1098,7 +1111,8 @@ export class SimulationRoom {
           const frames = traceFrames(portId, client.traceSent.get(portId) ?? 0);
           if (frames.length === 0 && !reset) continue;
           client.traceSent.set(portId, frames.at(-1)?.number ?? client.traceSent.get(portId) ?? 0);
-          client.send(message({ kind: 'trace', portId, frames, reset }));
+          const firstRetained = this.engine.capture.frames(portId)[0]?.number;
+          client.send(message({ kind: 'trace', portId, frames, reset, ...(firstRetained === undefined ? {} : { firstRetained }) }));
         } else {
           const [, node, app] = /^app:([^/]+)\/(.+)$/.exec(topic)!;
           const view = this.viewOf(node!, app as AppKind);

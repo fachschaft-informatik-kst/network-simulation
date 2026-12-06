@@ -2,6 +2,7 @@
 // (apps/web.ts) where webJava.test.ts's stories do not go.
 
 import { describe, expect, it } from 'vitest';
+import { classroomShare } from '../src/runtime/apps/classroomFiles.js';
 import {
   decodeUriPath,
   deviceConfiguration,
@@ -336,4 +337,17 @@ it('central classroom file service enforces read/write roles over actual TCP and
   expect(answers[3]).toContain('Datei gespeichert');
   expect(answers[4]).toContain('Neue Notiz');
   expect(answers[5]).toContain('404');
+});
+
+it('decodes URL-encoded classroom form data without losing spaces, reserved characters or UTF-8', () => {
+  const fs = files({
+    '/networklab-share/accounts.json': JSON.stringify([{ user: 'student', password: 'practice', role: 'editor' }]),
+  });
+  const body = 'user=student&password=practice&operation=write&content=Kaffee+%26+Tee+%3Cgr%C3%BCn%3E';
+  const result = classroomShare(fs, body);
+  expect(result).toContain('Datei gespeichert');
+  expect(classroomShare(fs, 'user=student&password=practice&operation=read')).toContain('<pre>Kaffee &amp; Tee &lt;grün&gt;</pre>');
+  expect(classroomShare(fs, 'user=wrong&user=student&password=practice&operation=read')).toContain('Zugriff verweigert');
+  expect(classroomShare(fs, 'user=student&password=practice&operation=write&content=%ZZ+ok')).toContain('Datei gespeichert');
+  expect(classroomShare(fs, 'user=student&password=practice&operation=read')).toContain('<pre>%ZZ ok</pre>');
 });

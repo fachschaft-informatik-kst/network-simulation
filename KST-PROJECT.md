@@ -37,6 +37,14 @@ Im Einstiegslabor sind die angezeigten IP-Adressen Beispiele: Akzeptiert werden 
 
 Das Labor «Warum erreicht der Ping sein Ziel nicht?» enthält ein vorbereitetes Netz mit einer fehlerhaften Konfiguration. Die Lernenden beobachten zunächst einen fehlgeschlagenen Ping, halten eine eigene Vermutung fest und können stufenweise Hinweise einblenden. Die Reparatur wird nicht auf einen bestimmten Wert festgelegt; zum Abschluss muss nach der Reparatur ein neuer Ping erfolgreich sein. Die Vermutung und der Tutorialfortschritt werden nicht in der `.fls`-Datei gespeichert.
 
+### Paketmonitor und Simulatorereignisse
+
+Im Aktionsmodus zeigt der Live-Protokollmonitor Frames an Netzwerkkarten. Die Liste lässt sich nach Karte, Protokoll auf beliebiger Schicht, Quell- oder Zieladresse sowie Simulationszeit filtern. Die letzten 100 passenden Beobachtungen sind auswählbar und öffnen den konkreten Frame im vollständigen Datenaustausch. Die Filter ändern weder diesen Mitschnitt noch seinen Textexport. DHCP-Nachrichten und DNS-Anfragen bzw. -Antworten werden einzeln aus ihren tatsächlichen Nutzdaten erläutert; die Liste behauptet nicht, dass beobachtete Nachrichten zu einem abgeschlossenen Austausch gehören.
+
+Unter «Simulatorereignisse und beobachteter Weg» können Ereignisse des aktuellen Simulationslaufs nach Paket- oder Frame-ID betrachtet werden. Sie enthalten protokollierte Schritte, Richtung und gegebenenfalls den technischen Originaltext zu einem Verlust. IDs gelten nur während dieses Laufs und sind nicht automatisch einem Kartenmitschnitt zugeordnet. Ein angezeigter Weg kann unvollständig sein; fehlende Ereignisse belegen weder Zustellung noch Verlust. Die Filter der Kartenliste gelten nicht für die Ereignisansicht. Das Löschen der Datenaustauschtabellen löscht nicht die Simulatorereignisse; diese beginnen mit jedem neuen Simulationslauf neu.
+
+Pro Karte speichert der Simulator höchstens 10'000 Frames und entfernt bei Bedarf die ältesten 1'000. Auch die Simulatorereignisse sind begrenzt; deren Ansicht weist auf bereits entfernte Ereignisse hin. Switches besitzen keine Kartenmitschnitte. Daher dürfen weder die Kartenliste noch die Ereignisansicht als vollständige Aufzeichnung des Netzwerks verstanden werden.
+
 Webversion: https://fachschaft-informatik-kst.github.io/network-simulation/
 
 ## Funktionale Regressionstests

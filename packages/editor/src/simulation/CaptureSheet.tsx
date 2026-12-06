@@ -92,6 +92,10 @@ export function CaptureSheet({ frame, tabs, selected, simulation, onSelect, onCl
     if (autoscroll && scroller.current !== null) scroller.current.scrollTop = scroller.current.scrollHeight;
   }, [autoscroll, frames.length, selected]);
 
+  useEffect(() => {
+    if (!autoscroll && tab?.chosen !== undefined) scroller.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  }, [selected, tab?.chosen, autoscroll, chosenFrame]);
+
   const choose = useMemo(() => (number: number) => onChoose(selected, number), [onChoose, selected]);
 
   const download = () => saveFile(new Blob([exportText(frames, clock, words)], { type: 'text/plain;charset=utf-8' }), `${tab?.title ?? title}.txt`);

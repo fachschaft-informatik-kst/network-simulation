@@ -151,6 +151,7 @@ describe('a simulation room', () => {
     const traces = ofKind(got, 'trace');
     expect(traces[0]).toMatchObject({ portId: port, reset: true });
     expect(traces.slice(1).every((each) => !each.reset && each.frames.length > 0)).toBe(true);
+    expect(traces.slice(1).every((each) => each.firstRetained === 1)).toBe(true);
     const frames: TraceFrame[] = traces.flatMap((each) => each.frames);
     expect(frames).toEqual(traceFramesOf(engine.capture.frames(port)));
     expect(frames.length).toBeGreaterThan(8);
@@ -166,6 +167,82 @@ describe('a simulation room', () => {
     expect(lines.slice(0, 3)).toEqual([{ kind: 'text', text: engine.terminal(notebook.id)!.startScreen }, { kind: 'prompt', prompt: '/> ' }, { kind: 'input', prompt: '/> ', line: 'ping 141.99.5.10', command: true }]);
     expect(lines.slice(3).filter((line) => (line as { kind: string }).kind !== 'prompt')).toEqual(program);
     expect(program.length).toBeGreaterThan(4);
+  });
+
+  it('reports the oldest retained frame to an already subscribed client after eviction', () => {
+    const { room, got, send, node, run } = setUp();
+    const notebook = node('Notebook 1.10');
+    const port = notebook.ports[0]!.id;
+    send({ kind: 'sub', topics: [`trace:${port}`] });
+    send({ kind: 'start' });
+    send({ kind: 'input', node: notebook.id, app: 'terminal', action: 'enter', args: { line: 'ping 141.99.5.10' }, reqId: 'ping' });
+    run(3000);
+    const engine = room['engine'];
+    const original = engine.capture.frames(port)[0]!.frame;
+    for (let index = 0; index < 10_005; index++) {
+      engine.capture.record(port, engine.state.currentTimeMilliseconds, { ...original, identity: 1_000_000 + index });
+    }
+    run(TICK_MILLISECONDS);
+    const current = engine.capture.frames(port);
+    const last = ofKind(got, 'trace').at(-1)!;
+    expect(current[0]!.number).toBeGreaterThan(1);
+    expect(last.firstRetained).toBe(current[0]!.number);
+    expect(last.frames.at(-1)?.number).toBe(current.at(-1)?.number);
+  });
+
+  it('streams real events and drop reasons only to subscribers, and resets their IDs on a new run', () => {
+    const { room, got, send, node, run } = setUp();
+    const other: HostMessage[] = [];
+    room.connect(message => other.push(message));
+    const notebook = node('Notebook 1.10');
+    send({ kind: 'sub', topics: ['events'] });
+    send({ kind: 'start' });
+    send({ kind: 'drop', on: true });
+    send({ kind: 'input', node: notebook.id, app: 'terminal', action: 'enter', args: { line: 'ping 141.99.5.10' }, reqId: 'ping' });
+    run(3000);
+    const events = ofKind(got, 'events').flatMap(message => message.events);
+    expect(events).toEqual(room['engine'].state.packetTraces);
+    expect(events.some(event => event.operation === 'dropped' && event.detail === 'global packet-loss simulation')).toBe(true);
+    expect(ofKind(other, 'events')).toEqual([]);
+    send({ kind: 'stop' });
+    send({ kind: 'start' });
+    const reset = ofKind(got, 'events').at(-1)!;
+    expect(reset.reset).toBe(true);
+    expect(reset.discarded).toBe(0);
+    expect(reset.events).toEqual(room['engine'].state.packetTraces);
+  });
+
+  it('preserves packet IDs across recorded hops of a routed ping', () => {
+    const { got, send, node, run } = setUp();
+    const notebook = node('Notebook 1.10');
+    send({ kind: 'sub', topics: ['events'] });
+    send({ kind: 'start' });
+    send({ kind: 'input', node: notebook.id, app: 'terminal', action: 'enter', args: { line: 'ping 141.99.5.10' }, reqId: 'ping' });
+    run(8000);
+    const events = ofKind(got, 'events').flatMap(message => message.events);
+    const byPacket = new Map<number, Set<Id>>();
+    for (const event of events) {
+      if (event.packetIdentity === undefined) continue;
+      const nodes = byPacket.get(event.packetIdentity) ?? new Set<Id>();
+      nodes.add(event.nodeId);
+      byPacket.set(event.packetIdentity, nodes);
+    }
+    expect([...byPacket.values()].some(nodes => nodes.size >= 3)).toBe(true);
+  });
+
+  it('reports trace-event eviction and retains only current event IDs', () => {
+    const { room, got, send, node, run } = setUp();
+    send({ kind: 'sub', topics: ['events'] });
+    send({ kind: 'start' });
+    const engine = room['engine'];
+    for (let index = 0; index < 10_005; index++) {
+      engine.recordTrace({ nodeId: node('Notebook 1.10').id, direction: 'local', layer: 'network', operation: 'created' });
+    }
+    run(TICK_MILLISECONDS);
+    const last = ofKind(got, 'events').at(-1)!;
+    expect(last.discarded).toBe(1000);
+    expect(last.firstRetained).toBe(engine.state.packetTraces[0]!.id);
+    expect(last.events).toEqual(engine.state.packetTraces);
   });
 
   it('sends the cables that carry frames when they change, and only to who asked', () => {

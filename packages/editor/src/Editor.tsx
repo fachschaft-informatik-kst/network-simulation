@@ -375,8 +375,13 @@ export function Editor({ doc, createSimHost, projectName, readOnly = false, froz
 
   /** Shows a card's frames in the data exchange window: its tab chosen, added where it has none (AggregatedExchangePanel.addTable). */
   const openCapture = useCallback(
-    (node: string, port: string) => {
-      setCaptureTabs((before) => ({ tabs: before.tabs.some((tab) => tab.port === port) ? before.tabs : [...before.tabs, { node, port, chosen: undefined, autoscroll: true }], selected: port }));
+    (node: string, port: string, number?: number) => {
+      setCaptureTabs((before) => ({
+        tabs: before.tabs.some((tab) => tab.port === port)
+          ? before.tabs.map(tab => tab.port === port && number !== undefined ? { ...tab, chosen: number, autoscroll: false } : tab)
+          : [...before.tabs, { node, port, chosen: number, autoscroll: number === undefined }],
+        selected: port,
+      }));
       openSheet(CAPTURE_SHEET, 'capture');
     },
     [openSheet],

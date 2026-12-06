@@ -22,6 +22,10 @@
 | P2 | Cybersecurity | Ausschliesslich isolierte virtuelle Szenarien für MITM, manipulierte Adress-/Namensauflösung, unverschlüsselten Datenverkehr, Firewall und Segmentierung; Erkennung und Schutzmassnahmen; keine realen Netzwerkzugriffe |
 | P3 | Weitere Infrastruktur | Virtuelle REST-Dienste, Reverse Proxy, Load Balancing, Datenbank-Client-Server-Konzepte |
 
+### Paketbeobachtung
+
+Der Live-Monitor bietet Filter für Karte, Protokoll, Adresse und Simulationszeit sowie die Auswahl konkreter Frames im vollständigen Mitschnitt. DHCP und DNS werden anhand einzelner beobachteter Nachrichten erklärt. Die zusätzliche Ereignisansicht zeigt aufgezeichnete Schritte nach Paket- oder Frame-ID und gegebenenfalls die vom Simulator gelieferte Verlustursache. Sie rekonstruiert keine unaufgezeichneten Schritte und verbindet Ereignisse nicht automatisch mit Kartenmitschnitten; Begrenzung und Verlust älterer Ereignisse werden angezeigt. Eine vollständige, durchgängig zuordenbare Pfadverfolgung über Simulationsläufe und getrennte Projekte bleibt offen.
+
 ## Qualitätsanforderungen
 
 - Funktionsgleichheit mit FILIUS 2.14 als explizite Referenz prüfen; bekannte Einschränkungen bei Modemverbindungen über getrennte Browser und FLS-Roundtrips transparent halten.
